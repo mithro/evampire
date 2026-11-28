@@ -239,19 +239,18 @@ def gated_iv():
 
 def order():
     steps = [
-        ("1", "Contact check", "substrate pad to substrate pad; OPEN to "
-         "150 V"),
-        ("2", "P1 on groups 1 to 4", "plain wells, drawn P-well, NAT, deep "
-         "N-well"),
-        ("3", "Decision table", "select the process assumption"),
-        ("4", "P2 on large wells and OPEN", "to 10 V where "
-         "breakdown allows"),
-        ("5", "P1 on groups 5 and 6", "plates and rings; not polysilicon"),
-        ("6", "P3 and P5", "ring potential and punch-through"),
+        ("1", "Contact check", "substrate pad to substrate pad; OPEN and "
+         "OPENb to 150 V"),
+        ("2", "First pass: P1", "the 29 structures of the decision tables"),
+        ("3", "First pass: P2, decision", "CVN, CVNb, CVN2, CVN3; select "
+         "the process assumption"),
+        ("4", "P2 on the other large wells", "to 10 V where breakdown "
+         "allows"),
+        ("5", "P1 on every other structure", "except polysilicon plates"),
+        ("6", "P3 and P5", "contacted rings: potential and punch-through"),
         ("7", "P4", "gated diodes"),
         ("8", "P1 at 85 °C", "a subset, to separate the mechanisms"),
-        ("9", "P1 on polysilicon plates", "NP1, NP2, NP4, NPM12, NGP4: "
-         "oxide may fail"),
+        ("9", "P1 on polysilicon plates", "the oxide may fail first"),
         ("10", "Comparison", "each structure against its prediction"),
     ]
     return flow("Order of work on each die", steps)

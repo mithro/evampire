@@ -19,12 +19,14 @@ the dark, because light generates carriers in a depletion region and adds
 a current that hides leakage. The die sits in a shielded enclosure at
 25 °C unless a procedure says otherwise.
 
-All seven substrate pads are one net, and at least two are probed. The
+All eight substrate pads are one net, and at least two are probed. The
 resistance between two of them is measured before anything else. The pads
-are joined by a Metal1 bus 6 µm wide and up to 2 mm long. At the
-published 90 mΩ per square [HV-GF180-EP-5-1]_ that is about 30 Ω from the
-first pad to the last, so two probes in good contact read a few tens of
-ohms.
+are joined by Metal1 buses 6 µm wide: one up each of the six columns,
+4.2 mm long, one along the south edge and one under each band of large
+wells. At the published 90 mΩ per square [HV-GF180-EP-5-1]_ the network
+gives 20 Ω between the two ends of the south row, and 53 Ω from SUB1 to
+SUB8 at the far corner (:download:`calc.py <calc.py>`, section 6). Two
+probes in good contact therefore read a few tens of ohms.
 The back of the die also connects to the substrate, so the chuck is a
 second path to it. In P1, P3, P4 and P5 the chuck is therefore joined to
 the same channel as the substrate pads, so that this channel measures all
@@ -94,8 +96,8 @@ plate acts as a field plate.
    * - Repeats
      - Three sweeps in succession on the same structure
    * - Temperature
-     - 25 °C on every structure. 85 °C as well on one structure of each
-       group: NT20, NC0, NW0, NA0p6, DT20, NM1_6 and NR3_2
+     - 25 °C on every structure. 85 °C as well on NT20, NC0, NW0, NA0p6,
+       DT20, NM1_6 and NR3_2, one structure of each of the main groups
 
 The current limit keeps the junction from damage. At the end of the sweep
 the junction dissipates at most 150 V × 10 µA = 1.5 mW, spread along an
@@ -108,8 +110,9 @@ and silicon surface, which is the full applied voltage where the surface
 under the plate is not depleted. At the breakdown voltage predicted for
 these plates under BL (:numref:`tab-hvt-pred-b`), that is up to about
 3 MV/cm across the 0.31 µm that the extraction capacitance gives
-[HV-OPENPDKS-EXTRACT]_. NP1, NP2, NP4, NPM12 and NGP4, with its two pads
-joined, are therefore swept after every other P1 sweep on each die. Their
+[HV-OPENPDKS-EXTRACT]_. Every structure with a polysilicon plate, NGP4
+with its two pads joined, is therefore swept after every other P1 sweep on
+each die: NP1, NP2, NP4, NP4b, NP6, NPM12, NPM12b, DPM12 and NGP4. Their
 sweep stops at the current limit as usual, and a failure that looks like a
 hard short is recorded apart from avalanche.
 
@@ -148,7 +151,8 @@ whole edge, at the vertices or under the Metal5 lead names the weakest
 place. The step uses the P1 connections. It is required on NT20, NC0 and
 NC15, because nothing else separates a breakdown set at a vertex from a
 simulation whose ionisation coefficients are off. It is optional
-elsewhere.
+elsewhere, and most useful on NH35, whose long straight edges show
+whether the light leaves the vertices on a larger well.
 
 The second temperature separates the mechanisms. The avalanche breakdown
 voltage rises with temperature, because hotter carriers lose more energy
@@ -183,8 +187,8 @@ Capacitance against voltage (P2)
 
 The capacitance of a reverse-biased junction gives the doping on its
 lightly doped side, here the substrate under the well. The procedure
-applies to the large wells CVN, CVN2, CVD, CVNA and CVNA2, and to OPEN
-(:numref:`fig-hvt-conn-p2`).
+applies to the eleven large wells and to OPEN and OPENb
+(:numref:`fig-hvt-conn-p2`, :numref:`tab-hvt-large`).
 
 .. figure:: hvt-conn-p2.svg
    :name: fig-hvt-conn-p2
@@ -208,11 +212,12 @@ the one condition that differs from the other procedures.
 The bias makes the substrate negative of the well, from 0 V upwards in
 steps of 0.25 V. It stays below 80 % of the breakdown voltage that P1
 gives for the same well on another die. Under assumption An that is about
-50 V for CVNA and CVNA2, from the prediction for NA0p6, which has the same
-edge on a small well (:numref:`tab-hvt-pred-a`). The bias then comes
+50 V for the wells under NAT, from the prediction for NA0p6, which has the
+same edge on a small well (:numref:`tab-hvt-pred-a`). The bias then comes
 from an external source of 60 V where the meter's own range is lower. The
-sweep reaches at least 10 V on CVN and CVN2 where that limit allows,
-because the layer test below needs 5 V or more, and is firm from 7 V. The capacitance is read at
+sweep reaches at least 10 V on the wells without NAT where that limit
+allows, because the layer test below needs 5 V or more, and is firm from
+7 V. The capacitance is read at
 100 kHz and at 1 MHz. The two readings agree, and the dissipation factor
 is below 0.1, when the series resistance of the well and substrate is
 negligible.
@@ -224,25 +229,29 @@ the two frequencies therefore agree within 1 %, and a larger difference
 marks the sweep inconclusive. The reduction uses the 100 kHz readings,
 where :math:`D` is ten times smaller.
 
-The same sweep on OPEN, on the same die, gives the capacitance of a pad,
-its lead and the probe. It is subtracted at each bias, interpolated
-linearly between OPEN's own steps. A Metal5 pad of 100 µm by 100 µm
+The same sweep on OPEN and OPENb, on the same die, gives the capacitance
+of a pad, its lead and the probe. Their mean is subtracted at each bias,
+interpolated linearly between their own steps, and their difference is
+reported as the uncertainty of the subtraction. OPEN stands among the
+southern sites and OPENb among the northern ones, 1.8 mm apart. A Metal5 pad of 100 µm by 100 µm
 directly over the substrate would have about 58 fF. Dummy Metal4 fill lies
 under every pad, which raises that value by an amount the layout does not
-fix. OPEN carries the same fill, so the subtraction removes it. The two
-N-wells are expected to have 1.7 pF and 6.4 pF
+fix. OPEN carries the same fill, so the subtraction removes it. The three
+N-wells are expected to have 0.43 pF, 1.7 pF and 6.4 pF
 (:download:`calc.py <calc.py>`, section 2).
 
 A well's capacitance has a part from its flat bottom, in proportion to its
-area, and a part from its edge, in proportion to its perimeter. Two wells
-of different size separate them:
+area, and a part from its edge, in proportion to its perimeter. Wells of
+three sizes give three equations for the two parts. They are solved by
+least squares, each well weighted by its own capacitance so that each
+counts by its relative error, and what is left over checks the
+separation:
 
 .. math::
 
-   C_1 &= C_\text{a} A_1 + C_\text{p} P_1 \\
-   C_2 &= C_\text{a} A_2 + C_\text{p} P_2 \\
-   C_\text{a} &= \frac{C_1 P_2 - C_2 P_1}{A_1 P_2 - A_2 P_1} \\
-   C_\text{p} &= \frac{C_2 A_1 - C_1 A_2}{A_1 P_2 - A_2 P_1}
+   C_i &= C_\text{a} A_i + C_\text{p} P_i + r_i \, C_i \\
+   \textstyle\sum_i r_i^2 &\ \text{least} \\
+   r_\text{max} &= \max_i |r_i|
 
 .. list-table::
    :header-rows: 1
@@ -251,42 +260,48 @@ of different size separate them:
    * - Symbol
      - Meaning
      - Unit
-   * - :math:`C_1`, :math:`C_2`
-     - Capacitance of the large and the small well at one bias, after
-       OPEN is subtracted
+   * - :math:`C_i`
+     - Capacitance of the wells of size :math:`i` at one bias, after the
+       open references are subtracted; a well and its copy are averaged
      - F
-   * - :math:`A_1`, :math:`A_2`
-     - Area of each well, from :numref:`tab-hvt-large`
-     - µm\ :sup:`2`
-   * - :math:`P_1`, :math:`P_2`
-     - Perimeter of each well, from :numref:`tab-hvt-large`
-     - µm
+   * - :math:`A_i`, :math:`P_i`
+     - Area and perimeter of size :math:`i`, from :numref:`tab-hvt-large`
+     - µm\ :sup:`2`, µm
    * - :math:`C_\text{a}`
      - Capacitance per area of the flat bottom
      - F/µm\ :sup:`2`
    * - :math:`C_\text{p}`
      - Capacitance per length of the edge
      - F/µm
+   * - :math:`r_i`, :math:`r_\text{max}`
+     - Part of :math:`C_i` that the fit leaves over, as a fraction, and
+       the largest of them
+     - None
+
+The N-wells without NAT are one set: CVN with its copy CVNb, CVN2 and
+CVN3, 200 µm, 100 µm and 50 µm across. The wells under NAT are another:
+CVNA2, CVNA with its copy CVNAb, and CVNA3. With two sizes the equations
+are solved exactly and leave no residual, which is the case of the deep
+N-wells CVD and CVD2.
 
 As a worked example, the published N-well model has
 :math:`1.4914 \times 10^{-4}` F/m² and :math:`5.8719 \times 10^{-10}` F/m
-at zero bias [HV-GF180-MODELS]_. Those values predict 6.378 pF for CVN and
-1.669 pF for CVN2. Putting the two capacitances back into the equations
-recovers the model:
+at zero bias [HV-GF180-MODELS]_. Those values predict 6.378 pF for CVN,
+1.669 pF for CVN2 and 0.433 pF for CVN3, and the fit of the three gives
+back the model with no residual. If CVN3 alone reads 5 % high, the fit
+gives :math:`1.446 \times 10^{-4}` F/m², 3 % low, and
+:math:`7.59 \times 10^{-10}` F/m, with a largest residual of only 1.2 %
+(:download:`calc.py <calc.py>`, section 2). A fit with two free parts
+absorbs most of an error on one size.
 
-.. math::
-
-   C_\text{a} &= \frac{6.378 \times 372.5 - 1.669 \times 772.5}
-                      {39725 \times 372.5 - 9725 \times 772.5} \\
-     &= \frac{1086.5}{7.285 \times 10^{6}}
-      = 1.491 \times 10^{-4}\ \text{pF/µm}^2 \\
-   C_\text{p} &= \frac{1.669 \times 39725 - 6.378 \times 9725}
-                      {7.285 \times 10^{6}} \\
-     &= \frac{4275}{7.285 \times 10^{6}}
-      = 5.87 \times 10^{-4}\ \text{pF/µm}
-
-The edge supplies 0.45 pF of the 6.38 pF of CVN, about 7 %, so the
-correction matters.
+The residual therefore detects a gross error, not a small one. A set
+whose largest residual exceeds 2.5 % gives no layer call, and the report
+names the call it would have given. The 2.5 % is the error of a reading
+that the layer test below allows. The edge supplies 7 % of the capacitance
+of CVN, 13 % of CVN2 and 23 % of CVN3, so the separation matters most on
+the smallest well. CVN3 has only 0.43 pF, and the meter's resolution of
+10 fF is 2.3 % of it, so its readings are averaged over several
+measurements.
 
 The doping follows from how the area capacitance changes with bias. For a
 junction far more heavily doped on one side, each bias gives the doping at
@@ -351,12 +366,13 @@ measurement replaces the model with silicon, and gives the doping at each
 depth instead of one value. The profile reaches only as deep as the bias
 can push the depletion region, about 1.8 µm at 10 V in this example. A
 large well that breaks down early limits the bias, and so the depth. CVNA
-has NAT round it for that reason: if NAT clears the P-well from its edge,
-its bias can go several times higher. Its area and perimeter equal those
-of CVN2, so the two together also show what the NAT layer changes.
+and its copy have NAT round them for that reason: if NAT clears the P-well
+from their edges, their bias can go several times higher. Their area and
+perimeter equal those of CVN2, so the ratio of their mean to CVN2 also
+shows what the NAT layer changes.
 
 The measured profile is reduced in three steps, on each die and for each
-pair: CVN with CVN2, and CVNA2 with CVNA.
+of the two sets of N-wells.
 
 #. The slope of :math:`1/C^2` is fitted by least squares over a window of
    1 V round each bias, five readings at 0.25 V steps. Neighbouring
@@ -414,8 +430,8 @@ cancels:
        divided by the same at 0 V
      - None
    * - :math:`C_\text{a}(V)`
-     - Measured capacitance per area of the flat bottom, from the two
-       wells of a pair
+     - Measured capacitance per area of the flat bottom, from the wells
+       of a set
      - F/µm\ :sup:`2`
    * - :math:`C_\text{m}(V)`
      - Published model of the same, with :math:`C_\text{m0} = 1.4914
@@ -436,7 +452,7 @@ threshold lies half-way:
 
    s_\text{t}(10\ \text{V}) = \frac{0.827 + 1.023}{2} = 0.925
 
-A pair whose :math:`s` is at or above the threshold selects D, and one
+A set whose :math:`s` is at or above the threshold selects D, and one
 below it selects L (:numref:`tab-hvt-layer-rule`). An error of 2.5 % in
 the reading, the OPEN subtraction or the separation of the area moves
 :math:`s` by up to 0.05. A bias gives a call only where the two values
@@ -446,16 +462,15 @@ sweep reached.
 That is 10 V, 7 V or 5 V, where the two lie 0.197, 0.119 and 0.061 apart.
 At 3 V they lie 0.012 apart, so 3 V gives no call. At 5 V each value lies
 only 0.030 from the threshold, less than the error, so a call at 5 V is
-the weakest and stands only when the sweep stops below 7 V. When CVN and
-CVN2 and CVNA2 and CVNA both give a call and the two differ, the result
-is undecided.
+the weakest and stands only when the sweep stops below 7 V. When both
+sets give a call and the two differ, the result is undecided.
 
 The same 0.05 bounds each call. L holds from 0.05 below its simulated
 value up to the threshold, and D from the threshold up to 0.05 above its
 simulated value. At 10 V that is 0.777 to 0.925 for L and 0.925 to 1.073
 for D (:download:`calc.py <calc.py>`, section 5). The record holds one
 depth of the deep P layer, so the D side carries no allowance for that
-depth. A pair outside both selects neither. Its capacitance then
+depth. A set outside both selects neither. Its capacitance then
 falls in a way that no simulated profile gives, such as that of an abrupt
 junction, 0.673 at 10 V, and the deep layer rests on the breakdown ratios
 alone.
@@ -491,13 +506,21 @@ alone.
      - 0.925
      - 0.777 or 1.073
 
-CVN and CVN2 therefore answer the question by 10 V, even if P-well
-surrounds them and they break down early. CVNA and CVNA2 extend the
-profile to higher voltages if NAT clears their edges. Beyond 10 V there
-is no simulated capacitance, so their deeper profile is reported without a
-verdict. CVD has no partner of a different size, and its capacitance is
-reported alone. The edge part :math:`C_\text{p}` is reported beside the
-published model's value, since no simulation gives it.
+The wells without NAT therefore answer the question by 10 V, even if
+P-well surrounds them and they break down early. The wells under NAT
+extend the profile to higher voltages if NAT clears their edges. Beyond
+10 V there is no simulated capacitance, so their deeper profile is
+reported without a verdict. The edge part :math:`C_\text{p}` is reported
+beside the published model's value, since no simulation gives it.
+
+CVD and CVD2 give the area and edge parts of the deep N-well, which are
+reported beside the published deep N-well model,
+:math:`2.2998 \times 10^{-4}` F/m² and :math:`7.2369 \times 10^{-10}` F/m
+[HV-GF180-MODELS]_, with no verdict, since no simulation gives its curve.
+CVNV, an N-well in the 6 V area, is divided bias by bias by CVN2, which
+has the same size in the 3.3 V area. The PDK models give the two areas
+the same N-well capacitance (:ref:`hv-test-structures`), so a ratio
+within 2.5 % of 1 at every bias agrees with them.
 
 .. _hvt-p3:
 
@@ -508,11 +531,10 @@ A floating ring stays near 0 V until the depletion region of the well
 reaches it, and then follows the well at a fixed step below it
 (:ref:`hv-grading`). The well voltage at which the ring starts to follow is
 the :term:`punch-through` voltage of the gap. The procedure applies to
-the eight structures with a pad on ring 1 (:numref:`fig-hvt-conn-p3`),
-two of them under NAT. On NR1S5, NR1S8, NR1S12 and NAR1S8 the ring is
-5 µm or more from the well and is reached late or not at all, so P5 is
-their main procedure. Their floating
-potential is recorded all the same.
+the 14 structures with a pad on ring 1 (:numref:`fig-hvt-conn-p3`), six
+of them under NAT. On the rings at 5 µm, 8 µm and 12 µm, plain and under
+NAT, the ring is reached late or not at all, so P5 is their main
+procedure. Their floating potential is recorded all the same.
 
 .. figure:: hvt-conn-p3.svg
    :name: fig-hvt-conn-p3
@@ -750,8 +772,10 @@ Gated diode (P4)
 
 In a gated diode the plate's voltage sets the state of the silicon surface
 beside the well, and the well's current and breakdown voltage report that
-state [HV-GROVE-FITZGERALD]_. The procedure applies to NGP4, NGM1 and
-NAGM1 (:numref:`fig-hvt-conn-p4`).
+state [HV-GROVE-FITZGERALD]_. The procedure applies to the eight gated
+diodes: NGP4, NGM1 and NGM2 on an N-well, NAGM1 and NAGM2 over NAT, DGM1
+on a deep N-well, and the copies NGM1b and NAGM1b
+(:numref:`fig-hvt-conn-p4`).
 
 .. figure:: hvt-conn-p4.svg
    :name: fig-hvt-conn-p4
@@ -794,10 +818,10 @@ falls to a level between the two (:numref:`fig-hvt-gated-iv`).
    * - Setting
      - Value
    * - Well pad, first part
-     - Held at 2 V, then at 5 V, under a Metal1 plate; at 0 V, then at
+     - Held at 2 V, then at 5 V, under a metal plate; at 0 V, then at
        2 V, under the polysilicon plate. The current is recorded at 10 fA
        resolution
-   * - Plate pad, Metal1
+   * - Plate pad, Metal1 or Metal2
      - −20 V to +60 V in steps of 0.25 V
    * - Plate pad, polysilicon
      - −10 V to +60 V in steps of 0.25 V. The range reaches the threshold
@@ -853,7 +877,8 @@ becomes:
      - cm\ :sup:`-3`
    * - :math:`C_\text{ox}`
      - Capacitance per area under the plate: :math:`2.93 \times 10^{-9}`
-       for Metal1 and :math:`1.107 \times 10^{-8}` for polysilicon
+       for Metal1, :math:`1.50 \times 10^{-9}` for Metal2 and
+       :math:`1.107 \times 10^{-8}` for polysilicon
        [HV-OPENPDKS-EXTRACT]_
      - F/cm\ :sup:`2`
    * - :math:`q`, :math:`\varepsilon_\text{Si}`
@@ -881,7 +906,12 @@ At :math:`V_\text{R} = 0` the same equation gives 8.4 V
 to both, so the difference between the thresholds at two well voltages
 depends on the doping alone, and gives it. The flat-band voltage then gives
 the charge in the oxide: each :math:`10^{11}` charges per cm² moves it by
-5.5 V under Metal1 and by 1.4 V under polysilicon.
+5.5 V under Metal1, 10.7 V under Metal2 and 1.4 V under polysilicon
+(:download:`calc.py <calc.py>`, section 3). The flat-band voltage is the
+work-function difference minus the charge over :math:`C_\text{ox}`, so
+two plates of different oxide over the same surface, NGM1 and NGM2,
+separate the two. The separation is approximate, because charge in the
+dielectric between Metal1 and Metal2 acts on NGM2 alone.
 
 The current step is small. Surface generation supplies
 :math:`q \, n_\text{i} \, s_0` per area of depleted surface, where the
@@ -925,10 +955,11 @@ divided by that with the plate joined, on the same die, agrees within
 agreement range of the G band. At −10 V, +10 V and +20 V the report says
 "no prediction".
 
-The voltage between the well and a Metal1 plate stays within 80 V. The
-plate starts 0.5 µm inside the well edge. Its Metal1 lies 1.2 µm from
+The voltage between the well and a metal plate stays within 80 V. The
+plate starts 0.5 µm inside the well edge. A Metal1 plate lies 1.2 µm from
 the Metal1 of the well's via stack and 1.5 µm from the well's Metal1
-ring, and 80 V across the narrower gap is a field of 0.67 MV/cm. Where
+ring, and a Metal2 plate 1.2 µm from the Metal2 of the via stack. 80 V
+across the 1.2 µm gap is a field of 0.67 MV/cm. Where
 the plate overlaps the well, 70 V is 0.6 MV/cm across the oxide between
 them. On the polysilicon plate the
 limit is 60 V, which is 1.92 MV/cm across the 0.312 µm of trench oxide
@@ -952,7 +983,7 @@ Punch-through to a contacted ring (P5)
 With ring 1 held at 0 V, the ring is a second N-well at the substrate's
 potential, a known gap from the well. The well voltage at which current
 flows between them is the punch-through voltage of two N-wells at that
-gap. The procedure applies to the eight structures with a pad on ring 1
+gap. The procedure applies to the 14 structures with a pad on ring 1
 (:numref:`fig-hvt-conn-p5`).
 
 .. figure:: hvt-conn-p5.svg
@@ -987,8 +1018,8 @@ rings at 1.6 µm, 2 µm and 3 µm are reached at low voltages. NR1S5, NR1S8
 and NR1S12, with a ring at 5 µm, 8 µm and 12 µm, show what spacing a well
 at the working voltage needs from a neighbour at another voltage. Their
 gaps have no NAT, so under assumption An they are limited by P-well as
-under A. NAR1S3 and NAR1S8 repeat the gaps of 3 µm and 8 µm under NAT,
-and give the spacing where NAT is what clears the edge.
+under A. NAR1S2, NAR1S3, NAR1S5, NAR1S8 and NAR1S12 repeat the five gaps
+under NAT, and give the spacing where NAT is what clears the edge.
 
 The onset in P3 and the punch-through voltage here are not the same
 number. P3 responds to femtoamperes and this procedure to 1 nA, six
@@ -1001,25 +1032,52 @@ Order of work
 
 The procedures run in an order that puts the least stressful first and
 decides early what the later ones are compared with
-(:numref:`fig-hvt-order`). The breakdown sweeps of groups 1 to 4 come
-first, because they select the process assumption. The capacitance of a
-large well is measured before its breakdown sweep on that die, and at a
-bias taken from another die. The gated-diode current is measured before
-any sweep takes those structures to breakdown, since avalanche can charge
-the oxide. The polysilicon plates come last of all, because their oxide
-may fail first.
+(:numref:`fig-hvt-order`). A first pass reaches the process decision
+before the rest of the die is touched. It is P1 on the 29 structures that
+the decision tables read, and P2 on the four plain N-wells and the two
+open references (:numref:`tab-hvt-first-pass`). On one die it takes about
+1.4 hours, so the decision on five dies is known within a day.
+
+.. list-table:: The first pass: what reaches the process decision
+   :name: tab-hvt-first-pass
+   :header-rows: 1
+   :widths: 30 40 30
+
+   * - Question
+     - Structures
+     - Procedure
+   * - Leakage of the pads, and the substrate contact
+     - OPEN and OPENb
+     - Contact check; P1 to 150 V
+   * - Surface P-well: A, An or B (:numref:`tab-hvt-decision`)
+     - NT1, NT5 and NT20 with their copies, NT10; NW0, NW1p5, NW3 and NW6
+       with their copies; NA0p6 with its copies, NA0p6T10
+     - P1
+   * - Deep P layer: L or D (:numref:`tab-hvt-deep`)
+     - NM1_6, NM1_6b and NM1_6c; NAM1_6 and NAM1_6b
+     - P1
+   * - Deep P layer from the capacitance
+     - CVN, CVNb, CVN2 and CVN3, with OPEN and OPENb
+     - P2 to 10 V or 80 % of the breakdown
+
+The rest of the die follows. The capacitance of a large well is measured
+before its breakdown sweep on that die, and at a bias taken from another
+die. The gated-diode current is measured before any sweep takes those
+structures to breakdown, since avalanche can charge the oxide. The
+polysilicon plates come last of all, because their oxide may fail first.
 
 .. figure:: hvt-order.svg
    :name: fig-hvt-order
    :alt: Flow of ten steps on each die. 1, contact check between
-         substrate pads, and OPEN swept to 150 V. 2, P1 on groups 1 to 4.
-         3, the decision table selects the process assumption. 4, P2 on
-         the large wells and OPEN, to 10 V if 80 % of their breakdown
-         allows. 5, P1 on groups 5 and 6 except the polysilicon
-         plates. 6, P3 and P5 on the ring-sense structures. 7, P4 on the
-         gated diodes. 8, P1 at 85 °C on a subset. 9, P1 on the
-         polysilicon plates NP1, NP2, NP4, NPM12 and NGP4. 10, comparison
-         of each structure with its prediction.
+         substrate pads, and OPEN and OPENb swept to 150 V. 2, the first
+         pass: P1 on the 29 structures of the decision. 3, P2 on CVN,
+         CVNb, CVN2 and CVN3, and the decision tables select the process
+         assumption. 4, P2 on the other large wells, to 10 V if 80 % of
+         their breakdown allows. 5, P1 on every other structure except the
+         polysilicon plates. 6, P3 and P5 on the contacted rings. 7, P4 on
+         the gated diodes. 8, P1 at 85 °C on a subset. 9, P1 on the
+         structures with polysilicon plates. 10, comparison of each
+         structure with its prediction.
 
    Order of work on each die.
 
@@ -1056,17 +1114,18 @@ every prediction by 0.7 to 1.5 keeps every family on its side. The windows of th
 beside the pattern without deciding: "near 14 V" is 8 V to 25 V, round
 the published 10 V minimum and 14 V typical [HV-GF180-EP-5]_, and "above
 40 V" marks a well clear of P-well. The limits are choices. The copies
-NT20b, NT20c, NW0b, NC0b, NM1_6b, NA0p6b and DT20b show whether the spread
-across a die fits inside them. The same limits apply to the ratios of the
+show whether the spread across a die fits inside them
+(`Copies across the die`_). The same limits apply to the ratios of the
 next section.
 
-The pattern across groups 1 to 3 answers the first question
+The pattern across groups 1, 3 and 4 answers the first question
 (:numref:`tab-hvt-decision`). Each structure's value is its median over
-the dies. Group 1 is NT1, NT5, and the mean of NT20, NT20b and NT20c,
-which is also the group 1 value that other groups are compared with.
-Group 2 is NW0, as the mean of NW0 and NW0b, then NW1p5, NW3 and NW6.
-Group 3 is the mean of NA0p6 and NA0p6b. The last row of the table is
-checked first and, if it matches, decides.
+the dies, and a structure with copies counts as the mean of the
+structure and its copies. Group 1 is NT1, NT5, and the mean of NT20,
+NT20b, NT20c and NT20d, which is also the group 1 value that other groups
+are compared with. Group 3 is NW0, as the mean of NW0, NW0b and NW0c,
+then NW1p5, NW3 and NW6. Group 4 is the mean of NA0p6, NA0p6b and NA0p6c.
+The last row of the table is checked first and, if it matches, decides.
 
 .. list-table:: Measured patterns and the surface P-well each selects
    :name: tab-hvt-decision
@@ -1074,8 +1133,8 @@ checked first and, if it matches, decides.
    :widths: 22 22 22 34
 
    * - Group 1, plain N-wells
-     - Group 2, drawn P-well
-     - Group 3, NAT beside an N-well
+     - Group 3, drawn P-well
+     - Group 4, NAT beside an N-well
      - Conclusion
    * - NT1, NT5 and the group 1 value the same, below 30 V
      - The same as group 1 at every distance
@@ -1098,18 +1157,22 @@ checked first and, if it matches, decides.
      - Any
      - Drawing any P-well stops the generation in that structure. A
        distant drawn P-well is then itself a way to clear the edge
-   * - No knee on most dies, or NA0p6 higher than NA0p6T10
+   * - No knee on most dies, or the group 1 value higher than NT10, or
+       group 4 higher than NA0p6T10
      - Any
      - Any
      - Not avalanche, or the P+ ring is reached first: see
        :numref:`tab-hvt-inconclusive`
 
-Some structures of group 1 refine the result. If NT1 is near 14 V while
-the wells with a distant ring are much higher, a P+ region close to the
-well can explain the published value. NT20V against NT20 shows whether
-the 6 V area differs. NT20L against NT20 shows how far the lead moves a
-result. The simulation gives NT1 a value far above 14 V under B, so a
-value near 14 V there would disagree with the model as well.
+Some structures refine the result. If NT1 is near 14 V while the wells
+with a distant ring are much higher, a P+ region close to the well can
+explain the published value. The simulation gives NT1 a value far above
+14 V under B, so a value near 14 V there would disagree with the model as
+well. The mean of NT20V and NT20Vb against the group 1 value shows whether
+the 6 V area differs, and the rest of group 6 shows in which surrounding.
+NT20L against NT20 shows how far the lead moves a result. NW2 and NW10
+refine the P-well series, and NA1, NA2 and NA4 show at what width the
+strip beside NAT fills with P-well.
 
 The second question is answered by breakdown voltages only if some N-well
 edge is clear of P-well, under An or B (:numref:`tab-hvt-deep`). Under A
@@ -1136,9 +1199,9 @@ breakdown ratios give no answer, the capacitance call stands alone.
    * - Measurement
      - Layer under deep N-well only (L)
      - Layer under the whole wafer (D)
-   * - Under B, the mean of NM1_6 and NM1_6b divided by the mean of NT20,
-       NT20b and NT20c. Under An, NAM1_6 divided by the mean of NA0p6 and
-       NA0p6b
+   * - Under B, the mean of NM1_6, NM1_6b and NM1_6c divided by the group
+       1 value. Under An, the mean of NAM1_6 and NAM1_6b divided by the
+       mean of NA0p6, NA0p6b and NA0p6c
      - Above 1 by the predicted ratio (:numref:`tab-hvt-pred-band`)
      - 1: the plate adds nothing
    * - Breakdown of the other N-wells with plates or rings, against the
@@ -1150,17 +1213,17 @@ breakdown ratios give no answer, the capacitance call stands alone.
        prediction (:numref:`tab-hvt-pred-band`) by more than 15 %
      - Possible
      - Not possible
-   * - Ratio :math:`s` of CVN and CVN2, and of CVNA2 and CVNA, at 5 V,
-       7 V or 10 V
+   * - Ratio :math:`s` of each set of three sizes, at 5 V, 7 V or 10 V,
+       where its residual is 2.5 % or less
      - Below the threshold of :numref:`tab-hvt-layer-rule`, down to 0.05
        below the L value
      - At or above it, up to 0.05 above the D value; outside both,
        neither
-   * - Profile of CVNA and CVNA2 beyond 10 V
+   * - Profile of the wells under NAT beyond 10 V
      - Reported only: no simulated capacitance
      - Reported only: no simulated capacitance
 
-Group 4 checks the picture of the deep layer itself. Every deep N-well
+Group 5 checks the picture of the deep layer itself. Every deep N-well
 structure is predicted to break down near 30 V, at the bottom of the
 well, under every assumption. Values that are the same across the group
 confirm it. A deep N-well with NAT over its edge or with a plate that
@@ -1210,29 +1273,34 @@ agrees.
      - Reference
    * - A
      - Every N-well
-     - Mean of NW0 and NW0b
+     - Mean of NW0, NW0b and NW0c
    * - An
-     - Every structure under NAT except NA0p6 and its copy
-     - NA0p6, the plain well under NAT, because NT20 is then limited by
-       P-well
+     - Every structure under NAT except NA0p6 and its copies
+     - Mean of NA0p6, NA0p6b and NA0p6c, the plain well under NAT,
+       because NT20 is then limited by P-well
    * - An and B
      - Every other N-well, the drawn P-well series included
-     - NT20
+     - Mean of NT20, NT20b, NT20c and NT20d
    * - Any
      - Every deep N-well
-     - DT20
+     - Mean of DT20, DT20b and DT20c
 
-A reference that breaks down on no die, for instance because it is
-shorted on every die, is replaced by structures whose prediction equals
-its own within 2 % under every simulated process
-(:numref:`tab-hvt-stand-ins`). The copies of NT20 differ from it by up to
+Each reference is the mean, die by die, of a structure and its copies.
+The copies stand in both halves of the die, so a gradient along the die
+moves the mean less than it moves any one of them. A copy lost on a die
+leaves the mean of the others. A reference all of whose copies break down
+on no die, for instance because they are shorted, is replaced by
+structures whose prediction equals its own within 2 % under every
+simulated process (:numref:`tab-hvt-stand-ins`). The copies of NT20 differ from it by up to
 1.6 % in the simulation (NT20c under BD), so a stand-in differs no more
 than a copy does.
 
 The first row of stand-ins with a measured member is used, and the report
-names it. The decision of :numref:`tab-hvt-decision` uses the same
-stand-ins for the values of groups 1 and 3. NT1, NA0p6C0 and DC0 are not
-stand-ins: their predictions differ, by 40 %, 31 % and 3.5 % under BL.
+names it. A structure not yet simulated has no prediction to compare, and
+joins its row once it has one. The decision of :numref:`tab-hvt-decision`
+uses the same stand-ins for the values of groups 1 and 4. NT1, NA0p6C0
+and DC0 are not stand-ins: their predictions differ, by 40 %, 31 % and
+3.5 % under BL.
 
 .. list-table:: Stand-ins for a reference that breaks down on no die
    :name: tab-hvt-stand-ins
@@ -1242,27 +1310,22 @@ stand-ins: their predictions differ, by 40 %, 31 % and 3.5 % under BL.
    * - Reference
      - Stand-ins, in order
      - Remarks
-   * - NT20
-     - NT20b and NT20c; then NT20L and NT20V; then NT5
-     - –
-   * - Group 1, the mean of NT20, NT20b and NT20c
-     - NT20L and NT20V; then NT5
+   * - Group 1, the mean of NT20, NT20b, NT20c and NT20d
+     - NT20L, NT20V and NT20Vb; then NT10; then NT5 and NT5b
      - With NT5 as the group 1 value, the test of NT5 against group 1 is
        empty
-   * - Mean of NW0 and NW0b, under A
-     - NT20, NT20b and NT20c; then NT20L and NT20V; then NT5
+   * - Mean of NW0, NW0b and NW0c, under A
+     - The four copies of NT20; then NT20L, NT20V and NT20Vb; then NT10;
+       then NT5 and NT5b
      - For ratios only, under A, where every N-well has one prediction.
-       The decision has no stand-in: NW0 and NW0b alone have drawn P-well
-       against them, and only they show B
-   * - NA0p6
-     - NA0p6b; then NA0p6T10
+       The decision has no stand-in: NW0 and its copies alone have drawn
+       P-well against them in the 3.3 V area, and only they show B
+   * - Group 4, the mean of NA0p6, NA0p6b and NA0p6c
+     - NA0p6T10
      - With NA0p6T10, the check of the P+ ring
        (:numref:`tab-hvt-inconclusive`) is empty
-   * - Group 3, the mean of NA0p6 and NA0p6b
-     - NA0p6T10
-     - As above
-   * - DT20
-     - DT20b; then DT2p6
+   * - Mean of DT20, DT20b and DT20c
+     - DT10; then DT5; then DT2p6
      - –
 
 There are two regimes. Where a heavily doped surface limits, as at
@@ -1309,15 +1372,45 @@ has no range, and its measurement stands alone.
 The corner sections err in a known direction for each kind of corner.
 A cut corner is simulated as an arc of its nominal radius, and its eight
 135° vertices are not modelled, so its prediction is optimistic: a
-measured value below it is expected. A square corner (NC0, NC0b,
-NA0p6C0, NM1_6C0 and DC0) is simulated as a cylinder of 1 µm radius,
+measured value below it is expected. A square corner (NC0 and its
+copies, NA0p6C0, NM1_6C0, NAM1_6C0, DC0 and DAo1C0, with their copies) is
+simulated as a cylinder of 1 µm radius,
 far smaller than the depletion region of 4 µm to 6 µm at breakdown. The
 section is a thin post whose field converges from all round, while a 90°
 vertex is a wedge, so its prediction is probably pessimistic: a measured
 value above it is expected. :numref:`tab-hvt-mc-radius` gives the
-sensitivity of the square-corner section to its radius. The C series,
-with the photographs of the avalanche light, shows how large each
-difference is.
+corner section at radii of 0.5 µm, 1 µm, 2 µm, 4 µm and 8 µm. The corner
+series NC0, NC2, NC4, NT20 and NC15 is read against it: the report lists
+each measured value beside the simulated section of the same nominal
+radius, 1 µm for the square corner, with no verdict, since a cut corner
+is not an arc. A measured series that rises with the radius as the
+sections do says the cut acts as a radius would; a flat one says the
+vertices decide. The photographs of the avalanche light show where.
+
+The size series NH10, NT20 and NH35 has one prediction, that of NT20,
+since the section is the same. Its ratios to NT20 are therefore predicted
+to be 1. A ratio that falls with size points to a weak spot along the
+straight edges, which a longer edge is more likely to hold. Leakage
+below breakdown is compared by area and perimeter, without a prediction.
+
+Copies across the die
+~~~~~~~~~~~~~~~~~~~~~
+
+The die is 5 mm tall, and 41 structures are copies of another, 33 of
+them 1.7 mm to 3.3 mm from their originals. A gradient of the
+process along the die, such as a dose or an oxide thickness that changes
+across the wafer, would move every far copy the same way against its
+original, and by more for the pairs further apart. Random spread
+scatters the copies both ways.
+
+The report divides each copy by its original on the same die, takes the
+median over the dies, and gives the distance between the two. A ratio
+within 15 % of 1, the tolerance of a ratio, agrees. The report also
+counts the copies above their originals and gives the median ratio of
+the pairs more than 1.5 mm apart, which together show a gradient. The
+references are means over copies in both halves, so a gradient changes
+them little; the per-die outlier check stays as it is, since a gradient
+moves every die alike.
 
 .. _hvt-analysis:
 
@@ -1353,9 +1446,10 @@ behind it, the absolute windows among them. One row per structure then
 gives the median, the number of dies, the spread, the reference, the
 measured and predicted ratios with their verdict, and the agreement range
 with the absolute verdict. The factor of each die and the result without
-any outlier follow, then P2 to P5, each with the verdict of its
-rule, and "no prediction" for every quantity the simulation does not
-give. The report ends with the inconclusive items of
+any outlier follow, then each copy against its original, then P2 to P5,
+each with the verdict of its rule, and "no prediction" for every quantity
+the simulation does not give. A structure not yet simulated is reported
+with its measured values and "not simulated". The report ends with the inconclusive items of
 :numref:`tab-hvt-inconclusive` that the records show, the current balance
 among them, and with any file it could not use.
 
@@ -1371,22 +1465,27 @@ the file and row named.
 ``--example DIR`` writes a synthetic set of records under BL, so that the
 script can be tried without silicon. Those files are not measurements.
 Each breakdown sweep is an ideal diode at the predicted voltage with a
-spread of 3 % between dies. The area capacitance is the published model
+spread of 3 % between dies. A structure not yet simulated takes the
+prediction of the structure whose section it shares: a copy its
+original's, and NH10 and NH35 that of NT20. The area capacitance is the published model
 times the simulated ratio of :numref:`tab-hvt-mc-cap` under the family's
 deep layer, linear between its biases.
 
-``test_analyse.py`` runs the script on such sets under five families,
+``test_analyse.py`` and ``test_capacitance.py`` run the script on such
+sets under five families,
 also with every prediction scaled by 0.7 and by 1.5. It checks that the
 script recovers each family, the doping of the simulated curve within
 1 %, the punch-through voltages within one step and a flagged current
 balance. It also checks a ratio beyond the sweep as a lower bound, an
 outlier die, lost references and their stand-ins, a capacitance that
-fits neither curve, and P5 at another substrate doping:
+fits neither curve or leaves a residual above 2.5 %, the copies against
+their originals, the first pass alone, and P5 at another substrate
+doping:
 
 .. code-block:: sh
 
    uv run python docs/high-voltage/test-die/analyse.py --example DIR
-   uv run --with pytest pytest docs/high-voltage/test-die/test_analyse.py
+   uv run --with pytest pytest docs/high-voltage/test-die
 
 Distinguishable outcomes
 ------------------------
@@ -1410,8 +1509,8 @@ structures, and some not at all (:numref:`tab-hvt-tell`).
    * - Deep P layer under N-wells or not (D or L), when some N-well edge
        is clear of P-well
      - Yes, indirectly
-     - The mean of the two Metal1 plates of 6 µm over the mean of the
-       three plain wells, the other plates and rings, and the capacitance
+     - The mean of the three Metal1 plates of 6 µm over the mean of the
+       four plain wells, the other plates and rings, and the capacitance
        wells. Plain wells alone cannot: their predictions under L, under
        L with heavier substrate and under D lie within a few volts
        (:numref:`tab-hvt-pred-b`)
@@ -1425,13 +1524,13 @@ structures, and some not at all (:numref:`tab-hvt-tell`).
    * - What rings and the spacing to a neighbouring well hold, when NAT
        is what clears the edge (An)
      - Yes
-     - NAR1_2, NAR3_2, NAR1S3 and NAR1S8 against NA0p6. Under A they
-       equal the other P-well-limited wells; under B they equal the rings
-       without NAT
+     - Groups 8 and 10 and the contacted rings under NAT, against NA0p6.
+       Under A they equal the other P-well-limited wells; under B they
+       equal the plates and rings without NAT
    * - Deep P layer under N-wells or not, when P-well lies against every
        N-well
      - By capacitance only
-     - CVN and CVN2 at 7 V or 10 V, or less firmly at 5 V
+     - The three plain N-wells at 7 V or 10 V, or less firmly at 5 V
        (:numref:`tab-hvt-layer-rule`). No
        breakdown voltage differs
    * - Under A: P-well in the strip beside NAT, or NAT that blocks
@@ -1444,9 +1543,14 @@ structures, and some not at all (:numref:`tab-hvt-tell`).
        fails below its prediction and a square corner that holds above
        its prediction both fit the known direction of the corner sections
    * - A plain well in the 6 V area against one in the 3.3 V area
-     - Only by more than the spread
-     - NT20V has no copy, so a difference counts only if it exceeds the
-       spread of NT20, NT20b and NT20c
+     - By more than the spread
+     - The mean of NT20V and NT20Vb against the four copies of NT20; NW0V,
+       NM1_6V, NA0p6V and NR1_2V for the surrounding that differs, and
+       CVNV for the capacitance. The layer covers well and termination
+       together, so the die cannot tell which of the two differs
+   * - A gradient along the die, or random spread
+     - Yes, beyond 15 % between a pair
+     - The copies against their originals, by distance
 
 If P-well lies against every N-well and NAT does not clear it, the die
 says nothing about terminations: every N-well structure breaks down at the
@@ -1459,6 +1563,14 @@ Sample size and records
 At least five dies are measured, taken from different positions along the
 reel on which the bare dies arrive [HV-WS-SITE]_. Dies from one position
 may be neighbours on the wafer, and would understate the spread.
+
+The whole die takes about 11 hours of probing: 6.3 hours of P1 on the
+146 standard structures, 2.1 of P3, 2.0 of P4 and less for P2 and P5
+(:download:`calc.py <calc.py>`, section 6). Five dies take about 57 hours.
+The first pass takes 1.4 hours per die, 7 hours for five. The figures
+assume 60 s to place the probes, full sweeps of 300 steps of 100 ms, 3 s
+per step in P3 and 1 s per step in P4; they are estimates, not
+measurements.
 
 Each bias point is one row of a CSV file with the columns of
 :numref:`tab-hvt-record`, in the order measured. One file holds one sweep
@@ -1542,13 +1654,12 @@ check for each (:numref:`tab-hvt-inconclusive`).
      - The T series. Surface leakage at a fixed voltage falls as the ring
        moves away, and rises steeply at 85 °C
    * - Leakage of a pad, a lead or a probe
-     - Current on a structure no larger than on OPEN
-     - OPEN swept to 150 V on every die. A reading counts only if it is
-       ten times the OPEN current at that voltage
+     - Current on a structure no larger than on an open reference
+     - OPEN and OPENb swept to 150 V on every die. A reading counts only if
+       it is ten times the larger of their currents at that voltage
    * - Depletion region reaches the P+ ring
      - Breakdown voltage still rising between ring distances of 10 µm and
-       20 µm: NA0p6 holds more than NA0p6T10. The plain wells have no ring
-       at 10 µm
+       20 µm: the group 1 value above NT10, or group 4 above NA0p6T10
      - The value at 20 µm is then a lower bound for the other structures,
        which share that distance. No plain well has a ring further away
    * - Charge trapped in the oxide
@@ -1567,6 +1678,10 @@ check for each (:numref:`tab-hvt-inconclusive`).
      - Readings at 100 kHz and 1 MHz differ by more than 1 %, or the
        dissipation factor exceeds 0.1
      - Lower frequency. The smaller well, which has less resistance
+   * - Area and edge do not separate
+     - The fit over three sizes leaves a residual above 2.5 %
+     - The set gives no layer call; each size checked against the OPEN
+       subtraction and the fill
    * - Current leaves by another path
      - Above 100 nA, the substrate current, with the ring current in P5,
        differs from the well current by more than 10 %
@@ -1598,17 +1713,20 @@ Open questions
   on the tolerance of a ratio, not on a measured spread between dies.
 * Does the deep P layer, if it exists, lie where the capacitance test
   expects it? No simulated capacitance extends beyond 10 V, so the deeper
-  profile of CVNA and CVNA2 has no prediction to meet.
+  profile of the wells under NAT has no prediction to meet.
+* Can the meter resolve CVN3 and CVNA3? At 0.43 pF and less, 10 fF is
+  more than 2 % of the reading, and the residual test allows 2.5 %.
 * How far does the D curve move with the depth of the deep P layer? The
   ceilings of :numref:`tab-hvt-cap-sens` show that depth to be uncertain,
   but the capacitance record holds one depth only, so the D side of the
   test carries no allowance for it beyond the 0.05 of the reading.
 * Under A, does P-well fill the strip beside NAT, or does NAT not block
-  it? No structure on the die separates the two.
+  it? No structure on the die separates the two, although NA1, NA2 and
+  NA4 show whether a wider strip behaves differently.
 * What breakdown voltage does a large well have? It bounds the bias, and
   so the depth, of the capacitance profile. If P-well surrounds the large
-  wells and NAT does not clear it from CVNA, the profile may reach less
-  than 2 µm below the well.
+  wells and NAT does not clear it from the wells under NAT, the profile
+  may reach less than 2 µm below the well.
 * Can the instrument at hand resolve the surface-generation step of P4?
   The step may be as small as 12 fA at 25 °C.
 * Does a probe on a bare Metal5 pad, or a wire bond, survive 150 V next to

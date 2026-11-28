@@ -277,7 +277,7 @@ def test_reference_stand_ins(tmp_path):
     assert all(x["ref"].endswith("stand in)") for x in rows if
                x["ref"].startswith("NT20"))
     more = {**lost, **{(n, None): "short" for n in p1rules.LEAD_6V
-                       + ("NT5", "NT5b")}}
+                       + ("NT10", "NT5", "NT5b")}}
     _, r = run(tmp_path / "c", "BL", edits=more)
     assert r.pwell is None and any("no stand-in was measured" in i
                                    for i in r.issues)
@@ -368,3 +368,13 @@ def test_copies_across_the_die(tmp_path):
     _, r = run(tmp_path, "BL")
     text = analyse.report(r)
     assert "## Copies across the die" in text and "| NT20 | NT20d |" in text
+
+
+def test_first_pass(tmp_path):
+    """The first pass of method.rst alone reaches the decision."""
+    import decide
+    keep = set(decide.FIRST_P1) | set(decide.FIRST_P2)
+    drop = {(n, None): "drop" for n in synth.pd.STRUCTS if n not in keep}
+    _, r = run(tmp_path, "BL", dies=3, extra=True, edits=drop)
+    assert (r.pwell, r.deep) == ("B", "L"), (r.pwell_why, r.deep_why)
+    assert len(r.cap["pairs"]) == 1 and r.cap["call"] == "L"

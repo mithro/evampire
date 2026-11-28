@@ -30,9 +30,16 @@ G2 = (p1rules.NW0, ("NW1p5", "NW1p5b"), ("NW3", "NW3b"),
       ("NW6", "NW6b"))                   # by distance, each with its copy
 G3 = p1rules.G3                          # NAT beside an N-well
 SIX = ("NT20V", "NT20Vb")                # the plain well in the 6 V area
-RISE = ("NA0p6T10", "NA0p6")             # P+ ring at 10 um and at 20 um
+# P+ ring at 10 um against 20 um: plain, and under NAT
+RISE = ((("NT10",), G1), (("NA0p6T10",), G3))
 DEEP = {"B": (("NM1_6", "NM1_6b", "NM1_6c"), G1),
         "An": (("NAM1_6", "NAM1_6b"), G3)}
+
+# The first pass of method.rst, "Order of work": the structures that reach
+# the process decision, P1 on each and P2 on the plain large wells.
+FIRST_P1 = (("OPEN", "OPENb") + NT1 + NT5 + G1 + ("NT10",) + sum(G2, ())
+            + G3 + ("NA0p6T10",) + DEEP["B"][0] + DEEP["An"][0])
+FIRST_P2 = ("CVN", "CVNb", "CVN2", "CVN3", "OPEN", "OPENb")
 
 
 def names(ns):
@@ -167,12 +174,14 @@ def pwell(data, ev):
     if knee:
         return None, ("no knee on most dies of " + ", ".join(knee)
                       + ": not avalanche (last row of tab-hvt-decision)")
-    t10, t20 = data.value(RISE[:1]), data.value(RISE[1:])
-    if t10 and t20 and t20 > t10 and not same(t10, t20):
-        return None, (f"NA0p6 ({fmt(t20)}) holds more than NA0p6T10 "
-                      f"({fmt(t10)}): the breakdown still rises between "
-                      "P+ ring distances of 10 µm and 20 µm, so the P+ ring "
-                      "is reached first (last row of tab-hvt-decision)")
+    for near_, far_ in RISE:
+        t10, t20 = data.value(near_), data.value(far_)
+        if t10 and t20 and t20 > t10 and not same(t10, t20):
+            return None, (f"{names(far_)} ({fmt(t20)}) hold more than "
+                          f"{near_[0]} ({fmt(t10)}): the breakdown still "
+                          "rises between P+ ring distances of 10 µm and "
+                          "20 µm, so the P+ ring is reached first (last row "
+                          "of tab-hvt-decision)")
     if None in (g1, nt1, nt5, g3) or None in g2:
         miss = [n for n, v in (("group 1", g1), ("NT1", nt1), ("NT5", nt5),
                                ("group 4", g3)) if v is None]

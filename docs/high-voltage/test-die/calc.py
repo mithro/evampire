@@ -42,7 +42,7 @@ def cv():
     structs, _ = tdkit.load()
     ca, cp, vbi, m = ph.NW_CA, ph.NW_CP, ph.NW_VBI, ph.NW_M   # F/m2, F/m
     got = {}
-    for name in ("CVN", "CVN2"):
+    for name in ("CVN", "CVN2", "CVN3"):
         p = structs[name]
         area, per = ph.octagon(p["half"], p["corner"])
         c = ca * area * 1e-12 + cp * per * 1e-6
@@ -50,6 +50,22 @@ def cv():
         print(f"  {name}: area {area:.0f} um2, perimeter {per:.1f} um, "
               f"area part {ca * area * 1e-12 * 1e12:.3f} pF, edge part "
               f"{cp * per * 1e-6 * 1e12:.3f} pF, total {c * 1e12:.3f} pF")
+    for name, (area, per, c) in got.items():
+        print(f"  {name}: edge share {cp * per * 1e-6 / c * 100:.0f} %")
+    import cv as cvmod
+    pts = [got[n] for n in ("CVN", "CVN2", "CVN3")]
+    fa, fp, res = cvmod.fit(pts)
+    print(f"  three-size fit of the model values: Ca = {fa * 1e12:.4e} F/m2, "
+          f"Cp = {fp * 1e6:.4e} F/m, worst residual {res * 100:.2f} %")
+    off = pts[:2] + [(pts[2][0], pts[2][1], pts[2][2] * 1.05)]
+    fa, fp, res = cvmod.fit(off)
+    print(f"  with CVN3 5 % high: Ca = {fa * 1e12:.4e} F/m2, Cp = "
+          f"{fp * 1e6:.4e} F/m, worst residual {res * 100:.2f} %")
+    for name in ("CVD", "CVD2"):
+        p = structs[name]
+        area, per = ph.octagon(p["half"], p["corner"])
+        print(f"  {name}: deep N-well model {2.2998e-4 * area * 1e-12 * 1e12:.3f}"
+              f" pF area and {7.2369e-10 * per * 1e-6 * 1e12:.3f} pF edge")
     (a1, p1, c1), (a2, p2, c2) = got["CVN"], got["CVN2"]
     det = a1 * p2 - a2 * p1
     print(f"  solved back: Ca = {(c1 * p2 - c2 * p1) / det * 1e12:.4e} F/m2,"
@@ -85,8 +101,9 @@ def gated():
         print(f"  VR = {vr}: Qdep = {qd:.3e} C/cm2, Qdep/Cox = "
               f"{qd / cox:.2f} V")
     print(f"  shift from 1e11 cm^-2 of oxide charge: Metal1 "
-          f"{ph.Q * 1e11 / 2.9304e-9:.1f} V, poly "
-          f"{ph.Q * 1e11 / 1.1067e-8:.2f} V")
+          f"{ph.Q * 1e11 / ph.COX['m1']:.1f} V, Metal2 "
+          f"{ph.Q * 1e11 / ph.COX['m2']:.1f} V, poly "
+          f"{ph.Q * 1e11 / ph.COX['poly']:.2f} V")
 
 
 def currents():
@@ -193,11 +210,105 @@ def agreement_rules():
           f"; MUCH = {decide.MUCH:g}")
 
 
+def bus_resistance(sheet=0.09, width=6.0):
+    """Resistance between two substrate pads through the Metal1 buses of
+    chip.py: six column buses joined by a bus along the south edge and by
+    the bus under each band of large wells. Nodal analysis."""
+    _, man = tdkit.load()
+    cols, pitch, x0, ybot = 6, 300.0, 60.0, 190.0
+    ytop = ybot + 30.0 + 28 * 150.0
+    band = 300.0
+    r = lambda length: sheet * length / width  # noqa: E731
+    nodes = [("s", k) for k in range(cols)] + [("t", k) for k in range(cols)]
+    nodes += [("u", 0), ("e1",), ("e2",), ("p1",)]
+    edges = []
+    for k in range(cols):
+        edges.append((("s", k), ("t", k), r(ytop - ybot)))
+        if k:
+            edges.append((("s", k - 1), ("s", k), r(pitch)))
+            edges.append((("t", k - 1), ("t", k), r(pitch)))
+    end = x0 + cols * pitch - 50.0          # the east substrate pads
+    edges.append((("t", cols - 1), ("e1",), r(end - x0 - (cols - 1) * pitch)))
+    edges.append((("t", 0), ("u", 0), r(band)))          # the west join
+    edges.append((("u", 0), ("e2",), r(end - x0)))
+    edges.append((("s", 0), ("p1",), r(100.0)))          # SUB1 is 100 um in
+    idx = {n: k for k, n in enumerate(nodes)}
+
+    def between(a, b):
+        n = len(nodes)
+        g = [[0.0] * n for _ in range(n)]
+        for u, v, res in edges:
+            i, j = idx[u], idx[v]
+            for x, y in ((i, i), (j, j)):
+                g[x][y] += 1 / res
+            g[i][j] -= 1 / res
+            g[j][i] -= 1 / res
+        rhs = [0.0] * n
+        rhs[idx[a]] = 1.0                    # 1 A in at a, b held at 0 V
+        keep = [k for k in range(n) if k != idx[b]]
+        m = [[g[i][j] for j in keep] + [rhs[i]] for i in keep]
+        for c in range(len(keep)):           # Gauss-Jordan
+            piv = max(range(c, len(keep)), key=lambda q: abs(m[q][c]))
+            m[c], m[piv] = m[piv], m[c]
+            for q in range(len(keep)):
+                if q != c:
+                    f = m[q][c] / m[c][c]
+                    m[q] = [x - f * y for x, y in zip(m[q], m[c])]
+        return m[keep.index(idx[a])][-1] / m[keep.index(idx[a])][keep.index(
+            idx[a])]
+    return {"SUB1 to SUB6": between(("p1",), ("s", cols - 1)),
+            "SUB1 to SUB7": between(("p1",), ("e1",)),
+            "SUB1 to SUB8": between(("p1",), ("e2",))}
+
+
+def timing():
+    head("6. method: substrate bus and measuring time")
+    for k, v in bus_resistance().items():
+        print(f"  {k}: {v:.0f} ohm through the Metal1 buses at 90 mohm/sq")
+    import decide
+    structs, man = tdkit.load()
+    names = [s["name"] for s in man["sites"]]
+    large = [n for n in names if tdkit.large(n)]
+    p1 = [n for n in names if not tdkit.large(n)]
+    sense = [n for n in names if structs[n]["sense"]]
+    gate = [n for n in names if structs[n]["gate"]]
+    # assumptions (choices, not measurements): a P1 sweep of 300 steps of
+    # 100 ms to 150 V; 60 s to place probes; P2 at 2 readings of 0.5 s per
+    # step of 0.25 V; P3 3 s per step of 0.5 V to 70 V; P4 1 s per step of
+    # 0.25 V over 80 V, twice, and four breakdown sweeps
+    probe, sweep = 60.0, 300 * 0.1
+    t1 = (3 * sweep + probe) / 60
+    t2 = (2 * 0.5 * 41 + probe) / 60, (2 * 0.5 * 241 + probe) / 60
+    t3 = (140 * 3 + 2 * probe) / 60
+    t5 = (sweep + probe) / 60
+    t4 = (2 * 320 * 1.0 + 4 * sweep + 2 * probe) / 60
+    print(f"  per structure, minutes: P1 {t1:.1f} (three sweeps), P2 "
+          f"{t2[0]:.1f} to 10 V and {t2[1]:.1f} to 60 V, P3 {t3:.1f}, "
+          f"P4 {t4:.1f}, P5 {t5:.1f}")
+    hot = 7
+    tot = {"P1": len(p1) * t1 + hot * (sweep + probe) / 60,
+           "P2": len(large) * (t2[0] + t2[1]) / 2 + 2 * t2[0],
+           "P3": len(sense) * t3, "P4": len(gate) * t4,
+           "P5": len(sense) * t5}
+    print(f"  structures: P1 {len(p1)}, P2 {len(large)} and 2 open, P3 "
+          f"and P5 {len(sense)}, P4 {len(gate)}")
+    print("  per die, hours: " + ", ".join(f"{k} {v / 60:.1f}"
+                                          for k, v in tot.items())
+          + f"; total {sum(tot.values()) / 60:.1f}")
+    print(f"  five dies: {5 * sum(tot.values()) / 60:.0f} h")
+    f1 = len(decide.FIRST_P1) * t1
+    f2 = 4 * t2[0] + 2 * t2[0]
+    print(f"  first pass: P1 on {len(decide.FIRST_P1)} structures and P2 on "
+          f"{len(decide.FIRST_P2)}: {(f1 + f2) / 60:.1f} h per die, "
+          f"{5 * (f1 + f2) / 60:.1f} h on five dies")
+
+
 if __name__ == "__main__":
     ionisation()
     cv()
     gated()
     currents()
     agreement_rules()
+    timing()
     print()
     print(json.dumps({"structures": len(tdkit.load()[0])}))

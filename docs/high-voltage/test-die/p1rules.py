@@ -34,8 +34,8 @@ G3 = pd.REF_MEMBERS["NA0p6"]
 DT20 = pd.REF_MEMBERS["DT20"]
 LEAD_6V = ("NT20L", "NT20V", "NT20Vb")
 STAND_INS = {
-    G1: (LEAD_6V, ("NT5", "NT5b")),
-    NW0: (G1, LEAD_6V, ("NT5", "NT5b")),
+    G1: (LEAD_6V, ("NT10",), ("NT5", "NT5b")),
+    NW0: (G1, LEAD_6V, ("NT10",), ("NT5", "NT5b")),
     G3: (("NA0p6T10",),),
     DT20: (("DT10",), ("DT5",), ("DT2p6",)),
 }
