@@ -218,7 +218,8 @@ uv run --with klayout python silicon/hvtest/export.py silicon/hvtest/structures.
 - `docs/high-voltage/test-die/analyse.py MEASUREMENT_DIR [--out REPORT.md]`
   compares measured sweep records (the CSV format of `method.rst`, table
   `tab-hvt-record`) with `predictions.json` and writes a Markdown report;
-  `--example DIR` writes a synthetic set to try it on. Its helpers are
+  `--example DIR` writes a synthetic set to try it on, and `--limits`
+  prints only the voltage limits of P2 and P5 on each die. Its helpers are
   `measure.py`, `decide.py`, `deeplayer.py` (the deep-layer decision),
   `limits.py` (the voltage limits of P2 and P5),
   `p1rules.py` (stand-in references), `cv.py` (P2), `procs.py` (P2 to P5),

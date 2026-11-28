@@ -1496,7 +1496,7 @@ structures with a pad on ring 1 the order is P5, P3 and then P1.
 
 P5 comes first. It ends below avalanche, and its ring current shows from
 which well voltage the reading of P3 is valid. The sweep of P3 follows,
-to the current limit, and is the first breakdown sweep of the structure.
+to 1 µA, and is the first breakdown sweep of the structure.
 Two sweeps of P1 then complete the three, with the ring pad unprobed. The
 femtoampere reading of P3 is thus taken on a structure that has not been
 in avalanche, and the first sweep that the comparison uses is the first
@@ -2102,11 +2102,12 @@ is given and writes a report in Markdown:
    Steps of the analysis script from the records to the report.
 
 The script takes the first breakdown sweep of a structure with a pad on
-ring 1 from its record of P3, when that record reaches 1 µA, and lists
+ring 1 from its record of P3, when that record reaches 1 µA. It lists
 the voltage limit of P2 on every large well and of P5 on every contacted
 ring, with the structure that set it and the voltage the sweep reached.
 ``--limits`` prints that table alone, from the breakdown sweeps made so
-far (`Order of work`_). The report opens with the decision of :numref:`tab-hvt-decision` and
+far (`Order of work`_). The report opens with the decision of
+:numref:`tab-hvt-decision` and
 :numref:`tab-hvt-deep`, or the reason it is undecided, and the values
 behind it, the absolute windows among them. One row per structure then
 gives the median, the number of dies, the spread, the reference, the
@@ -2147,9 +2148,10 @@ deep layer, linear between its biases.
 also with every prediction scaled by 0.7 and by 1.5. They check that the
 script recovers each family, the doping of the simulated curve within
 1 %, the punch-through voltages within one step and a flagged current
-balance, in P1 and in the record of P3. They also check the limits of P5
-without a plain well, the table of limits before any P2 or P5 sweep, a
-P5 sweep that ends in avalanche, a ratio beyond the sweep as a lower bound, an
+balance, in P1 and in the record of P3. They check the limits of P5
+without a plain well, the table of limits before any P2 or P5 sweep, and
+a P5 sweep that ends in avalanche. They also check a ratio beyond the
+sweep as a lower bound, an
 outlier die, and lost references with their stand-ins. Other sets hold a
 capacitance that fits neither curve or leaves a residual above 2.5 %, the
 copies against their originals, the first pass alone, and P5 at another
