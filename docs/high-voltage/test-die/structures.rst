@@ -192,7 +192,7 @@ share.
      - Exceptions
    * - Side of the well
      - 30
-     - Size series: 20 and 70; large wells: 50, 100 and 200
+     - Size series: 20 and 70; large wells: 76, 100 and 200
    * - Corner radius of the well
      - 8
      - Corner series: 0, 2, 4 and 15; large wells: 20
@@ -281,8 +281,10 @@ only, so the lower-case suffix of a copy appears there as a capital.
      - CVN, CVD2, CVNA3, CVNV
    * - b, c, d, L, V
      - None, at the end of a name: a second, third and fourth copy, a
-       Metal5 lead 30 µm wide, and a structure in the 6 V area
-     - NT20b, NW0c, NT20d, NM1_6L, NT20V
+       Metal5 lead 30 µm wide, and a structure in the 6 V area. Vw and Vt
+       have only the well and its edge, or only the termination, in that
+       area
+     - NT20b, NW0c, NT20d, NM1_6L, NT20V, NT20Vw
 
 Plain N-well surroundings
 -------------------------
@@ -297,8 +299,8 @@ distance changes nothing. NT1, with the ring 1 µm away, tests another
 explanation of the published 14 V: a P+ region close to the well.
 
 NT20 has three copies elsewhere on the die, NT20b, NT20c and NT20d, and
-NT1 and NT5 one each. The die is 5 mm tall, and the copies in its northern
-half stand 1.7 mm to 3.3 mm from their originals. A gradient of the process
+NT1 and NT5 one each. The die is 5 mm tall, and the far copies on it
+stand 1.7 mm to 3.3 mm from their originals. A gradient of the process
 along the die moves every such copy the same way against its original,
 and by more for the pairs further apart; random spread scatters them both
 ways. NT20L has a Metal5 lead 30 µm wide in place of 6 µm where it crosses
@@ -563,8 +565,9 @@ Floating rings
 
 Group 9 places :term:`floating field rings <floating field ring>` of
 N-well between the well and the P+ ring (:numref:`fig-hvt-rings`,
-:numref:`tab-hvt-rings`). One series has a single ring at gaps from 1.4 µm
-to 5 µm, which finds the gap at which the ring starts to take voltage.
+:numref:`tab-hvt-rings`). One series has a single ring at gaps of 1.4 µm,
+2 µm and 3 µm, which finds the gap at which the ring starts to take
+voltage.
 Others have two, three and five rings with gaps that widen outwards,
 rings 1 µm and 3 µm wide, and three rings under a Metal1 plate. The P+
 ring is at least 15 µm beyond the last ring, so that the rings and not
@@ -620,7 +623,7 @@ is a neighbouring well, and the gap is the spacing that a well at the
 working voltage needs from a well at another voltage. The plain series
 has a single ring at 2 µm, 3 µm, 5 µm, 6.5 µm, 8 µm and 12 µm, and NR4S
 has four rings. The series under NAT repeats the six gaps. NR1S5 has one
-copy, at the other end of the die.
+copy, NR1S5b, 2.5 mm to its north.
 
 .. figure:: hvt-contact.svg
    :name: fig-hvt-contact
@@ -732,10 +735,11 @@ positions helps to find a structure under the microscope.
 
 The 22 two-pad structures stand in rows 0, 2, 14 and 16, counted from the
 south, and each has its second pad in the site to its north, so that the
-146 structures fill the 168 sites. Rows 0 to 13 hold the southern half
-(:numref:`fig-hvt-floorplan`). The copies far from their originals, the
-variants between the steps of each series and the 6 V area are in rows 14
-to 27 (:numref:`fig-hvt-floorplan-north`). The large wells form two bands
+146 structures fill the 168 sites. Rows 0 to 13 are the southern half
+(:numref:`fig-hvt-floorplan`), and rows 14 to 27 the northern half
+(:numref:`fig-hvt-floorplan-north`). The northern half holds the far
+copies except DT20b, most of the variants between the steps of each
+series, and the 6 V area except NT20V. The large wells form two bands
 along the north edge, each well with a Metal1 strap from its P+ ring down
 to a bus along the bottom of its band.
 
@@ -768,9 +772,9 @@ table of its group.
    :name: fig-hvt-floorplan-north
    :alt: Northern half of the floor plan at the same scale. Rows 14 to 27
          of sites, from y of 2395 µm to 4345 µm: row 14 holds three
-         contacted rings under NAT and three gated diodes, and row 16 the
-         copies of five two-pad structures, each with a dashed second pad
-         above it. Above the sites, two bands of large wells: CVN, CVD,
+         contacted rings under NAT and three gated diodes, and row 16 two
+         contacted rings at 6.5 µm and the copies of three two-pad
+         structures, each with a dashed second pad above it. Above the sites, two bands of large wells: CVN, CVD,
          CVN2, CVNA and CVNA2 at y of 4570 µm, and CVD2, CVN3, CVNA3, CVNb,
          CVNV and CVNAb at y of 4870 µm, with substrate pads SUB7 and SUB8
          at the east end of each band.

@@ -244,7 +244,7 @@ findings are not yet known.
        and DAo1T35 removed, each predicted identical to a neighbour
    * - Reassessment
      - No simulation matched procedure P5
-     - Ring 1 held at 0 V is simulated for the six ring-sense structures
+     - Ring 1 held at 0 V is simulated for every ring-sense structure
        (:numref:`tab-hvt-p5`)
    * - Final
      - A symmetric tolerance of 15 % did not fit predictions known to run
