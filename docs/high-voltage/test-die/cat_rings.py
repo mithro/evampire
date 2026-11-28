@@ -252,6 +252,41 @@ E["NR1_2L"] = dict(
       "all round and cannot be located. The simulation has no lead, so "
       "its prediction is that of {NR1_2}.")
 
+# ---- contacted rings under NAT --------------------------------------------
+E["NAR1S3"] = dict(
+    p="A contacted ring under NAT 3 µm from the well: the spacing between "
+      "two wells where no P-well lies between them.",
+    w="It is {NR1S3} with NAT over the gap and the termination zone, cut "
+      "0.6 µm clear of the ring and the well. If NAT clears the P-well, "
+      "the depletion region crosses the gap in bare substrate, and with "
+      "the ring pad at 0 V the ring is a neighbouring well.",
+    c=[("NR1S3", "NAT over the gap in place of none"),
+       ("NAR1S8", "a gap of 3 µm in place of 8 µm"),
+       ("NAR1_2", "a contact on the ring, at 3 µm in place of 2 µm")],
+    m="As for {NR1S3}.",
+    r="Under An the punch-through and the ring's rise follow {NR1S3} "
+      "under B. Under A both are limited by P-well in the strips, as for "
+      "{NR1S3}.",
+    l="As for {NR1S2}. The strips beside the ring are only 0.6 µm wide, "
+      "so a P-well that fills them would cut the gap short.")
+E["NAR1S8"] = dict(
+    p="A contacted ring under NAT 8 µm from the well: whether that spacing "
+      "isolates two wells where NAT clears the P-well.",
+    w="It is {NR1S8} with NAT over the gap. If the well breaks down before "
+      "its depletion region has crossed 8 µm of bare substrate, no "
+      "current reaches the ring, and the substrate current rises "
+      "instead.",
+    c=[("NR1S8", "NAT over the gap in place of none"),
+       ("NAR1S3", "a gap of 8 µm in place of 3 µm")],
+    m="As for {NR1S5}. Which pad the current leaves by, ring or "
+      "substrate, is the result.",
+    r="Substrate current first: 8 µm isolates two wells under NAT up to "
+      "the breakdown voltage. Ring current first: it does not.",
+    l="As for {NAR1S3}. No contacted ring under NAT lies between 3 µm "
+      "and 8 µm, so a spacing that fails at 3 µm and holds at 8 µm is "
+      "bracketed, not found.")
+
+
 # ---- gated diodes ----------------------------------------------------------
 E["NGP4"] = dict(
     p="A polysilicon plate on its own pad: the most sensitive probe of "

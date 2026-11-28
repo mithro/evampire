@@ -24,24 +24,48 @@ NAT = "#2e8b57"        # outline of the NAT layer
 STRUCTURES = HERE.parents[2] / "silicon" / "hvtest" / "structures.json"
 MANIFEST = HERE / "manifest.json"
 
-# The nine groups of the structures page, in order: key, title, test.
+def large(name):
+    """A well too large for a standard site: the capacitance wells."""
+    return name.startswith("CV")
+
+
+def _small_nw(n, p):
+    """A standard N-well site in the 3.3 V area that is not a gated diode
+    and has no pad on ring 1."""
+    return (p["kind"] == "nw" and not large(n) and not p["dualgate"]
+            and not p["gate"] and not p["sense"])
+
+
+# The fourteen groups of the structures page, in order: key, title, test.
 GROUPS = [
     ("surround", "Plain N-well",
-     lambda n, p: p["kind"] == "nw" and n[:2] in ("NT", "NC")),
-    ("pwell", "Drawn P-well", lambda n, p: n.startswith("NW")),
+     lambda n, p: _small_nw(n, p) and n[:2] == "NT"),
+    ("corners", "Corners and well size",
+     lambda n, p: _small_nw(n, p) and n[:2] in ("NC", "NH")),
+    ("pwell", "Drawn P-well", lambda n, p: _small_nw(n, p)
+     and n.startswith("NW")),
     ("nat", "NAT layer",
-     lambda n, p: p["kind"] == "nw" and p["nat_gap"] is not None
-     and not p["gate"] and p["half"] < 50),
+     lambda n, p: _small_nw(n, p) and p["nat_gap"] is not None
+     and not p["plates"] and not p["rings"]),
     ("dnw", "Deep N-well",
-     lambda n, p: p["kind"] == "dnw" and not p["gate"] and p["half"] < 50
-     and (not p["plates"] or p["nat_gap"] is not None)),
+     lambda n, p: p["kind"] == "dnw" and not p["gate"] and not large(n)),
+    ("dualgate", "6 V area",
+     lambda n, p: p["dualgate"] and not large(n)),
     ("plates", "Field plates",
-     lambda n, p: bool(p["plates"]) and not p["gate"] and p["half"] < 50
+     lambda n, p: _small_nw(n, p) and bool(p["plates"])
      and not p["rings"] and p["nat_gap"] is None),
+    ("natplates", "Plates under NAT",
+     lambda n, p: _small_nw(n, p) and bool(p["plates"])
+     and not p["rings"] and p["nat_gap"] is not None),
     ("rings", "Floating rings",
-     lambda n, p: bool(p["rings"]) and p["nat_gap"] is None),
+     lambda n, p: _small_nw(n, p) and bool(p["rings"])
+     and p["nat_gap"] is None),
+    ("natrings", "Floating rings under NAT",
+     lambda n, p: _small_nw(n, p) and bool(p["rings"])
+     and p["nat_gap"] is not None),
+    ("contact", "Contacted rings", lambda n, p: p["sense"]),
     ("gated", "Gated diodes", lambda n, p: p["gate"]),
-    ("large", "Large wells", lambda n, p: p["half"] >= 50),
+    ("large", "Large wells", lambda n, p: large(n)),
     ("open", "Open reference", lambda n, p: p["kind"] == "open"),
 ]
 
