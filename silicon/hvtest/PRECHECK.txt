@@ -1,20 +1,19 @@
 # Result of silicon/hvtest/flow.py on the layout of this commit's generator
 date: 2026-11-29
 precheck image: ghcr.io/wafer-space/gf180mcu-precheck@sha256:f6c0cb88efce8769ec87de5a2035ada731fd8fffb1b3e5e1968078f6dd191c2f (1.7.3, PDK open_pdks d658698)
-sha256 hvtest.oas: f936ffe97b3b8dc34dd1431c2ceb85820e450066ffc0d95506b77c2a650177f7
+sha256 hvtest.oas: f0ddb078d836017ab18ca5eef397f92f671701cacb0c06953290acfa286e61a7
 connections (check_nets.py): 157 sites checked, 0 problem(s)
-density COMP ratio	28.703499053366453 %
-density Poly2 ratio	16.628628152318953 %
-density Metal1 ratio	35.234659843214004 %
-density Metal2 ratio	32.1399476023659 %
-density Metal3 ratio	33.385192622329214 %
-density Metal4 ratio	33.67367029601686 %
-density Metal5 ratio	37.215831503161695 %
-density MetalTop ratio	37.215831503161695 %
+density COMP ratio	28.732614075544323 %
+density Poly2 ratio	16.68302322655713 %
+density Metal1 ratio	35.26989608611854 %
+density Metal2 ratio	32.14820795371852 %
+density Metal3 ratio	33.41923794940638 %
+density Metal4 ratio	33.70819967987711 %
+density Metal5 ratio	37.23417870488994 %
+density MetalTop ratio	37.23417870488994 %
 precheck: Check for KLayout density errors clear.
 precheck: Check for KLayout zero area polygons count clear.
 precheck: Check for KLayout antenna errors clear.
 precheck: Check for Magic DRC errors clear.
 precheck: Check for KLayout DRC errors clear.
 precheck exit: 0
-precheck rerun on the committed hvtest.oas itself: exit 0 (2026-11-29)
