@@ -199,8 +199,8 @@ def p5():
     """Punch-through voltage to a grounded ring against the gap."""
     one = [n for n in px.sense() if len(pd.STRUCTS[n]["rings"]) == 1]
     gaps = sorted({pd.STRUCTS[n]["rings"][0][0] for n in one})
-    vals = [e["punch_through_v"] for n in one
-            for e in px.P5.get(n, {}).values() if e["punch_through_v"]]
+    vals = [e["punch_through_v"] or e["reached_v"] for n in one
+            for e in px.P5.get(n, {}).values()]
     vmax = 20 * (int(max(vals + [40]) / 20) + 1)
     w, h = 640, 400
     ax = Axes(80, 44, 440, 270, (0, max(gaps) + 1), (0, vmax), False, False)
