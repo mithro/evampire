@@ -56,15 +56,17 @@ def procedures(sweeps, first, fam, cap):
         ons = [x[0] for x in by.values()]
         on = med(ons)
         top = med([x[2] for x in by.values()])
-        step = med([x[1] for x in by.values()])
+        step, at = (med([x[k] for x in by.values()]) for k in (1, 3))
         got = [x for x in ons if x is not None]
         meas = on if 2 * len(got) > len(ons) else None
         row = {"name": st, "dies": len(by), "onset": meas, "top": top,
-               "step": step, "verdict": "no family", "step_verdict": "–"}
+               "step": step, "at": at, "verdict": "no family",
+               "step_verdict": "–"}
         if fam:
             row["range"] = rules.pt_range(st, fam, "P3", dope)
             row["verdict"] = rules.pt_verdict(st, fam, "P3", meas, top, dope)
-            srange = rules.step_range(st, fam, top)
+            srange = (None, "no point below 100 nA") if step is None \
+                else rules.step_range(st, fam, at)
             if srange[0] is None:
                 row["step_verdict"] = srange[1]
             else:
@@ -187,14 +189,15 @@ def markdown(o, fam):
     if o["P3"]:
         out += ["### P3, floating-ring potential", "",
                 "| Structure | Dies | Onset at 1 V (V) | Agreement range (V) "
-                "| Verdict | Top (V) | Step (V) | Step range (V) "
-                "| Step verdict |", "|---|---|---|---|---|---|---|---|---|"]
+                "| Verdict | Top (V) | Step (V) | Step read at (V) "
+                "| Step range (V) | Step verdict |",
+                "|---|---|---|---|---|---|---|---|---|---|"]
         for r in o["P3"]:
             out.append(f"| {r['name']} | {r['dies']} | "
                        + (v(r["onset"]) if r["onset"] is not None
                           else f"none by {v(r['top'])}")
                        + f" | {rng(r.get('range'))} | {r['verdict']} | "
-                       f"{v(r['top'])} | {v(r['step'])} | "
+                       f"{v(r['top'])} | {v(r['step'])} | {v(r['at'])} | "
                        f"{pair(r.get('step_range'))} | {r['step_verdict']} |")
         out.append("")
     if o["P5"]:

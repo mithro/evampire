@@ -153,3 +153,90 @@ def test_p2_bias_limit(tmp_path):
     top = max(max(w.col("v_well_v")) for w in r.sweeps
               if w.procedure == "P2" and w.structure == "CVN")
     assert 7.0 <= top < 10.0
+
+
+def test_p5_limit_fallbacks():
+    """No breakdown counts at the voltage reached; with every copy of the
+    plain well shorted its stand-ins set the limit, and with none of them
+    there is no limit, so P5 is not run on that die."""
+    class B:
+        def __init__(self, kind, bv=None, limit=150.0):
+            self.kind, self.bv, self.limit = kind, bv, limit
+    none = {n: B("none") for n in pd.REF_MEMBERS["NT20"]}
+    assert limits.p5_limit("NR1S8", none.get)[:2] == (135.0, "NT20")
+    short = {n: B("short") for n in pd.REF_MEMBERS["NT20"]}
+    assert limits.p5_limit("NR1S8", short.get) == (None, None, [])
+    lim, by, _ = limits.p5_limit("NR1S8", {**short, "NT10": B("bv", 70.0),
+                                           "NT5": B("bv", 60.0)}.get)
+    assert (round(lim, 1), by) == (63.0, "NT10")      # the first tier swept
+    lim, by, _ = limits.p5_limit("NAR1S8", {"NA0p6T10": B("bv", 60.0)}.get)
+    assert (lim, by) == (54.0, "NA0p6T10")
+    assert limits.P5_RING == limits.P5_SUB == 1e-7
+    assert round(limits.P5_RING / measure.P5_LEVEL) == 100
+
+
+def test_p3_record_and_planned_limits(tmp_path, capsys):
+    """The P3 sweep ends at 1 uA and is the first breakdown sweep; its step
+    is read below 100 nA, and its current balance is checked. --limits
+    lists the limit of every P2 and P5 sweep before any is made."""
+    m = tmp_path / "m"
+    truth = synth.make(m, "BL", dies=2, extra=True, edits={
+        ("NR1S3", 1): "leak"})
+    r = analyse.Result(m)
+    w = next(w for w in r.sweeps if w.procedure == "P3"
+             and (w.structure, w.die) == ("NR1S2", "SYN1"))
+    amps = w.amps("i_well_a")
+    assert measure.BV_LEVEL <= amps[-1] < 1e-5 and amps[-2] < measure.BV_LEVEL
+    onset, step, top, at = measure.ring_onset(w)
+    assert at < top and max(a for v, a in zip(w.col("v_well_v"), amps)
+                            if v <= at) < measure.LOW_LEVEL
+    assert abs(r.first[("NR1S2", "SYN1")].bv - truth[("NR1S2", "SYN1")]) \
+        <= synth.STEP
+    row = {x["name"]: x for x in r.other["P3"]}["NR1S2"]
+    assert row["at"] < row["top"] and row["step_verdict"] == "agrees"
+    # the leak of P1 is not in the P3 record, which synth writes ideal
+    assert not any("P3 sweep" in i for i in r.issues)
+    lines = w.path.read_text().splitlines()
+    k = measure.COLUMNS.index("i_sub_a")
+    cells = lines[-1].split(",")
+    cells[k] = f"{0.5 * float(cells[k]):.6g}"
+    w.path.write_text("\n".join(lines[:-1] + [",".join(cells)]) + "\n")
+    r = analyse.Result(m)
+    assert any(i.startswith("NR1S2 on SYN1, P3 sweep 1: the returned "
+                            "current differs") for i in r.issues)
+    # large wells: P1 on the first die only
+    assert ("CVN", "SYN1") in r.first and ("CVN", "SYN2") not in r.first
+    # the limits before any P2 or P5 sweep exists
+    for f in list(m.glob("*.P2.1.csv")) + list(m.glob("*.P5.1.csv")):
+        f.unlink()
+    assert analyse.main([str(m), "--limits"]) == 0
+    text = capsys.readouterr().out
+    assert text.startswith("## Voltage limits of P2 and P5")
+    lim = 0.9 * min(r.first[(n, "SYN2")].bv for n in pd.REF_MEMBERS["NT20"])
+    assert f"| SYN2 | NR1S8 | P5 | {lim:.1f} | " in text
+    assert "| SYN2 | CVNA | P2 |" in text and "| not yet |" in text
+    assert text.count("| P5 |") == 2 * 14 and text.count("| P2 |") == 2 * 11
+
+
+def test_p5_into_avalanche_is_listed(tmp_path):
+    """A P5 sweep that ends on the substrate current is listed, since the
+    sweep of P3 after it is then not the first avalanche."""
+    m = tmp_path / "m"
+    synth.make(m, "BL", dies=1, extra=True)
+    assert not any("ended in avalanche" in i for i in analyse.Result(m).issues)
+    synth.write(m, "SYN1", "NR1S8", "P5", 1, synth.p5_rows(None, 40.0))
+    hits = [i for i in analyse.Result(m).issues if "ended in avalanche" in i]
+    assert len(hits) == 1 and hits[0].startswith("NR1S8 on SYN1, P5")
+
+
+def test_example_follows_the_page(tmp_path):
+    """The documented example has no inconclusive item: a structure
+    without a value under BL takes its neighbour's, and the large wells
+    have their breakdown sweep on one die."""
+    assert analyse.main(["--example", str(tmp_path / "ex")]) == 0
+    r = analyse.Result(tmp_path / "ex")
+    assert r.issues == [], r.issues
+    assert all(synth.nominal(n, f) is not None for n in pd.STRUCTS
+               for f in ("BL", "BD", "AnL", "AnD", "AL")
+               if pd.STRUCTS[n]["kind"] != "open")
+    assert r.summ["CVN"].n == 1 and r.summ["NAR5_2"].n == 5

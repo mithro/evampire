@@ -13,7 +13,8 @@ P2  layer_rule(), layer_call()   whether the area capacitance falls as
 P3, P5  gap_fit(), pt_range(), pt_verdict()   a punch-through voltage
                     against the simulated one, through the equivalent gap,
                     scaled to the substrate doping by pt_scaled().
-P3  step_range()    the voltage held by the gap at the top of the sweep.
+P3  step_range()    the voltage held by the gap at the last point of the
+                    sweep below 100 nA of well current.
 P4  gated_band()    the breakdown with the plate at 0 V (the G processes).
 
 Standard library only.
@@ -306,8 +307,8 @@ def interp(curve, v):
 
 
 def step_range(name, fam, top):
-    """(low, high) volts of the agreement range of the P3 step at a well
-    voltage `top`, or (None, reason)."""
+    """(low, high) volts of the agreement range of the P3 step read at a
+    well voltage `top`, or (None, reason)."""
     steps, ends = [], []
     for proc in pd.processes(fam):
         rv = pd.entry(name, proc).get("ring_v") if name in pd.STRUCTS else None

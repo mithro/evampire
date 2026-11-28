@@ -14,14 +14,15 @@ breakdown()   P1, and the second part of P4: the well voltage at which the
               well current first reaches 1 uA, and the one at 100 nA,
               interpolated between steps on the logarithm of the current.
 ring_onset()  P3: the well voltage at which the ring reaches 1 V, and the
-              step held by the gap at the highest well voltage.
+              step held by the gap at the last point whose well current
+              is below 100 nA, before avalanche disturbs the ring.
 punch()       P5: the well voltage at which the ring current reaches 1 nA.
               Without a recorded substrate current (two measuring
               channels) the substrate current is the well current less the
               ring current.
-balance()     P1 and P5: how far the current returned by the substrate (and
-              the ring) differs from the well current, above 100 nA; None
-              when the substrate current was not recorded.
+balance()     P1, P3 and P5: how far the current returned by the substrate
+              (in P5 with the ring) differs from the well current, above
+              100 nA; None when the substrate current was not recorded.
 gated_levels() P4, first part: the flat-band voltage and field threshold.
 
 analyse.py calls this module. Standard library only.
@@ -227,10 +228,16 @@ def linear_crossing(xs, ys, level):
 
 
 def ring_onset(sw):
-    """(onset volts or None, step volts, highest well volts) of a P3 sweep."""
-    v, ring = sw.col("v_well_v"), sw.col("v_aux_v")
-    top = max(range(len(v)), key=lambda k: v[k])
-    return linear_crossing(v, ring, RING_LEVEL), v[top] - ring[top], v[top]
+    """(onset volts or None, step volts, highest well volts, well volts at
+    which the step is read) of a P3 sweep. The step is read at the last
+    point whose well current is below LOW_LEVEL; a sweep with no such
+    point gives none."""
+    v, ring, a = sw.col("v_well_v"), sw.col("v_aux_v"), sw.amps("i_well_a")
+    quiet = [k for k in range(len(v)) if a[k] < LOW_LEVEL]
+    at = max(quiet, key=lambda k: v[k]) if quiet else None
+    return (linear_crossing(v, ring, RING_LEVEL),
+            None if at is None else v[at] - ring[at], max(v),
+            None if at is None else v[at])
 
 
 def punch(sw):

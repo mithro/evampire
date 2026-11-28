@@ -13,14 +13,22 @@ p5_limit()       the well voltage at which a P5 sweep ends if neither the
                  of the lowest breakdown of the plain well and its copies
                  on the same die (under NAT, of the plain well under NAT).
                  It keeps P5 below avalanche, so that the sweep of P3
-                 after it is the first breakdown of the structure.
+                 after it is the first breakdown of the structure. With
+                 every copy shorted or unswept, the stand-ins of the plain
+                 well (p1rules) set it; with none, there is no limit and
+                 P5 is not run on that die.
+planned()        every limit of a die, from the breakdown sweeps made so
+                 far, whether or not its P2 or P5 sweep exists yet.
+markdown()       the table of them, for the report and for --limits.
 
 Standard library only.
 
 SPDX-License-Identifier: Apache-2.0
 """
 
+import p1rules
 import pred_data as pd
+import tdkit
 
 P2_FRACTION = 0.8
 P2_BIAS_MAX = 60.0     # V: the bias source of method.rst
@@ -34,7 +42,7 @@ P2_LIMIT_BY = (
     (lambda p: True, P2_PLAIN))
 
 P5_FRACTION = 0.9
-P5_RING = 1e-6         # A: ring current that ends a P5 sweep
+P5_RING = 1e-7         # A: ring current that ends a P5 sweep
 P5_SUB = 1e-7          # A: substrate current that ends a P5 sweep
 
 
@@ -74,6 +82,56 @@ def p5_references(name):
 
 def p5_limit(name, first):
     """(well voltage in V at which P5 on `name` ends on one die, the
-    structure that sets it, the reference structures not swept)."""
-    v, by, missing = lowest(p5_references(name), first)
+    structure that sets it, the reference structures not swept). If no
+    reference gives a value, the first tier of its stand-ins that does
+    sets the limit."""
+    refs = p5_references(name)
+    v, by, missing = lowest(refs, first)
+    for tier in () if v is not None else p1rules.tiers(refs):
+        v, by, _ = lowest(tier, first)
+        if v is not None:
+            break
     return (None if v is None else P5_FRACTION * v), by, missing
+
+
+def planned(first, dies):
+    """[(die, structure, procedure, limit, set by, references not swept)]
+    for P2 on every large well and P5 on every contacted ring, on each
+    die, in the order of the floor plan. first is {(structure, die):
+    reduced first breakdown sweep}."""
+    out = []
+    for die in dies:
+        for site in pd.MAN["sites"]:
+            n = site["name"]
+            if tdkit.large(n):
+                rule, proc = p2_bias_limit, "P2"
+            elif pd.STRUCTS[n]["sense"]:
+                rule, proc = p5_limit, "P5"
+            else:
+                continue
+            out.append((die, n, proc)
+                       + rule(n, lambda s, d=die: first.get((s, d))))
+    return out
+
+
+def markdown(rows, tops):
+    """The limits of planned() as a table; tops is {(die, structure,
+    procedure): highest voltage of the sweep made}."""
+    out = ["", "## Voltage limits of P2 and P5", "",
+           f"P2: {100 * P2_FRACTION:g} % of the lowest breakdown of the "
+           "reference wells on the same die, at most "
+           f"{P2_BIAS_MAX:g} V. P5: {100 * P5_FRACTION:g} % of the lowest "
+           "breakdown of the plain well and its copies, or of their "
+           "stand-ins. A well without breakdown counts at the voltage its "
+           "sweep reached, and a shorted one is left out. Without a limit "
+           "the sweep is not made on that die.", "",
+           "| Die | Structure | Procedure | Limit (V) | Set by | References "
+           "not swept | Swept to (V) |", "|---|---|---|---|---|---|---|"]
+    for die, st, proc, lim, by, miss in rows:
+        top = tops.get((die, st, proc))
+        out.append(f"| {die} | {st} | {proc} | "
+                   + ("none: not to be swept" if lim is None
+                      else f"{lim:.1f}")
+                   + f" | {by or '–'} | {', '.join(miss) or '–'} | "
+                   + ("not yet" if top is None else f"{top:.2f}") + " |")
+    return out

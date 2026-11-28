@@ -47,10 +47,11 @@ def write(out, die, st, proc, idx, rows, temp=25.0, direction="up"):
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def diode(bv, leak=1e-12, short=False, aux=None, back=1.0):
+def diode(bv, leak=1e-12, short=False, aux=None, back=1.0, end=LIMIT):
     """Rows of a breakdown sweep: 0 V upwards in 0.5 V steps until the
-    current reaches the limit or the voltage 150 V. bv None: no breakdown.
-    back is the fraction of the well current that the substrate returns."""
+    current reaches `end` (the limit; 1 uA in P3) or the voltage 150 V.
+    bv None: no breakdown. back is the fraction of the well current that
+    the substrate returns."""
     rows = []
     for k in range(int(TOP / STEP) + 1):
         v = k * STEP
@@ -62,14 +63,15 @@ def diode(bv, leak=1e-12, short=False, aux=None, back=1.0):
         i = min(i, LIMIT)
         rows.append({"v_well_v": v, "i_well_a": i, "i_sub_a": -back * i,
                      **(aux or {})})
-        if i >= LIMIT:
+        if i >= end:
             break
     return rows
 
 
 def ring_rows(bv, curve, factor):
-    """P3: the ring voltage follows the predicted rise of ring 1."""
-    rows = diode(bv)
+    """P3: the ring voltage follows the predicted rise of ring 1, and the
+    sweep ends at 1 uA of well current."""
+    rows = diode(bv, end=measure.BV_LEVEL)
     pts = [(v * factor, r * factor) for v, r in curve]
     for r in rows:
         v = r["v_well_v"]
@@ -105,11 +107,17 @@ def p5_rows(pt, bv, top=TOP):
 
 
 # Structures whose two-dimensional section is that of another: a copy has
-# its original's, and a well of another size the reference well's. Each has
-# its own entry in predictions.json, so the twin serves only where a value
-# is missing under a process.
+# its original's, a well of another size the reference well's, a large
+# well that of the smallest well of its kind (DT5 for the deep N-wells,
+# with the P+ ring as close), a structure under NAT its plain twin's, and
+# a ring structure against P-well the plain well's. Where a structure has
+# its own value in predictions.json under a process, that value is used.
 SAME_SECTION = {"NH10": "NT20", "NH35": "NT20", "NT20Vw": "NT20",
-                "NT20Vt": "NT20"}
+                "NT20Vt": "NT20", "NAR5_2": "NR5_2", "NR3_1p5": "NT20",
+                "NR5_1p4": "NT20", "CVN": "CVN3", "CVNb": "CVN3",
+                "CVN2": "CVN3", "CVNV": "CVN3", "CVNA": "CVNA3",
+                "CVNAb": "CVNA3", "CVNA2": "CVNA3", "CVD": "DT5",
+                "CVD2": "DT5"}
 
 
 def nominal(st, hyp):
@@ -131,8 +139,9 @@ def make(out, hyp, factor=1.0, dies=5, spread=0.03, seed=1, sweeps=1,
     (structure, die number or None for every die) to "short", "none" (no
     breakdown), "drop" (no file), "leak" (the substrate returns 70 % of
     the well current), a number (the breakdown voltage times it) or
-    ("volts", v) (the breakdown voltage itself). Returns {(structure,
-    die): the breakdown voltage written, or None}."""
+    ("volts", v) (the breakdown voltage itself). A large well has its
+    breakdown sweep on the first die only, as in method.rst. Returns
+    {(structure, die): the breakdown voltage written, or None}."""
     out = pathlib.Path(out)
     out.mkdir(parents=True, exist_ok=True)
     rnd, edits, truth = random.Random(seed), edits or {}, {}
@@ -152,11 +161,13 @@ def make(out, hyp, factor=1.0, dies=5, spread=0.03, seed=1, sweeps=1,
                 bv = None
             if what == "drop":
                 continue
-            truth[(st, die)] = None if what == "short" else bv
-            todo.append((st, what, bv))
-        for st, what, bv in todo:
+            once = tdkit.large(st) and k > 1     # P1 on one die only
+            if not once:
+                truth[(st, die)] = None if what == "short" else bv
+            todo.append((st, what, bv, 0 if once else sweeps))
+        for st, what, bv, p1 in todo:
             leak = 1e-13 if pd.STRUCTS[st]["kind"] == "open" else 1e-12
-            for idx in range(1, sweeps + 1):
+            for idx in range(1, p1 + 1):
                 walk = 0.1 * (idx - 1) if bv is not None else 0
                 write(out, die, st, "P1", idx,
                       diode(None if bv is None else bv + walk, leak,

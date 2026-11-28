@@ -1,6 +1,7 @@
 """Compare measurements of the test die with the simulated predictions.
 
     uv run python docs/high-voltage/test-die/analyse.py MEASUREMENT_DIR [--out REPORT.md] [--family BL]
+    uv run python docs/high-voltage/test-die/analyse.py MEASUREMENT_DIR --limits
     uv run python docs/high-voltage/test-die/analyse.py --example DIR
 
 MEASUREMENT_DIR holds the CSV records of method.rst (one file per sweep,
@@ -16,6 +17,10 @@ instead of the decided one.
 The report is Markdown, on standard output or in REPORT.md. The exit
 status is 0 whatever the comparison shows, 2 when a record cannot be read;
 each error names the file and the row.
+
+--limits prints only the voltage limits of P2 and P5 on each die, from
+the breakdown sweeps made so far: the technician runs it after the first
+pass, before any P2 or P5 sweep.
 
 --example DIR writes a SYNTHETIC measurement set under process BL into
 DIR (synth.py), so that the script can be tried without silicon.
@@ -127,24 +132,35 @@ class Result:
 
     def bias_check(self):
         """P2 and P5: the sweep stays within the limit of the same die
-        (limits.py). self.limits lists every limit with its source."""
-        out, self.limits = [], []
+        (limits.py). self.limits lists every limit with its source, and
+        self.tops the voltage each sweep reached. A P5 sweep that ended
+        in avalanche is listed, since P3 follows it."""
+        out, self.tops = [], {}
         for w in self.sweeps:
-            large = w.procedure == "P2" and \
-                pd.STRUCTS[w.structure]["kind"] != "open"
-            if not (large or w.procedure == "P5" and w.room):
+            if w.procedure == "P2" or w.procedure == "P5" and w.room:
+                key = (w.die, w.structure, w.procedure)
+                self.tops[key] = max(self.tops.get(key, 0),
+                                     max(w.col("v_well_v")))
+            if w.procedure == "P5" and w.room and w.direction == "up" \
+                    and measure.punch(w)[2] == "avalanche":
+                out.append(f"{w.structure} on {w.die}, P5: the sweep ended "
+                           f"in avalanche at {max(w.col('v_well_v')):.1f} V,"
+                           " with more current into the substrate than "
+                           "into the ring; the sweep of P3 after it is not "
+                           "the first avalanche of the structure.")
+        self.limits = limits.planned(self.first, self.dies)
+        for die, st, proc, lim, by, missing in self.limits:
+            top = self.tops.get((die, st, proc))
+            if top is None:
                 continue
-            rule = limits.p2_bias_limit if large else limits.p5_limit
-            lim, by, missing = rule(
-                w.structure, lambda n, d=w.die: self.first.get((n, d)))
-            top = max(w.col("v_well_v"))
-            self.limits.append((w.die, w.structure, w.procedure, lim, by,
-                                missing, top))
-            head = f"{w.structure} on {w.die}, {w.procedure}"
+            large = proc == "P2"
+            head = f"{st} on {die}, {proc}"
             if lim is None:
-                out.append(f"{head}: none of {', '.join(missing)} was swept "
-                           "on that die, so the sweep has no limit to be "
-                           "checked against.")
+                out.append(f"{head}: " + (
+                    f"none of {', '.join(missing)} was swept" if missing
+                    else "every reference well is shorted")
+                    + " on that die, so the sweep has no limit to be "
+                    "checked against.")
                 continue
             if missing:
                 out.append(f"{head}: the limit of {lim:.1f} V comes from "
@@ -156,11 +172,12 @@ class Result:
         return out
 
     def balance_check(self):
-        """P1 and P5: the substrate (and ring) current returns the well
-        current within measure.BALANCE once it is above 100 nA."""
+        """P1, P3 and P5: the substrate current (in P5 with the ring
+        current) returns the well current within measure.BALANCE once it
+        is above 100 nA. The P3 record is a breakdown sweep too."""
         out, missing, inferred = [], set(), set()
         for w in self.sweeps:
-            if w.procedure not in ("P1", "P5") or not w.room \
+            if w.procedure not in ("P1", "P3", "P5") or not w.room \
                     or w.direction != "up":
                 continue
             d = measure.balance(w)
@@ -172,8 +189,8 @@ class Result:
                            f"{w.sweep}: the returned current differs from "
                            f"the well current by up to {100 * d:.0f} %: "
                            "current leaves by another path.")
-        out += [f"Substrate current not recorded in P1 on {d}: balance not "
-                "checked there." for d in sorted(missing)]
+        out += [f"Substrate current not recorded in P1 or P3 on {d}: "
+                "balance not checked there." for d in sorted(missing)]
         out += [f"Substrate current not recorded in P5 on {d}: it is taken "
                 "as the well current less the ring current, so the balance "
                 "is not checked there, and a leak by another path would "
@@ -260,23 +277,6 @@ def copies_md(r):
     return out
 
 
-def limits_md(r):
-    """The voltage limit of each P2 and P5 sweep and where it came from."""
-    if not r.limits:
-        return []
-    out = ["", "## Voltage limits of P2 and P5", "",
-           f"P2: {100 * limits.P2_FRACTION:g} % of the lowest breakdown of "
-           f"the reference wells on the same die, at most "
-           f"{limits.P2_BIAS_MAX:g} V. P5: {100 * limits.P5_FRACTION:g} % "
-           "of the lowest breakdown of the plain well and its copies.", "",
-           "| Die | Structure | Procedure | Limit (V) | Set by | References "
-           "not swept | Swept to (V) |", "|---|---|---|---|---|---|---|"]
-    out += [f"| {d} | {st} | {proc} | {v(lim)} | {by or '–'} | "
-            f"{', '.join(miss) or '–'} | {top:.2f} |"
-            for d, st, proc, lim, by, miss, top in r.limits]
-    return out
-
-
 def report(r):
     out = ["# Test die: measurements against predictions", "",
            f"{len(r.dies)} dies, {len(r.sweeps)} records read.", "",
@@ -315,7 +315,7 @@ def report(r):
     out += dies_md(r)
     out += copies_md(r)
     out += procs.markdown(r.other, r.families[0] if r.families else None)
-    out += limits_md(r)
+    out += limits.markdown(r.limits, r.tops)
     out += ["", "## Inconclusive items", ""]
     out += [f"- {i}" for i in r.issues] or ["- None."]
     out += ["", "## Files not used", ""]
@@ -329,6 +329,8 @@ def main(argv=None):
     ap.add_argument("--out")
     ap.add_argument("--family", choices=pd.families())
     ap.add_argument("--example", metavar="DIR")
+    ap.add_argument("--limits", action="store_true",
+                    help="print only the limits of P2 and P5 on each die")
     a = ap.parse_args(argv)
     if a.example:
         import synth
@@ -347,7 +349,8 @@ def main(argv=None):
     if not r.sweeps:
         print(f"{a.measurements}: no usable records", file=sys.stderr)
         return 2
-    text = report(r)
+    text = "\n".join(limits.markdown(r.limits, r.tops)[1:]) + "\n" \
+        if a.limits else report(r)
     if a.out:
         pathlib.Path(a.out).write_text(text, encoding="utf-8")
     else:
