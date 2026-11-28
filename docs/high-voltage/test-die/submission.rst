@@ -175,8 +175,8 @@ present die: one of the layout, one of the physics, a final one of the
 layout and the method together, and a fourth, fresh review with no prior
 involvement. Each changed the die (:numref:`tab-hvt-reviews`). Some
 structures those reviews removed for lack of room are on the half slot
-again. A review of the half-slot die as a whole is pending, and its
-findings are not yet known.
+again. A fifth review, on 29 November 2026, examined the half-slot die as
+a whole, and its findings are the rows marked "Fifth".
 
 .. list-table:: Findings of the reviews and what changed
    :name: tab-hvt-reviews
@@ -298,6 +298,38 @@ findings are not yet known.
        deep N-well reference is a fit; the second simulator checks the
        solver, not the model; NT20V has no copy
      - Each stated where it applies
+   * - Fifth
+     - The contacted gaps of 12 µm were predicted identical to those of
+       8 µm, and the Metal2 plate of 9 µm to those of 6 µm and 12 µm. No
+       contacted gap lay between 3 µm and 5 µm, where the punch-through
+       voltage rises from 13 V to 55 V, and no metal plate was shorter
+       than 3 µm
+     - NR1S12, NAR1S12, NM2_9 and NAM2_9 replaced on their sites by
+       NR1S4, NAR1S4, NM2_3 and NM1_1p5
+   * - Fifth
+     - One N-well structure above its D prediction selected L, and the
+       square corners and the short-distance series can lie there under
+       D
+     - Only plates and rings that D caps count, and two must agree
+       (:numref:`tab-hvt-deep`)
+   * - Fifth
+     - The structures with two pads were swept to avalanche before their
+       other procedures; the hot knee was compared with the first sweep
+     - P4 first, and P5 and P3 before P1, on those structures
+       (:numref:`tab-hvt-order`); the hot knee compared with the last
+       sweep at 25 °C
+   * - Fifth
+     - The bias limit of P2 was undefined on the first die, as were the
+       channels and needles of each procedure, several instrument
+       settings and the place of the avalanche photographs
+     - Limit from the same die (:numref:`tab-hvt-p2-limit`); channels and
+       settings tabulated (:numref:`tab-hvt-channels`,
+       :numref:`tab-hvt-instrument`); photographs on copies
+   * - Fifth
+     - The analysis refused the capital letters that the die prints, and
+       needed a substrate current in P5 that two channels do not give
+     - Names taken in any letter case; P5 read without the substrate
+       current, with the balance reported as not checked
 
 The final review also put numbers on its confidence three times: for the
 die and method as it found them, after the corrections of the rows marked
@@ -452,6 +484,52 @@ direction of the corner predictions, which are now fixed. The variants
 were held down by the missing ring and spacing structures under NAT and
 the single copies of NW0 and NC0, which are now on the die.
 
+The fifth review, by a reader with no prior involvement, made its own
+extraction of the committed layout. It found 179 signal pads on 179
+distinct nets and the 8 substrate pads on one net. Every well pad reached
+its own well, and every ring or plate pad its ring or plate only. A
+second check of 52 structures by flood fill, independent of the first
+engine, agreed.
+
+The drawn dimensions of all 157 sites equalled the floor plan, and all 39
+copies were identical to their originals. Every pad had one opening of
+90 µm at the pad centre of the floor plan, and the labels matched the
+names. The highest oxide field the review found was about 0.4 MV/cm at
+150 V. It lies where a well lead on Metal5 crosses the grounded Metal1 of
+a P+ ring, through about 4 µm of oxide, a thickness estimated from the
+documented heights of the metals.
+
+The review advised taping out the layout as it is, with the items of the
+method and the analysis in the rows marked "Fifth" corrected before any
+measurement. The exchange of four structures in the first of those rows
+followed the review, so the extraction above describes the layout before
+the exchange. The connection check of the build flow (`Build steps`_)
+ran on the layout with the exchange, and passed.
+
+The review gave its confidence once (:numref:`tab-hvt-confidence-5`),
+before the corrections. The estimates are that reviewer's alone. The last
+two are held down by which process assumption is true, not by the layout.
+Under A every N-well breaks down near 18 V, and under D every N-well is
+capped near 63 V.
+
+.. list-table:: Confidence stated by the fifth review
+   :name: tab-hvt-confidence-5
+   :header-rows: 1
+   :widths: 70 30
+
+   * - Statement
+     - As found
+   * - Most structures give a usable breakdown measurement
+     - 88 %
+   * - The measurements tell the process assumptions apart
+     - 75 %: about 85 % for the surface P-well and about 60 % for the
+       deep layer
+   * - Ratios of measured to simulated values calibrate the simulation
+       within one regime
+     - 45 %
+   * - The variants suffice for a design decision between 60 V and 100 V
+     - 40 %
+
 The reviews left four things open. No simulation represents a vertex in
 three dimensions. The effect of the Metal5 lead is bounded by four
 structures, for a plain well, a plate, a ring and a well under NAT, and
@@ -464,6 +542,5 @@ Open questions
 
 * Does the wafer.space platform, with its newer process files, pass the
   same file? The local precheck is one release behind.
-* What does the review of the half-slot die find?
 * Does the Metal4 fill under a pad change what the pad holds at 150 V? The
   fill floats, 0.9 µm below the pad.
