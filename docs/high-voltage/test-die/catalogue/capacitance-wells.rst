@@ -51,7 +51,7 @@ Limits of the group
 The sweep cannot go beyond the breakdown voltage of the well's own edge.
 Every large well receives dummy fill inside the well. Series resistance in
 the well and the substrate distorts the reading at high frequency. The
-smallest wells, 50 µm across, have the least capacitance, so the meter's
+smallest wells, 76 µm across, have the least capacitance, so the meter's
 resolution weighs most on them.
 
 .. _hvt-s-open:
@@ -420,13 +420,13 @@ How it works
    Its area is a quarter of that of :ref:`CVN <hvt-s-cvn>` and its perimeter
    about half, so the edge supplies a larger share of its capacitance: about
    13 % at 0 V by the published model, against 7 % for :ref:`CVN
-   <hvt-s-cvn>` and 23 % for :ref:`CVN3 <hvt-s-cvn3>`. Two unknowns and
+   <hvt-s-cvn>` and 17 % for :ref:`CVN3 <hvt-s-cvn3>`. Two unknowns and
    three sizes leave one degree of freedom, which shows whether area and
    edge alone describe the wells.
 
 Compared with
    * :ref:`CVN <hvt-s-cvn>`: 100 µm across in place of 200 µm.
-   * :ref:`CVN3 <hvt-s-cvn3>`: 100 µm across in place of 50 µm.
+   * :ref:`CVN3 <hvt-s-cvn3>`: 100 µm across in place of 76 µm.
    * :ref:`CVNA <hvt-s-cvna>`: no NAT and a ring at 6 µm in place of NAT and a ring at 20 µm.
    * :ref:`CVNV <hvt-s-cvnv>`: the 3.3 V area in place of the 6 V area.
 
@@ -523,7 +523,7 @@ How it works
 
 Compared with
    * :ref:`CVNA2 <hvt-s-cvna2>`: 100 µm across in place of 200 µm.
-   * :ref:`CVNA3 <hvt-s-cvna3>`: 100 µm across in place of 50 µm.
+   * :ref:`CVNA3 <hvt-s-cvna3>`: 100 µm across in place of 76 µm.
    * :ref:`CVNAb <hvt-s-cvnab>`: nothing: a second copy.
    * :ref:`CVN2 <hvt-s-cvn2>`: NAT and a ring at 20 µm in place of neither.
    * :ref:`NA0p6 <hvt-s-na0p6>`: a well 100 µm across in place of 30 µm.
@@ -757,10 +757,10 @@ CVN3
 
 .. figure:: hvt-s-CVN3.svg
    :name: fig-hvt-s-cvn3
-   :alt: Plan view and cross-section of CVN3: an N-well 50 µm across
+   :alt: Plan view and cross-section of CVN3: an N-well 76 µm across
          with corners cut 11.7 µm along each side, an N+ contact ring inside
          its edge and a P+ ring 6 µm outside it; nothing drawn in the
-         termination zone. A Metal5 lead joins the well to a pad at 474,
+         termination zone. A Metal5 lead joins the well to a pad at 500,
          4870 µm.
 
    CVN3 in plan view and in cross-section.
@@ -775,11 +775,11 @@ CVN3
    * - Well
      - N-well
    * - Side of the well
-     - 50 µm
+     - 76 µm
    * - Corners
      - Cut of 11.7 µm along each side, for a nominal radius of 20 µm; eight vertices of 135°
    * - Area and perimeter
-     - 2225 µm² and 172.5 µm
+     - 5501 µm² and 276.5 µm
    * - N+ contact ring
      - 2 µm wide, 2 µm inside the well edge
    * - P+ ring
@@ -791,31 +791,31 @@ CVN3
    * - Site
      - Large-well band 2 of 2 (numbered from the south), position 2 from the west
    * - Well pad, centre x, y
-     - 474, 4870 µm
+     - 500, 4870 µm
    * - Substrate
      - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
-   The smallest N-well: 50 µm across, the third size of the plain N-wells.
+   The smallest N-well: 76 µm across, the third size of the plain N-wells.
    :numref:`fig-hvt-s-cvn3` shows the structure and :numref:`tab-hvt-s-cvn3`
    lists what is drawn.
 
 How it works
-   By the published model its edge supplies about 23 % of its capacitance at
+   By the published model its edge supplies about 17 % of its capacitance at
    0 V, the largest share of the three sizes. A third size turns the two
    equations of a pair into a fit of two unknowns to three values, and the
    residual shows whether the capacitance is area and edge alone.
 
 Compared with
-   * :ref:`CVN2 <hvt-s-cvn2>`: 50 µm across in place of 100 µm.
+   * :ref:`CVN2 <hvt-s-cvn2>`: 76 µm across in place of 100 µm.
    * :ref:`CVNA3 <hvt-s-cvna3>`: no NAT and a ring at 6 µm in place of NAT and a ring at 20 µm.
 
 Measurement
    Procedures :ref:`P1 <hvt-p1>` and :ref:`P2 <hvt-p2>` apply. The well pad
-   is at 474, 4870 µm. :ref:`P1 <hvt-p1>` is run on one die only, to find
+   is at 500, 4870 µm. :ref:`P1 <hvt-p1>` is run on one die only, to find
    the breakdown voltage that limits the bias of :ref:`P2 <hvt-p2>` on the
-   others. As for :ref:`CVN <hvt-s-cvn>`. Its capacitance at 10 V is under
-   0.2 pF by the published model, so each reading is averaged until its
+   others. As for :ref:`CVN <hvt-s-cvn>`. Its capacitance at 10 V is about
+   0.4 pF by the published model, so each reading is averaged until its
    scatter is below 2 fF.
 
 Predicted
@@ -826,10 +826,10 @@ Predicted
    then be separated within the error that the call allows.
 
 Limits
-   At 10 V the pad and lead add up to a third as much again, so the OPEN
-   subtraction weighs more here than on any other well. Its corners cut 11.7
-   µm off each 50 µm side, so it is nearly an octagon, and a part that grows
-   at the vertices would show in the residual.
+   The OPEN subtraction weighs more here than on any larger well. Its
+   corners cut 11.7 µm off each 76 µm side, a larger share of the outline
+   than on the larger wells, so a part that grows at the vertices would show
+   in the residual.
 
 .. list-table:: CVN3: capacitance expected at zero bias from the published model
    :name: tab-hvt-sp-cvn3
@@ -839,11 +839,11 @@ Limits
    * - Part
      - Capacitance (pF)
    * - Flat bottom
-     - 0.332
+     - 0.820
    * - Edge
-     - 0.101
+     - 0.162
    * - Total
-     - 0.433
+     - 0.983
 
 .. _hvt-s-cvna3:
 
@@ -852,10 +852,10 @@ CVNA3
 
 .. figure:: hvt-s-CVNA3.svg
    :name: fig-hvt-s-cvna3
-   :alt: Plan view and cross-section of CVNA3: an N-well 50 µm across
+   :alt: Plan view and cross-section of CVNA3: an N-well 76 µm across
          with corners cut 11.7 µm along each side, an N+ contact ring inside
          its edge and a P+ ring 20 µm outside it; NAT from 0.6 µm. A Metal5
-         lead joins the well to a pad at 714, 4870 µm.
+         lead joins the well to a pad at 766, 4870 µm.
 
    CVNA3 in plan view and in cross-section.
 
@@ -869,11 +869,11 @@ CVNA3
    * - Well
      - N-well
    * - Side of the well
-     - 50 µm
+     - 76 µm
    * - Corners
      - Cut of 11.7 µm along each side, for a nominal radius of 20 µm; eight vertices of 135°
    * - Area and perimeter
-     - 2225 µm² and 172.5 µm
+     - 5501 µm² and 276.5 µm
    * - N+ contact ring
      - 2 µm wide, 2 µm inside the well edge
    * - P+ ring
@@ -887,28 +887,28 @@ CVNA3
    * - Site
      - Large-well band 2 of 2 (numbered from the south), position 3 from the west
    * - Well pad, centre x, y
-     - 714, 4870 µm
+     - 766, 4870 µm
    * - Substrate
      - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
-   The smallest N-well with NAT: 50 µm across, the third size of the wells
+   The smallest N-well with NAT: 76 µm across, the third size of the wells
    under NAT. :numref:`fig-hvt-s-cvna3` shows the structure and
    :numref:`tab-hvt-s-cvna3` lists what is drawn.
 
 How it works
-   It repeats :ref:`CVNA <hvt-s-cvna>` at a quarter of the area, with the
+   It repeats :ref:`CVNA <hvt-s-cvna>` at about 57 % of the area, with the
    same NAT from 0.6 µm and the same P+ ring 20 µm out. Its edge supplies
    the largest share of the three sizes, so it weighs most in the edge part
    of the fit.
 
 Compared with
-   * :ref:`CVNA <hvt-s-cvna>`: 50 µm across in place of 100 µm.
+   * :ref:`CVNA <hvt-s-cvna>`: 76 µm across in place of 100 µm.
    * :ref:`CVN3 <hvt-s-cvn3>`: NAT and a ring at 20 µm in place of neither.
 
 Measurement
    Procedures :ref:`P1 <hvt-p1>` and :ref:`P2 <hvt-p2>` apply. The well pad
-   is at 714, 4870 µm. :ref:`P1 <hvt-p1>` is run on one die only, to find
+   is at 766, 4870 µm. :ref:`P1 <hvt-p1>` is run on one die only, to find
    the breakdown voltage that limits the bias of :ref:`P2 <hvt-p2>` on the
    others. As for :ref:`CVNA <hvt-s-cvna>`, with readings averaged as for
    :ref:`CVN3 <hvt-s-cvn3>`.
@@ -924,7 +924,9 @@ Predicted
 Limits
    As for :ref:`CVN3 <hvt-s-cvn3>`, the OPEN subtraction weighs most here.
    Like :ref:`CVNA <hvt-s-cvna>`, it blocks fill over its termination zone
-   only.
+   only. Its P+ ring is 20 µm out, as on :ref:`CVNA <hvt-s-cvna>`, while
+   :ref:`CVNA2 <hvt-s-cvna2>` has its ring at 11 µm, the most the fill-block
+   limit allows on the largest well, so the fit under NAT mixes two edges.
 
 .. list-table:: CVNA3: capacitance expected at zero bias from the published model
    :name: tab-hvt-sp-cvna3
@@ -934,11 +936,11 @@ Limits
    * - Part
      - Capacitance (pF)
    * - Flat bottom
-     - 0.332
+     - 0.820
    * - Edge
-     - 0.101
+     - 0.162
    * - Total
-     - 0.433
+     - 0.983
 
 .. _hvt-s-cvnb:
 
@@ -950,7 +952,7 @@ CVNb
    :alt: Plan view and cross-section of CVNb: an N-well 200 µm across
          with corners cut 11.7 µm along each side, an N+ contact ring inside
          its edge and a P+ ring 6 µm outside it; nothing drawn in the
-         termination zone. A Metal5 lead joins the well to a pad at 1076,
+         termination zone. A Metal5 lead joins the well to a pad at 1128,
          4870 µm.
 
    CVNb in plan view and in cross-section.
@@ -981,7 +983,7 @@ CVNb
    * - Site
      - Large-well band 2 of 2 (numbered from the south), position 4 from the west
    * - Well pad, centre x, y
-     - 1076, 4870 µm
+     - 1128, 4870 µm
    * - Substrate
      - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
@@ -1000,7 +1002,7 @@ Compared with
 
 Measurement
    Procedures :ref:`P1 <hvt-p1>` and :ref:`P2 <hvt-p2>` apply. The well pad
-   is at 1076, 4870 µm. :ref:`P1 <hvt-p1>` is run on one die only, to find
+   is at 1128, 4870 µm. :ref:`P1 <hvt-p1>` is run on one die only, to find
    the breakdown voltage that limits the bias of :ref:`P2 <hvt-p2>` on the
    others. As for :ref:`CVN <hvt-s-cvn>`, in the same session.
 
@@ -1041,7 +1043,7 @@ CVNV
    :alt: Plan view and cross-section of CVNV: an N-well 100 µm across
          with corners cut 11.7 µm along each side, an N+ contact ring inside
          its edge and a P+ ring 6 µm outside it; in the 6 V area. A Metal5
-         lead joins the well to a pad at 1338, 4870 µm.
+         lead joins the well to a pad at 1390, 4870 µm.
 
    CVNV in plan view and in cross-section.
 
@@ -1065,7 +1067,7 @@ CVNV
    * - P+ ring
      - 2 µm wide, 6 µm from the well edge
    * - Area
-     - 6 V: the thick-oxide layer covers the structure
+     - 6 V: the thick-oxide layer covers the whole structure
    * - Fill block
      - None
    * - Metal5 lead
@@ -1073,7 +1075,7 @@ CVNV
    * - Site
      - Large-well band 2 of 2 (numbered from the south), position 5 from the west
    * - Well pad, centre x, y
-     - 1338, 4870 µm
+     - 1390, 4870 µm
    * - Substrate
      - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
@@ -1094,7 +1096,7 @@ Compared with
 
 Measurement
    Procedures :ref:`P1 <hvt-p1>` and :ref:`P2 <hvt-p2>` apply. The well pad
-   is at 1338, 4870 µm. :ref:`P1 <hvt-p1>` is run on one die only, to find
+   is at 1390, 4870 µm. :ref:`P1 <hvt-p1>` is run on one die only, to find
    the breakdown voltage that limits the bias of :ref:`P2 <hvt-p2>` on the
    others. As for :ref:`CVN <hvt-s-cvn>`, and directly after :ref:`CVN2
    <hvt-s-cvn2>` on the same die.
@@ -1136,7 +1138,7 @@ CVNAb
    :alt: Plan view and cross-section of CVNAb: an N-well 100 µm across
          with corners cut 11.7 µm along each side, an N+ contact ring inside
          its edge and a P+ ring 20 µm outside it; NAT from 0.6 µm. A Metal5
-         lead joins the well to a pad at 1628, 4870 µm.
+         lead joins the well to a pad at 1680, 4870 µm.
 
    CVNAb in plan view and in cross-section.
 
@@ -1168,7 +1170,7 @@ CVNAb
    * - Site
      - Large-well band 2 of 2 (numbered from the south), position 6 from the west
    * - Well pad, centre x, y
-     - 1628, 4870 µm
+     - 1680, 4870 µm
    * - Substrate
      - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
@@ -1187,7 +1189,7 @@ Compared with
 
 Measurement
    Procedures :ref:`P1 <hvt-p1>` and :ref:`P2 <hvt-p2>` apply. The well pad
-   is at 1628, 4870 µm. :ref:`P1 <hvt-p1>` is run on one die only, to find
+   is at 1680, 4870 µm. :ref:`P1 <hvt-p1>` is run on one die only, to find
    the breakdown voltage that limits the bias of :ref:`P2 <hvt-p2>` on the
    others. As for :ref:`CVNA <hvt-s-cvna>`, in the same session.
 

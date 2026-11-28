@@ -28,7 +28,7 @@ cannot show. The entries are grouped by what the structures vary.
 
 :doc:`catalogue/six-volt`
    These structures lie under the Dualgate layer, which marks the area of
-   the thick-oxide 6 V transistors.
+   the thick-oxide 6 V transistors, wholly or in part.
 
 :doc:`catalogue/field-plates`
    A field plate is a conductor joined to the well that extends over the
@@ -305,15 +305,15 @@ generated from the layout's own data, so the entries follow the layout.
    * - :ref:`DGM1 <hvt-s-dgm1>`
      - :doc:`Gated diodes <catalogue/gated-diodes>`
      - A Metal1 plate on its own pad over the edge of a deep N-well
-   * - :ref:`NR1S3b <hvt-s-nr1s3b>`
+   * - :ref:`NR1S6p5 <hvt-s-nr1s6p5>`
      - :doc:`Contacted rings <catalogue/contacted-rings>`
-     - A second copy of :ref:`NR1S3 <hvt-s-nr1s3>`, far to its north
+     - A contacted ring 6.5 µm from the well
    * - :ref:`NR1S5b <hvt-s-nr1s5b>`
      - :doc:`Contacted rings <catalogue/contacted-rings>`
      - A second copy of :ref:`NR1S5 <hvt-s-nr1s5>`, far to its north
-   * - :ref:`NAR1S3b <hvt-s-nar1s3b>`
+   * - :ref:`NAR1S6p5 <hvt-s-nar1s6p5>`
      - :doc:`Contacted rings <catalogue/contacted-rings>`
-     - A second copy of :ref:`NAR1S3 <hvt-s-nar1s3>`, far to its north
+     - A contacted ring under NAT 6.5 µm from the well
    * - :ref:`NGM1b <hvt-s-ngm1b>`
      - :doc:`Gated diodes <catalogue/gated-diodes>`
      - A second copy of :ref:`NGM1 <hvt-s-ngm1>`, far to its north
@@ -326,27 +326,27 @@ generated from the layout's own data, so the entries follow the layout.
    * - :ref:`NC4 <hvt-s-nc4>`
      - :doc:`Corners and well size <catalogue/corners>`
      - A corner cut of a 4 µm radius, 2.3 µm along each side
+   * - :ref:`NA0p6C2 <hvt-s-na0p6c2>`
+     - :doc:`NAT layer <catalogue/nat>`
+     - A corner cut for a 2 µm radius under NAT
    * - :ref:`NA0p6C4 <hvt-s-na0p6c4>`
      - :doc:`NAT layer <catalogue/nat>`
      - A corner cut for a 4 µm radius under NAT
-   * - :ref:`NA0p6C15 <hvt-s-na0p6c15>`
-     - :doc:`NAT layer <catalogue/nat>`
-     - The longest corner cut under NAT, for a 15 µm radius
    * - :ref:`NAM1_6C0 <hvt-s-nam1-6c0>`
      - :doc:`Plates under NAT <catalogue/nat-plates>`
      - Shows whether a Metal1 plate rescues a square corner under NAT, the form of the corner question for a circuit that relies on NAT.
    * - :ref:`NW0V <hvt-s-nw0v>`
      - :doc:`6 V area <catalogue/six-volt>`
      - The N-well touching a drawn P-well, in the 6 V area
-   * - :ref:`NM1_6V <hvt-s-nm1-6v>`
+   * - :ref:`NT20Vw <hvt-s-nt20vw>`
      - :doc:`6 V area <catalogue/six-volt>`
-     - The Metal1 plate of 6 µm in the 6 V area.
+     - The plain well with only the well and its edge in the 6 V area
    * - :ref:`NA0p6V <hvt-s-na0p6v>`
      - :doc:`6 V area <catalogue/six-volt>`
      - NAT from 0.6 µm in the 6 V area.
-   * - :ref:`NR1_2V <hvt-s-nr1-2v>`
+   * - :ref:`NT20Vt <hvt-s-nt20vt>`
      - :doc:`6 V area <catalogue/six-volt>`
-     - One floating ring at 2 µm in the 6 V area.
+     - The plain well with only its termination in the 6 V area
    * - :ref:`NW2 <hvt-s-nw2>`
      - :doc:`Drawn P-well <catalogue/p-well>`
      - A drawn P-well from 2 µm, between :ref:`NW1p5 <hvt-s-nw1p5>` and :ref:`NW3 <hvt-s-nw3>`.
@@ -371,18 +371,21 @@ generated from the layout's own data, so the entries follow the layout.
    * - :ref:`NM1_15 <hvt-s-nm1-15>`
      - :doc:`Field plates <catalogue/field-plates>`
      - The longest Metal1 plate, 15 µm
-   * - :ref:`NM2_3 <hvt-s-nm2-3>`
+   * - :ref:`NM2_9 <hvt-s-nm2-9>`
      - :doc:`Field plates <catalogue/field-plates>`
-     - The shortest Metal2 plate, 3 µm
+     - A Metal2 plate of 9 µm, between :ref:`NM2_6 <hvt-s-nm2-6>` and :ref:`NM2_12 <hvt-s-nm2-12>`
    * - :ref:`NP6 <hvt-s-np6>`
      - :doc:`Field plates <catalogue/field-plates>`
      - The longest polysilicon plate, 6 µm
+   * - :ref:`NM12 <hvt-s-nm12>`
+     - :doc:`Field plates <catalogue/field-plates>`
+     - A stepped plate of two metals on a plain well
    * - :ref:`NAM1_15 <hvt-s-nam1-15>`
      - :doc:`Plates under NAT <catalogue/nat-plates>`
      - The longest Metal1 plate under NAT, 15 µm
-   * - :ref:`NAM2_3 <hvt-s-nam2-3>`
+   * - :ref:`NAM2_9 <hvt-s-nam2-9>`
      - :doc:`Plates under NAT <catalogue/nat-plates>`
-     - The shortest Metal2 plate under NAT, 3 µm
+     - A Metal2 plate of 9 µm under NAT, between :ref:`NAM2_6 <hvt-s-nam2-6>` and :ref:`NAM2_12 <hvt-s-nam2-12>`
    * - :ref:`NAM2_6 <hvt-s-nam2-6>`
      - :doc:`Plates under NAT <catalogue/nat-plates>`
      - A Metal2 plate of 6 µm under NAT
@@ -392,9 +395,6 @@ generated from the layout's own data, so the entries follow the layout.
    * - :ref:`NR2_2 <hvt-s-nr2-2>`
      - :doc:`Floating rings <catalogue/floating-rings>`
      - Two rings at gaps of 2 µm and 2.5 µm
-   * - :ref:`NR1_5 <hvt-s-nr1-5>`
-     - :doc:`Floating rings <catalogue/floating-rings>`
-     - One floating ring at a gap of 5 µm
    * - :ref:`NR3_3 <hvt-s-nr3-3>`
      - :doc:`Floating rings <catalogue/floating-rings>`
      - Three rings at gaps of 3 µm, 3.5 µm and 4 µm

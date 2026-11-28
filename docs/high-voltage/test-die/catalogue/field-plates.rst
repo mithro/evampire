@@ -7,15 +7,15 @@ A field plate is a conductor joined to the well that extends over the oxide
 beyond the well's edge. These structures measure what a plate of each layer
 and length gains on a plain N-well.
 
-The group has 20 structures: :ref:`NP1 <hvt-s-np1>`, :ref:`NP2 <hvt-s-np2>`,
+The group has 21 structures: :ref:`NP1 <hvt-s-np1>`, :ref:`NP2 <hvt-s-np2>`,
 :ref:`NP4 <hvt-s-np4>`, :ref:`NM1_3 <hvt-s-nm1-3>`, :ref:`NM1_6
 <hvt-s-nm1-6>`, :ref:`NM1_10 <hvt-s-nm1-10>`, :ref:`NM2_6 <hvt-s-nm2-6>`,
 :ref:`NM2_12 <hvt-s-nm2-12>`, :ref:`NPM12 <hvt-s-npm12>`, :ref:`NM1_6b
 <hvt-s-nm1-6b>`, :ref:`NM1_6L <hvt-s-nm1-6l>`, :ref:`NM1_6C0
-<hvt-s-nm1-6c0>`, :ref:`NM1_15 <hvt-s-nm1-15>`, :ref:`NM2_3 <hvt-s-nm2-3>`,
-:ref:`NP6 <hvt-s-np6>`, :ref:`NM1_6c <hvt-s-nm1-6c>`, :ref:`NP4b
-<hvt-s-np4b>`, :ref:`NM2_12b <hvt-s-nm2-12b>`, :ref:`NM1_6C0b
-<hvt-s-nm1-6c0b>`, :ref:`NPM12b <hvt-s-npm12b>`.
+<hvt-s-nm1-6c0>`, :ref:`NM1_15 <hvt-s-nm1-15>`, :ref:`NM2_9 <hvt-s-nm2-9>`,
+:ref:`NP6 <hvt-s-np6>`, :ref:`NM12 <hvt-s-nm12>`, :ref:`NM1_6c
+<hvt-s-nm1-6c>`, :ref:`NP4b <hvt-s-np4b>`, :ref:`NM2_12b <hvt-s-nm2-12b>`,
+:ref:`NM1_6C0b <hvt-s-nm1-6c0b>`, :ref:`NPM12b <hvt-s-npm12b>`.
 
 Mechanism
 ---------
@@ -48,8 +48,8 @@ trend that the simulation predicts.
          14 V and at 57 V and an open triangle where a sweep ended without
          breakdown. The structures of the group are NP1, NP2, NP4, NM1_3,
          NM1_6, NM1_10, NM2_6, NM2_12, NPM12, NM1_6b, NM1_6L, NM1_6C0,
-         NM1_15, NM2_3, NP6, NM1_6c, NP4b, NM2_12b, NM1_6C0b, NPM12b. The
-         plotted values are those of the tables in the entries.
+         NM1_15, NM2_9, NP6, NM12, NM1_6c, NP4b, NM2_12b, NM1_6C0b, NPM12b.
+         The plotted values are those of the tables in the entries.
 
    Trend that the simulation predicts across the group.
 
@@ -504,7 +504,7 @@ How it works
 Compared with
    * :ref:`NT20 <hvt-s-nt20>`: a Metal1 plate of 3 µm in place of none.
    * :ref:`NM1_6 <hvt-s-nm1-6>`: a plate of 3 µm in place of 6 µm.
-   * :ref:`NM2_3 <hvt-s-nm2-3>`: Metal1 in place of Metal2 at the same length.
+   * :ref:`NM2_6 <hvt-s-nm2-6>`: Metal1 to 3 µm in place of Metal2 to 6 µm.
    * :ref:`NP2 <hvt-s-np2>`: Metal1 in place of polysilicon at a similar length.
 
 Measurement
@@ -616,7 +616,6 @@ Compared with
    * :ref:`NM1_10 <hvt-s-nm1-10>`: a plate of 6 µm in place of 10 µm.
    * :ref:`NM1_6b <hvt-s-nm1-6b>`: nothing: a second copy.
    * :ref:`NM1_6c <hvt-s-nm1-6c>`: nothing: a third copy, far to the north.
-   * :ref:`NM1_6V <hvt-s-nm1-6v>`: the 3.3 V area in place of the 6 V area.
    * :ref:`NGM1 <hvt-s-ngm1>`: the plate joined to the well in place of on its own pad.
    * :ref:`NAM1_6 <hvt-s-nam1-6>`: no NAT in place of NAT under the plate.
 
@@ -778,8 +777,8 @@ Predicted
 
 Limits
    The plate's end is 10 µm from the P+ ring, so a loss could come from that
-   distance; :ref:`NM1_15 <hvt-s-nm1-15>` brings the end to 5 µm and shows
-   how fast such a loss grows.
+   distance. :ref:`NM1_15 <hvt-s-nm1-15>` keeps its end 15 µm from its ring,
+   so the pair does not show how such a loss grows.
 
 .. list-table:: NM1_10: predicted breakdown voltage by process
    :name: tab-hvt-sp-nm1-10
@@ -875,7 +874,7 @@ How it works
 
 Compared with
    * :ref:`NM1_6 <hvt-s-nm1-6>`: Metal2 in place of Metal1 at the same length.
-   * :ref:`NM2_3 <hvt-s-nm2-3>`: a plate of 6 µm in place of 3 µm.
+   * :ref:`NM2_9 <hvt-s-nm2-9>`: a plate of 6 µm in place of 9 µm.
    * :ref:`NM2_12 <hvt-s-nm2-12>`: a plate of 6 µm in place of 12 µm.
 
 Measurement
@@ -1000,8 +999,8 @@ Predicted
    :ref:`NM2_6 <hvt-s-nm2-6>`: Metal2 wants more length than Metal1.
 
 Limits
-   The plate's end is 8 µm from the P+ ring. Only :ref:`NM1_15
-   <hvt-s-nm1-15>`, whose end is 5 µm from it, comes closer.
+   The plate's end is 8 µm from the P+ ring, the closest of any plate on a
+   plain well.
 
 .. list-table:: NM2_12: predicted breakdown voltage by process
    :name: tab-hvt-sp-nm2-12
@@ -1102,6 +1101,7 @@ How it works
    only the first part of the voltage.
 
 Compared with
+   * :ref:`NM12 <hvt-s-nm12>`: a polysilicon step to 2 µm in place of none.
    * :ref:`NP2 <hvt-s-np2>`: three stepped layers in place of polysilicon alone.
    * :ref:`NM1_6 <hvt-s-nm1-6>`: three stepped layers in place of Metal1 alone.
    * :ref:`NAM12 <hvt-s-nam12>`: a polysilicon step and no NAT in place of two metal steps over
@@ -1524,7 +1524,7 @@ NM1_15
    :name: fig-hvt-s-nm1-15
    :alt: Plan view and cross-section of NM1_15: an N-well 30 µm across
          with corners cut 4.7 µm along each side, an N+ contact ring inside
-         its edge and a P+ ring 20 µm outside it; Metal1 plate to 15 µm. A
+         its edge and a P+ ring 30 µm outside it; Metal1 plate to 15 µm. A
          Metal5 lead joins the well to a pad at 890, 3295 µm.
 
    NM1_15 in plan view and in cross-section.
@@ -1547,7 +1547,7 @@ NM1_15
    * - N+ contact ring
      - 2 µm wide, 2 µm inside the well edge
    * - P+ ring
-     - 2 µm wide, 20 µm from the well edge
+     - 2 µm wide, 30 µm from the well edge
    * - Metal1 plate
      - From the contact ring to 15 µm outside the edge; joined to the well
    * - Fill block
@@ -1562,19 +1562,20 @@ NM1_15
      - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
-   The longest Metal1 plate, 15 µm: finds where a plate that reaches towards
-   the P+ ring starts to cost voltage. :numref:`fig-hvt-s-nm1-15` shows the
-   structure and :numref:`tab-hvt-s-nm1-15` lists what is drawn.
+   The longest Metal1 plate, 15 µm: whether length beyond 10 µm gains
+   anything once the plate's end keeps its distance from the P+ ring.
+   :numref:`fig-hvt-s-nm1-15` shows the structure and
+   :numref:`tab-hvt-s-nm1-15` lists what is drawn.
 
 How it works
-   The plate ends 5 µm from the P+ ring. Beyond the depletion width it adds
-   nothing, but the voltage that the plate carries to its end must then fall
-   across the 5 µm of substrate left, so the field there rises as it does
-   beside a close ring.
+   The P+ ring is 30 µm out, so the plate's end stays 15 µm from it, as the
+   end of a shorter plate on a standard well does. Beyond the depletion
+   width the plate has nothing more to deplete; the extra length only moves
+   the field peak further out over silicon that holds little voltage.
 
 Compared with
-   * :ref:`NM1_10 <hvt-s-nm1-10>`: a plate of 15 µm in place of 10 µm.
-   * :ref:`NT5 <hvt-s-nt5>`: a plate end 5 µm from the P+ ring in place of the well edge.
+   * :ref:`NM1_10 <hvt-s-nm1-10>`: a plate of 15 µm in place of 10 µm, and the P+ ring at 30 µm
+     in place of 20 µm.
    * :ref:`NAM1_15 <hvt-s-nam1-15>`: no NAT under the plate in place of NAT.
 
 Measurement
@@ -1582,31 +1583,31 @@ Measurement
 
 Predicted
    Not yet simulated: the results file has no entry for this structure.
-   Equal to :ref:`NM1_10 <hvt-s-nm1-10>`: plate length beyond the depletion
-   width is harmless up to 5 µm from the ring. Below it: the plate's end
-   acts as the well's edge would, and :ref:`NT5 <hvt-s-nt5>` shows the same
-   loss.
+   Equal to :ref:`NM1_10 <hvt-s-nm1-10>`: the gain has stopped by 10 µm.
+   Higher: a Metal1 plate keeps gaining with length when its end stays clear
+   of the P+ ring.
 
 Limits
-   Its plate end is the closest to a P+ ring of any plate on the die, so it
-   bounds the effect only for Metal1.
+   Its P+ ring is further out than that of :ref:`NM1_10 <hvt-s-nm1-10>`, so
+   the two differ in two dimensions; the distance from plate end to ring is
+   kept, which is the one that matters.
 
-.. _hvt-s-nm2-3:
+.. _hvt-s-nm2-9:
 
-NM2_3
+NM2_9
 -----
 
-.. figure:: hvt-s-NM2_3.svg
-   :name: fig-hvt-s-nm2-3
-   :alt: Plan view and cross-section of NM2_3: an N-well 30 µm across
+.. figure:: hvt-s-NM2_9.svg
+   :name: fig-hvt-s-nm2-9
+   :alt: Plan view and cross-section of NM2_9: an N-well 30 µm across
          with corners cut 4.7 µm along each side, an N+ contact ring inside
-         its edge and a P+ ring 20 µm outside it; Metal2 plate to 3 µm. A
+         its edge and a P+ ring 20 µm outside it; Metal2 plate to 9 µm. A
          Metal5 lead joins the well to a pad at 1190, 3295 µm.
 
-   NM2_3 in plan view and in cross-section.
+   NM2_9 in plan view and in cross-section.
 
-.. list-table:: NM2_3: drawn parameters and position
-   :name: tab-hvt-s-nm2-3
+.. list-table:: NM2_9: drawn parameters and position
+   :name: tab-hvt-s-nm2-9
    :header-rows: 1
    :widths: 35 65
 
@@ -1625,7 +1626,7 @@ NM2_3
    * - P+ ring
      - 2 µm wide, 20 µm from the well edge
    * - Metal2 plate
-     - From the contact ring to 3 µm outside the edge; joined to the well
+     - From the contact ring to 9 µm outside the edge; joined to the well
    * - Fill block
      - Whole structure
    * - Metal5 lead
@@ -1638,33 +1639,34 @@ NM2_3
      - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
-   The shortest Metal2 plate, 3 µm: the short end of the Metal2 series,
-   beside :ref:`NM1_3 <hvt-s-nm1-3>` at the same length.
-   :numref:`fig-hvt-s-nm2-3` shows the structure and
-   :numref:`tab-hvt-s-nm2-3` lists what is drawn.
+   A Metal2 plate of 9 µm, between :ref:`NM2_6 <hvt-s-nm2-6>` and
+   :ref:`NM2_12 <hvt-s-nm2-12>`: the length of the last step of :ref:`NPM12
+   <hvt-s-npm12>` and :ref:`NM12 <hvt-s-nm12>`. :numref:`fig-hvt-s-nm2-9`
+   shows the structure and :numref:`tab-hvt-s-nm2-9` lists what is drawn.
 
 How it works
    Over 2.33 µm of oxide the plate couples to the surface about half as
-   strongly as Metal1. At 3 µm it reaches only part of the depletion width,
-   so it relieves little of the curved edge.
+   strongly as Metal1, so it needs more length for the same effect. At 9 µm
+   it reaches past the unaided depletion width and spreads the surface
+   potential over a longer distance.
 
 Compared with
-   * :ref:`NM2_6 <hvt-s-nm2-6>`: a plate of 3 µm in place of 6 µm.
-   * :ref:`NM1_3 <hvt-s-nm1-3>`: Metal2 in place of Metal1 at the same length.
-   * :ref:`NAM2_3 <hvt-s-nam2-3>`: no NAT under the plate in place of NAT.
+   * :ref:`NM2_6 <hvt-s-nm2-6>`: a plate of 9 µm in place of 6 µm.
+   * :ref:`NM2_12 <hvt-s-nm2-12>`: a plate of 9 µm in place of 12 µm.
+   * :ref:`NM12 <hvt-s-nm12>`: Metal2 alone in place of Metal1 to 5 µm under it.
+   * :ref:`NAM2_9 <hvt-s-nam2-9>`: no NAT under the plate in place of NAT.
 
 Measurement
    Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1190, 3295 µm.
 
 Predicted
    Not yet simulated: the results file has no entry for this structure.
-   Close to :ref:`NT20 <hvt-s-nt20>`: a short plate over thick oxide does
-   almost nothing, and Metal2 needs its length.
+   Between :ref:`NM2_6 <hvt-s-nm2-6>` and :ref:`NM2_12 <hvt-s-nm2-12>`: the
+   Metal2 series rises with length over this range. Equal to :ref:`NM2_12
+   <hvt-s-nm2-12>`: 9 µm is enough.
 
 Limits
-   It is the weakest plate on the die, so its gain over :ref:`NT20
-   <hvt-s-nt20>` may be no larger than the spread between the copies of
-   :ref:`NT20 <hvt-s-nt20>`.
+   The plate's end is 11 µm from the P+ ring.
 
 .. _hvt-s-np6:
 
@@ -1745,6 +1747,85 @@ Limits
    The oxide limit and the junction limit are close, so a failure here
    cannot tell which length would have held more. Polysilicon is not allowed
    under NAT, so no NAT structure repeats it.
+
+.. _hvt-s-nm12:
+
+NM12
+----
+
+.. figure:: hvt-s-NM12.svg
+   :name: fig-hvt-s-nm12
+   :alt: Plan view and cross-section of NM12: an N-well 30 µm across
+         with corners cut 4.7 µm along each side, an N+ contact ring inside
+         its edge and a P+ ring 20 µm outside it; Metal1 plate to 5 µm;
+         Metal2 plate to 9 µm. A Metal5 lead joins the well to a pad at
+         1790, 3295 µm.
+
+   NM12 in plan view and in cross-section.
+
+.. list-table:: NM12: drawn parameters and position
+   :name: tab-hvt-s-nm12
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Parameter
+     - Value
+   * - Well
+     - N-well
+   * - Side of the well
+     - 30 µm
+   * - Corners
+     - Cut of 4.7 µm along each side, for a nominal radius of 8 µm; eight vertices of 135°
+   * - Area and perimeter
+     - 856 µm² and 109.0 µm
+   * - N+ contact ring
+     - 2 µm wide, 2 µm inside the well edge
+   * - P+ ring
+     - 2 µm wide, 20 µm from the well edge
+   * - Metal1 plate
+     - From the contact ring to 5 µm outside the edge; joined to the well
+   * - Metal2 plate
+     - From the contact ring to 9 µm outside the edge; joined to the well
+   * - Fill block
+     - Whole structure
+   * - Metal5 lead
+     - 6 µm wide
+   * - Site
+     - Column 6 from the west, row 21 from the south
+   * - Well pad, centre x, y
+     - 1790, 3295 µm
+   * - Substrate
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
+
+Purpose
+   A stepped plate of two metals on a plain well: Metal1 to 5 µm and Metal2
+   to 9 µm, with no polysilicon and no NAT. :numref:`fig-hvt-s-nm12` shows
+   the structure and :numref:`tab-hvt-s-nm12` lists what is drawn.
+
+How it works
+   Each layer ends where the next, over thicker oxide, takes over, so the
+   surface potential falls in two stages. It is :ref:`NPM12 <hvt-s-npm12>`
+   without its polysilicon step, and :ref:`NAM12 <hvt-s-nam12>` without NAT,
+   so it separates the two differences between those structures.
+
+Compared with
+   * :ref:`NPM12 <hvt-s-npm12>`: no polysilicon step in place of polysilicon to 2 µm.
+   * :ref:`NAM12 <hvt-s-nam12>`: no NAT in place of NAT under the plates.
+   * :ref:`NM2_9 <hvt-s-nm2-9>`: Metal1 to 5 µm under the Metal2 in place of none.
+
+Measurement
+   Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1790, 3295 µm.
+
+Predicted
+   Not yet simulated: the results file has no entry for this structure.
+   Equal to :ref:`NPM12 <hvt-s-npm12>`: the polysilicon step adds nothing,
+   and the plate that NAT allows loses nothing. Below it: the polysilicon
+   step is worth its oxide stress. Against :ref:`NAM12 <hvt-s-nam12>`, what
+   NAT changes under the same plate.
+
+Limits
+   Under assumption A the P-well beside the well limits it, as every plate
+   on a plain well.
 
 .. _hvt-s-nm1-6c:
 

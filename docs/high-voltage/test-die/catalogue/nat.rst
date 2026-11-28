@@ -9,8 +9,8 @@ away from an N-well edge.
 
 The group has 13 structures: :ref:`NA0p6 <hvt-s-na0p6>`, :ref:`NA0p6T10
 <hvt-s-na0p6t10>`, :ref:`NA0p6C0 <hvt-s-na0p6c0>`, :ref:`NA0p6b
-<hvt-s-na0p6b>`, :ref:`NA2 <hvt-s-na2>`, :ref:`NA0p6C4 <hvt-s-na0p6c4>`,
-:ref:`NA0p6C15 <hvt-s-na0p6c15>`, :ref:`NA0p6T5 <hvt-s-na0p6t5>`, :ref:`NA1
+<hvt-s-na0p6b>`, :ref:`NA2 <hvt-s-na2>`, :ref:`NA0p6C2 <hvt-s-na0p6c2>`,
+:ref:`NA0p6C4 <hvt-s-na0p6c4>`, :ref:`NA0p6T5 <hvt-s-na0p6t5>`, :ref:`NA1
 <hvt-s-na1>`, :ref:`NA4 <hvt-s-na4>`, :ref:`NA0p6L <hvt-s-na0p6l>`,
 :ref:`NA0p6c <hvt-s-na0p6c>`, :ref:`NA0p6C0b <hvt-s-na0p6c0b>`.
 
@@ -43,8 +43,8 @@ simulation predicts.
          NAT layer starts, 0.6 µm, 1 µm, 2 µm and 4 µm, one curve per
          process, with dashed lines at the published 14 V and at 57 V and an
          open triangle where a sweep ended without breakdown. The structures
-         of the group are NA0p6, NA0p6T10, NA0p6C0, NA0p6b, NA2, NA0p6C4,
-         NA0p6C15, NA0p6T5, NA1, NA4, NA0p6L, NA0p6c, NA0p6C0b. The plotted
+         of the group are NA0p6, NA0p6T10, NA0p6C0, NA0p6b, NA2, NA0p6C2,
+         NA0p6C4, NA0p6T5, NA1, NA4, NA0p6L, NA0p6c, NA0p6C0b. The plotted
          values are those of the tables in the entries.
 
    Trend that the simulation predicts across the group.
@@ -732,6 +732,81 @@ Limits
      - 52.0 to 76.5
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
+.. _hvt-s-na0p6c2:
+
+NA0p6C2
+-------
+
+.. figure:: hvt-s-NA0p6C2.svg
+   :name: fig-hvt-s-na0p6c2
+   :alt: Plan view and cross-section of NA0p6C2: an N-well 30 µm
+         across with corners cut 1.2 µm along each side, an N+ contact ring
+         inside its edge and a P+ ring 20 µm outside it; NAT from 0.6 µm. A
+         Metal5 lead joins the well to a pad at 290, 2995 µm.
+
+   NA0p6C2 in plan view and in cross-section.
+
+.. list-table:: NA0p6C2: drawn parameters and position
+   :name: tab-hvt-s-na0p6c2
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Parameter
+     - Value
+   * - Well
+     - N-well
+   * - Side of the well
+     - 30 µm
+   * - Corners
+     - Cut of 1.2 µm along each side, for a nominal radius of 2 µm; eight vertices of 135°
+   * - Area and perimeter
+     - 897 µm² and 117.3 µm
+   * - N+ contact ring
+     - 2 µm wide, 2 µm inside the well edge
+   * - P+ ring
+     - 2 µm wide, 20 µm from the well edge
+   * - NAT layer
+     - From 0.6 µm outside the well edge to 0.5 µm short of the P+ ring
+   * - Fill block
+     - Whole structure
+   * - Metal5 lead
+     - 6 µm wide
+   * - Site
+     - Column 1 from the west, row 19 from the south
+   * - Well pad, centre x, y
+     - 290, 2995 µm
+   * - Substrate
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
+
+Purpose
+   A corner cut for a 2 µm radius under NAT: the step after the square
+   corner of :ref:`NA0p6C0 <hvt-s-na0p6c0>` in the corner series under NAT.
+   :numref:`fig-hvt-s-na0p6c2` shows the structure and
+   :numref:`tab-hvt-s-na0p6c2` lists what is drawn.
+
+How it works
+   The cut takes 1.2 µm off each side, so the eight 135° vertices stand
+   close together, near the point where the square corner had its single 90°
+   vertex. If NAT clears the edge, the field at each vertex is set by bare
+   substrate, as for :ref:`NC2 <hvt-s-nc2>`.
+
+Compared with
+   * :ref:`NA0p6C0 <hvt-s-na0p6c0>`: eight 135° vertices in place of four of 90°.
+   * :ref:`NA0p6C4 <hvt-s-na0p6c4>`: a cut of 1.2 µm in place of 2.3 µm.
+   * :ref:`NC2 <hvt-s-nc2>`: NAT over the termination zone in place of none.
+
+Measurement
+   Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 290, 2995 µm.
+
+Predicted
+   Not yet simulated: the results file has no entry for this structure.
+   Above :ref:`NA0p6C0 <hvt-s-na0p6c0>` by as much as :ref:`NC2 <hvt-s-nc2>`
+   is above :ref:`NC0 <hvt-s-nc0>`: the silicon under NAT behaves as bare
+   substrate at the corners too.
+
+Limits
+   As for :ref:`NA0p6C4 <hvt-s-na0p6c4>`.
+
 .. _hvt-s-na0p6c4:
 
 NA0p6C4
@@ -742,7 +817,7 @@ NA0p6C4
    :alt: Plan view and cross-section of NA0p6C4: an N-well 30 µm
          across with corners cut 2.3 µm along each side, an N+ contact ring
          inside its edge and a P+ ring 20 µm outside it; NAT from 0.6 µm. A
-         Metal5 lead joins the well to a pad at 290, 2995 µm.
+         Metal5 lead joins the well to a pad at 590, 2995 µm.
 
    NA0p6C4 in plan view and in cross-section.
 
@@ -772,9 +847,9 @@ NA0p6C4
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 1 from the west, row 19 from the south
+     - Column 2 from the west, row 19 from the south
    * - Well pad, centre x, y
-     - 290, 2995 µm
+     - 590, 2995 µm
    * - Substrate
      - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
@@ -791,97 +866,25 @@ How it works
    <hvt-s-nc4>`.
 
 Compared with
-   * :ref:`NA0p6C0 <hvt-s-na0p6c0>`: eight 135° vertices in place of four of 90°.
+   * :ref:`NA0p6C2 <hvt-s-na0p6c2>`: a cut of 2.3 µm in place of 1.2 µm.
    * :ref:`NA0p6 <hvt-s-na0p6>`: a cut of 2.3 µm in place of 4.7 µm.
    * :ref:`NC4 <hvt-s-nc4>`: NAT over the termination zone in place of none.
-
-Measurement
-   Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 290, 2995 µm.
-
-Predicted
-   Not yet simulated: the results file has no entry for this structure. The
-   corner series under NAT, :ref:`NA0p6C0 <hvt-s-na0p6c0>`, this structure,
-   :ref:`NA0p6 <hvt-s-na0p6>` and :ref:`NA0p6C15 <hvt-s-na0p6c15>`, follows
-   the plain series :ref:`NC0 <hvt-s-nc0>`, :ref:`NC4 <hvt-s-nc4>`,
-   :ref:`NT20 <hvt-s-nt20>` and :ref:`NC15 <hvt-s-nc15>` if silicon under
-   NAT behaves as bare substrate.
-
-Limits
-   Its corner section is an arc of the nominal radius and its vertices are
-   not simulated, so the prediction is optimistic at the vertices. Under A
-   the strip's P-well hides the corner.
-
-.. _hvt-s-na0p6c15:
-
-NA0p6C15
---------
-
-.. figure:: hvt-s-NA0p6C15.svg
-   :name: fig-hvt-s-na0p6c15
-   :alt: Plan view and cross-section of NA0p6C15: an N-well 30 µm
-         across with corners cut 8.8 µm along each side, an N+ contact ring
-         inside its edge and a P+ ring 20 µm outside it; NAT from 0.6 µm. A
-         Metal5 lead joins the well to a pad at 590, 2995 µm.
-
-   NA0p6C15 in plan view and in cross-section.
-
-.. list-table:: NA0p6C15: drawn parameters and position
-   :name: tab-hvt-s-na0p6c15
-   :header-rows: 1
-   :widths: 35 65
-
-   * - Parameter
-     - Value
-   * - Well
-     - N-well
-   * - Side of the well
-     - 30 µm
-   * - Corners
-     - Cut of 8.8 µm along each side, for a nominal radius of 15 µm; eight vertices of 135°
-   * - Area and perimeter
-     - 745 µm² and 99.4 µm
-   * - N+ contact ring
-     - 2 µm wide, 2 µm inside the well edge
-   * - P+ ring
-     - 2 µm wide, 20 µm from the well edge
-   * - NAT layer
-     - From 0.6 µm outside the well edge to 0.5 µm short of the P+ ring
-   * - Fill block
-     - Whole structure
-   * - Metal5 lead
-     - 6 µm wide
-   * - Site
-     - Column 2 from the west, row 19 from the south
-   * - Well pad, centre x, y
-     - 590, 2995 µm
-   * - Substrate
-     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
-
-Purpose
-   The longest corner cut under NAT, for a 15 µm radius: the round end of
-   the corner series under NAT. :numref:`fig-hvt-s-na0p6c15` shows the
-   structure and :numref:`tab-hvt-s-na0p6c15` lists what is drawn.
-
-How it works
-   The cut takes 8.8 µm off each side and leaves an almost regular octagon.
-   Its vertices are 135°, as on :ref:`NA0p6 <hvt-s-na0p6>`, and stand
-   further apart. A difference from :ref:`NA0p6 <hvt-s-na0p6>` measures the
-   cut length alone.
-
-Compared with
-   * :ref:`NA0p6 <hvt-s-na0p6>`: a cut of 8.8 µm in place of 4.7 µm.
-   * :ref:`NC15 <hvt-s-nc15>`: NAT over the termination zone in place of none.
 
 Measurement
    Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 590, 2995 µm.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure.
-   Equal to :ref:`NA0p6 <hvt-s-na0p6>`: the vertex angle decides under NAT
-   as well, and the nominal radius means little.
+   Not yet simulated: the results file has no entry for this structure. The
+   corner series under NAT, :ref:`NA0p6C0 <hvt-s-na0p6c0>`, :ref:`NA0p6C2
+   <hvt-s-na0p6c2>`, this structure and :ref:`NA0p6 <hvt-s-na0p6>`, follows
+   the plain series :ref:`NC0 <hvt-s-nc0>`, :ref:`NC2 <hvt-s-nc2>`,
+   :ref:`NC4 <hvt-s-nc4>` and :ref:`NT20 <hvt-s-nt20>` if silicon under NAT
+   behaves as bare substrate.
 
 Limits
-   As for :ref:`NA0p6C4 <hvt-s-na0p6c4>`.
+   Its corner section is an arc of the nominal radius and its vertices are
+   not simulated, so the prediction is optimistic at the vertices. Under A
+   the strip's P-well hides the corner.
 
 .. _hvt-s-na0p6t5:
 
