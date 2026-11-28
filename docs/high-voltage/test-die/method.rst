@@ -46,13 +46,16 @@ pads.
    well, which forward-biases its junction. The current returns only
    through the substrate needle. The well voltage is recorded: about
    −0.6 V with a good contact, and each further 0.1 V is 10 kΩ in the
-   contact. Beyond −0.8 V the needle is reseated. OPEN has no junction
-   and cannot serve.
+   contact. Beyond −0.8 V the needle is reseated. The voltage limit of
+   the channel is 2 V, so a needle that is not seated puts no more than
+   −2 V on the pad. OPEN has no junction and cannot serve.
 #. The chuck adds no current of its own. With the well needle on OPEN and
    the chuck joined, the substrate channel reads less than 1 pA at every
    10 V up to 150 V, as it does with the chuck disconnected
-   (:numref:`tab-hvt-instrument`). A larger reading is leakage of the
-   chuck's insulation, and the chuck is then left floating.
+   (:numref:`tab-hvt-instrument`). The chuck stays at 0 V throughout, so
+   this checks the offset and the pick-up that the chuck adds to the
+   channel, not the chuck's insulation. With a larger reading the chuck
+   is left floating.
 
 Each procedure needs the needles and measuring channels of
 :numref:`tab-hvt-channels`. Three needles, three source-measure channels
@@ -155,7 +158,8 @@ current or capacitance that the procedure reads.
    * - P3
      - Electrometer
      - Ten power-line cycles per reading, on the fixed range that holds
-       150 V, 3 s after each step
+       150 V, 3 s after each step. No wait at a step whose well current
+       is 100 nA or more
    * - P4, first part
      - Well current
      - The lowest fixed range that holds the reading, with a resolution of
@@ -328,15 +332,17 @@ chuck on another channel would make the well current exceed channel B's
 current on every structure.
 
 The check is numerical. At every step where the well current is 100 nA or
-more, the substrate current must equal it within 10 %. In P5 the ring
-current is added to the substrate current. A larger difference marks the
+more, the substrate current must equal it within 10 %. The record of
+P3 is checked in the same way, since it is a breakdown sweep. In P5 the
+ring current is added to the substrate current. A larger difference marks
+the
 sweep inconclusive (:numref:`tab-hvt-inconclusive`). The 10 % is the
 same fraction as the OPEN check: a leak as large as OPEN's current, a
 tenth of the reading, moves the balance by 10 %. Below 100 nA an offset
 of either channel, or a leak of a few picoamperes, can be a large
 fraction of the current, so the check starts at the second level that the
-sweep already records. A record without the substrate current, in P1 or
-in P5, is not checked, and the report says so.
+sweep already records. A record without the substrate current, in P1,
+P3 or P5, is not checked, and the report says so.
 
 .. _hvt-p2:
 
@@ -363,9 +369,11 @@ applies to the eleven large wells and to OPEN and OPENb
 The meter's low terminal, which senses the current, goes to the well
 pad, because that node has the least stray capacitance. The high terminal
 drives the substrate pads and carries the DC bias. The back of the die is
-the same node as the substrate pads, so the chuck is joined to the high
-terminal or left floating. A grounded chuck would short the bias, which is
-the one condition that differs from the other procedures.
+the same node as the substrate pads, so the chuck carries the bias too.
+It is joined to the substrate needle or left floating. It is never
+grounded and never joined to a guard, which is at 0 V: either would short
+the bias. That is the one condition that differs from the other
+procedures.
 
 The bias makes the substrate negative of the well, from 0 V upwards in
 steps of 0.25 V. It stays within a limit taken from the breakdown sweeps
@@ -373,7 +381,8 @@ of the same die, which come first (`Order of work`_). The limit is 80 %
 of the lowest breakdown voltage among the small wells that share the
 large well's kind of edge (:numref:`tab-hvt-p2-limit`), and never more
 than 60 V. A small well without breakdown counts at the voltage its sweep
-reached, and a shorted one is left out.
+reached, and a shorted one is left out. If none of them gives a value,
+the large well has no limit and is not measured on that die.
 
 As a worked example, on a die where NW0 breaks down at 18 V and every
 other well of its row at 70 V or more, CVN is biased to
@@ -400,11 +409,39 @@ about 50 V for the wells under NAT, from the prediction for NA0p6
      - DT20 and DT5
 
 The bias comes from the meter's own source where that reaches the limit
-of the die. Above it, the external bias fixture that the meter's maker
-supplies for the voltage is preferred, because its protection is matched
-to the meter's inputs. Without one, a source-measure channel supplies the
-bias through a bias tee built from the parts of :numref:`tab-hvt-tee`.
-The low terminal stays at 0 V and returns the direct current.
+of the die. The drive and the sense of the high terminal then meet at the
+substrate needle, and the capacitance of the chuck to the enclosure loads
+the drive alone. Above the range of that source, the external bias
+fixture that the meter's maker supplies for the voltage is preferred,
+because its protection is matched to the meter's inputs. Without one, a
+source-measure channel supplies the bias through a bias tee built from
+the parts of :numref:`tab-hvt-tee` (:numref:`fig-hvt-bias-tee`). The low
+terminal stays at 0 V and returns the direct current.
+
+.. graphviz:: hvt-bias-tee.dot
+   :name: fig-hvt-bias-tee
+   :caption: Bias tee between the meter's high terminal, the bias channel
+             and the substrate needle.
+   :alt: Connection diagram. The meter's high current lead passes through
+         a 1 µF capacitor and then a 1 kΩ resistor to the substrate
+         needle. The bias channel joins through 100 kΩ between that
+         capacitor and that resistor. The meter's high potential lead
+         joins the substrate needle directly through 10 nF, on the needle
+         side of the 1 kΩ resistor. The back of the die and the chuck
+         hang on the substrate needle's node, with a capacitance to the
+         enclosure. The junction of the large well lies between the
+         substrate pads and the well pad, which goes to the meter's low
+         terminal at 0 V.
+   :align: center
+
+The tee keeps the four-terminal-pair arrangement of the meter. The
+protection resistor lies in the high current lead only. The high
+potential lead senses the voltage on the needle side of that resistor, at
+the substrate needle itself. The meter therefore divides the junction's
+current by the voltage that is on the substrate, and the voltage across
+the resistor is not part of the reading. A chuck that is joined is joined
+at the substrate needle too. Joined on the meter side of the resistor, it
+would bypass the resistor through the back of the die.
 
 .. list-table:: Parts of the bias tee
    :name: tab-hvt-tee
@@ -414,42 +451,92 @@ The low terminal stays at 0 V and returns the direct current.
    * - Part
      - Value
      - Reason
-   * - Feed resistor, from the channel to the high node
-     - 100 kΩ
-     - Loads only the meter's source, because the meter senses the
-       voltage at the high node
-   * - Blocking capacitor in the current lead
+   * - Blocking capacitor in the high current lead
      - 1 µF film, 100 V
      - 1.6 Ω at 100 kHz. Film has no voltage coefficient and little
        leakage
-   * - Blocking capacitor in the potential lead
+   * - Series resistor in the high current lead, from that capacitor to
+       the substrate needle
+     - 1 kΩ
+     - Limits the discharge of the 1 µF into a shorted junction to 60 mA
+   * - Feed resistor, from the channel to the point between that
+       capacitor and the series resistor
+     - 100 kΩ
+     - Loads only the meter's source, because it lies on the drive side
+       of the point where the meter senses the voltage
+   * - Blocking capacitor in the high potential lead, from the substrate
+       needle
      - 10 nF film, 100 V
      - 159 Ω at 100 kHz, 0.2 % of an input resistance of 100 kΩ. With an
        input of 1 MΩ it settles in 10 ms; 1 µF there would take 1 s
-   * - Series resistor, from the high node to the substrate needle
-     - 1 kΩ
-     - Limits the discharge of the capacitors into a shorted junction to
-       60 mA
    * - Limits of the channel
      - 10 µA; the bias limit of the die
      - As in P1
 
-The charged capacitors hold :math:`\tfrac{1}{2} C V^2 = 0.5 \times
-1.01\ \text{µF} \times (60\ \text{V})^2 = 1.8` mJ, which the current
-limit of the channel does not bound. Through the series resistor a short
-draws at most 60 V / 1 kΩ = 60 mA, for a time constant of 1 ms, and the
-resistor takes the energy. The bias stays at 80 % of breakdown, so a short
-is not expected; the resistor is there for a structure that is already
-damaged. The meter's manual states what its low terminal withstands, and
-the resistor is raised if that is less.
+The charged capacitors hold :math:`\tfrac{1}{2} C V^2` at 60 V: 1.8 mJ
+in the 1 µF and 18 µJ in the 10 nF, which the current limit of the
+channel does not bound. Through the series resistor a short draws at most
+60 V / 1 kΩ = 60 mA from the 1 µF, for a time constant of 1 ms, and the
+resistor takes the energy. The 10 nF has no resistor, since one there
+would lie in the sensed path, so its 18 µJ, a hundredth of the whole,
+reaches a short directly.
 
-The series resistor is part of what the meter measures. It adds
-:math:`\omega R C` to the dissipation factor and lowers the reading by
-the square of that. For CVN, 6.4 pF, that is 0.040 and 0.16 % at 1 MHz,
-and 0.004 and 0.002 % at 100 kHz; for the smallest wells, 0.4 pF at
-10 V, it is sixteen times less. All are far inside the 2.5 % of a
-reading, and the short correction, made through the resistor, removes
-them.
+The bias stays at 80 % of breakdown, so a short is not expected; the
+resistor is there for a structure that is already damaged. The meter's
+manual states what its low terminal withstands. If that is less than
+60 mA or 18 µJ, the maker's fixture is required.
+
+The substrate node carries more than the junction. The back of the die
+and the chuck have a capacitance to the grounded enclosure, some hundreds
+of picofarads on a typical station. The series resistor and that
+capacitance divide the meter's signal:
+
+.. math::
+
+   \frac{V_\text{sub}}{V_\text{h}}
+     = \frac{1}{\sqrt{1 + (\omega R C_\text{s})^2}}
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 60 20
+
+   * - Symbol
+     - Meaning
+     - Unit
+   * - :math:`V_\text{sub}`
+     - Signal on the substrate needle, which the potential lead senses
+     - V
+   * - :math:`V_\text{h}`
+     - Signal that the meter drives into the current lead, 30 mV
+     - V
+   * - :math:`\omega`
+     - :math:`2\pi` times the measuring frequency
+     - rad/s
+   * - :math:`R`
+     - Series resistor, 1 kΩ
+     - Ω
+   * - :math:`C_\text{s}`
+     - Capacitance of the substrate node to the enclosure: the back of
+       the die and the chuck, with the junction's few picofarads
+     - F
+
+With :math:`C_\text{s} = 300` pF, :math:`\omega R C_\text{s}` is 0.19
+at 100 kHz and 1.88 at 1 MHz, so 30 mV become 29.5 mV and 14.1 mV. With
+1 nF they become 25.4 mV and 4.7 mV (:download:`calc.py <calc.py>`,
+section 2). The meter senses the divided signal itself, so the division
+raises the noise of the reading at 1 MHz and does not move it. The
+capacitance of the station's chuck to the enclosure is measured once and
+recorded with the session. The reading at 1 MHz only checks the series
+resistance, so a noisier one is averaged for longer.
+
+Sensing the voltage on the meter side of the resistor was discarded. The
+meter would then take the undivided signal for the one on the substrate.
+It would read :math:`C / (1 + (\omega R C_\text{s})^2)` with a
+dissipation factor of :math:`\omega R C_\text{s}`. With 300 pF that is
+3.4 % low with 0.19 at 100 kHz, and 78 % low at 1 MHz. The short
+correction would not remove it: that correction takes out an impedance in
+series with the junction, and this error is a division of the voltage
+ahead of it.
 
 The feed resistor and the capacitors have a time constant of
 :math:`100\ \text{kΩ} \times 1.01\ \text{µF} = 0.1` s, a tenth of the
@@ -784,18 +871,34 @@ procedure. Their floating potential is recorded all the same.
    :name: fig-hvt-conn-p3
    :alt: Connection diagram on a cross-section of structure NR1S2, an
          N-well with one floating ring. Channel A of the source-measure
-         unit connects to the well pad and forces 0 V to 150 V with a
-         limit of 10 µA. An electrometer connects to the pad of ring 1
+         unit connects to the well pad and forces 0 V to 150 V, and the
+         sweep ends at 1 µA. An electrometer connects to the pad of ring 1
          through a guarded cable, forces zero current and reads the
          voltage. The substrate pads are at 0 V.
 
    Connections for the floating-ring potential.
 
-The well is swept as in P1 and, as there, the sweep ends at the current
-limit of 10 µA. The ring pad goes to an electrometer, or to
-a source-measure channel that forces 0 A and reads voltage. Before the
-sweep the ring is grounded through its pad, so that it starts at 0 V. The
-ring voltage is then recorded at each step of a sweep upwards.
+The well is swept in the steps of P1, and the sweep ends at the first
+step whose well current reaches 1 µA, the level that defines breakdown.
+The ring pad goes to an electrometer, or to a source-measure channel that
+forces 0 A and reads voltage. Before the sweep the ring is grounded
+through its pad, so that it starts at 0 V. A source-measure channel
+forces 0 V for 1 s and then changes to forcing 0 A. A separate
+electrometer uses its zero check, which joins its input to its low
+terminal, with that terminal on the substrate's 0 V; the zero check is
+released before the first step. The ring voltage is then recorded at each
+step of a sweep upwards.
+
+The wait of 3 s per step would hold a junction in avalanche far longer
+than a sweep of P1 does. The well current is therefore read 100 ms after
+each step, as in P1. At 100 nA or more the step is recorded at once,
+without the wait, and the sweep moves on. The ring voltage recorded at
+such a step has not settled and is not used. A step below 100 nA
+passes at most 100 nA for 3.2 s, 0.3 µC. The steps above it pass no more
+than the same steps of a P1 sweep, whose last step alone passes 10 µA for
+0.12 s, 1.2 µC (:download:`calc.py <calc.py>`, section 4). The sweep of
+P3 thus puts no more charge through the junction than a sweep of P1, and
+the walk-out of these structures is compared like that of the others.
 
 That sweep is the first breakdown sweep of the structure. P5 before it
 stays below avalanche (`Punch-through to a contacted ring (P5)`_), and
@@ -804,7 +907,8 @@ the electrometer leaves the ring floating to within its input current of
 The record of P3 therefore holds the well current as well, and the
 breakdown voltage of the structure is read from it by the criterion of
 P1. Sweeps two and three follow as P1, with the ring pad unprobed. The
-slow steps of P3 do not change the criterion, which is a current level.
+slow steps of P3 do not change the criterion, which is a current level,
+and the last step of the record is the first at or above 1 µA.
 
 The meter must draw almost nothing. The ring's own junction leaks about
 0.4 fA, from the published saturation current of the N-well junction and
@@ -836,8 +940,10 @@ by a volt in about 40 minutes. A ring that lags on the way down is
 therefore expected and is not a fault.
 
 The punch-through voltage is the well voltage at which the ring reaches
-1 V. The step is the well voltage minus the ring voltage at the highest
-well voltage reached. Both are compared with the simulated ring potential
+1 V. The step is the well voltage minus the ring voltage at the last
+step whose well current is below 100 nA. Above that level the junction is
+entering avalanche, the wait is dropped, and the ring reading has not
+settled. Both are compared with the simulated ring potential
 (:numref:`fig-hvt-pred-ring`). The median over the dies is used; when
 half the dies or more show no onset, the result is "none" up to the
 median of the highest well voltages.
@@ -926,8 +1032,8 @@ then gives "inconclusive", with the voltage at which the sweep ended.
    :file: hvt-tab-pt-range.csv
    :header-rows: 1
 
-The step is compared at the highest well voltage the measurement reached.
-Its band is the step of every process of the family at that voltage,
+The step is compared at the well voltage at which it was read. Its band
+is the step of every process of the family at that voltage,
 widened at each end by 15 % or 1 V, whichever is larger. The 15 % is the
 tolerance of a ratio of breakdown voltages; the 1 V covers the 0.8 V by
 which the second simulator's ring differs from the first
@@ -1182,9 +1288,11 @@ the smallest step, and long integration
 (:numref:`tab-hvt-instrument`). It is made before any sweep takes the
 structure to breakdown, since avalanche can charge the oxide that it
 reads. It is repeated at 85 °C, where the intrinsic carrier density, and
-the step with it, is about forty times larger. That repeat follows the
-structure's breakdown sweeps (`Order of work`_), so the oxide charge is
-taken from the reading at 25 °C.
+the step with it, is about forty times larger. On the seven gated diodes
+with a metal plate that repeat follows the structure's breakdown sweeps
+(`Order of work`_). On NGP4 it precedes them, because the polysilicon
+plates are swept last. The oxide charge is taken from the reading at
+25 °C on all eight.
 
 The flat-band voltage and the field threshold are read from each plate
 sweep by levels, not by eye. The accumulation level is the median current
@@ -1270,12 +1378,25 @@ current reaches 1 nA.
 
 The sweep stays below avalanche, so that the surface the ring reads in P3
 has seen none. It ends at the first of three events: a ring current of
-1 µA, a substrate current of 100 nA, or a well voltage of 90 % of the
+100 nA, a substrate current of 100 nA, or a well voltage of 90 % of the
 lowest breakdown voltage of NT20 and its copies on the same die. For the
 structures under NAT the wells are NA0p6 and its copies. Both sets are
-swept in the first pass. The current limit of the well alone would not
-do: at gaps of 6.5 µm and 8 µm nothing reaches the ring, and 10 µA is
-reached only in avalanche.
+swept in the first pass. The 100 nA of ring current is a hundred times
+the level that is read, which leaves two decades of the rise on record.
+The current limit of the well alone would not do: at gaps of 6.5 µm and
+8 µm nothing reaches the ring, and 10 µA is reached only in avalanche.
+
+The voltage limit follows the rule of P2. A copy without breakdown counts
+at the voltage its sweep reached, so with none below 150 V the limit is
+135 V. A shorted copy is left out. If every copy is shorted or unswept,
+the first row of stand-ins of :numref:`tab-hvt-stand-ins` that was swept
+on the die sets the limit: NT10 or NT5 for NT20, and NA0p6T10 for NA0p6.
+With none of those, the die gives no limit, and P5 is not run on it.
+
+A sweep that ends on the substrate current with less current in the ring
+has entered avalanche. The report lists it as inconclusive for the sweep
+of P3 that follows, which is then not the first avalanche of the
+structure (:numref:`tab-hvt-inconclusive`).
 
 The 90 % is closer to breakdown than the 80 % of P2, because the sweep
 also ends on the substrate current, at a tenth of the level that defines
@@ -1353,9 +1474,19 @@ The rest of the die follows, with the least stressful procedure first on
 each structure (:numref:`tab-hvt-order`). The capacitance of a large well
 is measured before its own breakdown sweep, within the bias limit of the
 die. DT20, its copies and DT5 are swept before CVD and CVD2, whose limit
-they set, and NT20V and NT20Vb before CVNV. The report lists each limit
-with the structure that set it, and names any of these wells that was not
-swept on the die.
+they set, and NT20V and NT20Vb before CVNV.
+
+The limits are not worked out by hand. After the breakdown sweeps of step
+2, and again after those of step 4, the script prints the bias limit of
+every large well and the voltage limit of P5 on every contacted ring of
+each die, with the structure that set each (`Analysis script`_):
+
+.. code-block:: sh
+
+   uv run python docs/high-voltage/test-die/analyse.py MEASUREMENTS --limits
+
+The report holds the same table, with the voltage that each sweep
+reached, and names any of these wells that was not swept on the die.
 
 The 22 structures with two pads are kept out of the general breakdown
 sweeps. Avalanche can charge the oxide and the surface that their other
@@ -1392,10 +1523,10 @@ P4 is made with the other gated diodes, and its P1 and second part here.
      - First pass: P1
      - The 29 structures of :numref:`tab-hvt-first-pass`
    * - 3
-     - First pass: P2, and the decision
+     - Limits from the script; first pass: P2, and the decision
      - CVN, CVNb, CVN2 and CVN3, with OPEN and OPENb
    * - 4
-     - P1, then P2
+     - P1; limits from the script; then P2
      - P1 on DT20, DT20b, DT20c, DT5, NT20V and NT20Vb; P2 on the other
        seven large wells
    * - 5
@@ -1972,8 +2103,10 @@ is given and writes a report in Markdown:
 
 The script takes the first breakdown sweep of a structure with a pad on
 ring 1 from its record of P3, when that record reaches 1 µA, and lists
-the voltage limit of every P2 and P5 sweep with the structure that set
-it. The report opens with the decision of :numref:`tab-hvt-decision` and
+the voltage limit of P2 on every large well and of P5 on every contacted
+ring, with the structure that set it and the voltage the sweep reached.
+``--limits`` prints that table alone, from the breakdown sweeps made so
+far (`Order of work`_). The report opens with the decision of :numref:`tab-hvt-decision` and
 :numref:`tab-hvt-deep`, or the reason it is undecided, and the values
 behind it, the absolute windows among them. One row per structure then
 gives the median, the number of dies, the spread, the reference, the
@@ -2001,7 +2134,11 @@ script can be tried without silicon. Those files are not measurements.
 Each breakdown sweep is an ideal diode at the predicted voltage with a
 spread of 3 % between dies. A structure without a value under the family
 takes that of the structure whose section it shares: a copy its
-original's, and NH10 and NH35 that of NT20. The area capacitance is the published model
+original's, NH10 and NH35 that of NT20, and NAR5_2 that of NR5_2. A large
+well takes the value of the smallest well of its kind, CVN3 or CVNA3, and
+a deep N-well that of DT5. The large wells have their breakdown sweep on
+the first die only, as in :numref:`tab-hvt-order`, and the sweep of P3
+ends at 1 µA. The area capacitance is the published model
 times the simulated ratio of :numref:`tab-hvt-mc-cap` under the family's
 deep layer, linear between its biases.
 
@@ -2010,7 +2147,9 @@ deep layer, linear between its biases.
 also with every prediction scaled by 0.7 and by 1.5. They check that the
 script recovers each family, the doping of the simulated curve within
 1 %, the punch-through voltages within one step and a flagged current
-balance. They also check a ratio beyond the sweep as a lower bound, an
+balance, in P1 and in the record of P3. They also check the limits of P5
+without a plain well, the table of limits before any P2 or P5 sweep, a
+P5 sweep that ends in avalanche, a ratio beyond the sweep as a lower bound, an
 outlier die, and lost references with their stand-ins. Other sets hold a
 capacitance that fits neither curve or leaves a residual above 2.5 %, the
 copies against their originals, the first pass alone, and P5 at another
@@ -2254,9 +2393,15 @@ check for each (:numref:`tab-hvt-inconclusive`).
        subtraction and the fill
    * - Current leaves by another path
      - Above 100 nA, the substrate current, with the ring current in P5,
-       differs from the well current by more than 10 %
+       differs from the well current by more than 10 %, in P1, P3 or P5
      - Probes, the second pad and the chuck connection checked, and the
        sweep repeated
+   * - Avalanche before the sweep of P3
+     - A P5 sweep ends on the substrate current, with less current in the
+       ring
+     - Listed in the report. The sweep of P3 is then not the first
+       avalanche of the structure, and its breakdown voltage is read as a
+       second sweep
    * - Poor substrate contact
      - Resistance between two substrate pads above a few tens of ohms, or
        with one needle no forward current at −0.8 V

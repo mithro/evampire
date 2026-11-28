@@ -83,6 +83,28 @@ def cv():
     print(f"  depth at 0 V: {ph.EPS / (ca * 1e-4) * 1e4:.2f} um")
     print(f"  Metal5 pad 100 x 100 um at 5.798 aF/um2: "
           f"{1e4 * 5.798e-18 * 1e15:.0f} fF")
+    tee()
+
+
+def tee(r=1e3, bias=60.0, level=30.0):
+    """The bias tee of P2: stored energy, the short-circuit current, and
+    the division of the signal by the series resistor r and the
+    capacitance cs of the substrate node to the enclosure."""
+    for c in (1e-6, 10e-9):
+        print(f"  bias tee: {c * 1e9:g} nF at {bias:g} V holds "
+              f"{0.5 * c * bias ** 2 * 1e6:.0f} uJ; "
+              f"{1 / (2 * math.pi * 1e5 * c):.1f} ohm at 100 kHz")
+    print(f"  short through {r:g} ohm: {bias / r * 1e3:.0f} mA, time "
+          f"constant {r * 1e-6 * 1e3:g} ms")
+    for cs in (100e-12, 300e-12, 1e-9):
+        for f in (1e5, 1e6):
+            x = 2 * math.pi * f * r * cs
+            div = 1 / math.sqrt(1 + x * x)
+            print(f"  Cs = {cs * 1e12:g} pF, {f / 1e3:g} kHz: wRCs = {x:.3f};"
+                  f" sensed at the needle the signal is {div:.3f} of "
+                  f"{level:g} mV = {level * div:.1f} mV and the reading is "
+                  f"unchanged; sensed at the meter side the reading is "
+                  f"{100 * (1 - 1 / (1 + x * x)):.1f} % low with D = {x:.2f}")
 
 
 def gated():
@@ -109,6 +131,10 @@ def gated():
 def currents():
     head("4. method: power, leakage and surface generation")
     print(f"  150 V x 10 uA = {150 * 10e-6 * 1e3:.1f} mW")
+    print(f"  charge of one step: P1 at the 10 uA limit for 0.12 s "
+          f"{10e-6 * 0.12 * 1e6:.1f} uC; P3 below 100 nA for 3.2 s at most "
+          f"{1e-7 * 3.2 * 1e6:.2f} uC; 3.2 s at 10 uA would be "
+          f"{10e-6 * 3.2 * 1e6:.0f} uC")
     structs, _ = tdkit.load()
     p = structs["NT20"]
     area, per = ph.octagon(p["half"], p["corner"])

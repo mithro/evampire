@@ -4,7 +4,9 @@
 
 The sets are SYNTHETIC (synth.py), edited file by file: structure names in
 the capitals the die prints, a hot sweep after walk-out, P5 recorded with
-two channels, and a capacitance sweep beyond the bias limit of its die.
+two channels, a capacitance sweep beyond the bias limit of its die, the
+limits of P5 without a plain well, the record of P3 as a breakdown sweep,
+and a P5 sweep that ends in avalanche.
 
 SPDX-License-Identifier: Apache-2.0
 """

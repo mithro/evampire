@@ -94,7 +94,7 @@ def p2():
 def p3():
     return conn("P3: floating-ring potential, shown on NR1S2", "NR1S2", [
         ("well", ["SMU channel A, well pad", "force 0 V to 150 V",
-                  "limit 10 µA"]),
+                  "the sweep ends at 1 µA"]),
         ("ring", ["Electrometer, ring 1 pad", "force 0 A, read voltage",
                   "guarded cable"]),
         ("sub", ["Substrate pads", "0 V"])],
