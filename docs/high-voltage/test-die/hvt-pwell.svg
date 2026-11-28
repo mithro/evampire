@@ -15,7 +15,7 @@
 <rect x="519.4" y="110" width="36.2" height="10" rx="0" fill="#7fa7d6" stroke="#222222"/>
 <text x="102.5" y="132" text-anchor="middle" font-size="11" font-weight="normal" fill="#222222">N+</text>
 <text x="537.5" y="132" text-anchor="middle" font-size="11" font-weight="normal" fill="#222222">P+</text>
-<text x="604" y="198" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">P substrate</text>
+<text x="513.4" y="198" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">P substrate</text>
 <rect x="100.5" y="82" width="4" height="28" rx="0" fill="#9aa5b1" stroke="none"/>
 <rect x="84.4" y="74" width="36.2" height="8" rx="0" fill="#9aa5b1" stroke="#222222"/>
 <rect x="535.5" y="82" width="4" height="28" rx="0" fill="#9aa5b1" stroke="none"/>
@@ -34,7 +34,7 @@
 <rect x="519.4" y="325" width="36.2" height="10" rx="0" fill="#7fa7d6" stroke="#222222"/>
 <text x="102.5" y="347" text-anchor="middle" font-size="11" font-weight="normal" fill="#222222">N+</text>
 <text x="537.5" y="347" text-anchor="middle" font-size="11" font-weight="normal" fill="#222222">P+</text>
-<text x="604" y="413" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">P substrate</text>
+<text x="513.4" y="413" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">P substrate</text>
 <rect x="100.5" y="297" width="4" height="28" rx="0" fill="#9aa5b1" stroke="none"/>
 <rect x="84.4" y="289" width="36.2" height="8" rx="0" fill="#9aa5b1" stroke="#222222"/>
 <rect x="535.5" y="297" width="4" height="28" rx="0" fill="#9aa5b1" stroke="none"/>
