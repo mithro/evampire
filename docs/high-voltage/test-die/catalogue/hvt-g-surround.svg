@@ -58,5 +58,5 @@
 <circle cx="496.0" cy="90.0" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
 <text x="506" y="94" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">BD</text>
 <text x="20" y="372" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">Each point: the lower of the straight-edge and corner values. Open triangle: a lower bound.</text>
-<text x="20" y="388" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">A structure with no point is not yet simulated.</text>
+<text x="20" y="388" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">A structure with no point has no resolved value under that process.</text>
 </svg>
