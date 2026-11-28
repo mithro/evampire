@@ -28,7 +28,7 @@ E["NA0p6"] = dict(
       "strip is filled or NAT blocks nothing (A). Equal to {NT20} at a "
       "high value: no P-well is generated anywhere (B), so NAT has "
       "nothing to block, which the simulation gives as well. The mean of "
-      "this structure and its two copies is the group 3 value of the "
+      "this structure and its two copies is the group 4 value of the "
       "decision and, under An, the reference of every structure under "
       "NAT.",
     l="A strip always remains, so the structure never has NAT against "
@@ -148,6 +148,8 @@ E["NAM2_12"] = dict(
        ("NAM2_12b", "nothing: a second copy, at the north of the die")],
     m="",
     r="Above {NAM2_6}: Metal2 under NAT wants more length than 6 µm. "
-      "Above {NAM1_10}: thicker oxide is the better trade under NAT.",
+      "Equal to it, which the simulation predicts: 6 µm of Metal2 is "
+      "already enough. Above {NAM1_10}: thicker oxide is the better trade "
+      "under NAT.",
     l="The plate's end is 8 µm from the P+ ring, so a loss against "
       "{NAM2_9} could come from that distance and not from the length.")

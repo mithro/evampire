@@ -37,9 +37,9 @@ simulation predicts.
 
 .. figure:: hvt-g-large.svg
    :name: fig-hvt-g-capacitance-wells
-   :alt: Graph of the capacitance of the N-wells 200 µm, 100 µm and 50
-         µm across against reverse voltage from 0 V to 10 V, computed from
-         the published junction model. The structures of the group are OPEN,
+   :alt: Graph of the capacitance of the N-wells 200 µm and 100 µm
+         across against reverse voltage from 0 V to 10 V, computed from the
+         published junction model. The structures of the group are OPEN,
          OPENb, CVN, CVD, CVN2, CVNA, CVNA2, CVD2, CVN3, CVNA3, CVNb, CVNV,
          CVNAb. The plotted values are those of the tables in the entries.
 
@@ -78,7 +78,7 @@ OPEN
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 3 from the west, row 12 from the south
+     - Column 3 from the west, row 11 of the floor plan, counted from 0 at the south
    * - Pad, centre x, y
      - 890, 1945 µm
    * - Substrate
@@ -138,7 +138,7 @@ OPENb
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 4 from the west, row 24 from the south
+     - Column 4 from the west, row 23 of the floor plan, counted from 0 at the south
    * - Pad, centre x, y
      - 1190, 3745 µm
    * - Substrate
@@ -819,11 +819,13 @@ Measurement
    scatter is below 2 fF.
 
 Predicted
-   No breakdown voltage is simulated for this structure. The published
-   junction model gives its capacitance at zero bias
-   (:numref:`tab-hvt-sp-cvn3`). A residual above 2.5 % of a well's
-   capacitance withholds the layer call of the plain wells: the area cannot
-   then be separated within the error that the call allows.
+   The simulated breakdown voltages of this well are in
+   :numref:`tab-hvt-pred-a` and :numref:`tab-hvt-pred-b`. They bound the
+   bias of :ref:`P2 <hvt-p2>`. The published junction model gives its
+   capacitance at zero bias (:numref:`tab-hvt-sp-cvn3`). A residual above
+   2.5 % of a well's capacitance withholds the layer call of the plain
+   wells: the area cannot then be separated within the error that the call
+   allows.
 
 Limits
    The OPEN subtraction weighs more here than on any larger well. Its
@@ -914,12 +916,13 @@ Measurement
    :ref:`CVN3 <hvt-s-cvn3>`.
 
 Predicted
-   No breakdown voltage is simulated for this structure. The published
-   junction model gives its capacitance at zero bias
-   (:numref:`tab-hvt-sp-cvna3`). With :ref:`CVNA <hvt-s-cvna>`, :ref:`CVNAb
-   <hvt-s-cvnab>` and :ref:`CVNA2 <hvt-s-cvna2>`, the area and edge parts
-   under NAT and the residual of that fit, read as for :ref:`CVN3
-   <hvt-s-cvn3>`.
+   The simulated breakdown voltages of this well are in
+   :numref:`tab-hvt-pred-a` and :numref:`tab-hvt-pred-b`. They bound the
+   bias of :ref:`P2 <hvt-p2>`. The published junction model gives its
+   capacitance at zero bias (:numref:`tab-hvt-sp-cvna3`). With :ref:`CVNA
+   <hvt-s-cvna>`, :ref:`CVNAb <hvt-s-cvnab>` and :ref:`CVNA2 <hvt-s-cvna2>`,
+   the area and edge parts under NAT and the residual of that fit, read as
+   for :ref:`CVN3 <hvt-s-cvn3>`.
 
 Limits
    As for :ref:`CVN3 <hvt-s-cvn3>`, the OPEN subtraction weighs most here.

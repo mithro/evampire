@@ -439,7 +439,7 @@ generated from the layout's own data, so the entries follow the layout.
      - A third copy of :ref:`NA0p6 <hvt-s-na0p6>`, about 2.9 mm north of it, for the spread and any gradient along the die of a well under NAT.
    * - :ref:`NM1_6c <hvt-s-nm1-6c>`
      - :doc:`Field plates <catalogue/field-plates>`
-     - A third copy of the Metal1 plate of 6 µm, more than 2 mm north of :ref:`NM1_6 <hvt-s-nm1-6>` and :ref:`NM1_6b <hvt-s-nm1-6b>`
+     - A third copy of the Metal1 plate of 6 µm, 2.6 mm north of :ref:`NM1_6 <hvt-s-nm1-6>` and 1.8 mm north of :ref:`NM1_6b <hvt-s-nm1-6b>`
    * - :ref:`NC0c <hvt-s-nc0c>`
      - :doc:`Corners and well size <catalogue/corners>`
      - The third copy of the square-cornered well :ref:`NC0 <hvt-s-nc0>`, near the north of the die.

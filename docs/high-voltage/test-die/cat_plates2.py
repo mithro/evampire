@@ -39,7 +39,8 @@ E["NM2_9"] = dict(
        ("NAM2_9", "no NAT under the plate in place of NAT")],
     m="",
     r="Between {NM2_6} and {NM2_12}: the Metal2 series rises with length "
-      "over this range. Equal to {NM2_12}: 9 µm is enough.",
+      "over this range. Equal to {NM2_12}: 9 µm is enough. The "
+      "simulation predicts all three equal.",
     l="The plate's end is 11 µm from the P+ ring.")
 E["NM12"] = dict(
     p="A stepped plate of two metals on a plain well: Metal1 to 5 µm and "
@@ -53,9 +54,10 @@ E["NM12"] = dict(
        ("NM2_9", "Metal1 to 5 µm under the Metal2 in place of none")],
     m="",
     r="Equal to {NPM12}: the polysilicon step adds nothing, and the "
-      "plate that NAT allows loses nothing. Below it: the polysilicon "
-      "step is worth its oxide stress. Against {NAM12}, what NAT changes "
-      "under the same plate.",
+      "plate that NAT allows loses nothing. Below it, which the "
+      "simulation predicts by a little: the polysilicon step is worth "
+      "its oxide stress. Against {NAM12}, what NAT changes under the "
+      "same plate.",
     l="Under assumption A the P-well beside the well limits it, as every "
       "plate on a plain well.")
 E["NP6"] = dict(
@@ -70,8 +72,10 @@ E["NP6"] = dict(
                  "1.18 µm at the same length")],
     m="A second sweep straight after the first shows whether the oxide "
       "survived.",
-    r="Equal to {NP4}: polysilicon gains nothing beyond 4 µm. A short on "
-      "the second sweep: the oxide failed before the junction did.",
+    r="Equal to {NP4}: polysilicon gains nothing beyond 4 µm. Higher, "
+      "which the simulation predicts by a little: it still gains. A "
+      "short on the second sweep: the oxide failed before the junction "
+      "did.",
     l="The oxide limit and the junction limit are close, so a failure "
       "here cannot tell which length would have held more. Polysilicon "
       "is not allowed under NAT, so no NAT structure repeats it.")
@@ -86,9 +90,9 @@ _PAIR = ("The analysis gives the median over the dies of this copy over "
          "its original on the same die, which agrees when it lies within "
          "15 % of 1, the tolerance of a ratio.")
 E["NM1_6c"] = dict(
-    p="A third copy of the Metal1 plate of 6 µm, more than 2 mm north of "
-      "{NM1_6} and {NM1_6b}: the plated half of the deep-layer ratio "
-      "sampled across the die.",
+    p="A third copy of the Metal1 plate of 6 µm, 2.6 mm north of "
+      "{NM1_6} and 1.8 mm north of {NM1_6b}: the plated half of the "
+      "deep-layer ratio sampled across the die.",
     w="The drawing is identical to {NM1_6}. " + _FAR,
     c=[("NM1_6", "nothing but the position on the die"),
        ("NM1_6b", "nothing but the position on the die"),
@@ -179,7 +183,8 @@ E["NAR2_2"] = dict(
        ("NR2_2", "NAT round the rings in place of none")],
     m="",
     r="Between {NAR1_2} and {NAR3_2}: each ring under NAT takes a share. "
-      "Equal to {NAR1_2}: ring 2 is not reached.",
+      "Equal to {NAR1_2}: ring 2 is not reached. Equal to {NAR3_2}, "
+      "which the simulation predicts: ring 3 adds nothing to two rings.",
     l="Five uncovered strips lie beside the rings and the well.")
 E["NAR5_2"] = dict(
     p="Five floating rings under NAT, from a gap of 2 µm: the longest "
@@ -191,11 +196,12 @@ E["NAR5_2"] = dict(
     c=[("NAR3_2", "five rings in place of three"),
        ("NR5_2", "NAT round the rings in place of none")],
     m="",
-    r="Equal to {NAR3_2}: the outer rings are never reached, as {NR5_2} "
-      "would show in bare substrate.",
+    r="Equal to {NAR3_2}, which the simulation predicts: the outer "
+      "rings are never reached, as {NR5_2} would show in bare substrate.",
     l="Eleven uncovered strips lie beside the rings and the well, so it "
-      "is the structure most exposed to P-well in a narrow strip. The "
-      "multi-ring simulations take hours each and may not converge.")
+      "is the structure most exposed to P-well in a narrow strip. Its "
+      "corner section under BL is not resolved, and its edge section "
+      "with oxide charge gave no result; the table marks both.")
 E["NAR3M1"] = dict(
     p="Three floating rings under NAT with a Metal1 plate over the first "
       "gap: {NR3M1} where no P-well lies between the rings.",
@@ -232,4 +238,4 @@ E["NAR3_2b"] = dict(
        ("NR3_2b", "the same check on rings without NAT")],
     m="Swept with the same settings as {NAR3_2} and in the same session.",
     r=_PAIR,
-    l="As for {NAR3_2}, the prediction may come late or not converge.")
+    l="Two copies give a difference, not a distribution.")

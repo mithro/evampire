@@ -92,7 +92,8 @@ def surround():
     return trend("Plain N-wells: breakdown against the distance to the P+ "
                  "ring", "distance from the well edge to the P+ ring (µm)",
                  [(x, str(x)) for x, _ in pts], fams(pts, ("AL", "BL", "BD")),
-                 "A structure with no point is not yet simulated.")
+                 "A structure with no point has no resolved value under that "
+                 "process.")
 
 
 def corners():
@@ -186,8 +187,8 @@ def rings():
     return trend("Floating rings: breakdown against the first gap",
                  "gap from the well edge to ring 1 (µm)",
                  [(x, f"{x:g}") for x in (1.4, 1.5, 2, 3)], curves,
-                 "A count of rings with no point has no finished "
-                 "simulation.")
+                 "NR2_2, with two rings, and NR4S, with four, are in the tables "
+                 "of their entries.")
 
 
 def natrings():
@@ -295,12 +296,13 @@ ALT = {
     "contact": _BV + "the gap from the well to the contacted ring 1, from "
                "2 µm to 12 µm with a step at 6.5 µm, plain and under NAT, with ring 1 "
                "floating" + _END,
-    "gated": _BV + "the six gated diodes, with the plate joined to the "
-             "well and with the plate at 0 V" + _END,
+    "gated": _BV + "six of the eight gated diodes, the two copies left "
+             "out, with the plate joined to the well and with the plate at "
+             "0 V" + _END,
     "dnw": _BV + "the distance from the edge of the deep N-well to the P+ "
            "ring, from 2.6 µm to 20 µm" + _END,
-    "large": "the capacitance of the N-wells 200 µm, 100 µm and 50 µm "
-             "across against reverse voltage from 0 V to 10 V, computed "
+    "large": "the capacitance of the N-wells 200 µm and 100 µm across "
+             "against reverse voltage from 0 V to 10 V, computed "
              "from the published junction model",
 }
 

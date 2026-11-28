@@ -45,8 +45,9 @@ Limits of the group
 -------------------
 
 Every uncovered strip is 0.6 µm wide, and a structure with more rings has
-more of them; the structures cannot tell which strip failed. The multi-ring
-simulations take hours each and may not finish.
+more of them; the structures cannot tell which strip failed. One corner
+section of :ref:`NAR5_2 <hvt-s-nar5-2>` is not resolved, and the table of
+its entry marks it.
 
 .. _hvt-s-nar1-2:
 
@@ -91,7 +92,7 @@ NAR1_2
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 6 from the west, row 11 from the south
+     - Column 6 from the west, row 10 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1790, 1795 µm
    * - Substrate
@@ -228,7 +229,7 @@ NAR3_2
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 1 from the west, row 12 from the south
+     - Column 1 from the west, row 11 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 290, 1945 µm
    * - Substrate
@@ -260,13 +261,12 @@ Predicted
    The simulated breakdown voltages are in :numref:`tab-hvt-sp-nar3-2`. The
    row of each family's nominal process also gives the family's band, its
    agreement range and the predicted ratio to the reference structure. Above
-   :ref:`NAR2_2 <hvt-s-nar2-2>`: ring 3 takes a share under NAT as it does
-   in bare substrate.
+   :ref:`NAR2_2 <hvt-s-nar2-2>`: ring 3 takes a share under NAT. Equal to
+   it, which the simulation predicts, as for :ref:`NR3_2 <hvt-s-nr3-2>` in
+   bare substrate: two rings already hold what three do at these gaps.
 
 Limits
-   Seven uncovered strips lie beside the rings and the well. The multi-ring
-   simulations take hours each, so this prediction may come late or not
-   converge.
+   Seven uncovered strips lie beside the rings and the well.
 
 .. list-table:: NAR3_2: predicted breakdown voltage by process
    :name: tab-hvt-sp-nar3-2
@@ -359,7 +359,7 @@ NAR1_3
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 1 from the west, row 23 from the south
+     - Column 1 from the west, row 22 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 290, 3595 µm
    * - Substrate
@@ -488,7 +488,7 @@ NAR2_2
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 2 from the west, row 23 from the south
+     - Column 2 from the west, row 22 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 590, 3595 µm
    * - Substrate
@@ -520,7 +520,8 @@ Predicted
    agreement range and the predicted ratio to the reference structure.
    Between :ref:`NAR1_2 <hvt-s-nar1-2>` and :ref:`NAR3_2 <hvt-s-nar3-2>`:
    each ring under NAT takes a share. Equal to :ref:`NAR1_2 <hvt-s-nar1-2>`:
-   ring 2 is not reached.
+   ring 2 is not reached. Equal to :ref:`NAR3_2 <hvt-s-nar3-2>`, which the
+   simulation predicts: ring 3 adds nothing to two rings.
 
 Limits
    Five uncovered strips lie beside the rings and the well.
@@ -624,7 +625,7 @@ NAR5_2
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 3 from the west, row 23 from the south
+     - Column 3 from the west, row 22 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 890, 3595 µm
    * - Substrate
@@ -652,13 +653,15 @@ Predicted
    The simulated breakdown voltages are in :numref:`tab-hvt-sp-nar5-2`. The
    row of each family's nominal process also gives the family's band, its
    agreement range and the predicted ratio to the reference structure. Equal
-   to :ref:`NAR3_2 <hvt-s-nar3-2>`: the outer rings are never reached, as
-   :ref:`NR5_2 <hvt-s-nr5-2>` would show in bare substrate.
+   to :ref:`NAR3_2 <hvt-s-nar3-2>`, which the simulation predicts: the outer
+   rings are never reached, as :ref:`NR5_2 <hvt-s-nr5-2>` would show in bare
+   substrate.
 
 Limits
    Eleven uncovered strips lie beside the rings and the well, so it is the
-   structure most exposed to P-well in a narrow strip. The multi-ring
-   simulations take hours each and may not converge.
+   structure most exposed to P-well in a narrow strip. Its corner section
+   under BL is not resolved, and its edge section with oxide charge gave no
+   result; the table marks both.
 
 .. list-table:: NAR5_2: predicted breakdown voltage by process
    :name: tab-hvt-sp-nar5-2
@@ -757,7 +760,7 @@ NAR3M1
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 4 from the west, row 23 from the south
+     - Column 4 from the west, row 22 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1190, 3595 µm
    * - Substrate
@@ -886,7 +889,7 @@ NAR1_2b
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 2 from the west, row 26 from the south
+     - Column 2 from the west, row 25 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 590, 4045 µm
    * - Substrate
@@ -1022,7 +1025,7 @@ NAR3_2b
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 6 from the west, row 28 from the south
+     - Column 6 from the west, row 27 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1790, 4345 µm
    * - Substrate
@@ -1060,8 +1063,7 @@ Predicted
    of a ratio.
 
 Limits
-   As for :ref:`NAR3_2 <hvt-s-nar3-2>`, the prediction may come late or not
-   converge.
+   Two copies give a difference, not a distribution.
 
 .. list-table:: NAR3_2b: predicted breakdown voltage by process
    :name: tab-hvt-sp-nar3-2b

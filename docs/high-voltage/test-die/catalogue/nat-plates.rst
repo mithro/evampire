@@ -29,7 +29,7 @@ Expected results
 Under An each plate raises the breakdown voltage above :ref:`NA0p6
 <hvt-s-na0p6>` as the same plate without NAT does under B. Under A the strip
 beside the well holds P-well and no plate helps. The mean of :ref:`NAM1_6
-<hvt-s-nam1-6>` and :ref:`NAM1_6b <hvt-s-nam1-6b>` over the group 3 value is
+<hvt-s-nam1-6>` and :ref:`NAM1_6b <hvt-s-nam1-6b>` over the group 4 value is
 the deep-layer ratio under An. :numref:`fig-hvt-g-nat-plates` shows the
 trend that the simulation predicts.
 
@@ -95,7 +95,7 @@ NAM1_3
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 2 from the west, row 7 from the south
+     - Column 2 from the west, row 6 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 590, 1195 µm
    * - Substrate
@@ -220,7 +220,7 @@ NAM1_6
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 3 from the west, row 7 from the south
+     - Column 3 from the west, row 6 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 890, 1195 µm
    * - Substrate
@@ -389,7 +389,7 @@ NAM1_10
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 4 from the west, row 7 from the south
+     - Column 4 from the west, row 6 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1190, 1195 µm
    * - Substrate
@@ -515,7 +515,7 @@ NAM2_12
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 5 from the west, row 7 from the south
+     - Column 5 from the west, row 6 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1490, 1195 µm
    * - Substrate
@@ -545,7 +545,8 @@ Predicted
    row of each family's nominal process also gives the family's band, its
    agreement range and the predicted ratio to the reference structure. Above
    :ref:`NAM2_6 <hvt-s-nam2-6>`: Metal2 under NAT wants more length than 6
-   µm. Above :ref:`NAM1_10 <hvt-s-nam1-10>`: thicker oxide is the better
+   µm. Equal to it, which the simulation predicts: 6 µm of Metal2 is already
+   enough. Above :ref:`NAM1_10 <hvt-s-nam1-10>`: thicker oxide is the better
    trade under NAT.
 
 Limits
@@ -642,7 +643,7 @@ NAM1_6C0
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 3 from the west, row 19 from the south
+     - Column 3 from the west, row 18 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 890, 2995 µm
    * - Substrate
@@ -773,7 +774,7 @@ NAM1_15
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 1 from the west, row 22 from the south
+     - Column 1 from the west, row 21 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 290, 3445 µm
    * - Substrate
@@ -899,7 +900,7 @@ NAM2_9
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 2 from the west, row 22 from the south
+     - Column 2 from the west, row 21 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 590, 3445 µm
    * - Substrate
@@ -931,7 +932,9 @@ Predicted
    row of each family's nominal process also gives the family's band, its
    agreement range and the predicted ratio to the reference structure.
    Between :ref:`NAM2_6 <hvt-s-nam2-6>` and :ref:`NAM2_12 <hvt-s-nam2-12>`:
-   the Metal2 series under NAT rises with length, as on a plain well.
+   the Metal2 series under NAT rises with length. Equal to both, which the
+   simulation predicts here and on a plain well: 6 µm of Metal2 is already
+   enough.
 
 Limits
    The Metal2 plate starts over the well's Metal1 contact ring, which
@@ -1027,7 +1030,7 @@ NAM2_6
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 3 from the west, row 22 from the south
+     - Column 3 from the west, row 21 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 890, 3445 µm
    * - Substrate
@@ -1156,7 +1159,7 @@ NAM12
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 4 from the west, row 22 from the south
+     - Column 4 from the west, row 21 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1190, 3445 µm
    * - Substrate
@@ -1188,7 +1191,8 @@ Predicted
    row of each family's nominal process also gives the family's band, its
    agreement range and the predicted ratio to the reference structure. Above
    every single-metal plate under NAT: stepping is worth its area there.
-   Equal to the best of them: one metal is enough.
+   Equal to the best of them: one metal is enough. The simulation predicts
+   it equal to :ref:`NAM1_6 <hvt-s-nam1-6>`.
 
 Limits
    Against :ref:`NPM12 <hvt-s-npm12>` the NAT layer and the missing
@@ -1286,7 +1290,7 @@ NAM1_6b
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 6 from the west, row 25 from the south
+     - Column 6 from the west, row 24 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1790, 3895 µm
    * - Substrate
@@ -1417,7 +1421,7 @@ NAM2_12b
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 2 from the west, row 28 from the south
+     - Column 2 from the west, row 27 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 590, 4345 µm
    * - Substrate

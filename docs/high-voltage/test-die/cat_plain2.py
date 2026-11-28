@@ -44,8 +44,9 @@ E["NT3"] = dict(
     m="",
     r="Against {NW3}: a P+ ring and a P-well at the same distance that "
       "give the same value show that the depletion region stops at "
-      "either; a lower value here shows that the more heavily doped P+ "
-      "costs more.",
+      "either. A lower value here shows that the more heavily doped P+ "
+      "costs more. The simulation gives a value a few per cent higher "
+      "here, so that the P-well costs slightly more.",
     l="As for {NT2}.")
 E["NT10"] = dict(
     p="Puts the P+ ring 10 µm from the well, so that the distance at "
@@ -63,7 +64,7 @@ E["NT10"] = dict(
     m="",
     r="Equal to {NT20}: 10 µm of termination is enough and the ring "
       "check of :numref:`tab-hvt-inconclusive` passes for plain wells. "
-      "Below {NT20}: the depletion region still reaches 10 µm, and the "
+      "The simulation gives that. Below {NT20}: the depletion region still reaches 10 µm, and the "
       "value at 20 µm may itself be a lower bound.",
     l="As for {NT2}. No plain well has a ring beyond 20 µm.")
 E["NT1b"] = dict(
@@ -135,7 +136,7 @@ E["NC4"] = dict(
     m="",
     r="Equal to {NT20}: half the standard cut is enough, and a product "
       "can save the area. Below: the cut length still matters at this "
-      "size.",
+      "size. The arc sections of the simulation put it below.",
     l="As for {NC2}: the prediction is optimistic at the vertices.")
 E["NC0c"] = dict(
     p="The third copy of the square-cornered well {NC0}, near the north "
@@ -293,7 +294,8 @@ E["NW0V"] = dict(
       "has a different P-well, or a different N-well edge. Equal to {NW0} "
       "while {NT20V} differs from {NT20}: the difference lies elsewhere.",
     l="Under assumption B it lies in the other regime from {NT20V}, as "
-      "{NW0} does from {NT20}.")
+      "{NW0} does from {NT20}. The simulation has no 6 V section, so its "
+      "prediction is that of {NW0}.")
 E["NT20Vw"] = dict(
     p="The plain well with only the well and its edge in the 6 V area: "
       "half of the pair that locates where the 6 V area changes the "
@@ -327,7 +329,9 @@ E["NA0p6V"] = dict(
        ("NT20V", "NAT over the termination zone in place of none")],
     m="",
     r="Equal to {NA0p6}: NAT acts the same in both areas.",
-    l="As for {NA0p6}: a strip of 0.6 µm always remains beside the well.")
+    l="As for {NA0p6}: a strip of 0.6 µm always remains beside the well. "
+      "The simulation has no 6 V section, so its prediction is that of "
+      "{NA0p6}.")
 E["NT20Vt"] = dict(
     p="The plain well with only its termination in the 6 V area: the "
       "other half of the pair with {NT20Vw}.",

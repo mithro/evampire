@@ -31,8 +31,8 @@ near the published 14 V, whatever its ring distance. If only substrate lies
 beside the well, the values are much higher and fall only when the P+ ring
 comes within reach, which the series locates between two of its steps. If a
 deep P layer lies under the well, the values with a distant ring all stop at
-the breakdown of the well's flat bottom. The four copies of :ref:`NT20
-<hvt-s-nt20>`, two of them in the northern half of the die, give the group 1
+the breakdown of the well's flat bottom. :ref:`NT20 <hvt-s-nt20>` and its
+three copies, one of them in the northern half of the die, give the group 1
 value as their mean. :numref:`fig-hvt-g-plain` shows the trend that the
 simulation predicts.
 
@@ -96,7 +96,7 @@ NT1
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 6 from the west, row 4 from the south
+     - Column 6 from the west, row 3 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1790, 745 µm
    * - Substrate
@@ -217,7 +217,7 @@ NT5
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 1 from the west, row 5 from the south
+     - Column 1 from the west, row 4 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 290, 895 µm
    * - Substrate
@@ -251,7 +251,8 @@ Predicted
    agreement range and the predicted ratio to the reference structure. A
    value below :ref:`NT20 <hvt-s-nt20>` means the depletion region reaches 5
    µm before breakdown. An equal value means the region at the surface is
-   shorter than under a flat junction.
+   shorter than under a flat junction. The simulation gives the equal value
+   under B.
 
 Limits
    Between 5 µm and 20 µm the series has only :ref:`NT10 <hvt-s-nt10>`, so
@@ -333,7 +334,7 @@ NT20
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 2 from the west, row 5 from the south
+     - Column 2 from the west, row 4 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 590, 895 µm
    * - Substrate
@@ -492,7 +493,7 @@ NT20b
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 4 from the west, row 12 from the south
+     - Column 4 from the west, row 11 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1190, 1945 µm
    * - Substrate
@@ -603,7 +604,7 @@ NT20L
    * - Metal5 lead
      - 30 µm wide
    * - Site
-     - Column 6 from the west, row 12 from the south
+     - Column 6 from the west, row 11 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1790, 1945 µm
    * - Substrate
@@ -714,7 +715,7 @@ NT20c
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 1 from the west, row 13 from the south
+     - Column 1 from the west, row 12 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 290, 2095 µm
    * - Substrate
@@ -828,7 +829,7 @@ NT10
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 1 from the west, row 14 from the south
+     - Column 1 from the west, row 13 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 290, 2245 µm
    * - Substrate
@@ -859,9 +860,10 @@ Predicted
    row of each family's nominal process also gives the family's band, its
    agreement range and the predicted ratio to the reference structure. Equal
    to :ref:`NT20 <hvt-s-nt20>`: 10 µm of termination is enough and the ring
-   check of :numref:`tab-hvt-inconclusive` passes for plain wells. Below
-   :ref:`NT20 <hvt-s-nt20>`: the depletion region still reaches 10 µm, and
-   the value at 20 µm may itself be a lower bound.
+   check of :numref:`tab-hvt-inconclusive` passes for plain wells. The
+   simulation gives that. Below :ref:`NT20 <hvt-s-nt20>`: the depletion
+   region still reaches 10 µm, and the value at 20 µm may itself be a lower
+   bound.
 
 Limits
    As for :ref:`NT2 <hvt-s-nt2>`. No plain well has a ring beyond 20 µm.
@@ -941,7 +943,7 @@ NT2
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 4 from the west, row 20 from the south
+     - Column 4 from the west, row 19 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1190, 3145 µm
    * - Substrate
@@ -1053,7 +1055,7 @@ NT3
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 5 from the west, row 20 from the south
+     - Column 5 from the west, row 19 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1490, 3145 µm
    * - Substrate
@@ -1084,8 +1086,9 @@ Predicted
    agreement range and the predicted ratio to the reference structure.
    Against :ref:`NW3 <hvt-s-nw3>`: a P+ ring and a P-well at the same
    distance that give the same value show that the depletion region stops at
-   either; a lower value here shows that the more heavily doped P+ costs
-   more.
+   either. A lower value here shows that the more heavily doped P+ costs
+   more. The simulation gives a value a few per cent higher here, so that
+   the P-well costs slightly more.
 
 Limits
    As for :ref:`NT2 <hvt-s-nt2>`.
@@ -1165,7 +1168,7 @@ NT20d
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 5 from the west, row 24 from the south
+     - Column 5 from the west, row 23 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1490, 3745 µm
    * - Substrate
@@ -1281,7 +1284,7 @@ NT1b
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 6 from the west, row 26 from the south
+     - Column 6 from the west, row 25 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1790, 4045 µm
    * - Substrate
@@ -1395,7 +1398,7 @@ NT5b
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 1 from the west, row 27 from the south
+     - Column 1 from the west, row 26 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 290, 4195 µm
    * - Substrate

@@ -2,9 +2,8 @@
 
 catalogue.py joins these modules; its docstring describes the fields:
 what the group is for, its shared mechanism (works), how its results
-read together (read) and its shared limits. The copies far from their
-originals (suffix b, c or d in rows 14 to 27) belong to the group of their
-original.
+read together (read) and its shared limits. The copies (suffix b, c or
+d) belong to the group of their original.
 
 SPDX-License-Identifier: Apache-2.0
 """
@@ -31,7 +30,7 @@ GROUPS = {
              "within reach, which the series locates between two of its "
              "steps. If a deep P layer lies under the well, the values "
              "with a distant ring all stop at the breakdown of the well's "
-             "flat bottom. The four copies of {NT20}, two of them in the "
+             "flat bottom. {NT20} and its three copies, one of them in the "
              "northern half of the die, give the group 1 value as their "
              "mean.",
         limits=_LEAD + "The copies and the lead control have the simulated "
@@ -62,9 +61,11 @@ GROUPS = {
                "vertices are not modelled, so its prediction is optimistic. "
                "A square corner is simulated as a cylinder of 1 µm radius, "
                "a thin post far smaller than the depletion region, so its "
-               "prediction is probably pessimistic. The simulation has one "
-               "section for every size of well, so {NH10} and {NH35} share "
-               "the prediction of {NT20}."),
+               "prediction is probably pessimistic. The sections of "
+               ":numref:`tab-hvt-mc-radius` at 2 µm and 4 µm are the corner "
+               "predictions of {NC2} and {NC4} themselves. The simulation "
+               "has one section for every size of well, so {NH10} and "
+               "{NH35} share the prediction of {NT20}."),
     "pwell": dict(
         file="p-well", title="Drawn P-well",
         what="A drawn P-well stands in for the P-well that the foundry may "
@@ -104,11 +105,14 @@ GROUPS = {
              "nothing, they equal {NT20} under assumption A. A member that "
              "falls as its strip widens shows the width at which the "
              "generated P-well appears. The mean of {NA0p6}, {NA0p6b} and "
-             "{NA0p6c} is the group 3 value of the decision.",
+             "{NA0p6c} is the group 4 value of the decision.",
         limits="No member has NAT touching the N-well, because the rules "
                "forbid it. Under A no simulated process tells a filled "
                "strip from a NAT layer that blocks nothing, and the group "
-               "cannot either. No polysilicon may lie under NAT."),
+               "cannot either. No simulated process fills a wide strip and "
+               "leaves a narrow one empty, so {NA1}, {NA2} and {NA4} have "
+               "the prediction of {NA0p6} under every process. No "
+               "polysilicon may lie under NAT."),
     "natplates": dict(
         file="nat-plates", title="Plates under NAT",
         what="These wells have NAT from 0.6 µm and a metal field plate "
@@ -123,7 +127,7 @@ GROUPS = {
         read="Under An each plate raises the breakdown voltage above "
              "{NA0p6} as the same plate without NAT does under B. Under A "
              "the strip beside the well holds P-well and no plate helps. "
-             "The mean of {NAM1_6} and {NAM1_6b} over the group 3 value is "
+             "The mean of {NAM1_6} and {NAM1_6b} over the group 4 value is "
              "the deep-layer ratio under An.",
         limits="The plates cover the 0.6 µm strip, whose doping may differ "
                "from that under NAT. A plate's length and the distance from "
@@ -222,15 +226,20 @@ GROUPS = {
               "the ring's outer edge and the substrate, where the next "
               "ring repeats the process.",
         read="Under assumption A the P-well between well and ring fails "
-             "before the ring acts, and every member equals {NT20}. Under "
-             "An the same holds, since no member has NAT. Under B a ring "
-             "raises the breakdown voltage by an amount set by the gap, "
-             "and more rings raise it further. With a deep P layer under "
-             "the well, all stop at the plain well's value.",
+             "before the ring acts, and the members equal {NT20}. The "
+             "simulation gives one exception, {NR1_1p4}, a few volts "
+             "higher. Under An the same holds, since no member has NAT. "
+             "Under B a ring raises the breakdown voltage by an amount set "
+             "by the gap, and a second ring raises it further. At a first "
+             "gap of 2 µm the simulation gives a third to a fifth ring "
+             "nothing more. With a deep P layer under the well, all stop "
+             "at the plain well's value.",
         limits="Rule NW.2b forbids a gap below 1.4 µm. The simulation ends "
-               "its ionisation path at a ring, and several multi-ring "
-               "cases have no finished simulation, so their predictions "
-               "are the weakest on the die. Rings under NAT are in the "
+               "its ionisation path at a ring, so the ring predictions are "
+               "the weakest on the die. Under A, {NR3_1p5} and {NR5_1p4} "
+               "are not resolved, and two five-ring cases with oxide "
+               "charge gave no result; the tables of the entries mark "
+               "them. Rings under NAT are in the "
                ":doc:`group of their own <nat-rings>`, and rings with a pad "
                "in the :doc:`contacted rings <contacted-rings>`."),
     "natrings": dict(
@@ -249,8 +258,8 @@ GROUPS = {
              "plain well, and every member equals {NT20}.",
         limits="Every uncovered strip is 0.6 µm wide, and a structure with "
                "more rings has more of them; the structures cannot tell "
-               "which strip failed. The multi-ring simulations take hours "
-               "each and may not finish."),
+               "which strip failed. One corner section of {NAR5_2} is not "
+               "resolved, and the table of its entry marks it."),
     "contact": dict(
         file="contacted-rings", title="Contacted rings",
         what="A contacted ring has an N+ contact on ring 1 and a second "
@@ -267,8 +276,9 @@ GROUPS = {
         read="Under B the plain series and under An the series under NAT "
              "give the spacing rule. Under A the P-well in the gap fails "
              "before the ring is reached, and every member shows only "
-             "that. The copy {NR1S5b} shows whether the gap prints alike across "
-             "the die.",
+             "that. The simulation gives punch-through before breakdown "
+             "at gaps up to 5 µm, and none at 6.5 µm or beyond. The copy "
+             "{NR1S5b} shows whether the gap prints alike across the die.",
         limits="The pad, its lead and the meter's cable load the ring with "
                "capacitance and leakage that a floating ring does not "
                "have. The predictions with ring 1 at 0 V are in "

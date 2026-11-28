@@ -107,7 +107,8 @@ def position(site):
         return (f"Large-well band {BANDS.index(y) + 1} of {len(BANDS)} "
                 f"(numbered from the south), position {k} from the west")
     return (f"Column {int((x - 290) / 300) + 1} from the west, row "
-            f"{int((y - 295) / 150) + 1} from the south")
+            f"{int((y - 295) / 150)} of the floor plan, counted from 0 at "
+            f"the south")
 
 
 def param_rows(name):
@@ -215,6 +216,10 @@ def predicted(name):
     lab = f"tab-hvt-sp-{slug(name)}"
     if p["kind"] == "open" or tdkit.large(name):
         text = "No breakdown voltage is simulated for this structure. "
+        if any(pd.known(name, q) for q in pd.PRED["processes"]):
+            text = ("The simulated breakdown voltages of this well are in "
+                    ":numref:`tab-hvt-pred-a` and :numref:`tab-hvt-pred-b`. "
+                    "They bound the bias of {P2}. ")
         if p["kind"] in CMODEL:
             ca, cp = CMODEL[p["kind"]]
             area, per = ph.octagon(p["half"], p["corner"])

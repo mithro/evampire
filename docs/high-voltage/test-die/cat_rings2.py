@@ -32,7 +32,8 @@ E["NR2_2"] = dict(
        ("NAR2_2", "no NAT round the rings in place of NAT")],
     m="",
     r="Between {NR1_2} and {NR3_2}: each ring takes a share. Equal to "
-      "{NR3_2}: the third ring is never reached, and two rings suffice.",
+      "{NR3_2}, which the simulation predicts: the third ring is never "
+      "reached, and two rings suffice.",
     l="With only the count changing between {NR1_2}, this structure and "
       "{NR3_2}, a gain from a ring cannot be told from one of the longer "
       "termination that it brings.")
@@ -48,7 +49,8 @@ E["NR3_3"] = dict(
        ("NR1_3", "three rings in place of one, from the same first gap")],
     m="",
     r="Above {NR3_2}: wider gaps share the voltage better. Below: the "
-      "outer rings are reached too late.",
+      "outer rings are reached too late. The simulation puts it below, "
+      "equal to the single ring {NR1_3}.",
     l="Its P+ ring is 32 µm from the well. Under assumption A the P-well "
       "in the wider gaps limits it as it limits the other rings.")
 E["NR1_2b"] = dict(
@@ -138,7 +140,9 @@ E["NR1S6p5"] = dict(
       "floating potential.",
     r="Ring current before breakdown here, and none at {NR1S8}: the "
       "spacing for wells at different voltages lies between 6.5 µm and "
-      "8 µm. Substrate current first: 6.5 µm is already enough.",
+      "8 µm. Substrate current first, which the simulation predicts: "
+      "6.5 µm is already enough, and the spacing lies between 5 µm and "
+      "6.5 µm.",
     l="As for {NR1S5}: under assumption A the P-well in the gap fails "
       "first. Its P+ ring is further out than that of {NR1S5}.")
 E["NR1S5b"] = dict(

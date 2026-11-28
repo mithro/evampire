@@ -101,7 +101,7 @@ NP1
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 6 from the west, row 7 from the south
+     - Column 6 from the west, row 6 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1790, 1195 µm
    * - Substrate
@@ -215,7 +215,7 @@ NP2
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 1 from the west, row 8 from the south
+     - Column 1 from the west, row 7 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 290, 1345 µm
    * - Substrate
@@ -365,7 +365,7 @@ NP4
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 2 from the west, row 8 from the south
+     - Column 2 from the west, row 7 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 590, 1345 µm
    * - Substrate
@@ -402,8 +402,9 @@ Predicted
    The simulated breakdown voltages are in :numref:`tab-hvt-sp-np4`. The row
    of each family's nominal process also gives the family's band, its
    agreement range and the predicted ratio to the reference structure. Above
-   :ref:`NP2 <hvt-s-np2>` and close to :ref:`NP6 <hvt-s-np6>`: the gain of
-   polysilicon has stopped near 4 µm, if the oxide holds.
+   :ref:`NP2 <hvt-s-np2>` and equal to :ref:`NP6 <hvt-s-np6>`: the gain of
+   polysilicon has stopped near 4 µm, if the oxide holds. The simulation
+   puts :ref:`NP6 <hvt-s-np6>` a little higher still.
 
 Limits
    The oxide may fail before the silicon does. A sweep that cannot be
@@ -485,7 +486,7 @@ NM1_3
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 3 from the west, row 8 from the south
+     - Column 3 from the west, row 7 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 890, 1345 µm
    * - Substrate
@@ -595,7 +596,7 @@ NM1_6
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 4 from the west, row 8 from the south
+     - Column 4 from the west, row 7 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1190, 1345 µm
    * - Substrate
@@ -745,7 +746,7 @@ NM1_10
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 5 from the west, row 8 from the south
+     - Column 5 from the west, row 7 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1490, 1345 µm
    * - Substrate
@@ -856,7 +857,7 @@ NM2_6
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 6 from the west, row 8 from the south
+     - Column 6 from the west, row 7 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1790, 1345 µm
    * - Substrate
@@ -966,7 +967,7 @@ NM2_12
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 1 from the west, row 9 from the south
+     - Column 1 from the west, row 8 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 290, 1495 µm
    * - Substrate
@@ -996,7 +997,8 @@ Predicted
    The simulated breakdown voltages are in :numref:`tab-hvt-sp-nm2-12`. The
    row of each family's nominal process also gives the family's band, its
    agreement range and the predicted ratio to the reference structure. Above
-   :ref:`NM2_6 <hvt-s-nm2-6>`: Metal2 wants more length than Metal1.
+   :ref:`NM2_6 <hvt-s-nm2-6>`: Metal2 wants more length than Metal1. Equal
+   to it, which the simulation predicts: 6 µm of Metal2 is already enough.
 
 Limits
    The plate's end is 8 µm from the P+ ring, the closest of any plate on a
@@ -1083,7 +1085,7 @@ NPM12
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 2 from the west, row 9 from the south
+     - Column 2 from the west, row 8 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 590, 1495 µm
    * - Substrate
@@ -1121,7 +1123,9 @@ Predicted
    row of each family's nominal process also gives the family's band, its
    agreement range and the predicted ratio to the reference structure. Above
    every single-layer plate: stepping is worth its complexity. Equal to the
-   best single plate: it is not.
+   best single plate: it is not. The simulation puts it below the
+   polysilicon plates :ref:`NP4 <hvt-s-np4>` and :ref:`NP6 <hvt-s-np6>`, and
+   above every other plate.
 
 Limits
    The lengths of its steps are not varied: its copy and the stepped plates
@@ -1204,7 +1208,7 @@ NM1_6b
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 2 from the west, row 13 from the south
+     - Column 2 from the west, row 12 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 590, 2095 µm
    * - Substrate
@@ -1323,7 +1327,7 @@ NM1_6L
    * - Metal5 lead
      - 30 µm wide
    * - Site
-     - Column 3 from the west, row 13 from the south
+     - Column 3 from the west, row 12 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 890, 2095 µm
    * - Substrate
@@ -1435,7 +1439,7 @@ NM1_6C0
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 4 from the west, row 13 from the south
+     - Column 4 from the west, row 12 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1190, 2095 µm
    * - Substrate
@@ -1555,7 +1559,7 @@ NM1_15
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 3 from the west, row 21 from the south
+     - Column 3 from the west, row 20 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 890, 3295 µm
    * - Substrate
@@ -1670,7 +1674,7 @@ NM2_9
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 4 from the west, row 21 from the south
+     - Column 4 from the west, row 20 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1190, 3295 µm
    * - Substrate
@@ -1703,7 +1707,7 @@ Predicted
    agreement range and the predicted ratio to the reference structure.
    Between :ref:`NM2_6 <hvt-s-nm2-6>` and :ref:`NM2_12 <hvt-s-nm2-12>`: the
    Metal2 series rises with length over this range. Equal to :ref:`NM2_12
-   <hvt-s-nm2-12>`: 9 µm is enough.
+   <hvt-s-nm2-12>`: 9 µm is enough. The simulation predicts all three equal.
 
 Limits
    The plate's end is 11 µm from the P+ ring.
@@ -1784,7 +1788,7 @@ NP6
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 5 from the west, row 21 from the south
+     - Column 5 from the west, row 20 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1490, 3295 µm
    * - Substrate
@@ -1818,8 +1822,9 @@ Predicted
    The simulated breakdown voltages are in :numref:`tab-hvt-sp-np6`. The row
    of each family's nominal process also gives the family's band, its
    agreement range and the predicted ratio to the reference structure. Equal
-   to :ref:`NP4 <hvt-s-np4>`: polysilicon gains nothing beyond 4 µm. A short
-   on the second sweep: the oxide failed before the junction did.
+   to :ref:`NP4 <hvt-s-np4>`: polysilicon gains nothing beyond 4 µm. Higher,
+   which the simulation predicts by a little: it still gains. A short on the
+   second sweep: the oxide failed before the junction did.
 
 Limits
    The oxide limit and the junction limit are close, so a failure here
@@ -1905,7 +1910,7 @@ NM12
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 6 from the west, row 21 from the south
+     - Column 6 from the west, row 20 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1790, 3295 µm
    * - Substrate
@@ -1935,9 +1940,10 @@ Predicted
    row of each family's nominal process also gives the family's band, its
    agreement range and the predicted ratio to the reference structure. Equal
    to :ref:`NPM12 <hvt-s-npm12>`: the polysilicon step adds nothing, and the
-   plate that NAT allows loses nothing. Below it: the polysilicon step is
-   worth its oxide stress. Against :ref:`NAM12 <hvt-s-nam12>`, what NAT
-   changes under the same plate.
+   plate that NAT allows loses nothing. Below it, which the simulation
+   predicts by a little: the polysilicon step is worth its oxide stress.
+   Against :ref:`NAM12 <hvt-s-nam12>`, what NAT changes under the same
+   plate.
 
 Limits
    Under assumption A the P-well beside the well limits it, as every plate
@@ -2019,16 +2025,16 @@ NM1_6c
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 2 from the west, row 25 from the south
+     - Column 2 from the west, row 24 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 590, 3895 µm
    * - Substrate
      - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
-   A third copy of the Metal1 plate of 6 µm, more than 2 mm north of
-   :ref:`NM1_6 <hvt-s-nm1-6>` and :ref:`NM1_6b <hvt-s-nm1-6b>`: the plated
-   half of the deep-layer ratio sampled across the die.
+   A third copy of the Metal1 plate of 6 µm, 2.6 mm north of :ref:`NM1_6
+   <hvt-s-nm1-6>` and 1.8 mm north of :ref:`NM1_6b <hvt-s-nm1-6b>`: the
+   plated half of the deep-layer ratio sampled across the die.
    :numref:`fig-hvt-s-nm1-6c` shows the structure and
    :numref:`tab-hvt-s-nm1-6c` lists what is drawn.
 
@@ -2142,7 +2148,7 @@ NP4b
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 3 from the west, row 26 from the south
+     - Column 3 from the west, row 25 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 890, 4045 µm
    * - Substrate
@@ -2261,7 +2267,7 @@ NM2_12b
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 4 from the west, row 26 from the south
+     - Column 4 from the west, row 25 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1190, 4045 µm
    * - Substrate
@@ -2378,7 +2384,7 @@ NM1_6C0b
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 6 from the west, row 27 from the south
+     - Column 6 from the west, row 26 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1790, 4195 µm
    * - Substrate
@@ -2500,7 +2506,7 @@ NPM12b
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 1 from the west, row 28 from the south
+     - Column 1 from the west, row 27 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 290, 4345 µm
    * - Substrate

@@ -47,7 +47,8 @@ E["NT5"] = dict(
       "{NT5b}.",
     r="A value below {NT20} means the depletion region reaches 5 µm "
       "before breakdown. An equal value means the region at the surface "
-      "is shorter than under a flat junction.",
+      "is shorter than under a flat junction. The simulation gives the "
+      "equal value under B.",
     l="Between 5 µm and 20 µm the series has only {NT10}, so the "
       "distance at which the ring stops mattering is located to within "
       "a step of 5 µm or 10 µm.")
@@ -191,7 +192,8 @@ E["NT20V"] = dict(
     l="The layer covers the termination zone as well as the well, so "
       "this structure alone cannot assign a difference to either; the "
       "split pair does. A difference counts only if it exceeds the "
-      "spread of the copies of {NT20}.")
+      "spread of the copies of {NT20}. The simulation has no 6 V "
+      "section, so its prediction is that of {NT20}.")
 
 # ---- drawn P-well ----------------------------------------------------------
 E["NW0"] = dict(

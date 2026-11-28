@@ -27,7 +27,9 @@ E["NA1"] = dict(
     l="The strip width is set by two masks aligned separately, so its "
       "true width varies from die to die by the alignment error. Under "
       "assumption A every width is filled, and the series shows nothing "
-      "beyond {NA0p6}.")
+      "beyond {NA0p6}. No simulated process fills a wide strip and leaves "
+      "a narrow one empty, so the prediction is that of {NA0p6} under "
+      "every process.")
 E["NA2"] = dict(
     p="An uncovered strip of 2 µm between the well and NAT: the middle "
       "of the strip-width series.",
@@ -71,15 +73,16 @@ E["NA0p6T5"] = dict(
     p="The P+ ring 5 µm from a well under NAT: the shortest step of the "
       "ring-distance series under NAT, with {NA0p6T10} and {NA0p6}.",
     w="NAT runs from 0.6 µm to 0.5 µm short of the ring, 3.9 µm of "
-      "silicon. If NAT clears the P-well, the depletion region of the "
+      "silicon. If NAT clears the P-well and the depletion region of the "
       "well reaches the heavily doped P+ ring before the well breaks "
-      "down, and the field then rises faster with every further volt.",
+      "down, the field then rises faster with every further volt.",
     c=[("NA0p6T10", "the ring is at 5 µm in place of 10 µm"),
        ("NT5", "NAT over the termination zone in place of none")],
     m="",
     r="Below {NA0p6T10}: the depletion region of a well under NAT "
-      "reaches 5 µm before breakdown. The three distances give the "
-      "spacing a P+ guard ring needs from a well under NAT.",
+      "reaches 5 µm before breakdown. Equal to it, which the simulation "
+      "predicts: it does not, and 5 µm is enough. The three distances "
+      "give the spacing a P+ guard ring needs from a well under NAT.",
     l="It tests the ring distance only if NAT clears the edge. Under A "
       "P-well limits it before the ring is reached.")
 E["NA0p6C4"] = dict(
@@ -180,7 +183,8 @@ E["NAM2_9"] = dict(
        ("NM2_9", "NAT under the plate in place of none")],
     m="",
     r="Between {NAM2_6} and {NAM2_12}: the Metal2 series under NAT rises "
-      "with length, as on a plain well.",
+      "with length. Equal to both, which the simulation predicts here "
+      "and on a plain well: 6 µm of Metal2 is already enough.",
     l="The Metal2 plate starts over the well's Metal1 contact ring, which "
       "screens its innermost part from the silicon.")
 E["NAM2_6"] = dict(
@@ -214,7 +218,8 @@ E["NAM12"] = dict(
                   "alone")],
     m="",
     r="Above every single-metal plate under NAT: stepping is worth its "
-      "area there. Equal to the best of them: one metal is enough.",
+      "area there. Equal to the best of them: one metal is enough. The "
+      "simulation predicts it equal to {NAM1_6}.",
     l="Against {NPM12} the NAT layer and the missing polysilicon step "
       "change together; {NM12}, the same plate without NAT, separates "
       "them.")
@@ -231,7 +236,7 @@ E["NA0p6c"] = dict(
        ("NA0p6b", "nothing but the position on the die"),
        ("NT20d", "the same check on a plain well")],
     m="Swept with the same settings as {NA0p6} and in the same session.",
-    r="The mean of {NA0p6}, {NA0p6b} and this copy is the group 3 value "
+    r="The mean of {NA0p6}, {NA0p6b} and this copy is the group 4 value "
       "of the decision and, under An, the reference of every structure "
       "under NAT. The analysis also gives, for the original and this "
       "copy, the median over the dies of copy over original on the same "

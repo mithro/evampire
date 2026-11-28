@@ -28,12 +28,14 @@ Expected results
 ----------------
 
 Under assumption A the P-well between well and ring fails before the ring
-acts, and every member equals :ref:`NT20 <hvt-s-nt20>`. Under An the same
-holds, since no member has NAT. Under B a ring raises the breakdown voltage
-by an amount set by the gap, and more rings raise it further. With a deep P
-layer under the well, all stop at the plain well's value.
-:numref:`fig-hvt-g-floating-rings` shows the trend that the simulation
-predicts.
+acts, and the members equal :ref:`NT20 <hvt-s-nt20>`. The simulation gives
+one exception, :ref:`NR1_1p4 <hvt-s-nr1-1p4>`, a few volts higher. Under An
+the same holds, since no member has NAT. Under B a ring raises the breakdown
+voltage by an amount set by the gap, and a second ring raises it further. At
+a first gap of 2 µm the simulation gives a third to a fifth ring nothing
+more. With a deep P layer under the well, all stop at the plain well's
+value. :numref:`fig-hvt-g-floating-rings` shows the trend that the
+simulation predicts.
 
 .. figure:: hvt-g-rings.svg
    :name: fig-hvt-g-floating-rings
@@ -53,10 +55,12 @@ Limits of the group
 -------------------
 
 Rule NW.2b forbids a gap below 1.4 µm. The simulation ends its ionisation
-path at a ring, and several multi-ring cases have no finished simulation, so
-their predictions are the weakest on the die. Rings under NAT are in the
-:doc:`group of their own <nat-rings>`, and rings with a pad in the
-:doc:`contacted rings <contacted-rings>`.
+path at a ring, so the ring predictions are the weakest on the die. Under A,
+:ref:`NR3_1p5 <hvt-s-nr3-1p5>` and :ref:`NR5_1p4 <hvt-s-nr5-1p4>` are not
+resolved, and two five-ring cases with oxide charge gave no result; the
+tables of the entries mark them. Rings under NAT are in the :doc:`group of
+their own <nat-rings>`, and rings with a pad in the :doc:`contacted rings
+<contacted-rings>`.
 
 .. _hvt-s-nr1-1p4:
 
@@ -99,7 +103,7 @@ NR1_1p4
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 3 from the west, row 9 from the south
+     - Column 3 from the west, row 8 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 890, 1495 µm
    * - Substrate
@@ -132,7 +136,9 @@ Predicted
 
 Limits
    The gap is at the rule's minimum, so its width is the most sensitive of
-   the series to how the two well edges print.
+   the series to how the two well edges print. Under assumption A it is the
+   one ring structure that the simulation puts above :ref:`NT20
+   <hvt-s-nt20>`, by a few volts.
 
 .. list-table:: NR1_1p4: predicted breakdown voltage by process
    :name: tab-hvt-sp-nr1-1p4
@@ -211,7 +217,7 @@ NR1_2
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 4 from the west, row 9 from the south
+     - Column 4 from the west, row 8 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1190, 1495 µm
    * - Substrate
@@ -326,7 +332,7 @@ NR1_3
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 5 from the west, row 9 from the south
+     - Column 5 from the west, row 8 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1490, 1495 µm
    * - Substrate
@@ -355,7 +361,8 @@ Predicted
    agreement range and the predicted ratio to the reference structure. Above
    :ref:`NR1_2 <hvt-s-nr1-2>`: the best gap is 3 µm or more, and the
    floating potential of :ref:`NR1S5 <hvt-s-nr1s5>` under :ref:`P3 <hvt-p3>`
-   shows whether it lies beyond. Below: it lies between 2 µm and 3 µm.
+   shows whether it lies beyond. Below: it lies between 2 µm and 3 µm. The
+   simulation puts the two within a few per cent of each other.
 
 Limits
    No floating ring without a pad lies further out; the ring of :ref:`NR1S5
@@ -442,7 +449,7 @@ NR3_1p5
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 6 from the west, row 9 from the south
+     - Column 6 from the west, row 8 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1790, 1495 µm
    * - Substrate
@@ -557,7 +564,7 @@ NR3_2
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 1 from the west, row 10 from the south
+     - Column 1 from the west, row 9 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 290, 1645 µm
    * - Substrate
@@ -591,7 +598,9 @@ Predicted
    The simulated breakdown voltages are in :numref:`tab-hvt-sp-nr3-2`. The
    row of each family's nominal process also gives the family's band, its
    agreement range and the predicted ratio to the reference structure. Above
-   :ref:`NR1_2 <hvt-s-nr1-2>`: rings 2 and 3 take a share.
+   :ref:`NR1_2 <hvt-s-nr1-2>`: the outer rings take a share. The simulation
+   gives the whole gain to ring 2: it predicts :ref:`NR2_2 <hvt-s-nr2-2>`
+   equal to this structure.
 
 Limits
    As for :ref:`NR3_1p5 <hvt-s-nr3-1p5>`.
@@ -713,7 +722,7 @@ NR3W1
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 2 from the west, row 10 from the south
+     - Column 2 from the west, row 9 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 590, 1645 µm
    * - Substrate
@@ -740,8 +749,9 @@ Predicted
    The simulated breakdown voltages are in :numref:`tab-hvt-sp-nr3w1`. The
    row of each family's nominal process also gives the family's band, its
    agreement range and the predicted ratio to the reference structure. Equal
-   to :ref:`NR3_2 <hvt-s-nr3-2>`: narrow rings work and save area. Lower: a
-   ring needs a neutral core.
+   to :ref:`NR3_2 <hvt-s-nr3-2>`: narrow rings work and save area. Lower,
+   which the simulation predicts by a few per cent: a ring needs a neutral
+   core.
 
 Limits
    A ring this narrow may print narrower still, or not join up round the
@@ -828,7 +838,7 @@ NR3W3
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 3 from the west, row 10 from the south
+     - Column 3 from the west, row 9 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 890, 1645 µm
    * - Substrate
@@ -946,7 +956,7 @@ NR5_1p4
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 4 from the west, row 10 from the south
+     - Column 4 from the west, row 9 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1190, 1645 µm
    * - Substrate
@@ -974,6 +984,8 @@ Predicted
    row of each family's nominal process also gives the family's band, its
    agreement range and the predicted ratio to the reference structure. Above
    the three-ring structures: the fourth and fifth rings still take voltage.
+   Equal to :ref:`NR3_1p5 <hvt-s-nr3-1p5>`, which the simulation predicts
+   within its resolution: they do not.
 
 Limits
    Its length makes it the structure most exposed to charge on the oxide
@@ -1065,7 +1077,7 @@ NR5_2
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 5 from the west, row 10 from the south
+     - Column 5 from the west, row 9 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1490, 1645 µm
    * - Substrate
@@ -1093,7 +1105,8 @@ Predicted
    The simulated breakdown voltages are in :numref:`tab-hvt-sp-nr5-2`. The
    row of each family's nominal process also gives the family's band, its
    agreement range and the predicted ratio to the reference structure. Equal
-   to :ref:`NR3_2 <hvt-s-nr3-2>`: the outer rings are never reached.
+   to :ref:`NR3_2 <hvt-s-nr3-2>`, which the simulation predicts: the outer
+   rings are never reached.
 
 Limits
    Its P+ ring is 40 µm from the well, as far as on :ref:`NAR5_2
@@ -1182,7 +1195,7 @@ NR3M1
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 6 from the west, row 10 from the south
+     - Column 6 from the west, row 9 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1790, 1645 µm
    * - Substrate
@@ -1295,7 +1308,7 @@ NR1_2L
    * - Metal5 lead
      - 30 µm wide
    * - Site
-     - Column 5 from the west, row 13 from the south
+     - Column 5 from the west, row 12 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1490, 2095 µm
    * - Substrate
@@ -1410,7 +1423,7 @@ NR2_2
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 5 from the west, row 22 from the south
+     - Column 5 from the west, row 21 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1490, 3445 µm
    * - Substrate
@@ -1441,8 +1454,9 @@ Predicted
    row of each family's nominal process also gives the family's band, its
    agreement range and the predicted ratio to the reference structure.
    Between :ref:`NR1_2 <hvt-s-nr1-2>` and :ref:`NR3_2 <hvt-s-nr3-2>`: each
-   ring takes a share. Equal to :ref:`NR3_2 <hvt-s-nr3-2>`: the third ring
-   is never reached, and two rings suffice.
+   ring takes a share. Equal to :ref:`NR3_2 <hvt-s-nr3-2>`, which the
+   simulation predicts: the third ring is never reached, and two rings
+   suffice.
 
 Limits
    With only the count changing between :ref:`NR1_2 <hvt-s-nr1-2>`, this
@@ -1530,7 +1544,7 @@ NR3_3
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 6 from the west, row 22 from the south
+     - Column 6 from the west, row 21 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1790, 3445 µm
    * - Substrate
@@ -1560,7 +1574,8 @@ Predicted
    row of each family's nominal process also gives the family's band, its
    agreement range and the predicted ratio to the reference structure. Above
    :ref:`NR3_2 <hvt-s-nr3-2>`: wider gaps share the voltage better. Below:
-   the outer rings are reached too late.
+   the outer rings are reached too late. The simulation puts it below, equal
+   to the single ring :ref:`NR1_3 <hvt-s-nr1-3>`.
 
 Limits
    Its P+ ring is 32 µm from the well. Under assumption A the P-well in the
@@ -1643,7 +1658,7 @@ NR1_2b
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 1 from the west, row 26 from the south
+     - Column 1 from the west, row 25 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 290, 4045 µm
    * - Substrate
@@ -1763,7 +1778,7 @@ NR3_2b
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 5 from the west, row 28 from the south
+     - Column 5 from the west, row 27 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1490, 4345 µm
    * - Substrate

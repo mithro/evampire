@@ -93,7 +93,7 @@ NW0b
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 3 from the west, row 5 from the south
+     - Column 3 from the west, row 4 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 890, 895 µm
    * - Substrate
@@ -208,7 +208,7 @@ NW0
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 6 from the west, row 5 from the south
+     - Column 6 from the west, row 4 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1790, 895 µm
    * - Substrate
@@ -324,7 +324,7 @@ NW1p5
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 1 from the west, row 6 from the south
+     - Column 1 from the west, row 5 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 290, 1045 µm
    * - Substrate
@@ -442,7 +442,7 @@ NW3
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 2 from the west, row 6 from the south
+     - Column 2 from the west, row 5 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 590, 1045 µm
    * - Substrate
@@ -591,7 +591,7 @@ NW6
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 3 from the west, row 6 from the south
+     - Column 3 from the west, row 5 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 890, 1045 µm
    * - Substrate
@@ -707,7 +707,7 @@ NW2
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 2 from the west, row 20 from the south
+     - Column 2 from the west, row 19 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 590, 3145 µm
    * - Substrate
@@ -820,7 +820,7 @@ NW10
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 3 from the west, row 20 from the south
+     - Column 3 from the west, row 19 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 890, 3145 µm
    * - Substrate
@@ -932,7 +932,7 @@ NW0c
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 6 from the west, row 24 from the south
+     - Column 6 from the west, row 23 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1790, 3745 µm
    * - Substrate
@@ -1049,7 +1049,7 @@ NW1p5b
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 2 from the west, row 27 from the south
+     - Column 2 from the west, row 26 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 590, 4195 µm
    * - Substrate
@@ -1164,7 +1164,7 @@ NW3b
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 3 from the west, row 27 from the south
+     - Column 3 from the west, row 26 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 890, 4195 µm
    * - Substrate
@@ -1277,7 +1277,7 @@ NW6b
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 4 from the west, row 27 from the south
+     - Column 4 from the west, row 26 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1190, 4195 µm
    * - Substrate

@@ -101,7 +101,7 @@ DT20b
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 6 from the west, row 3 from the south
+     - Column 6 from the west, row 2 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1790, 595 µm
    * - Substrate
@@ -219,7 +219,7 @@ DT2p6
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 1 from the west, row 11 from the south
+     - Column 1 from the west, row 10 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 290, 1795 µm
    * - Substrate
@@ -336,7 +336,7 @@ DT20
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 2 from the west, row 11 from the south
+     - Column 2 from the west, row 10 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 590, 1795 µm
    * - Substrate
@@ -494,7 +494,7 @@ DC0
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 3 from the west, row 11 from the south
+     - Column 3 from the west, row 10 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 890, 1795 µm
    * - Substrate
@@ -522,8 +522,10 @@ Predicted
    The simulated breakdown voltages are in :numref:`tab-hvt-sp-dc0`. The row
    of each family's nominal process also gives the family's band, its
    agreement range and the predicted ratio to the reference structure. Equal
-   to :ref:`DT20 <hvt-s-dt20>`: corners do not matter for this well, which
-   is what the simulated square corner gives.
+   to :ref:`DT20 <hvt-s-dt20>`: corners do not matter for this well. The
+   simulation gives that: its square-corner section holds more than the
+   straight edge, which then limits, within a few per cent of :ref:`DT20
+   <hvt-s-dt20>`.
 
 Limits
    The N-well band under the contact follows the square outline 2 µm inside
@@ -614,7 +616,7 @@ DM1_6
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 4 from the west, row 11 from the south
+     - Column 4 from the west, row 10 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1190, 1795 µm
    * - Substrate
@@ -772,7 +774,7 @@ DAo1
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 5 from the west, row 11 from the south
+     - Column 5 from the west, row 10 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1490, 1795 µm
    * - Substrate
@@ -822,7 +824,7 @@ Limits
      - Family band (V)
      - Agreement range (V)
      - Predicted ratio
-   * - AL
+   * - AL, AnL
      - 32.4
      - 31.1
      - 31.1 to 31.3
@@ -834,7 +836,7 @@ Limits
      - –
      - –
      - –
-   * - AD
+   * - AD, AnD
      - 32.4
      - 31.3
      - 31.3 to 31.3
@@ -932,7 +934,7 @@ DAo1M1_6
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 2 from the west, row 12 from the south
+     - Column 2 from the west, row 11 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 590, 1945 µm
    * - Substrate
@@ -978,13 +980,13 @@ Limits
      - Family band (V)
      - Agreement range (V)
      - Predicted ratio
-   * - AL
+   * - AL, AnL
      - 32.4
      - 30.3
      - 30.3 to 30.3
      - 25.8 to 37.9
      - 1.01 of :ref:`DT20 <hvt-s-dt20>`
-   * - AD
+   * - AD, AnD
      - 32.4
      - 31.3
      - 31.3 to 31.3
@@ -1049,7 +1051,7 @@ DW1p5
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 3 from the west, row 14 from the south
+     - Column 3 from the west, row 13 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 890, 2245 µm
    * - Substrate
@@ -1171,7 +1173,7 @@ DM1_10
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 4 from the west, row 14 from the south
+     - Column 4 from the west, row 13 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1190, 2245 µm
    * - Substrate
@@ -1294,7 +1296,7 @@ DPM12
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 5 from the west, row 14 from the south
+     - Column 5 from the west, row 13 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1490, 2245 µm
    * - Substrate
@@ -1419,7 +1421,7 @@ DAo1C0
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 6 from the west, row 14 from the south
+     - Column 6 from the west, row 13 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1790, 2245 µm
    * - Substrate
@@ -1469,13 +1471,13 @@ Limits
      - Family band (V)
      - Agreement range (V)
      - Predicted ratio
-   * - AL
+   * - AL, AnL
      - 32.4
      - 33.8
      - 32.4 to 32.4
      - 27.5 to 40.5
      - 1.08 of :ref:`DT20 <hvt-s-dt20>`
-   * - AD
+   * - AD, AnD
      - 32.4
      - 33.6
      - 32.4 to 32.4
@@ -1539,7 +1541,7 @@ DT5
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 1 from the west, row 24 from the south
+     - Column 1 from the west, row 23 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 290, 3745 µm
    * - Substrate
@@ -1659,7 +1661,7 @@ DT10
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 2 from the west, row 24 from the south
+     - Column 2 from the west, row 23 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 590, 3745 µm
    * - Substrate
@@ -1778,7 +1780,7 @@ DT20c
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 5 from the west, row 25 from the south
+     - Column 5 from the west, row 24 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1490, 3895 µm
    * - Substrate
@@ -1901,7 +1903,7 @@ DM1_6b
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 3 from the west, row 28 from the south
+     - Column 3 from the west, row 27 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 890, 4345 µm
    * - Substrate
@@ -2021,7 +2023,7 @@ DAo1b
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 4 from the west, row 28 from the south
+     - Column 4 from the west, row 27 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1190, 4345 µm
    * - Substrate
@@ -2069,13 +2071,13 @@ Limits
      - Family band (V)
      - Agreement range (V)
      - Predicted ratio
-   * - AL
+   * - AL, AnL
      - 32.3
      - 31.3
      - 31.3 to 31.3
      - 26.6 to 39.1
      - 1.04 of :ref:`DT20 <hvt-s-dt20>`
-   * - AD
+   * - AD, AnD
      - 32.3
      - 30.4
      - 30.4 to 30.4

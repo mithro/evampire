@@ -30,9 +30,10 @@ Expected results
 
 Under B the plain series and under An the series under NAT give the spacing
 rule. Under A the P-well in the gap fails before the ring is reached, and
-every member shows only that. The copy :ref:`NR1S5b <hvt-s-nr1s5b>` shows
-whether the gap prints alike across the die.
-:numref:`fig-hvt-g-contacted-rings` shows the trend that the simulation
+every member shows only that. The simulation gives punch-through before
+breakdown at gaps up to 5 µm, and none at 6.5 µm or beyond. The copy
+:ref:`NR1S5b <hvt-s-nr1s5b>` shows whether the gap prints alike across the
+die. :numref:`fig-hvt-g-contacted-rings` shows the trend that the simulation
 predicts.
 
 .. figure:: hvt-g-contact.svg
@@ -97,7 +98,7 @@ NR1S2
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 1 from the west, row 1 from the south
+     - Column 1 from the west, row 0 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 290, 295 µm
    * - Ring 1 pad, centre x, y
@@ -228,7 +229,7 @@ NR1S3
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 2 from the west, row 1 from the south
+     - Column 2 from the west, row 0 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 590, 295 µm
    * - Ring 1 pad, centre x, y
@@ -252,7 +253,6 @@ Compared with
    * :ref:`NR1S5 <hvt-s-nr1s5>`: a gap of 3 µm in place of 5 µm.
    * :ref:`NR1_3 <hvt-s-nr1-3>`: a contact and lead on the ring in place of none.
    * :ref:`NAR1S3 <hvt-s-nar1s3>`: no NAT over the gap in place of NAT.
-   * :ref:`NR1S5 <hvt-s-nr1s5>`: a gap of 3 µm in place of 5 µm.
 
 Measurement
    Procedures :ref:`P1 <hvt-p1>`, :ref:`P3 <hvt-p3>` and :ref:`P5 <hvt-p5>`
@@ -364,7 +364,7 @@ NR4S
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 3 from the west, row 1 from the south
+     - Column 3 from the west, row 0 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 890, 295 µm
    * - Ring 1 pad, centre x, y
@@ -491,7 +491,7 @@ NR1S5
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 4 from the west, row 1 from the south
+     - Column 4 from the west, row 0 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1190, 295 µm
    * - Ring 1 pad, centre x, y
@@ -626,7 +626,7 @@ NR1S8
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 5 from the west, row 1 from the south
+     - Column 5 from the west, row 0 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1490, 295 µm
    * - Ring 1 pad, centre x, y
@@ -743,7 +743,7 @@ NR1S12
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 6 from the west, row 1 from the south
+     - Column 6 from the west, row 0 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1790, 295 µm
    * - Ring 1 pad, centre x, y
@@ -864,7 +864,7 @@ NAR1S3
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 4 from the west, row 3 from the south
+     - Column 4 from the west, row 2 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1190, 595 µm
    * - Ring 1 pad, centre x, y
@@ -888,7 +888,6 @@ Compared with
    * :ref:`NAR1S2 <hvt-s-nar1s2>`: a gap of 3 µm in place of 2 µm.
    * :ref:`NAR1S5 <hvt-s-nar1s5>`: a gap of 3 µm in place of 5 µm.
    * :ref:`NAR1_3 <hvt-s-nar1-3>`: a contact and lead on the ring in place of none.
-   * :ref:`NAR1S5 <hvt-s-nar1s5>`: a gap of 3 µm in place of 5 µm.
 
 Measurement
    Procedures :ref:`P1 <hvt-p1>`, :ref:`P3 <hvt-p3>` and :ref:`P5 <hvt-p5>`
@@ -1010,7 +1009,7 @@ NAR1S8
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 5 from the west, row 3 from the south
+     - Column 5 from the west, row 2 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1490, 595 µm
    * - Ring 1 pad, centre x, y
@@ -1146,7 +1145,7 @@ NAR1S2
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 1 from the west, row 15 from the south
+     - Column 1 from the west, row 14 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 290, 2395 µm
    * - Ring 1 pad, centre x, y
@@ -1292,7 +1291,7 @@ NAR1S5
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 2 from the west, row 15 from the south
+     - Column 2 from the west, row 14 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 590, 2395 µm
    * - Ring 1 pad, centre x, y
@@ -1437,7 +1436,7 @@ NAR1S12
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 3 from the west, row 15 from the south
+     - Column 3 from the west, row 14 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 890, 2395 µm
    * - Ring 1 pad, centre x, y
@@ -1571,7 +1570,7 @@ NR1S6p5
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 1 from the west, row 17 from the south
+     - Column 1 from the west, row 16 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 290, 2695 µm
    * - Ring 1 pad, centre x, y
@@ -1608,7 +1607,8 @@ Predicted
    agreement range and the predicted ratio to the reference structure. Ring
    current before breakdown here, and none at :ref:`NR1S8 <hvt-s-nr1s8>`:
    the spacing for wells at different voltages lies between 6.5 µm and 8 µm.
-   Substrate current first: 6.5 µm is already enough. The prediction with
+   Substrate current first, which the simulation predicts: 6.5 µm is already
+   enough, and the spacing lies between 5 µm and 6.5 µm. The prediction with
    ring 1 held at 0 V, as in :ref:`P5 <hvt-p5>`, is in :numref:`tab-hvt-p5`.
 
 Limits
@@ -1693,7 +1693,7 @@ NR1S5b
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 2 from the west, row 17 from the south
+     - Column 2 from the west, row 16 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 590, 2695 µm
    * - Ring 1 pad, centre x, y
@@ -1827,7 +1827,7 @@ NAR1S6p5
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 3 from the west, row 17 from the south
+     - Column 3 from the west, row 16 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 890, 2695 µm
    * - Ring 1 pad, centre x, y

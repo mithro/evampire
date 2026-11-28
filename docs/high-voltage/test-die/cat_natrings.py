@@ -45,8 +45,7 @@ E["NAR3_2"] = dict(
                   "gap"),
        ("NAR3_2b", "nothing: a second copy far to the north")],
     m="",
-    r="Above {NAR2_2}: ring 3 takes a share under NAT as it does in "
-      "bare substrate.",
-    l="Seven uncovered strips lie beside the rings and the well. The "
-      "multi-ring simulations take hours each, so this prediction may "
-      "come late or not converge.")
+    r="Above {NAR2_2}: ring 3 takes a share under NAT. Equal to it, "
+      "which the simulation predicts, as for {NR3_2} in bare substrate: "
+      "two rings already hold what three do at these gaps.",
+    l="Seven uncovered strips lie beside the rings and the well.")

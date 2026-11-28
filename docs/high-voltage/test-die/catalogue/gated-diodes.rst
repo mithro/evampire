@@ -36,13 +36,13 @@ simulation predicts.
 .. figure:: hvt-g-gated.svg
    :name: fig-hvt-g-gated-diodes
    :alt: Graph of predicted breakdown voltage, the lower of the
-         straight-edge and corner values, against the six gated diodes, with
-         the plate joined to the well and with the plate at 0 V, one curve
-         per process, with dashed lines at the published 14 V and at 57 V
-         and an open triangle where a sweep ended without breakdown. The
-         structures of the group are NGP4, NGM1, NAGM1, NGM2, NAGM2, DGM1,
-         NGM1b, NAGM1b. The plotted values are those of the tables in the
-         entries.
+         straight-edge and corner values, against six of the eight gated
+         diodes, the two copies left out, with the plate joined to the well
+         and with the plate at 0 V, one curve per process, with dashed lines
+         at the published 14 V and at 57 V and an open triangle where a
+         sweep ended without breakdown. The structures of the group are
+         NGP4, NGM1, NAGM1, NGM2, NAGM2, DGM1, NGM1b, NAGM1b. The plotted
+         values are those of the tables in the entries.
 
    Trend that the simulation predicts across the group.
 
@@ -98,7 +98,7 @@ NGP4
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 1 from the west, row 3 from the south
+     - Column 1 from the west, row 2 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 290, 595 µm
    * - Plate pad, centre x, y
@@ -248,7 +248,7 @@ NGM1
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 2 from the west, row 3 from the south
+     - Column 2 from the west, row 2 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 590, 595 µm
    * - Plate pad, centre x, y
@@ -400,7 +400,7 @@ NAGM1
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 3 from the west, row 3 from the south
+     - Column 3 from the west, row 2 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 890, 595 µm
    * - Plate pad, centre x, y
@@ -568,7 +568,7 @@ NGM2
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 4 from the west, row 15 from the south
+     - Column 4 from the west, row 14 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1190, 2395 µm
    * - Plate pad, centre x, y
@@ -723,7 +723,7 @@ NAGM2
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 5 from the west, row 15 from the south
+     - Column 5 from the west, row 14 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1490, 2395 µm
    * - Plate pad, centre x, y
@@ -894,7 +894,7 @@ DGM1
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 6 from the west, row 15 from the south
+     - Column 6 from the west, row 14 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1790, 2395 µm
    * - Plate pad, centre x, y
@@ -1055,7 +1055,7 @@ NGM1b
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 4 from the west, row 17 from the south
+     - Column 4 from the west, row 16 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1190, 2695 µm
    * - Plate pad, centre x, y
@@ -1205,7 +1205,7 @@ NAGM1b
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 5 from the west, row 17 from the south
+     - Column 5 from the west, row 16 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1490, 2695 µm
    * - Plate pad, centre x, y

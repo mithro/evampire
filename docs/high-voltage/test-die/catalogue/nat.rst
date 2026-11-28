@@ -32,7 +32,7 @@ counterparts without NAT under assumption B. If P-well fills the strip, or
 NAT blocks nothing, they equal :ref:`NT20 <hvt-s-nt20>` under assumption A.
 A member that falls as its strip widens shows the width at which the
 generated P-well appears. The mean of :ref:`NA0p6 <hvt-s-na0p6>`,
-:ref:`NA0p6b <hvt-s-na0p6b>` and :ref:`NA0p6c <hvt-s-na0p6c>` is the group 3
+:ref:`NA0p6b <hvt-s-na0p6b>` and :ref:`NA0p6c <hvt-s-na0p6c>` is the group 4
 value of the decision. :numref:`fig-hvt-g-nat` shows the trend that the
 simulation predicts.
 
@@ -54,7 +54,10 @@ Limits of the group
 
 No member has NAT touching the N-well, because the rules forbid it. Under A
 no simulated process tells a filled strip from a NAT layer that blocks
-nothing, and the group cannot either. No polysilicon may lie under NAT.
+nothing, and the group cannot either. No simulated process fills a wide
+strip and leaves a narrow one empty, so :ref:`NA1 <hvt-s-na1>`, :ref:`NA2
+<hvt-s-na2>` and :ref:`NA4 <hvt-s-na4>` have the prediction of :ref:`NA0p6
+<hvt-s-na0p6>` under every process. No polysilicon may lie under NAT.
 
 .. _hvt-s-na0p6:
 
@@ -96,7 +99,7 @@ NA0p6
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 4 from the west, row 6 from the south
+     - Column 4 from the west, row 5 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1190, 1045 µm
    * - Substrate
@@ -135,7 +138,7 @@ Predicted
    at a low value: either the strip is filled or NAT blocks nothing (A).
    Equal to :ref:`NT20 <hvt-s-nt20>` at a high value: no P-well is generated
    anywhere (B), so NAT has nothing to block, which the simulation gives as
-   well. The mean of this structure and its two copies is the group 3 value
+   well. The mean of this structure and its two copies is the group 4 value
    of the decision and, under An, the reference of every structure under
    NAT.
 
@@ -268,7 +271,7 @@ NA0p6T10
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 6 from the west, row 6 from the south
+     - Column 6 from the west, row 5 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1790, 1045 µm
    * - Substrate
@@ -393,7 +396,7 @@ NA0p6C0
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 1 from the west, row 7 from the south
+     - Column 1 from the west, row 6 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 290, 1195 µm
    * - Substrate
@@ -521,7 +524,7 @@ NA0p6b
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 5 from the west, row 12 from the south
+     - Column 5 from the west, row 11 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1490, 1945 µm
    * - Substrate
@@ -646,7 +649,7 @@ NA2
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 2 from the west, row 14 from the south
+     - Column 2 from the west, row 13 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 590, 2245 µm
    * - Substrate
@@ -772,7 +775,7 @@ NA0p6C2
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 1 from the west, row 19 from the south
+     - Column 1 from the west, row 18 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 290, 2995 µm
    * - Substrate
@@ -897,7 +900,7 @@ NA0p6C4
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 2 from the west, row 19 from the south
+     - Column 2 from the west, row 18 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 590, 2995 µm
    * - Substrate
@@ -1026,7 +1029,7 @@ NA0p6T5
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 6 from the west, row 20 from the south
+     - Column 6 from the west, row 19 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1790, 3145 µm
    * - Substrate
@@ -1040,9 +1043,9 @@ Purpose
 
 How it works
    NAT runs from 0.6 µm to 0.5 µm short of the ring, 3.9 µm of silicon. If
-   NAT clears the P-well, the depletion region of the well reaches the
-   heavily doped P+ ring before the well breaks down, and the field then
-   rises faster with every further volt.
+   NAT clears the P-well and the depletion region of the well reaches the
+   heavily doped P+ ring before the well breaks down, the field then rises
+   faster with every further volt.
 
 Compared with
    * :ref:`NA0p6T10 <hvt-s-na0p6t10>`: the ring is at 5 µm in place of 10 µm.
@@ -1056,8 +1059,9 @@ Predicted
    row of each family's nominal process also gives the family's band, its
    agreement range and the predicted ratio to the reference structure. Below
    :ref:`NA0p6T10 <hvt-s-na0p6t10>`: the depletion region of a well under
-   NAT reaches 5 µm before breakdown. The three distances give the spacing a
-   P+ guard ring needs from a well under NAT.
+   NAT reaches 5 µm before breakdown. Equal to it, which the simulation
+   predicts: it does not, and 5 µm is enough. The three distances give the
+   spacing a P+ guard ring needs from a well under NAT.
 
 Limits
    It tests the ring distance only if NAT clears the edge. Under A P-well
@@ -1151,7 +1155,7 @@ NA1
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 1 from the west, row 21 from the south
+     - Column 1 from the west, row 20 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 290, 3295 µm
    * - Substrate
@@ -1189,7 +1193,9 @@ Limits
    The strip width is set by two masks aligned separately, so its true width
    varies from die to die by the alignment error. Under assumption A every
    width is filled, and the series shows nothing beyond :ref:`NA0p6
-   <hvt-s-na0p6>`.
+   <hvt-s-na0p6>`. No simulated process fills a wide strip and leaves a
+   narrow one empty, so the prediction is that of :ref:`NA0p6 <hvt-s-na0p6>`
+   under every process.
 
 .. list-table:: NA1: predicted breakdown voltage by process
    :name: tab-hvt-sp-na1
@@ -1279,7 +1285,7 @@ NA4
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 2 from the west, row 21 from the south
+     - Column 2 from the west, row 20 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 590, 3295 µm
    * - Substrate
@@ -1410,7 +1416,7 @@ NA0p6L
    * - Metal5 lead
      - 30 µm wide
    * - Site
-     - Column 3 from the west, row 24 from the south
+     - Column 3 from the west, row 23 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 890, 3745 µm
    * - Substrate
@@ -1536,7 +1542,7 @@ NA0p6c
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 1 from the west, row 25 from the south
+     - Column 1 from the west, row 24 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 290, 3895 µm
    * - Substrate
@@ -1569,7 +1575,7 @@ Predicted
    row of each family's nominal process also gives the family's band, its
    agreement range and the predicted ratio to the reference structure. The
    mean of :ref:`NA0p6 <hvt-s-na0p6>`, :ref:`NA0p6b <hvt-s-na0p6b>` and this
-   copy is the group 3 value of the decision and, under An, the reference of
+   copy is the group 4 value of the decision and, under An, the reference of
    every structure under NAT. The analysis also gives, for the original and
    this copy, the median over the dies of copy over original on the same
    die, which agrees within 15 %. A gradient shows as such ratios on the
@@ -1668,7 +1674,7 @@ NA0p6C0b
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 5 from the west, row 27 from the south
+     - Column 5 from the west, row 26 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1490, 4195 µm
    * - Substrate

@@ -98,7 +98,7 @@ NT20V
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 6 from the west, row 13 from the south
+     - Column 6 from the west, row 12 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1790, 2095 µm
    * - Substrate
@@ -143,7 +143,8 @@ Limits
    The layer covers the termination zone as well as the well, so this
    structure alone cannot assign a difference to either; the split pair
    does. A difference counts only if it exceeds the spread of the copies of
-   :ref:`NT20 <hvt-s-nt20>`.
+   :ref:`NT20 <hvt-s-nt20>`. The simulation has no 6 V section, so its
+   prediction is that of :ref:`NT20 <hvt-s-nt20>`.
 
 .. list-table:: NT20V: predicted breakdown voltage by process
    :name: tab-hvt-sp-nt20v
@@ -224,7 +225,7 @@ NW0V
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 4 from the west, row 19 from the south
+     - Column 4 from the west, row 18 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1190, 2995 µm
    * - Substrate
@@ -262,7 +263,8 @@ Predicted
 Limits
    Under assumption B it lies in the other regime from :ref:`NT20V
    <hvt-s-nt20v>`, as :ref:`NW0 <hvt-s-nw0>` does from :ref:`NT20
-   <hvt-s-nt20>`.
+   <hvt-s-nt20>`. The simulation has no 6 V section, so its prediction is
+   that of :ref:`NW0 <hvt-s-nw0>`.
 
 .. list-table:: NW0V: predicted breakdown voltage by process
    :name: tab-hvt-sp-nw0v
@@ -340,7 +342,7 @@ NT20Vw
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 5 from the west, row 19 from the south
+     - Column 5 from the west, row 18 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1490, 2995 µm
    * - Substrate
@@ -461,7 +463,7 @@ NA0p6V
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 6 from the west, row 19 from the south
+     - Column 6 from the west, row 18 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1790, 2995 µm
    * - Substrate
@@ -492,7 +494,8 @@ Predicted
 
 Limits
    As for :ref:`NA0p6 <hvt-s-na0p6>`: a strip of 0.6 µm always remains
-   beside the well.
+   beside the well. The simulation has no 6 V section, so its prediction is
+   that of :ref:`NA0p6 <hvt-s-na0p6>`.
 
 .. list-table:: NA0p6V: predicted breakdown voltage by process
    :name: tab-hvt-sp-na0p6v
@@ -583,7 +586,7 @@ NT20Vt
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 1 from the west, row 20 from the south
+     - Column 1 from the west, row 19 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 290, 3145 µm
    * - Substrate
@@ -699,7 +702,7 @@ NT20Vb
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 4 from the west, row 25 from the south
+     - Column 4 from the west, row 24 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1190, 3895 µm
    * - Substrate

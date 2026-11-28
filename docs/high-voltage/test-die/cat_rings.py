@@ -20,7 +20,9 @@ E["NR1_1p4"] = dict(
     r="Only a little above {NT20}: a ring this close moves the weak "
       "point outwards without relieving it.",
     l="The gap is at the rule's minimum, so its width is the most "
-      "sensitive of the series to how the two well edges print.")
+      "sensitive of the series to how the two well edges print. Under "
+      "assumption A it is the one ring structure that the simulation "
+      "puts above {NT20}, by a few volts.")
 E["NR1_2"] = dict(
     p="One ring at a gap of 2 µm: the reference for the ring series.",
     w="The well's depletion region reaches the ring after a few volts. "
@@ -49,7 +51,8 @@ E["NR1_3"] = dict(
     m="",
     r="Above {NR1_2}: the best gap is 3 µm or more, and the floating "
       "potential of {NR1S5} under {P3} shows whether it lies beyond. "
-      "Below: it lies between 2 µm and 3 µm.",
+      "Below: it lies between 2 µm and 3 µm. The simulation puts the two "
+      "within a few per cent of each other.",
     l="No floating ring without a pad lies further out; the ring of "
       "{NR1S5} is loaded by its pad and meter.")
 E["NR3_1p5"] = dict(
@@ -80,7 +83,9 @@ E["NR3_2"] = dict(
        ("NAR3_2", "no NAT round the rings in place of NAT"),
        ("NR3_2b", "nothing: a second copy far to the north")],
     m="Swept again at 85 °C.",
-    r="Above {NR1_2}: rings 2 and 3 take a share.",
+    r="Above {NR1_2}: the outer rings take a share. The simulation "
+      "gives the whole gain to ring 2: it predicts {NR2_2} equal to this "
+      "structure.",
     l="As for {NR3_1p5}.")
 E["NR3W1"] = dict(
     p="Three rings only 1 µm wide: tests whether a ring needs width.",
@@ -90,8 +95,9 @@ E["NR3W1"] = dict(
       "potential, and acts as lightly doped silicon instead.",
     c=[("NR3_2", "rings 1 µm wide in place of 2 µm")],
     m="",
-    r="Equal to {NR3_2}: narrow rings work and save area. Lower: a ring "
-      "needs a neutral core.",
+    r="Equal to {NR3_2}: narrow rings work and save area. Lower, which "
+      "the simulation predicts by a few per cent: a ring needs a neutral "
+      "core.",
     l="A ring this narrow may print narrower still, or not join up "
       "round the corners.")
 E["NR3W3"] = dict(
@@ -116,7 +122,8 @@ E["NR5_1p4"] = dict(
        ("NR5_2", "gaps from 1.4 µm in place of from 2 µm")],
     m="",
     r="Above the three-ring structures: the fourth and fifth rings "
-      "still take voltage.",
+      "still take voltage. Equal to {NR3_1p5}, which the simulation "
+      "predicts within its resolution: they do not.",
     l="Its length makes it the structure most exposed to charge on the "
       "oxide between rings. Its P+ ring is 36 µm from the well, 15 µm "
       "beyond the last ring.")
@@ -130,7 +137,8 @@ E["NR5_2"] = dict(
     c=[("NR5_1p4", "gaps from 2 µm in place of from 1.4 µm"),
        ("NR3_2", "five rings in place of three")],
     m="",
-    r="Equal to {NR3_2}: the outer rings are never reached.",
+    r="Equal to {NR3_2}, which the simulation predicts: the outer rings "
+      "are never reached.",
     l="Its P+ ring is 40 µm from the well, as far as on {NAR5_2} and "
       "further than on any other structure.")
 E["NR3M1"] = dict(
@@ -177,8 +185,7 @@ E["NR1S3"] = dict(
     c=[("NR1S2", "a gap of 3 µm in place of 2 µm"),
        ("NR1S5", "a gap of 3 µm in place of 5 µm"),
        ("NR1_3", "a contact and lead on the ring in place of none"),
-       ("NAR1S3", "no NAT over the gap in place of NAT"),
-       ("NR1S5", "a gap of 3 µm in place of 5 µm")],
+       ("NAR1S3", "no NAT over the gap in place of NAT")],
     m="As for {NR1S2}.",
     r="A later onset and a larger step than {NR1S2}, in the ratio the "
       "simulation gives.",
@@ -276,8 +283,7 @@ E["NAR1S3"] = dict(
     c=[("NR1S3", "NAT over the gap in place of none"),
        ("NAR1S2", "a gap of 3 µm in place of 2 µm"),
        ("NAR1S5", "a gap of 3 µm in place of 5 µm"),
-       ("NAR1_3", "a contact and lead on the ring in place of none"),
-       ("NAR1S5", "a gap of 3 µm in place of 5 µm")],
+       ("NAR1_3", "a contact and lead on the ring in place of none")],
     m="As for {NR1S3}.",
     r="Under An the punch-through and the ring's rise follow {NR1S3} "
       "under B. Under A both are limited by P-well in the strips, as for "

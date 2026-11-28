@@ -53,7 +53,9 @@ Every corner on the die is a 45° cut. A cut corner is simulated as an arc of
 the nominal radius, and its 135° vertices are not modelled, so its
 prediction is optimistic. A square corner is simulated as a cylinder of 1 µm
 radius, a thin post far smaller than the depletion region, so its prediction
-is probably pessimistic. The simulation has one section for every size of
+is probably pessimistic. The sections of :numref:`tab-hvt-mc-radius` at 2 µm
+and 4 µm are the corner predictions of :ref:`NC2 <hvt-s-nc2>` and :ref:`NC4
+<hvt-s-nc4>` themselves. The simulation has one section for every size of
 well, so :ref:`NH10 <hvt-s-nh10>` and :ref:`NH35 <hvt-s-nh35>` share the
 prediction of :ref:`NT20 <hvt-s-nt20>`.
 
@@ -95,7 +97,7 @@ NC0
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 4 from the west, row 5 from the south
+     - Column 4 from the west, row 4 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1190, 895 µm
    * - Substrate
@@ -256,7 +258,7 @@ NC15
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 5 from the west, row 5 from the south
+     - Column 5 from the west, row 4 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1490, 895 µm
    * - Substrate
@@ -371,7 +373,7 @@ NC0b
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 5 from the west, row 6 from the south
+     - Column 5 from the west, row 5 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1490, 1045 µm
    * - Substrate
@@ -486,7 +488,7 @@ NC2
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 6 from the west, row 17 from the south
+     - Column 6 from the west, row 16 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1790, 2695 µm
    * - Substrate
@@ -601,7 +603,7 @@ NC4
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 6 from the west, row 18 from the south
+     - Column 6 from the west, row 17 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1790, 2845 µm
    * - Substrate
@@ -630,7 +632,7 @@ Predicted
    agreement range and the predicted ratio to the reference structure. Equal
    to :ref:`NT20 <hvt-s-nt20>`: half the standard cut is enough, and a
    product can save the area. Below: the cut length still matters at this
-   size.
+   size. The arc sections of the simulation put it below.
 
 Limits
    As for :ref:`NC2 <hvt-s-nc2>`: the prediction is optimistic at the
@@ -711,7 +713,7 @@ NH10
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 5 from the west, row 23 from the south
+     - Column 5 from the west, row 22 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1490, 3595 µm
    * - Substrate
@@ -828,7 +830,7 @@ NH35
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 6 from the west, row 23 from the south
+     - Column 6 from the west, row 22 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1790, 3595 µm
    * - Substrate
@@ -939,7 +941,7 @@ NC0c
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 3 from the west, row 25 from the south
+     - Column 3 from the west, row 24 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 890, 3895 µm
    * - Substrate
@@ -1053,7 +1055,7 @@ NC15b
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 5 from the west, row 26 from the south
+     - Column 5 from the west, row 25 of the floor plan, counted from 0 at the south
    * - Well pad, centre x, y
      - 1490, 4045 µm
    * - Substrate

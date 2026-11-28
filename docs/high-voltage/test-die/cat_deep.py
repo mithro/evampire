@@ -54,8 +54,10 @@ E["DC0"] = dict(
        ("NC0", "a deep N-well in place of an N-well"),
        ("DAo1C0", "no NAT in place of NAT over the edge")],
     m="",
-    r="Equal to {DT20}: corners do not matter for this well, which is "
-      "what the simulated square corner gives.",
+    r="Equal to {DT20}: corners do not matter for this well. The "
+      "simulation gives that: its square-corner section holds more than "
+      "the straight edge, which then limits, within a few per cent of "
+      "{DT20}.",
     l="The N-well band under the contact follows the square outline "
       "2 µm inside the edge, and has sharp corners of its own. The "
       "corner section is a cylinder of 1 µm radius, as for {NC0}, so an "

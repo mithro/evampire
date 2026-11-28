@@ -49,8 +49,9 @@ E["NP4"] = dict(
        ("NP4b", "nothing: a second copy far to the north")],
     m="A second sweep straight after the first shows whether the oxide "
       "survived.",
-    r="Above {NP2} and close to {NP6}: the gain of polysilicon has "
-      "stopped near 4 µm, if the oxide holds.",
+    r="Above {NP2} and equal to {NP6}: the gain of polysilicon has "
+      "stopped near 4 µm, if the oxide holds. The simulation puts {NP6} "
+      "a little higher still.",
     l="The oxide may fail before the silicon does. A sweep that cannot "
       "be repeated is an oxide failure, not a junction breakdown.")
 E["NM1_3"] = dict(
@@ -123,7 +124,9 @@ E["NM2_12"] = dict(
        ("NM2_12b", "nothing: a second copy far to the north"),
        ("NAM2_12", "no NAT under the plate in place of NAT")],
     m="",
-    r="Above {NM2_6}: Metal2 wants more length than Metal1.",
+    r="Above {NM2_6}: Metal2 wants more length than Metal1. Equal to "
+      "it, which the simulation predicts: 6 µm of Metal2 is already "
+      "enough.",
     l="The plate's end is 8 µm from the P+ ring, the closest of any "
       "plate on a plain well.")
 E["NPM12"] = dict(
@@ -142,7 +145,9 @@ E["NPM12"] = dict(
        ("NPM12b", "nothing: a second copy far to the north")],
     m="",
     r="Above every single-layer plate: stepping is worth its "
-      "complexity. Equal to the best single plate: it is not.",
+      "complexity. Equal to the best single plate: it is not. The "
+      "simulation puts it below the polysilicon plates {NP4} and {NP6}, "
+      "and above every other plate.",
     l="The lengths of its steps are not varied: its copy and the stepped "
       "plates on {NAM12} and {DPM12} keep the same metal steps.")
 E["NM1_6b"] = dict(
