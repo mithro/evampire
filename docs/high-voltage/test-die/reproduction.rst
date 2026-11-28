@@ -109,7 +109,7 @@ same, and so is each image, byte for byte, so a pass is again a
    uv run --with klayout python $P WORKDIR/raw.gds \
        $D/hvt-die-view-detail.png 1500 40 40 700 520
    uv run --with klayout python $P WORKDIR/raw.gds \
-       $D/hvt-die-view-north.png 1500 40 4440 780 4960
+       $D/hvt-die-view-north.png 1500 40 4440 830 4960
 
 Simulations and records
 -----------------------
