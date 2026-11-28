@@ -348,14 +348,14 @@ def source_table():
     for k, v in src.items():
         if k != "records":
             rows.append([k.capitalize(), str(v)])
-    if off_die():
-        rows.append(["Results left out", "Structures no longer on the die: "
-                     + ", ".join(off_die())])
+    gone = set(off_die())       # the table covers the structures on the die
     for r in src.get("records", []):
-        lost = r.get("not_converged", [])
+        lost = [c for c in r.get("not_converged", [])
+                if c.split("|")[0].split("@")[0] not in gone]
         rows.append([f"Record {r['record']}",
-                     f"{r['cases']} cases, commit {r['commit'][:12]}; "
-                     f"{len(lost)} cases gave no result"
+                     f"{r['cases']} cases, commit {r['commit'][:12]}; of "
+                     f"the structures on the die, {len(lost)} cases gave no "
+                     f"result"
                      + (": " + ", ".join(c.replace("|", " ") for c in lost)
                         if lost else "")])
     return tb.write(rows)
