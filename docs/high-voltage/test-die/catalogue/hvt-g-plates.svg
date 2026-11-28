@@ -12,8 +12,8 @@
 <text x="181.5" y="331" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">4</text>
 <line x1="230.7" y1="44" x2="230.7" y2="314" stroke="#dddddd" stroke-width="1"/>
 <text x="230.7" y="331" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">6</text>
-<line x1="304.6" y1="44" x2="304.6" y2="314" stroke="#dddddd" stroke-width="1"/>
-<text x="304.6" y="331" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">9</text>
+<line x1="329.3" y1="44" x2="329.3" y2="314" stroke="#dddddd" stroke-width="1"/>
+<text x="329.3" y="331" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">10</text>
 <line x1="378.5" y1="44" x2="378.5" y2="314" stroke="#dddddd" stroke-width="1"/>
 <text x="378.5" y="331" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">12</text>
 <line x1="452.4" y1="44" x2="452.4" y2="314" stroke="#dddddd" stroke-width="1"/>
@@ -50,40 +50,40 @@
 <circle cx="452.4" cy="83.7" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
 <circle cx="496.0" cy="72.0" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
 <text x="506" y="76" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">Metal1, BL</text>
-<polyline points="230.7,92.3 304.6,91.8 378.5,91.8" stroke="#16a085" stroke-width="1.6" fill="none"/>
+<polyline points="156.8,101.0 230.7,92.3 378.5,91.8" stroke="#16a085" stroke-width="1.6" fill="none"/>
+<circle cx="156.8" cy="101.0" r="3.6" fill="#16a085" stroke="#222222" stroke-width="0.6"/>
 <circle cx="230.7" cy="92.3" r="3.6" fill="#16a085" stroke="#222222" stroke-width="0.6"/>
-<circle cx="304.6" cy="91.8" r="3.6" fill="#16a085" stroke="#222222" stroke-width="0.6"/>
 <circle cx="378.5" cy="91.8" r="3.6" fill="#16a085" stroke="#222222" stroke-width="0.6"/>
 <circle cx="496.0" cy="90.0" r="3.6" fill="#16a085" stroke="#222222" stroke-width="0.6"/>
 <text x="506" y="94" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">Metal2, BL</text>
-<polyline points="107.6,153.1 132.2,148.8 156.8,148.8 181.5,149.8 230.7,153.1 230.7,148.8 230.7,151.2 304.6,148.8 329.3,149.8 378.5,149.8 452.4,148.8" stroke="#1b3a6b" stroke-width="1.6" fill="none" stroke-dasharray="6 4"/>
+<polyline points="107.6,153.1 132.2,148.8 156.8,148.8 156.8,148.8 181.5,149.8 230.7,153.1 230.7,148.8 230.7,151.2 329.3,149.8 378.5,149.8 452.4,148.8" stroke="#1b3a6b" stroke-width="1.6" fill="none" stroke-dasharray="6 4"/>
 <circle cx="107.6" cy="153.1" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="132.2" cy="148.8" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
+<circle cx="156.8" cy="148.8" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="156.8" cy="148.8" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="181.5" cy="149.8" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="230.7" cy="153.1" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="230.7" cy="148.8" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="230.7" cy="151.2" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
-<circle cx="304.6" cy="148.8" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="329.3" cy="149.8" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="378.5" cy="149.8" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="452.4" cy="148.8" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="496.0" cy="108.0" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
 <text x="506" y="112" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">all layers, BD</text>
-<polyline points="107.6,267.0 132.2,267.0 156.8,266.5 181.5,267.0 230.7,266.5 230.7,266.5 230.7,267.0 304.6,266.5 329.3,266.5 378.5,266.5 452.4,266.8" stroke="#c0392b" stroke-width="1.6" fill="none"/>
+<polyline points="107.6,267.0 132.2,267.0 156.8,266.5 156.8,266.5 181.5,267.0 230.7,266.5 230.7,266.5 230.7,267.0 329.3,266.5 378.5,266.5 452.4,266.8" stroke="#c0392b" stroke-width="1.6" fill="none"/>
 <circle cx="107.6" cy="267.0" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="132.2" cy="267.0" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
+<circle cx="156.8" cy="266.5" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="156.8" cy="266.5" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="181.5" cy="267.0" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="230.7" cy="266.5" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="230.7" cy="266.5" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="230.7" cy="267.0" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
-<circle cx="304.6" cy="266.5" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="329.3" cy="266.5" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="378.5" cy="266.5" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="452.4" cy="266.8" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="496.0" cy="126.0" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
 <text x="506" y="130" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">all layers, AL</text>
 <text x="20" y="372" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">Each point: the lower of the straight-edge and corner values. Open triangle: a lower bound.</text>
-<text x="20" y="388" text-anchor="start" font-size="11" font-weight="normal" fill="#222222"></text>
+<text x="20" y="388" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">NM1_1p5 lies at 1.5 µm, between the marks at 1 µm and 2 µm.</text>
 </svg>
