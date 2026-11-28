@@ -179,7 +179,9 @@ again. A fifth review, on 29 November 2026, examined the half-slot die as
 a whole, and its findings are the rows marked "Fifth". A follow-up
 review on the same day examined the layout with the exchange of that
 review and the corrected method; its findings are the rows marked
-"Follow-up".
+"Follow-up". A verification on the same day ran the analysis on synthetic
+measurement sets and read the method as a technician would; its findings
+are the rows marked "Verification".
 
 .. list-table:: Findings of the reviews and what changed
    :name: tab-hvt-reviews
@@ -368,6 +370,50 @@ review and the corrected method; its findings are the rows marked
        predictions named structures that are not on the die
      - Estimate extended (:ref:`hv-test-method`); figure and table agree;
        the source table covers the structures on the die
+   * - Verification
+     - The capacitance call decided the deep layer alone whenever the
+       breakdown rule returned no answer, also against breakdown data
+       that opposed it; one plate at 1 selected D
+     - The breakdown voltages give an answer, a pointer or nothing, and
+       the capacitance stands alone only beside nothing; D needs six
+       designs with a ring design among them
+       (:numref:`tab-hvt-deep-rule`)
+   * - Verification
+     - Designs at one voltage were read as the simulated deep layer
+       whatever the voltage; the test of one voltage failed at 5 % to 8 %
+       of spread between dies, and needed two thirds of the designs to
+       exceed, which the table did not
+     - The voltage found is stated beside the predicted cap, and another
+       voltage gives a pointer to D; the spread runs from the 10th to the
+       90th percentile; the test applies at any share
+   * - Verification
+     - In the bias tee the series resistor lay between the point where
+       the meter senses the voltage and the substrate needle, so the
+       capacitance of the chuck lowered the reading
+     - Resistor in the high current lead only, and the voltage sensed at
+       the needle; the chuck joins there (:numref:`fig-hvt-bias-tee`)
+   * - Verification
+     - The step of P3 was read at the current limit of a sweep that waits
+       3 s per step; the ring current that ended P5 was a thousand times
+       the level it reads
+     - The step is read at the last point below 100 nA, the sweep of P3
+       ends at 1 µA with no wait above 100 nA, and P5 ends at 100 nA of
+       ring current
+   * - Verification
+     - The limits of P2 and P5 had to be worked out by hand, and P5 had
+       no limit with every copy of NT20 shorted; the seat check had no
+       voltage limit, and the grounding of the ring before P3 was not
+       stated for an electrometer
+     - The script prints every limit from the first sweeps of the die,
+       and stand-ins set the limit of P5; a limit of 2 V; zero check of
+       the electrometer (:ref:`hv-test-method`)
+   * - Verification
+     - The current balance left out the record of P3; a P5 sweep that
+       entered avalanche was not reported; the example set held sweeps
+       without breakdown for structures with no prediction
+     - Balance checked on P3; such a P5 sweep listed as inconclusive; the
+       example follows the order of work and gives each such structure
+       its neighbour's value
 
 The final review also put numbers on its confidence three times: for the
 die and method as it found them, after the corrections of the rows marked
@@ -596,6 +642,35 @@ estimate exists for the state after those changes.
        decision
      - 70 %: about 85 % for the surface P-well and 65 % to 70 % for the
        deep layer
+
+The verification ran the analysis on about 640 synthetic measurement
+sets, each with no capacitance call, with one that agreed with the true
+process and with one that contradicted it. The decision on the surface
+P-well was never wrong. The deep-layer decision gave a confident wrong
+answer only where the capacitance call contradicted the breakdown data,
+or where a single plate decided. The first two rows marked "Verification"
+correct those rules.
+
+The table of the order of work, its figure and the prose agreed, and the
+self-tests and the documented example ran. The verification found nothing
+that blocks measurement. Its estimates describe the method and the
+analysis as it found them, before the changes in the rows marked
+"Verification" (:numref:`tab-hvt-confidence-7`). They are that reviewer's
+alone, and no estimate exists for the state after those changes.
+
+.. list-table:: Confidence stated by the verification of the analysis
+   :name: tab-hvt-confidence-7
+   :header-rows: 1
+   :widths: 60 40
+
+   * - Statement
+     - As found
+   * - Most structures give a usable breakdown value
+     - 88 %
+   * - The decision is correct, or honestly undecided
+     - 93 % for the surface P-well and 85 % for the deep layer
+   * - The decision is correct and not undecided
+     - 75 % for the surface P-well and 50 % for the deep layer
 
 The reviews left four things open. No simulation represents a vertex in
 three dimensions. The effect of the Metal5 lead is bounded by four
