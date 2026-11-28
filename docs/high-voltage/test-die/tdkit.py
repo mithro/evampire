@@ -191,8 +191,14 @@ class Section:
         b.append(self.box(term, term + w, 0, 10, PPLUS))
         b.append(text(self.x(-ins - w / 2), y0 + 22, "N+", size=11))
         b.append(text(self.x(term + w / 2), y0 + 22, "P+", size=11))
-        b.append(text(self.x0 + self.wpx - 6, y0 + self.DEPTH - 8,
-                      "P substrate", anchor="end", size=12))
+        # Left of the P+ ring, clear of the witness lines of the dimensions
+        # that run down from the ring; right of it when the ring is too near
+        # the well for the label.
+        xs = self.x0 + self.wpx - 6
+        if term * self.s > 76:
+            xs = self.x(term) - 6
+        b.append(text(xs, y0 + self.DEPTH - 8, "P substrate", anchor="end",
+                      size=12))
         return b
 
     def nat(self):
@@ -205,8 +211,9 @@ class Section:
                           size=11, fill=NAT))
         return b
 
-    def metal(self, lead=True):
-        """Contacts, plates and (optionally) the Metal5 lead."""
+    def metal(self, lead=True, sub_label="0 V"):
+        """Contacts, plates and (optionally) the Metal5 lead. sub_label is
+        the text over the P+ contact, or None for none."""
         p, y0 = self.p, self.y0
         ins, w, term = p["inset"], p["ncomp_w"], p["term"]
         plates, gate = p["plates"], p["gate"]
@@ -235,7 +242,8 @@ class Section:
         xp = self.x(term + w / 2)
         b.append(rect(xp - 2, y0 - 28, 4, 28, METAL, stroke="none"))
         b.append(self.box(term, term + w, -36, 8, METAL))
-        b.append(text(xp, y0 - 42, "0 V", size=12, weight="bold"))
+        if sub_label:
+            b.append(text(xp, y0 - 42, sub_label, size=12, weight="bold"))
         if lead:
             b.append(rect(xc - 2, y0 - 84, 4, 48, METAL, stroke="none"))
             b.append(rect(xc - 8, y0 - 92, self.x0 + self.wpx - xc + 8, 8,

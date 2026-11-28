@@ -148,11 +148,12 @@ def section_panel(p, y0):
     if p["dualgate"]:       # the 6 V area: whole, well side or termination
         a0, a1 = {True: (sec.left, sec.right), "well": (sec.left, 0.5),
                   "term": (0.5, sec.right)}[p["dualgate"]]
-        b.append(rect(sec.x(a0), y0 - 8, (a1 - a0) * sec.s, 66, "none",
+        b.append(rect(sec.x(a0), y0 - 8, (a1 - a0) * sec.s, 60, "none",
                       stroke=GREY, dash="2 3"))
         b.append(text(sec.x((a0 + a1) / 2), y0 + 78, "6 V area (Dualgate)",
                       size=11, fill=GREY))
-    b.append(text(sec.x(-3), y0 - 42, "+V", size=12, weight="bold"))
+    b.append(text(sec.x(-3) + 6, y0 - 39, "+V", anchor="start", size=12,
+                  weight="bold"))
     if p["sense"]:
         g, rw = p["rings"][0]
         xr = sec.x(g + rw / 2)

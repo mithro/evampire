@@ -108,7 +108,8 @@ def section():
                   "along the surface only", anchor="start", weight="bold"))
     b += sec.silicon() + sec.metal()
     b.append(text(sec.x(9), 150 - 12, "trench oxide, 0.32 µm", size=12))
-    b.append(text(sec.x(-3), 150 - 42, "+V", size=12, weight="bold"))
+    b.append(text(sec.x(-3) + 6, 150 - 39, "+V", anchor="start", size=12,
+                  weight="bold"))
     b.append(text(sec.x(9), 150 - 50, "dielectric: 0.86 µm to Metal1, "
                   "5.76 µm to Metal5", size=12))
     b += sec.dim(-p["inset"], 0, "2", 0)
@@ -223,9 +224,9 @@ def natrings():
     return panels(
         "Floating rings under NAT, which is cut 0.6 µm clear of every ring",
         [("NAR1_2", "one ring 2 µm from the well, NAT in strips", [],
-          [(0, 2, "gap 2")], False),
+          [(0, 2, "2 µm")], False),
          ("NAR3_2", f"three rings, gaps {num(g[0])}, {num(g[1])} and "
-          f"{num(g[2])} µm, NAT in strips", [], [(0, g[0], "gap 1")],
+          f"{num(g[2])} µm, NAT in strips", [], [(0, g[0], f"{num(g[0])} µm")],
           False)],
         height=215, top=70, legend=((NWELL, "N-well"), (PPLUS, "P+ ring")))
 
@@ -251,7 +252,7 @@ def contact():
         b.append(rect(xr - 2, y0 - 34, 4, 34, "#6f7d8c", stroke="none"))
         b.append(text(xr + 8, y0 - 22, "Metal2 lead to the second pad",
                       anchor="start", size=12))
-        b += sec.dim(0, g, f"gap {num(g)}")
+        b += sec.dim(0, g, f"{num(g)} µm")
     x = 30
     for fill, label in ((NWELL, "N-well"), (PPLUS, "P+ ring")):
         b.append(rect(x, h - 20, 16, 12, fill))
@@ -315,10 +316,11 @@ def rings():
     return panels(
         "Floating N-well rings between the well and the P+ ring",
         [("NR1_2", "one ring, 2 µm wide, 2 µm from the well", [],
-          [(0, 2, "gap 2")], False),
+          [(0, 2, "2 µm")], False),
          ("NR3_2", f"three rings, gaps {num(g[0])}, {num(g[1])} and "
-          f"{num(g[2])} µm", [], [(0, g[0], "gap 1"),
-                                  (g[0] + 2, g[0] + 2 + g[1], "gap 2")],
+          f"{num(g[2])} µm", [], [(0, g[0], f"{num(g[0])} µm"),
+                                  (g[0] + 2, g[0] + 2 + g[1],
+                                   f"{num(g[1])} µm")],
           False)],
         height=215, top=70, legend=((NWELL, "N-well"), (PPLUS, "P+ ring")))
 
@@ -335,7 +337,8 @@ def gated():
     b.append(rect(xm - 2, 150 - 66, 90, 6, "#6f7d8c", stroke="none"))
     b.append(text(xm + 94, 150 - 60, "Metal2 lead to the plate pad",
                   anchor="start", size=12))
-    b.append(text(sec.x(-3), 150 - 42, "+V", size=12, weight="bold"))
+    b.append(text(sec.x(-3) + 6, 150 - 39, "+V", anchor="start", size=12,
+                  weight="bold"))
     b += sec.dim(0, p["plates"]["m1"], "plate, 6 µm beyond the edge")
     return svg(w, h, b)
 

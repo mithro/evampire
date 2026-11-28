@@ -66,7 +66,8 @@ def sim_section():
                   dash="6 3", width=1.6))
     b.append(text(sec.x0 + 6, y0 - 60, "symmetry plane inside the well",
                   anchor="start", size=12, fill=DEPL))
-    b.append(text(sec.x(-3), y0 - 42, "+V", size=12, weight="bold"))
+    b.append(text(sec.x(-3) + 6, y0 - 39, "+V", anchor="start", size=12,
+                  weight="bold"))
     b += sec.dim(0, p["term"], "termination zone as drawn")
     return svg(w, h, b)
 
