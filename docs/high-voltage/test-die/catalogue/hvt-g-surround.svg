@@ -27,9 +27,7 @@
 <text x="280.0" y="352" text-anchor="middle" font-size="13" font-weight="normal" fill="#222222">distance from the well edge to the P+ ring (µm)</text>
 <text x="30" y="179.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#222222" transform="rotate(-90 30 179.0)">predicted breakdown (V)</text>
 <line x1="80" y1="266.8" x2="480" y2="266.8" stroke="#666666" stroke-width="1" stroke-dasharray="5 4"/>
-<text x="476" y="262.8" text-anchor="end" font-size="10" font-weight="normal" fill="#666666">published 14 V</text>
 <line x1="80" y1="121.6" x2="480" y2="121.6" stroke="#666666" stroke-width="1" stroke-dasharray="5 4"/>
-<text x="476" y="117.6" text-anchor="end" font-size="10" font-weight="normal" fill="#666666">57 V</text>
 <polyline points="107.6,254.3 125.7,254.3 143.9,254.3 180.2,254.3 270.9,254.3 452.4,254.3" stroke="#c0392b" stroke-width="1.6" fill="none"/>
 <circle cx="107.6" cy="254.3" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="125.7" cy="254.3" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
@@ -57,6 +55,8 @@
 <circle cx="452.4" cy="107.4" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="496.0" cy="90.0" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
 <text x="506" y="94" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">BD</text>
+<text x="476.0" y="277.8" text-anchor="end" font-size="10" font-weight="normal" fill="#666666">published 14 V</text>
+<text x="105.6" y="117.6" text-anchor="end" font-size="10" font-weight="normal" fill="#666666">57 V</text>
 <text x="20" y="372" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">Each point: the lower of the straight-edge and corner values. Open triangle: a lower bound.</text>
 <text x="20" y="388" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">A structure with no point has no resolved value under that process.</text>
 </svg>
