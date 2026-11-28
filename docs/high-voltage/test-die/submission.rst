@@ -185,26 +185,39 @@ An order for the die states the items of :numref:`tab-hvt-order-list`.
    * - Top cell
      - ``hvtest``
    * - Delivery
-     - Bare dies, not chip-on-board
+     - Bare dies. The chip-on-board option is not selected, so the
+       identification cells and the pad mask do not apply
    * - Dies
      - At least five, from different positions along the reel
        (:ref:`hvt-sample`)
    * - Precheck
      - Passed on the date in :numref:`tab-hvt-precheck`, with the image
-       named there
+       named there, run without ``--cob``
 
-The precheck handles four cells of the wafer.space library that identify
-a die: ``gf180mcu_ws_ip__qrcode_id``, ``gf180mcu_ws_ip__shuttle_id``,
-``gf180mcu_ws_ip__project_id`` and ``gf180mcu_ws_ip__marker``. Its script
-``scripts/klayout/generate_id.py``, in release 1.7.3 of the precheck
-[HV-WS-PRECHECK]_, requires them only for a chip-on-board order. Each
-must then be placed once, at a fixed position: three in the south-west
-corner and the marker in the north-east corner.
+Four cells of the wafer.space library identify a die:
+``gf180mcu_ws_ip__qrcode_id``, ``gf180mcu_ws_ip__shuttle_id``,
+``gf180mcu_ws_ip__project_id`` and ``gf180mcu_ws_ip__marker``. They
+belong to the chip-on-board option alone. The README of release 1.7.3 of
+the precheck [HV-WS-PRECHECK]_ lists its checks, and four of them stand
+under the line "If the CoB switch is selected:". The precheck then
+ensures that the four cells exist, with one instance of each at the
+location of the project template. It replaces their contents with the
+value of ``--id``, and checks the pad openings against the pad mask of
+the slot.
 
-For any order the script fills those of the four cells that are present,
-and it passes a layout without them. This die has none of the four, and
-is ordered as bare dies. Whether the upload of the platform accepts such
-a layout is an open question.
+The same README gives ``--cob`` as the option to pass "to use the CoB
+(Chip-On-Board) packaging option". The help text of ``precheck.py`` for
+it reads "Use the CoB (Chip-On-Board) packaging option (extra checks)."
+Without the option, the script ``scripts/klayout/generate_id.py`` fills
+those of the four cells that are present and passes a layout that has
+none.
+
+This die has none of the four cells and no pad ring, and
+``silicon/hvtest/flow.py`` runs the precheck without ``--cob``. The file
+that passes that run (:numref:`tab-hvt-precheck`) is therefore a complete
+bare-die submission by the precheck's own definition. Nothing about the
+layout depends on the packaging. Bare dies are chosen when the order is
+placed (:numref:`tab-hvt-order-list`).
 
 Independent reviews
 -------------------
@@ -416,9 +429,9 @@ rows marked "Assessment".
      - The capacitance call decided the deep layer alone whenever the
        breakdown rule returned no answer, also against breakdown data
        that opposed it; one plate at 1 selected D
-     - The breakdown voltages give an answer, a pointer or nothing, and
-       the capacitance stands alone only beside nothing; D needs six
-       designs with a ring design among them
+     - The breakdown voltages point to a layer or show nothing, and
+       never decide alone. Beside them the capacitance does not decide
+       alone either, and one plate at 1 only points to D
        (:numref:`tab-hvt-deep-rule`)
    * - Verification
      - Designs at one voltage were read as the simulated deep layer
@@ -465,9 +478,10 @@ rows marked "Assessment".
    * - Assessment
      - Under L with plates and rings that add nothing, the breakdown
        voltages gave a confident D
-     - D needs the designs at the predicted cap and names the other
-       reading in its reason; the avalanche light confirms or contradicts
-       it (:numref:`tab-hvt-deep`)
+     - The breakdown voltages only point to D, and the reason says
+       whether the designs stand at the predicted cap; D needs the
+       capacitance or the avalanche light to agree
+       (:numref:`tab-hvt-deep`)
    * - Assessment
      - The simulated breakdown with ring 1 at 0 V was never measured, and
        a punch-through voltage above the limit of P5 could not be read
@@ -765,9 +779,9 @@ It ran the analysis on 660 synthetic measurement sets. The decision on
 the surface P-well was never wrong. With no capacitance call, or one that
 agreed, the deep-layer decision gave no wrong answer under faults of the
 usual kinds. It gave 17 confident wrong answers of one kind, which the
-second row marked "Assessment" addresses. Such an answer now names the
-other reading, and rests on the capacitance or the avalanche light to
-confirm it.
+second row marked "Assessment" addresses. Breakdown voltages alone only
+point to an answer, and the capacitance or the avalanche light has to
+agree before it stands.
 
 The assessment also read all 20 pages of the test die as rendered, at
 widths of 1280 px and 400 px, in light and in dark mode. No page scrolled
@@ -816,6 +830,3 @@ Open questions
   same file? The local precheck is one release behind.
 * Does the Metal4 fill under a pad change what the pad holds at 150 V? The
   fill floats, 0.9 µm below the pad.
-* Does the upload of the platform accept a bare-die layout without the
-  four identification cells? The precheck does. To be confirmed with
-  wafer.space before purchase.
