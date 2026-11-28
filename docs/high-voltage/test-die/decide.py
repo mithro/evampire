@@ -3,8 +3,8 @@
 The decision follows method.rst, tables tab-hvt-decision and tab-hvt-deep:
 by the pattern between structures ("the same", "much higher" as a factor,
 the border of pred_data.REGIME), with the absolute windows "near 14 V" and
-"above 40 V" reported beside it, and with the capacitance call of cv.py
-for the deep layer. The comparison takes the reference structure, the predicted ratio, the band
+"above 40 V" reported beside it. The deep-layer question is in
+deeplayer.py, whose deep() this module passes on. The comparison takes the reference structure, the predicted ratio, the band
 and the agreement range from pred_data.py, the module that writes the
 tables of predictions.rst, so that the two cannot differ.
 
@@ -17,6 +17,7 @@ import statistics
 
 import measure
 import p1rules
+from deeplayer import DEEP, deep  # noqa: F401  (analyse.py calls decide.deep)
 import pred_data as pd
 
 NEAR = (8.0, 25.0)     # V: "near 14 V", a secondary statement only
@@ -34,8 +35,6 @@ G3 = p1rules.G3                          # NAT beside an N-well
 SIX = ("NT20V", "NT20Vb")                # the plain well in the 6 V area
 # P+ ring at 10 um against 20 um: plain, and under NAT
 RISE = ((("NT10",), G1), (("NA0p6T10",), G3))
-DEEP = {"B": (("NM1_6", "NM1_6b", "NM1_6c"), G1),
-        "An": (("NAM1_6", "NAM1_6b"), G3)}
 
 # The first pass of method.rst, "Order of work": the structures that reach
 # the process decision, P1 on each and P2 on the plain large wells.
@@ -218,11 +217,25 @@ def pwell(data, ev):
                       "are much higher: a P+ region close to the well can "
                       "explain the published value")
         return "B", "pattern of the third row of tab-hvt-decision"
-    if same(nt5, g1) and g2[-1] > g2[0] and not same(g2[-1], g2[0]):
-        return None, ("group 3 rising with distance without the pattern of "
-                      "B: drawing P-well stops the generation (fourth row "
-                      "of tab-hvt-decision), which no simulated family holds")
-    return None, "the pattern matches no row of tab-hvt-decision"
+    if same(nt5, g1) and g1 < pd.REGIME and rising and much(g2[-1], g1):
+        return None, (f"NW6 ({fmt(g2[-1])}) holds much more than the plain "
+                      f"wells ({fmt(g1)}): drawing P-well stops the "
+                      "generation (fourth row of tab-hvt-decision), which "
+                      "no simulated family holds")
+    fails = [what for what, ok in (
+        (f"the group 1 value ({fmt(g1)}) is at least {MUCH:g} times NW0 "
+         f"({fmt(g2[0])})", much(g1, g2[0])),
+        (f"NT5 ({fmt(nt5)}) is the same as the group 1 value", same(nt5, g1)),
+        (f"NW6 ({fmt(g2[-1])}) is the same as the group 1 value",
+         same(g2[-1], g1)),
+        ("group 3 rises with distance", rising),
+        (f"group 4 ({fmt(g3)}) is the same as the group 1 value",
+         same(g3, g1)),
+        (f"the group 1 value is {pd.REGIME:g} V or more", g1 >= pd.REGIME))
+        if not ok]
+    return None, ("no row of tab-hvt-decision fits. The N-wells are not at "
+                  "one voltage, and of the pattern of B this does not "
+                  "hold: " + "; ".join(fails))
 
 
 def levels(ev, g1, nw0, g3):
@@ -235,75 +248,6 @@ def levels(ev, g1, nw0, g3):
                 + (f", above {HIGHER:g} V" if higher(v) else ""))
     ev.append(f"Absolute levels, beside the pattern: group 1 {where(g1)}; "
               f"NW0 {where(nw0)}; group 4 {where(g3)}")
-
-
-def deep(data, pw, ev, cap=(None, "no capacitance result")):
-    """(L, D or None, reason) from tab-hvt-deep: the breakdown ratios where
-    some N-well edge is clear of P-well, and the capacitance call of cv.py
-    (cap = (call, reason)) in every case."""
-    if pw is None:
-        return None, "the P-well question is undecided"
-    bd, why = (None, "under A every N-well breaks down at its surface") \
-        if pw == "A" else deep_breakdown(data, pw, ev)
-    ev.append(f"Deep layer from the capacitance (P2): {cap[0] or 'none'}: "
-              f"{cap[1]}")
-    if bd and cap[0] and bd != cap[0]:
-        return None, (f"breakdown selects {bd} ({why}) and capacitance "
-                      f"selects {cap[0]}")
-    if bd:
-        return bd, why + ("; the capacitance agrees" if cap[0] else "")
-    if cap[0]:
-        return cap[0], f"{why}; capacitance: {cap[1]}"
-    return None, f"{why}; capacitance: {cap[1]}"
-
-
-def deep_breakdown(data, pw, ev):
-    """(L, D or None, reason) from the breakdown rows of tab-hvt-deep."""
-    num, den = DEEP[pw]
-    m, n, mb = data.ratio(num, den, pw)
-    pl = pd.ratio_value(num[0], pw + "L")[1]
-    ev.append(f"Deep layer: mean of {', '.join(num)} over the mean of "
-              f"{', '.join(den)}: measured "
-              + ("–" if m is None else
-                 f"{'> ' if mb else ''}{m:.2f} on {n} dies")
-              + f"; predicted {pl:.2f} under {pw}L and 1 under {pw}D")
-    over, above = [], []
-    for name, s in sorted(data.s.items()):
-        if name not in pd.STRUCTS or pd.STRUCTS[name]["kind"] != "nw" \
-                or s.median is None:
-            continue
-        ref, pr, test = pd.ratio_value(name, pw + "D")
-        refs = pd.REF_MEMBERS.get(ref, (ref,))
-        if test and pr and name not in refs:
-            r = data.ratio((name,), refs, pw)[0]   # a bound counts too
-            if r is not None and r > pr * (1 + pd.RATIO):
-                over.append(f"{name} ({r:.2f} against {pr:.2f})")
-        lo, hi, _ = pd.band(name, pw + "D")
-        if lo is not None and s.median > pd.agreement(lo, hi)[1]:
-            above.append(name)
-    if above:
-        ev.append("Beside the ratios: above the agreement range of their D "
-                  "prediction: " + ", ".join(above))
-    if over:
-        ev.append("Ratio to the reference above the D prediction by more "
-                  f"than {100 * pd.RATIO:.0f} %: " + ", ".join(over))
-        return "L", ("N-well structures hold more against their reference "
-                     "than D allows")
-    if m is None:
-        return None, f"no die has both {num[0]} and its reference measured"
-    if mb:      # a lower bound rules out only what lies wholly below it
-        ok_l, ok_d = m <= pl * (1 + pd.RATIO), m <= 1 + pd.RATIO
-        if ok_l and ok_d:
-            return None, (f"the plate ratio is only a lower bound, > {m:.2f}, "
-                          "which leaves both L and D open")
-    else:
-        ok_l, ok_d = pd.ratio_agrees(m, pl), pd.ratio_agrees(m, 1.0)
-    if ok_l and not ok_d:
-        return "L", "the plate ratio agrees with the L prediction"
-    if ok_d and not ok_l:
-        return "D", "the plate ratio is 1: the plate adds nothing"
-    return None, ("the plate ratio agrees with both" if ok_l else
-                  "the plate ratio agrees with neither L nor D")
 
 
 def families(pw, dp):
@@ -376,7 +320,10 @@ def absolute(s, name, fam, rng):
 
 def summaries(sweeps):
     """{structure: Summary} from the first P1 sweep at 25 C of each die,
-    and the per-die results of the third and the hot sweeps."""
+    and the per-die results of the third sweep, of the hot sweep, and of
+    the last sweep at 25 C made before the hot one (the last of all if
+    none was): walk-out has then moved the knee as far as it will, so the
+    hot knee is compared with that sweep."""
     room, hot = {}, {}
     for w in sorted(sweeps, key=lambda w: w.sweep):
         if w.procedure == "P1" and w.direction == "up":
@@ -390,5 +337,10 @@ def summaries(sweeps):
     per = {}
     for (st, die), b in first.items():
         per.setdefault(st, {})[die] = b
+    before = {}
+    for k, w in hot.items():
+        ws = [r for r in room.get(k, []) if r.sweep < w.sweep] or room.get(k)
+        if ws:
+            before[k] = measure.breakdown(ws[-1])
     return ({n: Summary(n, d) for n, d in per.items()}, first, third,
-            {k: measure.breakdown(w) for k, w in hot.items()})
+            {k: measure.breakdown(w) for k, w in hot.items()}, before)

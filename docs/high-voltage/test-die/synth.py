@@ -126,9 +126,10 @@ def make(out, hyp, factor=1.0, dies=5, spread=0.03, seed=1, sweeps=1,
     """Write a measurement set under process `hyp` into out, with the
     substrate doping dope times the nominal in P2 and P5. edits maps
     (structure, die number or None for every die) to "short", "none" (no
-    breakdown), "drop" (no file) or "leak" (the substrate returns 70 % of
-    the well current). Returns {(structure, die): the
-    breakdown voltage written, or None}."""
+    breakdown), "drop" (no file), "leak" (the substrate returns 70 % of
+    the well current), a number (the breakdown voltage times it) or
+    ("volts", v) (the breakdown voltage itself). Returns {(structure,
+    die): the breakdown voltage written, or None}."""
     out = pathlib.Path(out)
     out.mkdir(parents=True, exist_ok=True)
     rnd, edits, truth = random.Random(seed), edits or {}, {}
@@ -140,6 +141,10 @@ def make(out, hyp, factor=1.0, dies=5, spread=0.03, seed=1, sweeps=1,
             nom = nominal(st, hyp)
             jitter = 1 + rnd.gauss(0, spread)
             bv = None if nom is None or what == "none" else nom * factor * jitter
+            if isinstance(what, (int, float)) and bv is not None:
+                bv *= what
+            elif isinstance(what, tuple):
+                bv = what[1] * jitter
             if bv is not None and bv > TOP:
                 bv = None
             if what == "drop":
@@ -153,7 +158,8 @@ def make(out, hyp, factor=1.0, dies=5, spread=0.03, seed=1, sweeps=1,
                             what == "short", back=0.7 if what == "leak"
                             else 1.0))
             if extra:
-                extras(out, die, st, hyp, factor, bv, sweeps, dope)
+                extras(out, die, st, hyp, factor, bv, sweeps, dope,
+                       cv_top(st, die, truth))
     if extra:
         (out / "README.txt").write_text(NOTE.format(
             hyp=hyp, factor=factor, spread=spread, seed=seed),
@@ -161,7 +167,26 @@ def make(out, hyp, factor=1.0, dies=5, spread=0.03, seed=1, sweeps=1,
     return truth
 
 
-def extras(out, die, st, hyp, factor, bv, sweeps, dope=1.0):
+class _First:
+    """A breakdown voltage in the shape rules.p2_bias_limit reads."""
+
+    def __init__(self, bv):
+        self.kind, self.bv, self.limit = ("none" if bv is None else "bv",
+                                          bv, TOP)
+
+
+def cv_top(st, die, truth):
+    """The top of the P2 sweep of a large well: 10 V, or less where the
+    bias limit of method.rst on that die is lower. The small wells stand
+    before the large ones in the floor plan, so their values are known."""
+    if not tdkit.large(st):
+        return 10.0
+    lim = rules.p2_bias_limit(st, lambda n: _First(truth[(n, die)])
+                              if (n, die) in truth else None)[0]
+    return 10.0 if lim is None else min(10.0, 0.25 * int(lim / 0.25))
+
+
+def extras(out, die, st, hyp, factor, bv, sweeps, dope=1.0, top=10.0):
     """The P2 to P5 records and an 85 C sweep for one structure on a die."""
     p = pd.STRUCTS[st]
     idx = sweeps + 1
@@ -177,7 +202,8 @@ def extras(out, die, st, hyp, factor, bv, sweeps, dope=1.0):
             None if pt is None else rules.pt_scaled(pt, dope, k) * factor,
             None if b5 is None else b5 * factor))
     if tdkit.large(st) or p["kind"] == "open":
-        write(out, die, st, "P2", 1, cv_rows(st, pd.parse(hyp)[2], dope))
+        write(out, die, st, "P2", 1, cv_rows(st, pd.parse(hyp)[2], dope,
+                                             top))
     if p["gate"]:
         gated(out, die, st, hyp, factor, bv)
 
