@@ -18,8 +18,8 @@
 <line x1="320" y1="122" x2="320" y2="135" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow)"/>
 <rect x="60" y="182" width="520" height="32" rx="5" fill="#eef3f8" stroke="#222222"/>
 <text x="40" y="203" text-anchor="middle" font-size="13" font-weight="bold" fill="#222222">4</text>
-<text x="72" y="203" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">P2 on the other large wells</text>
-<text x="568" y="203" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">within the bias limit of the die</text>
+<text x="72" y="203" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">P1, then P2</text>
+<text x="568" y="203" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">DT20, DT5, NT20V and copies; other large wells</text>
 <line x1="320" y1="168" x2="320" y2="181" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow)"/>
 <rect x="60" y="228" width="520" height="32" rx="5" fill="#eef3f8" stroke="#222222"/>
 <text x="40" y="249" text-anchor="middle" font-size="13" font-weight="bold" fill="#222222">5</text>
@@ -28,13 +28,13 @@
 <line x1="320" y1="214" x2="320" y2="227" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow)"/>
 <rect x="60" y="274" width="520" height="32" rx="5" fill="#eef3f8" stroke="#222222"/>
 <text x="40" y="295" text-anchor="middle" font-size="13" font-weight="bold" fill="#222222">6</text>
-<text x="72" y="295" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">P5, then P3, then P1</text>
-<text x="568" y="295" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">the 14 contacted rings</text>
+<text x="72" y="295" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">P5, P3, then P1 twice</text>
+<text x="568" y="295" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">the 14 contacted rings; P3 is sweep 1</text>
 <line x1="320" y1="260" x2="320" y2="273" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow)"/>
 <rect x="60" y="320" width="520" height="32" rx="5" fill="#eef3f8" stroke="#222222"/>
 <text x="40" y="341" text-anchor="middle" font-size="13" font-weight="bold" fill="#222222">7</text>
 <text x="72" y="341" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">P1 on single-pad structures</text>
-<text x="568" y="341" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">except polysilicon plates</text>
+<text x="568" y="341" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">not polysilicon; large wells on one die</text>
 <line x1="320" y1="306" x2="320" y2="319" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow)"/>
 <rect x="60" y="366" width="520" height="32" rx="5" fill="#eef3f8" stroke="#222222"/>
 <text x="40" y="387" text-anchor="middle" font-size="13" font-weight="bold" fill="#222222">8</text>
@@ -43,8 +43,8 @@
 <line x1="320" y1="352" x2="320" y2="365" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow)"/>
 <rect x="60" y="412" width="520" height="32" rx="5" fill="#eef3f8" stroke="#222222"/>
 <text x="40" y="433" text-anchor="middle" font-size="13" font-weight="bold" fill="#222222">9</text>
-<text x="72" y="433" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">P1 at 85 °C</text>
-<text x="568" y="433" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">a subset, to separate the mechanisms</text>
+<text x="72" y="433" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">P1 and P4 first part at 85 °C</text>
+<text x="568" y="433" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">a subset; the 8 gated diodes</text>
 <line x1="320" y1="398" x2="320" y2="411" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow)"/>
 <rect x="60" y="458" width="520" height="32" rx="5" fill="#eef3f8" stroke="#222222"/>
 <text x="40" y="479" text-anchor="middle" font-size="13" font-weight="bold" fill="#222222">10</text>
