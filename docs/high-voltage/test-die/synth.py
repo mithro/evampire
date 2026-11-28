@@ -18,6 +18,7 @@ import pathlib
 import random
 
 import cv
+import endsweeps
 import limits
 import measure
 import physics as ph
@@ -88,10 +89,11 @@ def ring_rows(bv, curve, factor):
     return rows
 
 
-def p5_rows(pt, bv, top=TOP):
+def p5_rows(pt, bv, top=TOP, final=False):
     """P5: ring current from punch-through at pt, substrate current from
     avalanche at bv; either may be None. The sweep ends at the ring or
-    substrate current of limits.py, or at `top` volts."""
+    substrate current of limits.py, or at `top` volts. The final sweep
+    ends at the current limit alone."""
     rows = []
     for k in range(int(min(top, TOP) / STEP) + 1):
         v = k * STEP
@@ -103,8 +105,8 @@ def p5_rows(pt, bv, top=TOP):
         well = ring + sub
         rows.append({"v_well_v": v, "i_well_a": well, "i_sub_a": -sub,
                      "v_aux_v": 0.0, "i_aux_a": -ring})
-        if well >= LIMIT * 0.999 or ring >= limits.P5_RING \
-                or sub >= limits.P5_SUB:
+        if well >= LIMIT * 0.999 or not final and (
+                ring >= limits.P5_RING or sub >= limits.P5_SUB):
             break
     return rows
 
@@ -221,14 +223,22 @@ def extras(out, die, st, hyp, factor, bv, sweeps, dope=1.0, top=10.0):
         e = rules.p5_entry(st, hyp) or {}
         pt, b5 = e.get("punch_through_v"), e.get("breakdown_v")
         k = rules.gap_fit(hyp, "P5")[0]
-        write(out, die, st, "P5", 1, p5_rows(
-            None if pt is None else rules.pt_scaled(pt, dope, k) * factor,
-            None if b5 is None else b5 * factor, top))
+        pt = None if pt is None else rules.pt_scaled(pt, dope, k) * factor
+        b5 = None if b5 is None else b5 * factor
+        write(out, die, st, "P5", 1, p5_rows(pt, b5, top))
+        write(out, die, st, "P5", 2, p5_rows(pt, b5, final=True))
     if tdkit.large(st) or p["kind"] == "open":
         write(out, die, st, "P2", 1, cv_rows(st, pd.parse(hyp)[2], dope,
                                              min(top, 10.0)))
     if p["gate"]:
         gated(out, die, st, hyp, factor, bv)
+        layer = next(iter(p["plates"]))     # P6: only polysilicon conducts
+        write(out, die, st, "P6", 1, [
+            {"v_well_v": 0.0, "i_well_a": 0.0, "v_aux_v": v, "i_aux_a":
+             1e-13 + (1e-7 * math.exp(min((v - OXIDE_SYN) / 0.5, 5))
+                      if layer == "poly" else 0)}
+            for v in range(int(endsweeps.OX_TOP) + 1)
+            if layer != "poly" or v <= OXIDE_SYN + 2])
 
 
 # P2: the area part is the published model times the simulated ratio of
@@ -237,6 +247,7 @@ def extras(out, die, st, hyp, factor, bv, sweeps, dope=1.0, top=10.0):
 # for a one-sided junction, so 1/C^2 falls by dope. The edge part is the
 # published model, and OPEN_C is the pad, lead and probe.
 OPEN_C = 0.15e-12      # F
+OXIDE_SYN = 140.0      # V: where the synthetic polysilicon plate conducts
 
 
 def cv_rows(st, deep, dope=1.0, top=10.0):

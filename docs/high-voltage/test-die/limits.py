@@ -19,7 +19,10 @@ p5_limit()       the well voltage at which a P5 sweep ends if neither the
                  P5 is not run on that die.
 planned()        every limit of a die, from the breakdown sweeps made so
                  far, whether or not its P2 or P5 sweep exists yet.
-markdown()       the table of them, for the report and for --limits.
+markdown()       the table of them, for the report and for --limits. A
+                 limit is printed only once every reference well of it
+                 is swept on the die or declared lost; until then the
+                 table says which wells to sweep first.
 
 Standard library only.
 
@@ -114,9 +117,12 @@ def planned(first, dies):
     return out
 
 
-def markdown(rows, tops):
+def markdown(rows, tops, lost=()):
     """The limits of planned() as a table; tops is {(die, structure,
-    procedure): highest voltage of the sweep made}."""
+    procedure): highest voltage of the sweep made}, and lost the (die,
+    structure) pairs declared unusable. While a reference well is neither
+    swept nor lost, the row gives no number: a limit from part of the
+    references could lie above the breakdown of the rest."""
     out = ["", "## Voltage limits of P2 and P5", "",
            f"P2: {100 * P2_FRACTION:g} % of the lowest breakdown of the "
            "reference wells on the same die, at most "
@@ -124,14 +130,20 @@ def markdown(rows, tops):
            "breakdown of the plain well and its copies, or of their "
            "stand-ins. A well without breakdown counts at the voltage its "
            "sweep reached, and a shorted one is left out. Without a limit "
-           "the sweep is not made on that die.", "",
+           "the sweep is not made on that die. \"Wait\" marks a limit "
+           "whose reference wells are not all swept yet: sweep them, or "
+           "declare one lost with --lost DIE.STRUCTURE.", "",
            "| Die | Structure | Procedure | Limit (V) | Set by | References "
            "not swept | Swept to (V) |", "|---|---|---|---|---|---|---|"]
     for die, st, proc, lim, by, miss in rows:
         top = tops.get((die, st, proc))
+        due = [m for m in miss if (die, m) not in lost]
         out.append(f"| {die} | {st} | {proc} | "
-                   + ("none: not to be swept" if lim is None
+                   + (f"wait: {', '.join(due)} not swept" if due
+                      else "none: not to be swept" if lim is None
                       else f"{lim:.1f}")
-                   + f" | {by or '–'} | {', '.join(miss) or '–'} | "
+                   + f" | {'–' if due else by or '–'} | "
+                   + (", ".join(m + ("" if m in due else " (lost)")
+                                for m in miss) or "–") + " | "
                    + ("not yet" if top is None else f"{top:.2f}") + " |")
     return out

@@ -77,7 +77,7 @@ def test_p5_with_two_channels(tmp_path):
     synth.make(m, "BL", dies=1, extra=True)
     full = {row["name"]: row for row in analyse.Result(m).other["P5"]}
     k = measure.COLUMNS.index("i_sub_a")
-    for f in m.glob("SYN1.*.P5.1.csv"):
+    for f in m.glob("SYN1.*.P5.*.csv"):
         lines = [line.split(",") for line in f.read_text().splitlines()]
         for cells in lines[1:]:
             cells[k] = ""
@@ -88,7 +88,7 @@ def test_p5_with_two_channels(tmp_path):
     for name in ("NR1S2", "NR1S5", "NR1S8"):
         assert two[name]["pt"] == full[name]["pt"]
         assert two[name]["verdict"] == full[name]["verdict"]
-    w = [w for w in r.sweeps if w.procedure == "P5"]
+    w = [w for w in r.sweeps if w.procedure == "P5" and w.sweep == 1]
     assert measure.punch([x for x in w if x.structure == "NR1S2"][0])[2] \
         == "punch-through"
     assert measure.punch([x for x in w if x.structure == "NR1S8"][0])[2] \

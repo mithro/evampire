@@ -17,6 +17,8 @@ ring_onset()  P3: the well voltage at which the ring reaches 1 V, and the
               step held by the gap at the last point whose well current
               is below 100 nA, before avalanche disturbs the ring.
 punch()       P5: the well voltage at which the ring current reaches 1 nA.
+              The record with index 1 is the sweep to its limit; the final
+              sweep, index 2, and P6 are reduced in endsweeps.py.
               Without a recorded substrate current (two measuring
               channels) the substrate current is the well current less the
               ring current.
@@ -48,9 +50,10 @@ NEEDS = {"P1": ("v_well_v", "i_well_a"),
          "P2": ("v_well_v", "c_f", "d", "freq_hz"),
          "P3": ("v_well_v", "i_well_a", "v_aux_v"),
          "P4": ("v_well_v", "i_well_a", "v_aux_v", "i_aux_a"),
-         "P5": ("v_well_v", "i_well_a", "i_aux_a")}
+         "P5": ("v_well_v", "i_well_a", "i_aux_a"),
+         "P6": ("v_well_v", "v_aux_v", "i_aux_a")}
 LIGHT = ("bottom", "edge", "none seen")   # the optional column `light`
-NAME = re.compile(r"^([A-Za-z0-9-]+)\.([A-Za-z0-9_]+)\.(P[1-5])\.([0-9]+)"
+NAME = re.compile(r"^([A-Za-z0-9-]+)\.([A-Za-z0-9_]+)\.(P[1-6])\.([0-9]+)"
                   r"\.csv$")
 
 BV_LEVEL = 1e-6        # A: the breakdown voltage

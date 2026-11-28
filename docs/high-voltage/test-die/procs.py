@@ -36,7 +36,7 @@ def procedures(sweeps, first, fam, cap):
         if w.procedure == "P3" and w.direction == "up":
             p3.setdefault(w.structure, {}).setdefault(w.die,
                                                        measure.ring_onset(w))
-        elif w.procedure == "P5" and w.direction == "up":
+        elif w.procedure == "P5" and w.direction == "up" and w.sweep == 1:
             p5.setdefault(w.structure, {}).setdefault(w.die, measure.punch(w))
         elif w.procedure == "P4" and measure.gated_part(w) == 2:
             plate = round(statistics.median(w.col("v_aux_v")), 1)
