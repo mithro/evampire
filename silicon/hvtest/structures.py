@@ -39,7 +39,8 @@ TWO_PAD = [
     ("NR1S3", s(rings=rings(3.0), sense=True)),
     ("NR4S", s(rings=rings(1.6, 2.0, 2.5, 3.0), term=35.0, sense=True)),
     # one contacted ring further out: the spacing at which a neighbouring well at another
-    # voltage is reached (punch-through), for wells up to the full working voltage
+    # voltage is reached (punch-through), for wells up to the full working voltage; 4 um
+    # lies where the punch-through voltage rises most steeply with the gap
     ("NR1S5", s(rings=rings(5.0), term=25.0, sense=True)),
     ("NR1S8", s(rings=rings(8.0), term=28.0, sense=True)),
     ("NR1S4", s(rings=rings(4.0), term=24.0, sense=True)),
@@ -154,9 +155,10 @@ MORE_ONE_PAD = [
     ("NT2", s(term=2.0)), ("NT3", s(term=3.0)), ("NA0p6T5", s(nat_gap=0.6, term=5.0)),
     ("NA1", s(nat_gap=1.0)), ("NA4", s(nat_gap=4.0)),
     # plates: longer Metal1 (with the P+ ring moved out, so that the plate end stays 15 um
-    # from it), Metal2 between the first set's lengths, longer polysilicon, and the stepped
-    # plate of the two metals with no polysilicon; the same under NAT, where no plate may
-    # be polysilicon
+    # from it), the shortest Metal2 plate (NM2_3) and the shortest Metal1 plate (NM1_1p5),
+    # both below the first set's lengths, where the series still rise, longer polysilicon,
+    # and the stepped plate of the two metals with no polysilicon; the longest Metal1 plate,
+    # Metal2 at 6 um and the stepped plate again under NAT, where no plate may be polysilicon
     ("NM1_15", s(plates={"m1": 15.0}, term=30.0)), ("NM2_3", s(plates={"m2": 3.0})),
     ("NP6", s(plates={"poly": 6.0})), ("NM12", s(plates={"m1": 5.0, "m2": 9.0})),
     ("NAM1_15", s(nat_gap=0.6, plates={"m1": 15.0}, term=30.0)),
