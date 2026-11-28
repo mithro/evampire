@@ -6,6 +6,8 @@ hvt-iv.svg         the shapes of reverse current against voltage.
 hvt-ring-follow.svg  ring potential against well voltage.
 hvt-gated-iv.svg   well current against plate voltage.
 hvt-order.svg      the order of work.
+hvt-deep-pattern.svg  the capped designs under L, D and D with a weak
+                   plain edge, from the predictions (deeplayer.py).
 hvt-build.svg      the steps from the layout generator to the submission.
 hvt-analysis.svg   the steps of analyse.py from the records to the report.
 hvt-reproduce.svg  the scripts that rebuild each result, with their checks.
@@ -237,6 +239,53 @@ def gated_iv():
     return svg(w, h, b)
 
 
+def deep_pattern():
+    """Predicted ratio to the plain well of every capped design under B,
+    in the order L predicts: under L, under D, and under D with the plain
+    well at 0.8 times its prediction."""
+    import deeplayer
+    rows = sorted((rl, rd) for _, _, rd, rl in deeplayer.voters("B").values())
+    n, k = len(rows), len(rows) // 3
+    w, h = 640, 400
+    ax = Axes(80, 44, 400, 270, (0, n + 1), (0.8, 1.8), False, False)
+    b = [text(20, 24, "Capped designs: ratio to the plain well",
+              anchor="start", weight="bold")]
+    for lo, hi, s in ((0.5, k + 0.5, "lowest third"),
+                      (n - k + 0.5, n + 0.5, "highest third")):
+        (xa, ya), (xb, yb) = ax.px(lo, 1.8), ax.px(hi, 0.8)
+        b.append(rect(xa, ya, xb - xa, yb - ya, BOX))
+        b.append(text((xa + xb) / 2, ya + 16, s, size=11))
+    b += ax.frame([(1, "1"), (n, str(n))],
+                  [(v / 10, f"{v / 10:.1f}") for v in range(8, 19, 2)],
+                  "capped designs, in the order L predicts",
+                  "predicted ratio to the plain well")
+    _, y = ax.px(0, 1.15)
+    b.append(line(ax.x0, y, ax.x0 + ax.w, y, stroke=GREY, dash="5 4",
+                  width=1))
+    b.append(text(ax.x0 + ax.w - 4, y + 13, "1.15: exceeds D", anchor="end",
+                  size=10, fill=GREY))
+    series = (("under L", DEPL, [rl for rl, _ in rows]),
+              ("under D", INK, [rd for _, rd in rows]),
+              ("under D, plain well", BLUE, [rd / 0.8 for _, rd in rows]))
+    for j, (label, col, vals) in enumerate(series):
+        b.append(polyline([ax.px(i + 1, v) for i, v in enumerate(vals)],
+                          stroke=col, width=1.2))
+        b += [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3" fill="{col}"/>'
+              for x, y in (ax.px(i + 1, v) for i, v in enumerate(vals))]
+        yy = ax.y0 + 14 + 34 * j
+        b.append(f'<circle cx="{ax.x0 + ax.w + 16:.1f}" cy="{yy - 4:.1f}" '
+                 f'r="3" fill="{col}"/>')
+        b.append(text(ax.x0 + ax.w + 26, yy, label, anchor="start", size=11))
+    b.append(text(ax.x0 + ax.w + 26, ax.y0 + 14 + 68 + 14, "20 % low",
+                  anchor="start", size=11))
+    b.append(text(20, h - 28, "Under L the designs differ; under a cap they "
+                  "stop at one voltage, whatever the plain well does.",
+                  anchor="start", size=11))
+    b.append(text(20, h - 12, "Values of the nominal processes BL and BD.",
+                  anchor="start", size=11))
+    return svg(w, h, b)
+
+
 def order():
     steps = [
         ("1", "Contact check", "substrate needles; OPEN and OPENb to "
@@ -244,13 +293,16 @@ def order():
         ("2", "First pass: P1", "the 29 structures of the decision tables"),
         ("3", "First pass: P2, decision", "CVN, CVNb, CVN2, CVN3; the "
          "assumption"),
-        ("4", "P2 on the other large wells", "within the bias limit of the "
-         "die"),
+        ("4", "P1, then P2", "DT20, DT5, NT20V and copies; other large "
+         "wells"),
         ("5", "P4, first part", "the 8 gated diodes, before any breakdown"),
-        ("6", "P5, then P3, then P1", "the 14 contacted rings"),
-        ("7", "P1 on single-pad structures", "except polysilicon plates"),
+        ("6", "P5, P3, then P1 twice", "the 14 contacted rings; P3 is "
+         "sweep 1"),
+        ("7", "P1 on single-pad structures", "not polysilicon; large wells "
+         "on one die"),
         ("8", "P1, then P4 second part", "gated diodes with metal plates"),
-        ("9", "P1 at 85 °C", "a subset, to separate the mechanisms"),
+        ("9", "P1 and P4 first part at 85 °C", "a subset; the 8 gated "
+         "diodes"),
         ("10", "Avalanche light", "on copies: NT20c, NC0b and NC15b"),
         ("11", "Polysilicon plates", "P1 last: the oxide may fail first"),
         ("12", "Comparison", "each structure against its prediction"),
@@ -313,5 +365,6 @@ FIGURES = {"hvt-conn-p1.svg": p1, "hvt-conn-p2.svg": p2,
            "hvt-conn-p3.svg": p3, "hvt-conn-p4.svg": p4,
            "hvt-conn-p5.svg": p5, "hvt-iv.svg": iv,
            "hvt-ring-follow.svg": ring_follow, "hvt-gated-iv.svg": gated_iv,
-           "hvt-order.svg": order, "hvt-build.svg": build,
+           "hvt-order.svg": order, "hvt-deep-pattern.svg": deep_pattern,
+           "hvt-build.svg": build,
            "hvt-analysis.svg": analysis, "hvt-reproduce.svg": reproduce}

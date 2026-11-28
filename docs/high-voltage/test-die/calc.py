@@ -277,8 +277,13 @@ def timing():
     # each of two frequencies, 16 readings of 0.2 s (4 on the wells 200 um
     # across) per step of 0.25 V; P3 3 s per step of 0.5 V to 70 V; P4 1 s
     # per step of 0.25 V over 80 V, twice, and four breakdown sweeps; the
-    # avalanche light on three copies, 300 s of exposure and a sweep each
-    probe, sweep = 60.0, 300 * 0.1
+    # avalanche light on three copies, 300 s of exposure and a sweep each;
+    # four changes of range of 100 ms in a breakdown sweep; 30 min to heat
+    # the chuck and 30 min to cool it; 10 min of open and short correction
+    # and 3 min of contact checks per die; a contacted ring has two P1
+    # sweeps after its P3 sweep, which is its first; P1 on the large wells
+    # on one die of the five
+    probe, sweep = 60.0, 300 * 0.1 + 4 * 0.1
     t1 = (3 * sweep + probe) / 60
 
     def cv_step(name=None):
@@ -298,11 +303,19 @@ def timing():
           f"P3 {t3:.1f}, P4 {t4:.1f}, P5 {t5:.1f}; avalanche light "
           f"{light:.0f} per die")
     hot = 7
-    tot = {"P1": len(p1) * t1 + hot * (sweep + probe) / 60 + light,
+    t4hot = (2 * 320 * 1.0 + probe) / 60
+    tot = {"P1": (len(p1) - len(sense)) * t1 + len(sense) * (2 * sweep
+                                                              + probe) / 60
+           + len(large) * t1 / 5 + light,
            "P2": sum((cv_time(n, 41) + cv_time(n, 241)) / 2 for n in large)
-           + 2 * t2[0],
+           + 2 * t2[0] + 10,
            "P3": len(sense) * t3, "P4": len(gate) * t4,
-           "P5": len(sense) * t5}
+           "P5": len(sense) * t5,
+           "85 C": 60 + hot * (sweep + probe) / 60 + len(gate) * t4hot,
+           "checks": 3}
+    print(f"  at 85 C, minutes: 60 to heat and cool, {hot} breakdown sweeps "
+          f"and the first part of P4 on {len(gate)} gated diodes at "
+          f"{t4hot:.1f} each")
     print(f"  structures: P1 {len(p1)}, P2 {len(large)} and 2 open, P3 "
           f"and P5 {len(sense)}, P4 {len(gate)}")
     print("  per die, hours: " + ", ".join(f"{k} {v / 60:.1f}"

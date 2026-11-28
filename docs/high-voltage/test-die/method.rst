@@ -41,14 +41,18 @@ its contact to the chuck may be resistive or rectifying. Two conditions
 are checked on each die, since one needle gives no resistance between
 pads.
 
-#. The needle is seated. With the chuck disconnected, the well of the
-   first structure probed is taken to −0.8 V, which forward-biases its
-   junction. The current reaches the limit of 10 µA only through the
-   substrate needle.
+#. The needle is seated. Before anything else on the die, with the chuck
+   disconnected, the well needle is on NT1 and forces 10 µA out of the
+   well, which forward-biases its junction. The current returns only
+   through the substrate needle. The well voltage is recorded: about
+   −0.6 V with a good contact, and each further 0.1 V is 10 kΩ in the
+   contact. Beyond −0.8 V the needle is reseated. OPEN has no junction
+   and cannot serve.
 #. The chuck adds no current of its own. With the well needle on OPEN and
-   the chuck joined, the substrate channel reads less than 1 pA up to
-   150 V, as it does with the chuck disconnected. A larger reading is
-   leakage of the chuck's insulation, and the chuck is then left floating.
+   the chuck joined, the substrate channel reads less than 1 pA at every
+   10 V up to 150 V, as it does with the chuck disconnected
+   (:numref:`tab-hvt-instrument`). A larger reading is leakage of the
+   chuck's insulation, and the chuck is then left floating.
 
 Each procedure needs the needles and measuring channels of
 :numref:`tab-hvt-channels`. Three needles, three source-measure channels
@@ -90,7 +94,9 @@ and lose the checks the last column names.
        second part
    * - P5
      - Three: well, ring 1 and substrate
-     - Three: the well, the ring, and the substrate pads with the chuck
+     - Three: the well, the ring, and the substrate pads with the chuck.
+       The ring channel forces 0 V and measures current; the electrometer
+       is not used
      - Two, on the well and the ring, with the substrate on their common
        low terminal. The substrate current is then the well current less
        the ring current. The balance is not checked, and a leak by
@@ -112,7 +118,7 @@ whatever the die did.
    * - :term:`Source-measure unit`, three channels; two at least
        (:numref:`tab-hvt-channels`)
      - One channel to 150 V. Current resolution of 1 pA or finer for P1
-       and P5, and of 10 fA for P4
+       and P5, and of 1 fA or finer for the first part of P4
      - P1, P3, P4, P5
    * - :term:`Electrometer`, or a third channel forcing 0 A
      - Input current below 100 fA, voltage range to 150 V, guarded input
@@ -152,10 +158,15 @@ current or capacitance that the procedure reads.
        150 V, 3 s after each step
    * - P4, first part
      - Well current
-     - Fixed range of 10 pA at 25 °C and of 1 nA at 85 °C. The mean of
+     - The lowest fixed range that holds the reading, with a resolution of
+       1 fA or finer: 10 pA at 25 °C and 100 pA at 85 °C. The mean of
        three readings of ten power-line cycles each, 1 s per step in all.
        The offset with the needle lifted is recorded once per die and
        subtracted
+   * - Chuck check on OPEN
+     - Substrate current
+     - Fixed range of 100 pA, the mean of five readings of ten power-line
+       cycles each, 2 s after each step of 10 V
    * - P2
      - Signal and mode
      - 30 mV, parallel capacitance and dissipation factor, at the meter's
@@ -186,9 +197,11 @@ It applies to every structure and to OPEN. On a gated diode the plate pad
 is shorted to the well pad at the probes for this procedure, so that the
 plate acts as a field plate.
 
-On a structure with a pad on ring 1, the ring pad is left unprobed in
-this procedure, so the ring floats as a ring without a pad does. A ring
-held at 0 V would lower the result. NR1S2 under BL is predicted at 94.0 V
+On a structure with a pad on ring 1, the ring floats in every breakdown
+sweep, as a ring without a pad does. The first of its three sweeps is the
+sweep of P3, with the ring pad on the electrometer, and the ring pad is
+unprobed in the other two (`Floating-ring potential (P3)`_). A ring held
+at 0 V would lower the result. NR1S2 under BL is predicted at 94.0 V
 at its edge and 89.8 V at its corner section with the ring floating
 (:numref:`tab-hvt-pred-b`), and at 63.9 V with the ring at 0 V
 (:numref:`tab-hvt-p5`).
@@ -284,7 +297,10 @@ The photographs are taken on copies, so that no reference structure is
 held in avalanche: NT20c or NT20d, NC0b or NC0c, and NC15b. They come
 after the three sweeps of the copy and after the sweeps at 85 °C
 (`Order of work`_). Each exposure holds the well at 10 µA for 60 s at
-most, and one structure for 300 s in all. A sweep passes 10 µA for a
+most, and one structure for 300 s in all. If the camera shows nothing,
+the exposure is lengthened within those limits, and the current is not
+raised. A structure that still shows no light is recorded as "no light
+seen", which decides nothing. A sweep passes 10 µA for a
 fraction of a second, so the hold puts several hundred times more charge
 through the junction than the three sweeps do. One more sweep after the
 last exposure records how far the hold moved the breakdown voltage.
@@ -299,7 +315,9 @@ avalanche.
 The hot knee is compared with the last sweep at 25 °C made before it, not
 with the first. The rise from 25 °C to 85 °C is a few per cent, and
 walk-out over three sweeps can be as large, in the same direction. Against
-the first sweep, walk-out alone would pass for the rise.
+the first sweep, walk-out alone would pass for the rise. If no sweep at
+25 °C precedes the hot one, the last sweep at 25 °C made after it is
+used, and the report says so.
 
 The well current and the substrate current are equal and opposite when the
 junction is the only path. Channel B returns both the substrate pads and
@@ -382,18 +400,62 @@ about 50 V for the wells under NAT, from the prediction for NA0p6
      - DT20 and DT5
 
 The bias comes from the meter's own source where that reaches the limit
-of the die. Above it, a source-measure channel supplies the bias through
-a bias tee: a resistor of 100 kΩ from the channel to the high node, and a
-blocking capacitor of 1 µF, rated for 100 V, in each of the meter's two
-high leads. The channel's current limit is 10 µA, as in P1, and its
-voltage limit is the bias limit of the die. The low terminal stays at 0 V
-and returns the direct current.
+of the die. Above it, the external bias fixture that the meter's maker
+supplies for the voltage is preferred, because its protection is matched
+to the meter's inputs. Without one, a source-measure channel supplies the
+bias through a bias tee built from the parts of :numref:`tab-hvt-tee`.
+The low terminal stays at 0 V and returns the direct current.
 
-At 100 kHz the capacitor has a reactance of 1.6 Ω. The resistor loads
-only the meter's source, because the meter senses the voltage at the high
-node itself. The tee's time constant is :math:`100\ \text{kΩ} \times
-1\ \text{µF} = 0.1` s, a tenth of the settling time. The bias returns to
-0 V before a needle is lifted.
+.. list-table:: Parts of the bias tee
+   :name: tab-hvt-tee
+   :header-rows: 1
+   :widths: 30 20 50
+
+   * - Part
+     - Value
+     - Reason
+   * - Feed resistor, from the channel to the high node
+     - 100 kΩ
+     - Loads only the meter's source, because the meter senses the
+       voltage at the high node
+   * - Blocking capacitor in the current lead
+     - 1 µF film, 100 V
+     - 1.6 Ω at 100 kHz. Film has no voltage coefficient and little
+       leakage
+   * - Blocking capacitor in the potential lead
+     - 10 nF film, 100 V
+     - 159 Ω at 100 kHz, 0.2 % of an input resistance of 100 kΩ. With an
+       input of 1 MΩ it settles in 10 ms; 1 µF there would take 1 s
+   * - Series resistor, from the high node to the substrate needle
+     - 1 kΩ
+     - Limits the discharge of the capacitors into a shorted junction to
+       60 mA
+   * - Limits of the channel
+     - 10 µA; the bias limit of the die
+     - As in P1
+
+The charged capacitors hold :math:`\tfrac{1}{2} C V^2 = 0.5 \times
+1.01\ \text{µF} \times (60\ \text{V})^2 = 1.8` mJ, which the current
+limit of the channel does not bound. Through the series resistor a short
+draws at most 60 V / 1 kΩ = 60 mA, for a time constant of 1 ms, and the
+resistor takes the energy. The bias stays at 80 % of breakdown, so a short
+is not expected; the resistor is there for a structure that is already
+damaged. The meter's manual states what its low terminal withstands, and
+the resistor is raised if that is less.
+
+The series resistor is part of what the meter measures. It adds
+:math:`\omega R C` to the dissipation factor and lowers the reading by
+the square of that. For CVN, 6.4 pF, that is 0.040 and 0.16 % at 1 MHz,
+and 0.004 and 0.002 % at 100 kHz; for the smallest wells, 0.4 pF at
+10 V, it is sixteen times less. All are far inside the 2.5 % of a
+reading, and the short correction, made through the resistor, removes
+them.
+
+The feed resistor and the capacitors have a time constant of
+:math:`100\ \text{kΩ} \times 1.01\ \text{µF} = 0.1` s, a tenth of the
+settling time. After a sweep the bias returns to 0 V at 5 V/s or slower.
+The needles stay down for a further 0.5 s, five time constants, and until
+the channel has left its current limit and reads less than 1 nA.
 
 The sweep reaches at least 10 V on the wells without NAT where the limit
 allows, because the layer test below needs 5 V or more, and is firm from
@@ -730,10 +792,19 @@ procedure. Their floating potential is recorded all the same.
    Connections for the floating-ring potential.
 
 The well is swept as in P1 and, as there, the sweep ends at the current
-limit. The ring pad goes to an electrometer, or to
+limit of 10 µA. The ring pad goes to an electrometer, or to
 a source-measure channel that forces 0 A and reads voltage. Before the
 sweep the ring is grounded through its pad, so that it starts at 0 V. The
 ring voltage is then recorded at each step of a sweep upwards.
+
+That sweep is the first breakdown sweep of the structure. P5 before it
+stays below avalanche (`Punch-through to a contacted ring (P5)`_), and
+the electrometer leaves the ring floating to within its input current of
+100 fA, ten thousand times less than the 1 nA of the punch-through level.
+The record of P3 therefore holds the well current as well, and the
+breakdown voltage of the structure is read from it by the criterion of
+P1. Sweeps two and three follow as P1, with the ring pad unprobed. The
+slow steps of P3 do not change the criterion, which is a current level.
 
 The meter must draw almost nothing. The ring's own junction leaks about
 0.4 fA, from the published saturation current of the N-well junction and
@@ -1007,7 +1078,7 @@ falls to a level between the two (:numref:`fig-hvt-gated-iv`).
      - Value
    * - Well pad, first part
      - Held at 2 V, then at 5 V, under a metal plate; at 0 V, then at
-       2 V, under the polysilicon plate. The current is recorded at 10 fA
+       2 V, under the polysilicon plate. The current is recorded at 1 fA
        resolution
    * - Plate pad, Metal1 or Metal2
      - −20 V to +60 V in steps of 0.25 V
@@ -1106,7 +1177,8 @@ The current step is small. Surface generation supplies
 surface generation velocity :math:`s_0` is not known for this oxide. For
 the 773 µm² of the NGM1 plate beyond the well, 1 cm/s gives 12 fA and
 100 cm/s gives 1.2 pA (:download:`calc.py <calc.py>`, section 4). The
-first part therefore needs 10 fA resolution and long integration
+first part therefore needs a resolution of 1 fA or finer, a twelfth of
+the smallest step, and long integration
 (:numref:`tab-hvt-instrument`). It is made before any sweep takes the
 structure to breakdown, since avalanche can charge the oxide that it
 reads. It is repeated at 85 °C, where the intrinsic carrier density, and
@@ -1190,11 +1262,30 @@ gap. The procedure applies to the 14 structures with a pad on ring 1
 
    Connections for punch-through to a contacted ring.
 
-The well is swept as in P1, with the ring current and the substrate
-current both recorded. The punch-through voltage is the well voltage at
-which the ring current reaches 1 nA. Where the current goes names the
+A source-measure channel holds the ring pad at 0 V and measures its
+current; the electrometer of P3 is not used. The well is swept in the
+steps of P1, with the ring current and the substrate current both
+recorded. The punch-through voltage is the well voltage at which the ring
+current reaches 1 nA.
+
+The sweep stays below avalanche, so that the surface the ring reads in P3
+has seen none. It ends at the first of three events: a ring current of
+1 µA, a substrate current of 100 nA, or a well voltage of 90 % of the
+lowest breakdown voltage of NT20 and its copies on the same die. For the
+structures under NAT the wells are NA0p6 and its copies. Both sets are
+swept in the first pass. The current limit of the well alone would not
+do: at gaps of 6.5 µm and 8 µm nothing reaches the ring, and 10 µA is
+reached only in avalanche.
+
+The 90 % is closer to breakdown than the 80 % of P2, because the sweep
+also ends on the substrate current, at a tenth of the level that defines
+breakdown. A punch-through voltage above the limit is not read: under BD
+that is the 58.6 V of the gap of 5 µm, against a limit near 55 V
+(:numref:`tab-hvt-p5`). The report then gives "none" up to the end of the
+sweep. Where the current goes names the
 mechanism: punch-through current leaves by the ring pad, and avalanche
-current leaves by the substrate pads. The ring current against well
+current leaves by the substrate pads. A sweep that ends at its voltage
+limit with neither is recorded as neither. The ring current against well
 voltage also gives the current available to the meter in P3 at each
 voltage. The median over the dies is compared with the prediction by the
 rule of P3, through the equivalent gap (:numref:`tab-hvt-pt-range`); when
@@ -1232,7 +1323,7 @@ decides early what the later ones are compared with
 before the rest of the die is touched. It is P1 on the 29 structures that
 the decision tables read, and P2 on the four plain N-wells and the two
 open references (:numref:`tab-hvt-first-pass`). On one die it takes about
-1.7 hours, so the decision on five dies is known after 8.5 hours of
+1.7 hours, so the decision on five dies is known after 8.6 hours of
 probing.
 
 .. list-table:: The first pass: what reaches the process decision
@@ -1262,7 +1353,9 @@ The rest of the die follows, with the least stressful procedure first on
 each structure (:numref:`tab-hvt-order`). The capacitance of a large well
 is measured before its own breakdown sweep, within the bias limit of the
 die. DT20, its copies and DT5 are swept before CVD and CVD2, whose limit
-they set.
+they set, and NT20V and NT20Vb before CVNV. The report lists each limit
+with the structure that set it, and names any of these wells that was not
+swept on the die.
 
 The 22 structures with two pads are kept out of the general breakdown
 sweeps. Avalanche can charge the oxide and the surface that their other
@@ -1270,10 +1363,14 @@ procedures read, so each gets those procedures first. On the eight gated
 diodes the first part of P4 comes before anything else. On the 14
 structures with a pad on ring 1 the order is P5, P3 and then P1.
 
-P5 and P3 make one sweep each. P5 comes first because its ring current
-shows from which well voltage the reading of P3 is valid. P1 then makes
-three sweeps to the current limit, with the ring pad unprobed. The gated
-diodes with metal plates get P1 and the second part of P4 after that.
+P5 comes first. It ends below avalanche, and its ring current shows from
+which well voltage the reading of P3 is valid. The sweep of P3 follows,
+to the current limit, and is the first breakdown sweep of the structure.
+Two sweeps of P1 then complete the three, with the ring pad unprobed. The
+femtoampere reading of P3 is thus taken on a structure that has not been
+in avalanche, and the first sweep that the comparison uses is the first
+one made. The gated diodes with metal plates get P1 and the second part
+of P4 after that.
 
 The avalanche light is photographed on the copies after the sweeps at
 85 °C (`Breakdown sweep (P1)`_). The polysilicon plates come last of all,
@@ -1289,7 +1386,7 @@ P4 is made with the other gated diodes, and its P1 and second part here.
      - Procedure
      - Structures
    * - 1
-     - Contact check; P1 to 150 V
+     - Contact check, with one substrate needle on NT1; P1 to 150 V
      - Substrate needles; OPEN and OPENb
    * - 2
      - First pass: P1
@@ -1299,13 +1396,13 @@ P4 is made with the other gated diodes, and its P1 and second part here.
      - CVN, CVNb, CVN2 and CVN3, with OPEN and OPENb
    * - 4
      - P1, then P2
-     - P1 on DT20, DT20b, DT20c and DT5; P2 on the other seven large
-       wells
+     - P1 on DT20, DT20b, DT20c, DT5, NT20V and NT20Vb; P2 on the other
+       seven large wells
    * - 5
      - P4, first part
      - The eight gated diodes
    * - 6
-     - P5, then P3, then P1
+     - P5 to its limit; P3, the first breakdown sweep; P1 twice
      - The 14 structures with a pad on ring 1
    * - 7
      - P1
@@ -1334,15 +1431,17 @@ P4 is made with the other gated diodes, and its P1 and second part here.
          substrate needles, and OPEN and OPENb swept to 150 V. 2, the
          first pass: P1 on the 29 structures of the decision. 3, P2 on
          CVN, CVNb, CVN2 and CVN3, and the decision tables select the
-         process assumption. 4, P2 on the other large wells, within the
-         bias limit of the die, after P1 on the deep N-well references.
-         5, the first part of P4 on the eight gated diodes. 6, P5, then
-         P3, then P1 on the 14 contacted rings. 7, P1 on the other
-         single-pad structures except the polysilicon plates. 8, P1 and
-         the second part of P4 on the gated diodes with metal plates. 9,
-         P1 at 85 °C on a subset. 10, the avalanche light on three
-         copies. 11, the structures with polysilicon plates. 12,
-         comparison of each structure with its prediction.
+         process assumption. 4, P1 on DT20 with its copies, DT5, NT20V
+         and NT20Vb, then P2 on the other large wells. 5, the first part
+         of P4 on the eight gated diodes. 6, on the 14 contacted rings,
+         P5 to its limit, P3 as the first breakdown sweep, and P1 twice.
+         7, P1 on the other single-pad structures except the polysilicon
+         plates, and on the large wells on one die. 8, P1 and the second
+         part of P4 on the gated diodes with metal plates. 9, at 85 °C,
+         P1 on a subset and the first part of P4 again. 10, the
+         avalanche light on three copies. 11, the structures with
+         polysilicon plates. 12, comparison of each structure with its
+         prediction.
 
    Order of work on each die.
 
@@ -1464,11 +1563,16 @@ rings on wells with cut corners whose predicted ratio to the reference is
 within 0.05 of 1 under D and at least 1.15 under L
 (:numref:`tab-hvt-pred-band`). The 0.05 covers the spread of the D
 predictions of those structures, at most 0.04, and the 1.15 is the
-tolerance of a ratio. A structure and its copies count once, as their
-mean. Every plate on a well with cut corners counts, from NM1_1p5
-upwards, and most ring structures whose first gap is 3 µm or less.
-NR1_1p4 and NR1S4 do not, since both are predicted at 1.11 under L, nor
-do the wider contacted gaps, predicted at 1.
+tolerance of a ratio.
+
+Every plate on a well with cut corners counts, from NM1_1p5 upwards, and
+most ring structures whose first gap is 3 µm or less. NR1_1p4 and NR1S4
+do not, since both are predicted at 1.11 under L, nor do the wider
+contacted gaps, predicted at 1. A structure and its copies count once, as
+one design, by their mean. Under B the same structure under NAT has the
+same prediction and the same reference, so it joins that design: NAM1_6
+and NM1_6 are one. Under An the two have different references and stay
+apart, and only the one under NAT counts.
 
 Square corners do not count, nor do the series that bring the P+ ring or
 a drawn P-well close to the well: NC0 and NA0p6C0, NT1 and NT2, NW1p5 and
@@ -1477,26 +1581,72 @@ cap for reasons unrelated to the deep layer. A measured value above such
 a prediction is expected under D too, most of all at a square corner
 (`Comparison with predictions`_), and says nothing about the layer.
 
-Of the breakdown measurements, the first and third rows decide, both by
-ratios. L needs two or more counted structures whose ratio to the
-reference exceeds the ratio predicted under D by more than 15 %. D needs
-the ratio of the first row at 1 within 15 %, outside the range of its L
-prediction, and fewer than two counted structures that exceed. Two that
-exceed beside a first-row ratio of 1 leave the question undecided.
+A design exceeds when its ratio to the reference lies above the ratio
+predicted under D by more than 15 %. The share of the measured designs
+that exceed is the first test. At most a tenth points to D, and the few
+that exceed are named as outliers. Two thirds or more points to L. A
+share between the two decides nothing, as when one kind of structure
+alone, such as every Metal1 plate, reads high.
 
-One counted structure that exceeds does not decide. It points to L, and
-the capacitance confirms or contradicts it. In the first pass the plate
-of the first row is the only counted structure measured, so L rests there
-on that ratio and the capacitance together. Whether a structure lies
-above the agreement range of its D prediction in volts is reported beside
-the ratios, without deciding.
+A large share is not enough for L. If the edge of the plain well is
+weaker than predicted, the reference is low, and under D every capped
+design then exceeds it. The two cases differ in their pattern
+(:numref:`fig-hvt-deep-pattern`). Under L the designs hold different
+voltages, the multi-ring structures about 1.5 times the plain well and
+the Metal plates about 1.25 times. Under a cap they all stop at one
+voltage.
+
+The second test therefore compares two groups: the third of the measured
+designs that L predicts highest, and the third it predicts lowest. Their
+medians are predicted 1.23 apart as a quotient under L, and 1 under a
+cap. L needs the measured quotient above 1.15, the tolerance of "the
+same". A cap is read when the quotient lies within 0.075 of 1, half that
+tolerance, and no two designs differ by more than 15 %. The result is
+then D, with the plain well's edge weaker than its prediction. A quotient
+between the two leaves the question undecided.
+
+.. figure:: hvt-deep-pattern.svg
+   :name: fig-hvt-deep-pattern
+   :alt: Graph of the predicted ratio to the plain well for the 33 capped
+         designs under B, in the order L predicts, from Metal2 plates at
+         the left to rings of five at the right. Under L the points rise
+         from about 1.2 to about 1.6. Under D they lie at 1. Under D with
+         a plain well reading 20 % low they lie on one level near 1.25:
+         all above the dashed line at 1.15 that marks an excess, and
+         flat. The lowest third and the highest third are shaded.
+
+   Capped designs under L, under D, and under D with a weak plain edge.
+
+The pattern cannot be tested when either third holds fewer than two
+designs, when L predicts the two thirds 1.15 apart or less, or when
+designs of the highest third did not break down within their sweep. That
+is the case when the rings are lost and only plates remain, or when one
+design alone is measured, as in the first pass: there the plate of the
+first row is the only counted design, under B and under An alike. An
+excess is then a pointer to L, which the capacitance confirms or
+contradicts.
+
+D needs one thing more than a share of a tenth or less: the ratio of the
+first row at 1 within 15 % and outside the range of its L prediction. If
+the first row is missing or disagrees, D needs ten measured designs and a
+capacitance call of D, and the first row is named as an outlier. Every
+reason in the report gives the count, as "30 of 33 measured capped
+designs exceed". It also says where the first-row ratio lies when that
+ratio agrees with both predictions or with neither. Whether a structure
+lies above the agreement range of its D prediction in volts is reported
+beside the ratios, without deciding.
+
+As a worked example, take process BD with every N-well that is not capped
+reading 0.8 times its prediction. The plain wells then stand near 49 V
+and the capped designs near 61 V. All 33 designs exceed, at ratios of
+1.17 to 1.27. The highest third over the lowest third is 1.01, and the
+designs lie within 9 % of each other, so the result is D.
 
 The capacitance call of `Capacitance against voltage (P2)`_ joins them.
 Under A it is the only answer. Under An and B it confirms the breakdown
 result; if the two disagree, the deep layer is undecided. If the
-breakdown ratios give no answer, the capacitance call stands alone. The
-one exception is a single counted structure that points to L beside a
-capacitance call of D, which is undecided as well.
+breakdown ratios give no answer, the capacitance call stands alone. A
+pointer to L beside a capacitance call of D is undecided as well.
 
 .. list-table:: Measurements that show a deep P layer under the N-wells
    :name: tab-hvt-deep
@@ -1511,16 +1661,17 @@ capacitance call of D, which is undecided as well.
        mean of NA0p6, NA0p6b and NA0p6c
      - Above 1 by the predicted ratio (:numref:`tab-hvt-pred-band`)
      - 1: the plate adds nothing
-   * - Breakdown of the other N-wells with plates or rings, against the
-       plain well
-     - Higher than the plain well, by different amounts
-     - The same as the plain well: all stop at one voltage, set at the
-       bottom of the well
-   * - Two or more plates or rings on wells with cut corners, a structure
-       and its copies counted once, whose ratio to the reference exceeds
-       the D prediction (:numref:`tab-hvt-pred-band`) by more than 15 %
-     - Expected
-     - Not possible: the bottom caps them all
+   * - Share of the measured capped designs, plates and rings on wells
+       with cut corners, whose ratio to the reference exceeds the D
+       prediction (:numref:`tab-hvt-pred-band`) by more than 15 %
+     - Two thirds or more
+     - A tenth or less; or any share, if the designs all stop at one
+       voltage
+   * - The third of those designs that L predicts highest over the third
+       it predicts lowest
+     - Above 1.15: higher than the plain well by different amounts
+     - Within 0.075 of 1, and no two designs more than 15 % apart: all
+       stop at one voltage, set at the bottom of the well
    * - Ratio :math:`s` of each set of three sizes, at 5 V, 7 V or 10 V,
        where its residual is 2.5 % or less
      - Below the threshold of :numref:`tab-hvt-layer-rule`, down to 0.05
@@ -1750,7 +1901,10 @@ is given and writes a report in Markdown:
 
    Steps of the analysis script from the records to the report.
 
-The report opens with the decision of :numref:`tab-hvt-decision` and
+The script takes the first breakdown sweep of a structure with a pad on
+ring 1 from its record of P3, when that record reaches 1 µA, and lists
+the voltage limit of every P2 and P5 sweep with the structure that set
+it. The report opens with the decision of :numref:`tab-hvt-decision` and
 :numref:`tab-hvt-deep`, or the reason it is undecided, and the values
 behind it, the absolute windows among them. One row per structure then
 gives the median, the number of dies, the spread, the reference, the
@@ -1795,9 +1949,12 @@ substrate doping.
 
 Further sets are built to mislead the deep-layer decision. Under BD, the
 square corners read 20 % high, or NT1 alone 25 % high, or NW1p5 alone
-20 % high, or one plate and its copy 30 % high: each still gives D. With
-every well under NAT at a flat 30 V and the others at 14 V, the square
-corner under NAT does not select L. The last sets hold names in capitals,
+20 % high, or one or two capped designs 25 % to 30 % high: each still
+gives D. Every Metal1 plate 20 % high gives no answer. A plain edge at
+0.75 to 0.85 times its prediction gives D under BD and AnD, and L under
+BL. Values half-way between L and D are undecided. With every well under
+NAT at a flat 30 V and the others at 14 V, the square corner under NAT
+does not select L. The last sets hold names in capitals,
 a hot sweep after walk-out, P5 without a substrate current and a
 capacitance sweep beyond its bias limit:
 
@@ -1829,8 +1986,8 @@ structures, and some not at all (:numref:`tab-hvt-tell`).
        is clear of P-well
      - Yes, indirectly
      - The mean of the three Metal1 plates of 6 µm over the mean of the
-       four plain wells, the other plates and rings, and the capacitance
-       wells. Plain wells alone cannot: their predictions under L, under
+       four plain wells, the share of the other plates and rings that
+       exceed with the pattern among them, and the capacitance wells. Plain wells alone cannot: their predictions under L, under
        L with heavier substrate and under D lie within a few volts
        (:numref:`tab-hvt-pred-b`)
    * - Whether a plate rescues a 90° vertex
@@ -1884,14 +2041,18 @@ At least five dies are measured, taken from different positions along the
 reel on which the bare dies arrive [HV-WS-SITE]_. Dies from one position
 may be neighbours on the wafer, and would understate the spread.
 
-The whole die takes about 14 hours of probing: 6.6 hours of P1 on the
-146 standard structures with the avalanche light, 2.8 of P2, 2.1 of P3,
-2.0 of P4 and 0.3 of P5 (:download:`calc.py <calc.py>`, section 6). Five
-dies take about 69 hours. The first pass takes 1.7 hours per die, 8.5
-hours for five. The figures assume 60 s to place the probes, full sweeps
-of 300 steps of 100 ms, the averaging of :numref:`tab-hvt-instrument` in
-P2, 3 s per step in P3 and 1 s per step in P4; they are estimates, not
-measurements.
+The whole die takes about 17 hours of probing: 6.4 hours of P1 with the
+avalanche light, 3.0 of P2 with its corrections, 2.1 of P3, 2.0 of P4,
+0.4 of P5 and 2.7 at 85 °C (:download:`calc.py <calc.py>`, section 6).
+Five dies take about 83 hours. The first pass takes 1.7 hours per die,
+8.6 hours for five.
+
+The figures assume 60 s to place the probes, full sweeps of 300 steps of
+100 ms with four changes of range, the averaging of
+:numref:`tab-hvt-instrument` in P2, 3 s per step in P3 and 1 s per step
+in P4. They also assume 30 minutes to heat the chuck and 30 to cool it,
+10 minutes of open and short correction per die, and P1 on the large
+wells on one die of the five. They are estimates, not measurements.
 
 Each bias point is one row of a CSV file with the columns of
 :numref:`tab-hvt-record`, in the order measured. One file holds one sweep
@@ -1951,7 +2112,9 @@ well and ring currents. P5 also holds the substrate current where a
 channel measures it. The first sweep at 25 °C is the lowest index whose
 temperature lies between 20 °C and 30 °C, and the third is the third such
 sweep. A sweep between 80 °C and 90 °C counts as one at 85 °C, and the
-last sweep at 25 °C is the highest such index below it.
+last sweep at 25 °C is the highest such index below it. On a structure
+with a pad on ring 1, the record of P3 is the first breakdown sweep, and
+the records P1 with indices 1 and 2 are the second and third.
 
 Safety
 ------
