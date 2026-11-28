@@ -30,7 +30,9 @@ E["NR1_2"] = dict(
     c=[("NR1_1p4", "a gap of 2 µm in place of 1.4 µm"),
        ("NR1_3", "a gap of 2 µm in place of 3 µm"),
        ("NR1S2", "no contact on the ring in place of one"),
-       ("NAR1_2", "no NAT round the ring in place of NAT")],
+       ("NAR1_2", "no NAT round the ring in place of NAT"),
+       ("NR2_2", "one ring in place of two"),
+       ("NR1_2b", "nothing: a second copy far to the north")],
     m="",
     r="Well above {NT20}: one ring is a real termination.",
     l="The ring's potential is not measured here; {NR1S2} does that.")
@@ -41,12 +43,13 @@ E["NR1_3"] = dict(
       "outer edge less. The best gap is the one that makes both edges "
       "fail at the same voltage.",
     c=[("NR1_2", "a gap of 3 µm in place of 2 µm"),
+       ("NR1_5", "a gap of 3 µm in place of 5 µm"),
        ("NR1S3", "no contact on the ring in place of one")],
     m="",
-    r="Above {NR1_2}: the best gap is 3 µm or more. Below: it lies "
-      "between 2 µm and 3 µm.",
-    l="No single-ring structure has a wider gap, so a value still "
-      "rising has no end point.")
+    r="Above {NR1_2}: the best gap is 3 µm or more, and {NR1_5} shows "
+      "whether it lies beyond. Below: it lies between 2 µm and 3 µm.",
+    l="The single-ring series has no gap between 3 µm and 5 µm, so a "
+      "best gap there is bracketed, not found.")
 E["NR3_1p5"] = dict(
     p="Three rings with gaps of 1.5 µm, 2 µm and 2.5 µm.",
     w="Each ring picks up from the one inside it and passes the rest of "
@@ -71,7 +74,9 @@ E["NR3_2"] = dict(
        ("NR3W1", "rings 2 µm wide in place of 1 µm"),
        ("NR3W3", "rings 2 µm wide in place of 3 µm"),
        ("NR3M1", "no plate in place of a Metal1 plate"),
-       ("NAR3_2", "no NAT round the rings in place of NAT")],
+       ("NR3_3", "gaps from 2 µm in place of from 3 µm"),
+       ("NAR3_2", "no NAT round the rings in place of NAT"),
+       ("NR3_2b", "nothing: a second copy far to the north")],
     m="Swept again at 85 °C.",
     r="Above {NR1_2}: rings 2 and 3 take a share.",
     l="As for {NR3_1p5}.")
@@ -114,8 +119,8 @@ E["NR5_1p4"] = dict(
       "oxide between rings. Its P+ ring is 36 µm from the well, 15 µm "
       "beyond the last ring.")
 E["NR5_2"] = dict(
-    p="Five rings from a gap of 2 µm: the longest termination on the "
-      "die, 25 µm of rings and gaps.",
+    p="Five rings from a gap of 2 µm: with {NAR5_2}, the longest "
+      "termination on the die, 25 µm of rings and gaps.",
     w="The gaps widen from 2 µm to 4 µm. The outer rings sit at low "
       "potentials, where a gap of 4 µm may be too wide for the "
       "depletion region to cross. A ring that is never reached takes no "
@@ -124,7 +129,8 @@ E["NR5_2"] = dict(
        ("NR3_2", "five rings in place of three")],
     m="",
     r="Equal to {NR3_2}: the outer rings are never reached.",
-    l="Its P+ ring is 40 µm from the well, the furthest on the die.")
+    l="Its P+ ring is 40 µm from the well, as far as on {NAR5_2} and "
+      "further than on any other structure.")
 E["NR3M1"] = dict(
     p="Three rings with a Metal1 plate over the first gap: rings and a "
       "plate combined.",
@@ -150,7 +156,8 @@ E["NR1S2"] = dict(
       "2 µm from the first, and the current between them is "
       "punch-through.",
     c=[("NR1_2", "a contact and lead on the ring in place of none"),
-       ("NR1S3", "a gap of 2 µm in place of 3 µm")],
+       ("NR1S3", "a gap of 2 µm in place of 3 µm"),
+       ("NAR1S2", "no NAT over the gap in place of NAT")],
     m="The ring pad needs a meter whose input current is below 100 fA, "
       "and seconds of settling at each step. The ring is grounded "
       "through its pad before each sweep, and only the sweep upwards is "
@@ -168,7 +175,8 @@ E["NR1S3"] = dict(
     c=[("NR1S2", "a gap of 3 µm in place of 2 µm"),
        ("NR1S5", "a gap of 3 µm in place of 5 µm"),
        ("NR1_3", "a contact and lead on the ring in place of none"),
-       ("NAR1S3", "no NAT over the gap in place of NAT")],
+       ("NAR1S3", "no NAT over the gap in place of NAT"),
+       ("NR1S3b", "nothing: a second copy far to the north")],
     m="As for {NR1S2}.",
     r="A later onset and a larger step than {NR1S2}, in the ratio the "
       "simulation gives.",
@@ -196,7 +204,9 @@ E["NR1S5"] = dict(
       "square of the gap, and current then flows from well to ring.",
     c=[("NR1S3", "a gap of 5 µm in place of 3 µm"),
        ("NR1S8", "a gap of 5 µm in place of 8 µm"),
-       ("NT5", "an N-well ring at 5 µm in place of a P+ ring")],
+       ("NT5", "an N-well ring at 5 µm in place of a P+ ring"),
+       ("NAR1S5", "no NAT over the gap in place of NAT"),
+       ("NR1S5b", "nothing: a second copy far to the north")],
     m="{P5} is the main procedure here: the ring pad is held at 0 V and "
       "its current recorded. {P3} is run as well, because the floating "
       "potential costs nothing to record and is simulated.",
@@ -204,8 +214,8 @@ E["NR1S5"] = dict(
       "5 µm apart can differ by.",
     l="Under assumption A the P-well between well and ring fails first, "
       "and the structure shows only that. Under An it does too, because "
-      "the gap has no NAT; {NAR1S3} and {NAR1S8} measure the spacing "
-      "under NAT.")
+      "the gap has no NAT. {NAR1S2}, {NAR1S3}, {NAR1S5}, {NAR1S8} and "
+      "{NAR1S12} repeat the five gaps of {NR1S2} to {NR1S12} under NAT.")
 E["NR1S8"] = dict(
     p="The same measurement at a gap of 8 µm, wider than the depletion "
       "region of a plain well at its breakdown voltage.",
@@ -228,7 +238,8 @@ E["NR1S12"] = dict(
       "at the plain well's predicted breakdown. The ring should stay "
       "unreached, and the well should break down as {NT20} does.",
     c=[("NR1S8", "a gap of 12 µm in place of 8 µm"),
-       ("NT20", "an N-well ring at 12 µm in place of nothing")],
+       ("NT20", "an N-well ring at 12 µm in place of nothing"),
+       ("NAR1S12", "no NAT over the gap in place of NAT")],
     m="As for {NR1S5}.",
     r="A breakdown voltage equal to {NT20}, with no ring current: a "
       "neighbouring well 12 µm away changes nothing.",
@@ -261,8 +272,10 @@ E["NAR1S3"] = dict(
       "the depletion region crosses the gap in bare substrate, and with "
       "the ring pad at 0 V the ring is a neighbouring well.",
     c=[("NR1S3", "NAT over the gap in place of none"),
-       ("NAR1S8", "a gap of 3 µm in place of 8 µm"),
-       ("NAR1_2", "a contact on the ring, at 3 µm in place of 2 µm")],
+       ("NAR1S2", "a gap of 3 µm in place of 2 µm"),
+       ("NAR1S5", "a gap of 3 µm in place of 5 µm"),
+       ("NAR1_3", "a contact and lead on the ring in place of none"),
+       ("NAR1S3b", "nothing: a second copy far to the north")],
     m="As for {NR1S3}.",
     r="Under An the punch-through and the ring's rise follow {NR1S3} "
       "under B. Under A both are limited by P-well in the strips, as for "
@@ -277,14 +290,15 @@ E["NAR1S8"] = dict(
       "current reaches the ring, and the substrate current rises "
       "instead.",
     c=[("NR1S8", "NAT over the gap in place of none"),
-       ("NAR1S3", "a gap of 8 µm in place of 3 µm")],
+       ("NAR1S5", "a gap of 8 µm in place of 5 µm"),
+       ("NAR1S12", "a gap of 8 µm in place of 12 µm")],
     m="As for {NR1S5}. Which pad the current leaves by, ring or "
       "substrate, is the result.",
     r="Substrate current first: 8 µm isolates two wells under NAT up to "
       "the breakdown voltage. Ring current first: it does not.",
-    l="As for {NAR1S3}. No contacted ring under NAT lies between 3 µm "
-      "and 8 µm, so a spacing that fails at 3 µm and holds at 8 µm is "
-      "bracketed, not found.")
+    l="As for {NAR1S3}. The series has no gap between 5 µm and 8 µm, "
+      "so a spacing that fails at 5 µm and holds at 8 µm is bracketed, "
+      "not found.")
 
 
 # ---- gated diodes ----------------------------------------------------------
@@ -321,7 +335,10 @@ E["NGM1"] = dict(
                  "well"),
        ("NAGM1", "no NAT in place of NAT under the plate"),
        ("NGP4", "Metal1 over 1.18 µm in place of polysilicon over "
-                "0.32 µm")],
+                "0.32 µm"),
+       ("NGM2", "Metal1 over 1.18 µm in place of Metal2 over 2.33 µm"),
+       ("DGM1", "an N-well in place of a deep N-well"),
+       ("NGM1b", "nothing: a second copy far to the north")],
     m="A plate at 0 V lets the well reach 80 V, which covers the "
       "breakdown voltage predicted for that case.",
     r="A threshold near the published Metal1 field threshold: bare "
@@ -339,7 +356,9 @@ E["NAGM1"] = dict(
       "voltage than P-well would.",
     c=[("NGM1", "NAT under the plate in place of none"),
        ("NAM1_6", "the plate on its own pad in place of joined to the "
-                  "well")],
+                  "well"),
+       ("NAGM2", "Metal1 in place of Metal2, both over NAT"),
+       ("NAGM1b", "nothing: a second copy far to the north")],
     m="As for {NGM1}.",
     r="A lower threshold than {NGM1}: NAT removes P-well that is "
       "present beside a plain well. Equal thresholds: the two surfaces "
