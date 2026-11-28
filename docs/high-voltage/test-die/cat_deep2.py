@@ -237,7 +237,7 @@ E["CVNAb"] = dict(
     m="As for {CVNA}, in the same session.",
     r="On each die the mean of {CVNA} and this copy is the middle point "
       "of the fit under NAT. A copy whose breakdown, from {P1} on "
-      "another die, lies far from that of {CVNA} shows the NAT edge "
+      "the one die that sweeps the large wells, lies far from that of {CVNA} shows the NAT edge "
       "varying along the die.",
     l="The two copies are about 0.5 mm apart, so, as for {CVNb}, "
       "they sample the reading rather than a gradient.")

@@ -258,9 +258,8 @@ E["NR1S4"] = dict(
                  "on the ring"),
        ("NAR1S4", "no NAT over the gap in place of NAT")],
     m="As for {NR1S5}: {P5} is the main procedure, and {P3} records the "
-      "floating potential. In {P1} the ring pad is unprobed, so that "
-      "sweep is the one of a well with a single floating ring at 4 µm, a "
-      "gap that no floating-ring structure has.",
+      "floating potential. {P1} is here the sweep of a well with a single "
+      "floating ring at 4 µm, a gap that no floating-ring structure has.",
     r="The well voltage at which ring current starts places the "
       "punch-through curve between {NR1S3} and {NR1S5}, and tests the "
       "equivalent-gap equation of {P3} at a gap it was not fitted to "

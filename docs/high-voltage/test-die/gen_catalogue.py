@@ -204,8 +204,8 @@ def measurement(name):
               "plate may fail first. A failure that looks like a hard "
               "short is recorded apart from avalanche. ")
     if tdkit.large(name):
-        s += ("{P1} is run on one die only, to find the breakdown voltage "
-              "that limits the bias of {P2} on the others. ")
+        s += ("The small wells of the same die set the bias limit of {P2}. "
+              "{P1} follows {P2}, on one die only. ")
     return s + cat.E[name]["m"]
 
 

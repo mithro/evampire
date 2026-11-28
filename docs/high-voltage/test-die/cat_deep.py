@@ -139,8 +139,8 @@ E["CVN"] = dict(
        ("CVNb", "nothing: a second copy"),
        ("CVD", "an N-well in place of a deep N-well"),
        ("OPEN", "a well under the lead in place of none")],
-    m="The bias stays below 80 % of the breakdown voltage that {P1} "
-      "gives for this well on another die.",
+    m="The bias stays within 80 % of the lowest breakdown voltage that "
+      "{P1} gives for {NW0}, {NT5} and {NT20} on the same die.",
     r="On each die the mean of this well and {CVNb}, with {CVN2} and "
       "{CVN3}, gives the capacitance per area and per length of edge by "
       "a fit over three sizes, and from the first the doping against "

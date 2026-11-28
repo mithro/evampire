@@ -69,8 +69,9 @@ E["NT20"] = dict(
        ("NH10", "a well 30 µm across in place of 20 µm"),
        ("NC4", "a corner radius of 8 µm in place of 4 µm")],
     m="It is the first structure swept on each die, and is swept again at "
-      "85 °C. It is one of the three on which the light of the avalanche "
-      "is always photographed at the current limit. The group 1 value "
+      "85 °C. The light of its avalanche is photographed on a copy, "
+      "{NT20c} or {NT20d}, so that this well is not held in avalanche. "
+      "The group 1 value "
       "that other groups are compared with is the mean of this structure "
       "and its three copies.",
     r="Near 14 V: P-well lies against the well. Much higher: it does not, "
@@ -91,9 +92,9 @@ E["NC0"] = dict(
        ("NM1_6C0", "no plate in place of a Metal1 plate"),
        ("NC0b", "nothing: a second copy"),
        ("NC0c", "nothing: a third copy, near the north of the die")],
-    m="Swept again at 85 °C. The light of the avalanche is always "
-      "photographed at the current limit; the four vertices should light "
-      "first.",
+    m="Swept again at 85 °C. The light of the avalanche is photographed "
+      "at the current limit on a copy, {NC0b} or {NC0c}; the four "
+      "vertices should light first.",
     r="Below {NT20}: the vertices set the breakdown, and a cut is worth "
       "having. Equal: something other than the corner limits both. The "
       "series {NC2}, {NC4} and {NT20} shows how short a cut already "
@@ -117,8 +118,8 @@ E["NC15"] = dict(
        ("NC4", "a cut of 8.8 µm in place of 2.3 µm"),
        ("NC0", "the longest cut in place of none"),
        ("NC15b", "nothing: a second copy, near the north of the die")],
-    m="The light of the avalanche is always photographed at the current "
-      "limit, to see whether it sits at the eight vertices.",
+    m="The light of the avalanche is photographed at the current limit "
+      "on the copy {NC15b}, to see whether it sits at the eight vertices.",
     r="Equal to {NT20}: the vertex angle decides and the nominal radius "
       "means little. Higher: the cut length matters as a radius would.",
     l="The well cannot be rounder than this at 30 µm across, so a trend "

@@ -120,9 +120,8 @@ E["NAR1S4"] = dict(
     c=[("NR1S4", "NAT over the gap in place of none"),
        ("NAR1S3", "a gap of 4 µm in place of 3 µm"),
        ("NAR1S5", "a gap of 4 µm in place of 5 µm")],
-    m="As for {NR1S5}: {P5} is the main procedure. In {P1} the ring pad "
-      "is unprobed, so that sweep is the one of a single floating ring "
-      "at 4 µm under NAT.",
+    m="As for {NR1S5}: {P5} is the main procedure. {P1} is here the "
+      "sweep of a single floating ring at 4 µm under NAT.",
     r="Under An the punch-through follows {NR1S4} under B, and with "
       "{NAR1S3} and {NAR1S5} it gives the shape of the curve under NAT. "
       "Under A, P-well in the strips limits it, as for {NR1S3}.",
