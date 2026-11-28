@@ -10,13 +10,13 @@
 <text x="40" y="185.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#222222" transform="rotate(-90 40 185.0)">ring 1 voltage</text>
 <polyline points="90.0,330.0 610.0,40.0" stroke="#666666" stroke-width="1.2" fill="none" stroke-dasharray="6 4"/>
 <text x="402.0" y="138.6" text-anchor="end" font-size="12" font-weight="normal" fill="#666666">ring = well</text>
-<polyline points="90.0,330.0 235.6,330.0 266.8,321.3 610.0,138.6" stroke="#2e86de" stroke-width="2.4" fill="none"/>
-<text x="235.6" y="284.0" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">punch-through voltage:</text>
-<text x="235.6" y="300.0" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">the ring starts to follow</text>
-<line x1="235.6" y1="306.0" x2="235.6" y2="326.0" stroke="#222222" stroke-width="1.2" marker-end="url(#arrow)"/>
-<line x1="506.0" y1="100.0" x2="506.0" y2="191.7" stroke="#222222" stroke-width="1.2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
-<text x="514.0" y="149.8" text-anchor="start" font-size="12" font-weight="normal" fill="#222222">step held</text>
-<text x="514.0" y="165.8" text-anchor="start" font-size="12" font-weight="normal" fill="#222222">by the gap</text>
-<text x="308.4" y="314.1" text-anchor="start" font-size="12" font-weight="normal" fill="#666666">below it, the reading is set by</text>
-<text x="308.4" y="325.6" text-anchor="start" font-size="12" font-weight="normal" fill="#666666">the meter and by leakage</text>
+<polyline points="90.0,330.0 324.0,330.0 355.2,321.3 610.0,185.0" stroke="#2e86de" stroke-width="2.4" fill="none"/>
+<text x="354.0" y="264.0" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">punch-through voltage:</text>
+<text x="354.0" y="280.0" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">the ring starts to follow</text>
+<line x1="324.0" y1="286.0" x2="324.0" y2="326.0" stroke="#222222" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="506.0" y1="100.0" x2="506.0" y2="238.1" stroke="#222222" stroke-width="1.2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text x="514.0" y="173.0" text-anchor="start" font-size="12" font-weight="normal" fill="#222222">step held</text>
+<text x="514.0" y="189.0" text-anchor="start" font-size="12" font-weight="normal" fill="#222222">by the gap</text>
+<text x="152.4" y="309.7" text-anchor="start" font-size="12" font-weight="normal" fill="#666666">below it, the reading is set</text>
+<text x="152.4" y="324.2" text-anchor="start" font-size="12" font-weight="normal" fill="#666666">by the meter and by leakage</text>
 </svg>
