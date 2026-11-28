@@ -251,9 +251,11 @@ Measurement
    Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1190, 2995 µm.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure.
-   Above :ref:`NW0 <hvt-s-nw0>` by about the difference of the models: the 6
-   V area has a different P-well, or a different N-well edge. Equal to
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nw0v`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. Above
+   :ref:`NW0 <hvt-s-nw0>` by about the difference of the models: the 6 V
+   area has a different P-well, or a different N-well edge. Equal to
    :ref:`NW0 <hvt-s-nw0>` while :ref:`NT20V <hvt-s-nt20v>` differs from
    :ref:`NT20 <hvt-s-nt20>`: the difference lies elsewhere.
 
@@ -261,6 +263,42 @@ Limits
    Under assumption B it lies in the other regime from :ref:`NT20V
    <hvt-s-nt20v>`, as :ref:`NW0 <hvt-s-nw0>` does from :ref:`NT20
    <hvt-s-nt20>`.
+
+.. list-table:: NW0V: predicted breakdown voltage by process
+   :name: tab-hvt-sp-nw0v
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD, AnL, AnD
+     - 17.7
+     - –
+     - 17.7 to 17.7
+     - 12.4 to 20.4
+     - 1.00 of :ref:`NW0 <hvt-s-nw0>`
+   * - BL
+     - 17.8
+     - 18.0
+     - 17.7 to 17.8
+     - 12.4 to 20.5
+     - 0.27, across regimes: not a test of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 17.7
+     - 17.9
+     - –
+     - –
+     - –
+   * - BD
+     - 17.8
+     - 18.0
+     - 17.8 to 17.8
+     - 12.5 to 20.5
+     - 0.29, across regimes: not a test of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nt20vw:
 
@@ -331,8 +369,10 @@ Measurement
    Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1490, 2995 µm.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure.
-   Equal to :ref:`NT20V <hvt-s-nt20v>` and different from :ref:`NT20
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nt20vw`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. Equal
+   to :ref:`NT20V <hvt-s-nt20v>` and different from :ref:`NT20
    <hvt-s-nt20>`: the well or its edge carries the difference. Equal to
    :ref:`NT20 <hvt-s-nt20>`: the termination does, and :ref:`NT20Vt
    <hvt-s-nt20vt>` should equal :ref:`NT20V <hvt-s-nt20v>`.
@@ -342,6 +382,42 @@ Limits
    region, so a change confined to that strip shows in either structure. It
    has no copy, and the simulation has no 6 V section, so its prediction is
    that of :ref:`NT20 <hvt-s-nt20>`.
+
+.. list-table:: NT20Vw: predicted breakdown voltage by process
+   :name: tab-hvt-sp-nt20vw
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD, AnL, AnD
+     - 17.7
+     - –
+     - 17.7 to 17.7
+     - 12.4 to 20.4
+     - 1.00 of :ref:`NW0 <hvt-s-nw0>`
+   * - BL
+     - 76.0
+     - 67.0
+     - 67.0 to 70.2
+     - 56.9 to 87.8
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 79.8
+     - 70.2
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 62.2
+     - 62.2 to 62.2
+     - 52.9 to 77.8
+     - 1.02 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-na0p6v:
 
@@ -409,12 +485,62 @@ Measurement
    Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1790, 2995 µm.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure.
-   Equal to :ref:`NA0p6 <hvt-s-na0p6>`: NAT acts the same in both areas.
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-na0p6v`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. Equal
+   to :ref:`NA0p6 <hvt-s-na0p6>`: NAT acts the same in both areas.
 
 Limits
    As for :ref:`NA0p6 <hvt-s-na0p6>`: a strip of 0.6 µm always remains
    beside the well.
+
+.. list-table:: NA0p6V: predicted breakdown voltage by process
+   :name: tab-hvt-sp-na0p6v
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD
+     - 17.7
+     - –
+     - 17.7 to 17.7
+     - 12.4 to 20.4
+     - 1.00 of :ref:`NW0 <hvt-s-nw0>`
+   * - AnL
+     - 76.0
+     - 67.0
+     - 67.0 to 67.0
+     - 56.9 to 83.8
+     - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
+   * - AnD
+     - 62.9
+     - 62.2
+     - 62.2 to 62.2
+     - 52.9 to 77.8
+     - 1.01 of :ref:`NA0p6 <hvt-s-na0p6>`
+   * - BL
+     - 76.0
+     - 67.0
+     - 67.0 to 70.2
+     - 56.9 to 87.8
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 79.8
+     - 70.2
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 62.2
+     - 62.2 to 62.2
+     - 52.9 to 77.8
+     - 1.02 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nt20vt:
 
@@ -484,8 +610,10 @@ Measurement
    Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 290, 3145 µm.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure.
-   Equal to :ref:`NT20V <hvt-s-nt20v>` and different from :ref:`NT20
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nt20vt`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. Equal
+   to :ref:`NT20V <hvt-s-nt20v>` and different from :ref:`NT20
    <hvt-s-nt20>`: what surrounds the well in the 6 V area carries the
    difference, and :ref:`NW0V <hvt-s-nw0v>` and :ref:`NA0p6V <hvt-s-na0p6v>`
    show which surrounding.
@@ -494,6 +622,42 @@ Limits
    As for :ref:`NT20Vw <hvt-s-nt20vw>`. A difference that neither structure
    carries alone needs the layer over both the well and its surroundings, as
    in :ref:`NT20V <hvt-s-nt20v>`.
+
+.. list-table:: NT20Vt: predicted breakdown voltage by process
+   :name: tab-hvt-sp-nt20vt
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD, AnL, AnD
+     - 17.7
+     - –
+     - 17.7 to 17.7
+     - 12.4 to 20.4
+     - 1.00 of :ref:`NW0 <hvt-s-nw0>`
+   * - BL
+     - 76.0
+     - 67.0
+     - 67.0 to 70.2
+     - 56.9 to 87.8
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 79.8
+     - 70.2
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 62.2
+     - 62.2 to 62.2
+     - 52.9 to 77.8
+     - 1.02 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nt20vb:
 
@@ -566,9 +730,47 @@ Measurement
    same session.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure. The
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nt20vb`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. The
    mean of the two is compared with the group 1 value; a difference counts
    only if it exceeds the spread of the copies of :ref:`NT20 <hvt-s-nt20>`.
 
 Limits
    As for :ref:`NT20V <hvt-s-nt20v>`.
+
+.. list-table:: NT20Vb: predicted breakdown voltage by process
+   :name: tab-hvt-sp-nt20vb
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD, AnL, AnD
+     - 17.7
+     - –
+     - 17.7 to 17.7
+     - 12.4 to 20.4
+     - 1.00 of :ref:`NW0 <hvt-s-nw0>`
+   * - BL
+     - 76.0
+     - 67.0
+     - 67.0 to 70.2
+     - 56.9 to 87.8
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 79.8
+     - 70.2
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 62.2
+     - 62.2 to 62.2
+     - 52.9 to 77.8
+     - 1.02 of :ref:`NT20 <hvt-s-nt20>`

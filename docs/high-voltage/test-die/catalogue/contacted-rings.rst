@@ -1177,17 +1177,76 @@ Measurement
    µm. As for :ref:`NR1S2 <hvt-s-nr1s2>`.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure.
-   Under An the onset and the punch-through follow :ref:`NR1S2
-   <hvt-s-nr1s2>` under B. Under A, P-well in the strips limits both, as for
-   :ref:`NR1S2 <hvt-s-nr1s2>`. The prediction with ring 1 held at 0 V, as in
-   :ref:`P5 <hvt-p5>`, is in :numref:`tab-hvt-p5`, where it is not yet
-   simulated.
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nar1s2`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. Under
+   An the onset and the punch-through follow :ref:`NR1S2 <hvt-s-nr1s2>`
+   under B. Under A, P-well in the strips limits both, as for :ref:`NR1S2
+   <hvt-s-nr1s2>`. The prediction with ring 1 held at 0 V, as in :ref:`P5
+   <hvt-p5>`, is in :numref:`tab-hvt-p5`. :numref:`fig-hvt-sr-nar1s2` plots
+   the predicted rise of ring 1.
 
 Limits
    Of its 2 µm gap, 1.2 µm is the two uncovered strips, so NAT covers only
    0.8 µm. A P-well in the strips would leave almost no bare substrate
    between the two wells.
+
+.. list-table:: NAR1S2: predicted breakdown voltage by process
+   :name: tab-hvt-sp-nar1s2
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD
+     - 17.7
+     - –
+     - 17.7 to 17.7
+     - 12.4 to 20.4
+     - 1.00 of :ref:`NW0 <hvt-s-nw0>`
+   * - AnL
+     - 94.0
+     - 89.8
+     - 89.8 to 89.8
+     - 76.3 to 112.2
+     - 1.34 of :ref:`NA0p6 <hvt-s-na0p6>`
+   * - AnD
+     - 62.9
+     - 61.2
+     - 61.2 to 61.2
+     - 52.0 to 76.5
+     - 0.99 of :ref:`NA0p6 <hvt-s-na0p6>`
+   * - BL
+     - 94.0
+     - 89.8
+     - 89.6 to 89.8
+     - 76.2 to 112.2
+     - 1.34 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 94.8
+     - 89.6
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 61.2
+     - 61.2 to 61.2
+     - 52.0 to 76.5
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
+
+.. figure:: hvt-s-NAR1S2-ring.svg
+   :name: fig-hvt-sr-nar1s2
+   :alt: Graph of the predicted rise of ring 1 of NAR1S2 against well
+         voltage, one curve per process that has a result, with a diagonal
+         marking ring voltage equal to well voltage. Each curve leaves zero
+         after a few volts and then rises below the diagonal.
+
+   Predicted rise of ring 1 of NAR1S2.
 
 .. _hvt-s-nar1s5:
 
@@ -1265,15 +1324,74 @@ Measurement
    procedure.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure. The
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nar1s5`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. The
    well voltage at which ring current starts is what two wells 5 µm apart
    under NAT can differ by. The prediction with ring 1 held at 0 V, as in
-   :ref:`P5 <hvt-p5>`, is in :numref:`tab-hvt-p5`, where it is not yet
-   simulated.
+   :ref:`P5 <hvt-p5>`, is in :numref:`tab-hvt-p5`.
+   :numref:`fig-hvt-sr-nar1s5` plots the predicted rise of ring 1.
 
 Limits
    As for :ref:`NAR1S3 <hvt-s-nar1s3>`. If NAT does not clear the strips,
    the structure repeats :ref:`NR1S5 <hvt-s-nr1s5>` under assumption A.
+
+.. list-table:: NAR1S5: predicted breakdown voltage by process
+   :name: tab-hvt-sp-nar1s5
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD
+     - 17.7
+     - –
+     - 17.7 to 17.7
+     - 12.4 to 20.4
+     - 1.00 of :ref:`NW0 <hvt-s-nw0>`
+   * - AnL
+     - 77.9
+     - 67.1
+     - 67.1 to 67.1
+     - 57.0 to 83.9
+     - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
+   * - AnD
+     - 62.9
+     - 62.2
+     - 62.2 to 62.2
+     - 52.9 to 77.8
+     - 1.01 of :ref:`NA0p6 <hvt-s-na0p6>`
+   * - BL
+     - 77.9
+     - 67.1
+     - 67.1 to 71.7
+     - 57.0 to 89.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 85.1
+     - 71.7
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 60.7
+     - 60.7 to 60.7
+     - 51.6 to 75.9
+     - 0.99 of :ref:`NT20 <hvt-s-nt20>`
+
+.. figure:: hvt-s-NAR1S5-ring.svg
+   :name: fig-hvt-sr-nar1s5
+   :alt: Graph of the predicted rise of ring 1 of NAR1S5 against well
+         voltage, one curve per process that has a result, with a diagonal
+         marking ring voltage equal to well voltage. Each curve leaves zero
+         after a few volts and then rises below the diagonal.
+
+   Predicted rise of ring 1 of NAR1S5.
 
 .. _hvt-s-nar1s12:
 
@@ -1351,15 +1469,65 @@ Measurement
    ring or substrate, is the result.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure. A
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nar1s12`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. A
    breakdown voltage equal to :ref:`NA0p6 <hvt-s-na0p6>`, with no ring
    current: a neighbouring well 12 µm away under NAT changes nothing. The
    prediction with ring 1 held at 0 V, as in :ref:`P5 <hvt-p5>`, is in
-   :numref:`tab-hvt-p5`, where it is not yet simulated.
+   :numref:`tab-hvt-p5`.
 
 Limits
    As for :ref:`NAR1S3 <hvt-s-nar1s3>`. If ring current still flows here,
    the die has no wider gap under NAT to show where it stops.
+
+.. list-table:: NAR1S12: predicted breakdown voltage by process
+   :name: tab-hvt-sp-nar1s12
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD
+     - 17.7
+     - –
+     - 17.7 to 17.7
+     - 12.4 to 20.4
+     - 1.00 of :ref:`NW0 <hvt-s-nw0>`
+   * - AnL
+     - 76.0
+     - 67.0
+     - 67.0 to 67.0
+     - 56.9 to 83.8
+     - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
+   * - AnD
+     - 62.9
+     - 62.2
+     - 62.2 to 62.2
+     - 52.9 to 77.8
+     - 1.01 of :ref:`NA0p6 <hvt-s-na0p6>`
+   * - BL
+     - 76.0
+     - 67.0
+     - 67.0 to 70.2
+     - 56.9 to 87.8
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 79.9
+     - 70.2
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 60.7
+     - 60.7 to 60.7
+     - 51.6 to 75.9
+     - 0.99 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nr1s6p5:
 
@@ -1435,17 +1603,54 @@ Measurement
    procedure, and :ref:`P3 <hvt-p3>` records the floating potential.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure. Ring
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nr1s6p5`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. Ring
    current before breakdown here, and none at :ref:`NR1S8 <hvt-s-nr1s8>`:
    the spacing for wells at different voltages lies between 6.5 µm and 8 µm.
    Substrate current first: 6.5 µm is already enough. The prediction with
-   ring 1 held at 0 V, as in :ref:`P5 <hvt-p5>`, is in :numref:`tab-hvt-p5`,
-   where it is not yet simulated.
+   ring 1 held at 0 V, as in :ref:`P5 <hvt-p5>`, is in :numref:`tab-hvt-p5`.
 
 Limits
    As for :ref:`NR1S5 <hvt-s-nr1s5>`: under assumption A the P-well in the
    gap fails first. Its P+ ring is further out than that of :ref:`NR1S5
    <hvt-s-nr1s5>`.
+
+.. list-table:: NR1S6p5: predicted breakdown voltage by process
+   :name: tab-hvt-sp-nr1s6p5
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD, AnL, AnD
+     - 17.7
+     - –
+     - 17.7 to 17.7
+     - 12.4 to 20.4
+     - 1.00 of :ref:`NW0 <hvt-s-nw0>`
+   * - BL
+     - 76.0
+     - 67.0
+     - 67.0 to 70.3
+     - 56.9 to 87.9
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 79.9
+     - 70.3
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 61.7
+     - 61.7 to 61.7
+     - 52.4 to 77.1
+     - 1.01 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nr1s5b:
 
@@ -1519,16 +1724,64 @@ Measurement
    same session.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure. A
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nr1s5b`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. A
    difference in punch-through is read as a difference in equivalent gap, by
    the equation of :ref:`P3 <hvt-p3>`. A shift beyond the 0.6 µm tolerance
    of :ref:`P3 <hvt-p3>` and :ref:`P5 <hvt-p5>` points to a gradient in the
    printed gap, or to the doping if the same shift in volts appears on the
    other copies. The prediction with ring 1 held at 0 V, as in :ref:`P5
-   <hvt-p5>`, is in :numref:`tab-hvt-p5`, where it is not yet simulated.
+   <hvt-p5>`, is in :numref:`tab-hvt-p5`. :numref:`fig-hvt-sr-nr1s5b` plots
+   the predicted rise of ring 1.
 
 Limits
    Two copies give a difference, not a distribution.
+
+.. list-table:: NR1S5b: predicted breakdown voltage by process
+   :name: tab-hvt-sp-nr1s5b
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD, AnL, AnD
+     - 17.7
+     - –
+     - 17.7 to 17.7
+     - 12.4 to 20.4
+     - 1.00 of :ref:`NW0 <hvt-s-nw0>`
+   * - BL
+     - 77.9
+     - 67.1
+     - 67.1 to 71.7
+     - 57.0 to 89.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 85.1
+     - 71.7
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 60.7
+     - 60.7 to 60.7
+     - 51.6 to 75.9
+     - 0.99 of :ref:`NT20 <hvt-s-nt20>`
+
+.. figure:: hvt-s-NR1S5b-ring.svg
+   :name: fig-hvt-sr-nr1s5b
+   :alt: Graph of the predicted rise of ring 1 of NR1S5b against well
+         voltage, one curve per process that has a result, with a diagonal
+         marking ring voltage equal to well voltage. Each curve leaves zero
+         after a few volts and then rises below the diagonal.
+
+   Predicted rise of ring 1 of NR1S5b.
 
 .. _hvt-s-nar1s6p5:
 
@@ -1605,12 +1858,62 @@ Measurement
    procedure.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure. With
-   :ref:`NAR1S5 <hvt-s-nar1s5>` and :ref:`NAR1S8 <hvt-s-nar1s8>`, the
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nar1s6p5`.
+   The row of each family's nominal process also gives the family's band,
+   its agreement range and the predicted ratio to the reference structure.
+   With :ref:`NAR1S5 <hvt-s-nar1s5>` and :ref:`NAR1S8 <hvt-s-nar1s8>`, the
    spacing for wells at different voltages where NAT clears the edge, to
    within 1.5 µm. The prediction with ring 1 held at 0 V, as in :ref:`P5
-   <hvt-p5>`, is in :numref:`tab-hvt-p5`, where it is not yet simulated.
+   <hvt-p5>`, is in :numref:`tab-hvt-p5`.
 
 Limits
    As for :ref:`NAR1S3 <hvt-s-nar1s3>`. If NAT does not clear the strips,
    the structure repeats :ref:`NR1S6p5 <hvt-s-nr1s6p5>` under assumption A.
+
+.. list-table:: NAR1S6p5: predicted breakdown voltage by process
+   :name: tab-hvt-sp-nar1s6p5
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD
+     - 17.7
+     - –
+     - 17.7 to 17.7
+     - 12.4 to 20.4
+     - 1.00 of :ref:`NW0 <hvt-s-nw0>`
+   * - AnL
+     - 75.9
+     - 67.0
+     - 67.0 to 67.0
+     - 56.9 to 83.8
+     - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
+   * - AnD
+     - 62.9
+     - 59.6
+     - 59.6 to 59.6
+     - 50.7 to 74.5
+     - 0.97 of :ref:`NA0p6 <hvt-s-na0p6>`
+   * - BL
+     - 76.0
+     - 67.0
+     - 67.0 to 70.3
+     - 56.9 to 87.9
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 79.9
+     - 70.3
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 61.7
+     - 61.7 to 61.7
+     - 52.4 to 77.1
+     - 1.01 of :ref:`NT20 <hvt-s-nt20>`

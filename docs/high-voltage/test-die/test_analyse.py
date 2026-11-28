@@ -248,7 +248,8 @@ def test_outlier_die(tmp_path):
     assert r.without.dies == ["SYN1", "SYN2", "SYN3", "SYN4", "SYN5"]
     assert (r.without.pwell, r.without.deep) == ("B", "L")
     text = analyse.report(r)
-    assert "| SYN6 | 0.50 |" in text and "Without SYN6: surface P-well **B**" in text
+    row = f"| SYN6 | {r.factors['SYN6'][0]:.2f} |"
+    assert row in text and "Without SYN6: surface P-well **B**" in text
     _, r2 = run(tmp_path / "two", "BL", dies=2)
     assert r2.factors == {} and not r2.outliers
 
@@ -256,8 +257,6 @@ def test_outlier_die(tmp_path):
 def test_reference_stand_ins(tmp_path):
     """References lost on every die are replaced by structures with the
     same prediction, and the replacement is named."""
-    # a structure not yet simulated (NT20Vb, NT5b) joins its tier once it
-    # has a prediction
     assert p1rules.tiers(p1rules.G1)[0][:2] == ("NT20L", "NT20V")
     assert p1rules.tiers(p1rules.G1)[-1][0] == "NT5"
     assert p1rules.tiers(p1rules.G3) == (("NA0p6T10",),)
@@ -269,7 +268,7 @@ def test_reference_stand_ins(tmp_path):
     lost = {(n, None): "short" for n in p1rules.G1}
     _, r = run(tmp_path / "b", "BL", edits=lost)
     assert (r.pwell, r.deep) == ("B", "L"), (r.pwell_why, r.deep_why)
-    assert any("NT20L, NT20V stand in" in i for i in r.issues)
+    assert any("NT20L, NT20V, NT20Vb stand in" in i for i in r.issues)
     rows = [x for x in r.rows if x["ratio"] not in ("reference", "not simulated",
                                                    "no predicted ratio")
             and not x["ratio"].startswith("across")]

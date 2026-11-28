@@ -1805,7 +1805,9 @@ Measurement
    session.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure. The
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-dt20c`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. The
    mean of :ref:`DT20 <hvt-s-dt20>`, :ref:`DT20b <hvt-s-dt20b>` and this
    copy is the reference of every deep N-well. The analysis also reports the
    median over the dies of this copy over :ref:`DT20 <hvt-s-dt20>` on the
@@ -1816,6 +1818,48 @@ Predicted
 Limits
    Three points on one die show a trend along it, but cannot tell a smooth
    gradient from a local defect.
+
+.. list-table:: DT20c: predicted breakdown voltage by process
+   :name: tab-hvt-sp-dt20c
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AnL
+     - 32.3
+     - 30.3
+     - 30.3 to 30.3
+     - 25.8 to 37.9
+     - 1.01 of :ref:`DT20 <hvt-s-dt20>`
+   * - AD, AnD
+     - 32.3
+     - 31.3
+     - 31.3 to 31.3
+     - 26.6 to 39.1
+     - 1.00 of :ref:`DT20 <hvt-s-dt20>`
+   * - BL
+     - 32.3
+     - 31.3
+     - 31.3 to 31.3
+     - 26.6 to 39.1
+     - 1.00 of :ref:`DT20 <hvt-s-dt20>`
+   * - BLq
+     - 32.3
+     - 31.3
+     - –
+     - –
+     - –
+   * - BD
+     - 32.3
+     - 30.4
+     - 30.4 to 30.4
+     - 25.8 to 38.0
+     - 0.97 of :ref:`DT20 <hvt-s-dt20>`
 
 .. _hvt-s-dm1-6b:
 
@@ -1883,7 +1927,9 @@ Measurement
    same session.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure. The
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-dm1-6b`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. The
    analysis reports the median over the dies of this copy over :ref:`DM1_6
    <hvt-s-dm1-6>` on the same die, which agrees within 15 %. A ratio on the
    same side of 1 as that of :ref:`DT20c <hvt-s-dt20c>` over :ref:`DT20
@@ -1891,6 +1937,48 @@ Predicted
 
 Limits
    Two copies give a difference, not a distribution.
+
+.. list-table:: DM1_6b: predicted breakdown voltage by process
+   :name: tab-hvt-sp-dm1-6b
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AnL
+     - 32.3
+     - 31.3
+     - 31.3 to 31.3
+     - 26.6 to 39.1
+     - 1.04 of :ref:`DT20 <hvt-s-dt20>`
+   * - AD, AnD
+     - 32.3
+     - 31.3
+     - 31.3 to 31.3
+     - 26.6 to 39.1
+     - 1.00 of :ref:`DT20 <hvt-s-dt20>`
+   * - BL
+     - 32.3
+     - 30.3
+     - 30.3 to 31.3
+     - 25.8 to 39.1
+     - 0.97 of :ref:`DT20 <hvt-s-dt20>`
+   * - BLq
+     - 32.3
+     - 31.3
+     - –
+     - –
+     - –
+   * - BD
+     - 32.3
+     - 31.3
+     - 31.3 to 31.3
+     - 26.6 to 39.1
+     - 1.00 of :ref:`DT20 <hvt-s-dt20>`
 
 .. _hvt-s-dao1b:
 
@@ -1959,7 +2047,9 @@ Measurement
    session.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure. The
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-dao1b`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. The
    analysis reports the median over the dies of this copy over :ref:`DAo1
    <hvt-s-dao1>` on the same die. A spread smaller than that of :ref:`DT20
    <hvt-s-dt20>` and its copies would point to the generated P-well as a
@@ -1967,3 +2057,45 @@ Predicted
 
 Limits
    Two copies give a difference, not a distribution.
+
+.. list-table:: DAo1b: predicted breakdown voltage by process
+   :name: tab-hvt-sp-dao1b
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL
+     - 32.3
+     - 31.3
+     - 31.3 to 31.3
+     - 26.6 to 39.1
+     - 1.04 of :ref:`DT20 <hvt-s-dt20>`
+   * - AD
+     - 32.3
+     - 30.4
+     - 30.4 to 30.4
+     - 25.8 to 38.0
+     - 0.97 of :ref:`DT20 <hvt-s-dt20>`
+   * - BL
+     - 32.3
+     - 31.3
+     - 31.3 to 31.3
+     - 26.6 to 39.1
+     - 1.00 of :ref:`DT20 <hvt-s-dt20>`
+   * - BLq
+     - 32.3
+     - 31.3
+     - –
+     - –
+     - –
+   * - BD
+     - 32.3
+     - 30.4
+     - 30.4 to 30.4
+     - 25.8 to 38.0
+     - 0.97 of :ref:`DT20 <hvt-s-dt20>`

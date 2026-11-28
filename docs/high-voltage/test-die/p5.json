@@ -11,10 +11,84 @@
     "cases": 10,
     "commit": "a44971fc57c3, b1564cf9fa68",
     "record": "p5b.json"
+   },
+   {
+    "cases": 26,
+    "commit": "b802fe979d13985081c27ccab61fae7fc08786b8",
+    "record": "p5c.json"
+   },
+   {
+    "cases": 8,
+    "commit": "824bf9dec52c7cb5cbf04d31475320054b85ed5c",
+    "record": "p5d.json"
    }
   ]
  },
  "structures": {
+  "NAR1S12": {
+   "AL": {
+    "breakdown_v": 18.1,
+    "perimeter_um": 195.2,
+    "punch_through_v": null,
+    "reached_v": 19.6
+   },
+   "AnD": {
+    "breakdown_v": 62.6,
+    "perimeter_um": 195.2,
+    "punch_through_v": null,
+    "reached_v": 65.6
+   },
+   "AnL": {
+    "breakdown_v": 75.2,
+    "perimeter_um": 195.2,
+    "punch_through_v": null,
+    "reached_v": 79.6
+   },
+   "BD": {
+    "breakdown_v": 62.6,
+    "perimeter_um": 195.2,
+    "punch_through_v": null,
+    "reached_v": 65.6
+   },
+   "BL": {
+    "breakdown_v": 75.2,
+    "perimeter_um": 195.2,
+    "punch_through_v": null,
+    "reached_v": 79.6
+   }
+  },
+  "NAR1S2": {
+   "AL": {
+    "breakdown_v": 18.1,
+    "perimeter_um": 128.9,
+    "punch_through_v": null,
+    "reached_v": 19.6
+   },
+   "AnD": {
+    "breakdown_v": 62.7,
+    "perimeter_um": 128.9,
+    "punch_through_v": 3.8,
+    "reached_v": 65.6
+   },
+   "AnL": {
+    "breakdown_v": 63.9,
+    "perimeter_um": 128.9,
+    "punch_through_v": 3.8,
+    "reached_v": 67.6
+   },
+   "BD": {
+    "breakdown_v": 62.7,
+    "perimeter_um": 128.9,
+    "punch_through_v": 3.8,
+    "reached_v": 65.6
+   },
+   "BL": {
+    "breakdown_v": 63.9,
+    "perimeter_um": 128.9,
+    "punch_through_v": 3.8,
+    "reached_v": 67.6
+   }
+  },
   "NAR1S3": {
    "AL": {
     "breakdown_v": 18.1,
@@ -45,6 +119,70 @@
     "perimeter_um": 135.5,
     "punch_through_v": 13.2,
     "reached_v": 72.6
+   }
+  },
+  "NAR1S5": {
+   "AL": {
+    "breakdown_v": 18.1,
+    "perimeter_um": 148.8,
+    "punch_through_v": null,
+    "reached_v": 19.6
+   },
+   "AnD": {
+    "breakdown_v": 62.6,
+    "perimeter_um": 148.8,
+    "punch_through_v": 58.6,
+    "reached_v": 65.6
+   },
+   "AnL": {
+    "breakdown_v": 75.3,
+    "perimeter_um": 148.8,
+    "punch_through_v": 55.1,
+    "reached_v": 79.6
+   },
+   "BD": {
+    "breakdown_v": 62.6,
+    "perimeter_um": 148.8,
+    "punch_through_v": 58.6,
+    "reached_v": 65.6
+   },
+   "BL": {
+    "breakdown_v": 75.3,
+    "perimeter_um": 148.8,
+    "punch_through_v": 55.1,
+    "reached_v": 79.6
+   }
+  },
+  "NAR1S6p5": {
+   "AL": {
+    "breakdown_v": 18.1,
+    "perimeter_um": 158.7,
+    "punch_through_v": null,
+    "reached_v": 19.6
+   },
+   "AnD": {
+    "breakdown_v": 62.6,
+    "perimeter_um": 158.7,
+    "punch_through_v": null,
+    "reached_v": 65.6
+   },
+   "AnL": {
+    "breakdown_v": 75.2,
+    "perimeter_um": 158.7,
+    "punch_through_v": null,
+    "reached_v": 79.6
+   },
+   "BD": {
+    "breakdown_v": 62.6,
+    "perimeter_um": 158.7,
+    "punch_through_v": null,
+    "reached_v": 65.6
+   },
+   "BL": {
+    "breakdown_v": 75.2,
+    "perimeter_um": 158.7,
+    "punch_through_v": null,
+    "reached_v": 79.6
    }
   },
   "NAR1S8": {
@@ -156,6 +294,46 @@
     "breakdown_v": 75.3,
     "perimeter_um": 148.8,
     "punch_through_v": 55.1,
+    "reached_v": 79.6
+   }
+  },
+  "NR1S5b": {
+   "AL": {
+    "breakdown_v": 18.1,
+    "perimeter_um": 148.8,
+    "punch_through_v": null,
+    "reached_v": 19.6
+   },
+   "BD": {
+    "breakdown_v": 62.6,
+    "perimeter_um": 148.8,
+    "punch_through_v": 58.6,
+    "reached_v": 65.6
+   },
+   "BL": {
+    "breakdown_v": 75.3,
+    "perimeter_um": 148.8,
+    "punch_through_v": 55.1,
+    "reached_v": 79.6
+   }
+  },
+  "NR1S6p5": {
+   "AL": {
+    "breakdown_v": 18.1,
+    "perimeter_um": 158.7,
+    "punch_through_v": null,
+    "reached_v": 19.6
+   },
+   "BD": {
+    "breakdown_v": 62.6,
+    "perimeter_um": 158.7,
+    "punch_through_v": null,
+    "reached_v": 65.6
+   },
+   "BL": {
+    "breakdown_v": 75.2,
+    "perimeter_um": 158.7,
+    "punch_through_v": null,
     "reached_v": 79.6
    }
   },

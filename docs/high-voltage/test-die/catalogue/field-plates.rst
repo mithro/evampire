@@ -1582,15 +1582,53 @@ Measurement
    Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 890, 3295 µm.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure.
-   Equal to :ref:`NM1_10 <hvt-s-nm1-10>`: the gain has stopped by 10 µm.
-   Higher: a Metal1 plate keeps gaining with length when its end stays clear
-   of the P+ ring.
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nm1-15`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. Equal
+   to :ref:`NM1_10 <hvt-s-nm1-10>`: the gain has stopped by 10 µm. Higher: a
+   Metal1 plate keeps gaining with length when its end stays clear of the P+
+   ring.
 
 Limits
    Its P+ ring is further out than that of :ref:`NM1_10 <hvt-s-nm1-10>`, so
    the two differ in two dimensions; the distance from plate end to ring is
    kept, which is the one that matters.
+
+.. list-table:: NM1_15: predicted breakdown voltage by process
+   :name: tab-hvt-sp-nm1-15
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD, AnL, AnD
+     - 17.5
+     - –
+     - 17.5 to 17.5
+     - 12.2 to 20.1
+     - 0.99 of :ref:`NW0 <hvt-s-nw0>`
+   * - BL
+     - 90.7
+     - 85.3
+     - 85.3 to 85.9
+     - 72.5 to 107.4
+     - 1.27 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 91.3
+     - 85.9
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 61.2
+     - 61.2 to 61.2
+     - 52.0 to 76.5
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nm2-9:
 
@@ -1660,13 +1698,51 @@ Measurement
    Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1190, 3295 µm.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure.
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nm2-9`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure.
    Between :ref:`NM2_6 <hvt-s-nm2-6>` and :ref:`NM2_12 <hvt-s-nm2-12>`: the
    Metal2 series rises with length over this range. Equal to :ref:`NM2_12
    <hvt-s-nm2-12>`: 9 µm is enough.
 
 Limits
    The plate's end is 11 µm from the P+ ring.
+
+.. list-table:: NM2_9: predicted breakdown voltage by process
+   :name: tab-hvt-sp-nm2-9
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD, AnL, AnD
+     - 17.6
+     - –
+     - 17.6 to 17.6
+     - 12.3 to 20.2
+     - 0.99 of :ref:`NW0 <hvt-s-nw0>`
+   * - BL
+     - 87.6
+     - 82.3
+     - 82.3 to 82.9
+     - 70.0 to 103.6
+     - 1.23 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 88.3
+     - 82.9
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 61.2
+     - 61.2 to 61.2
+     - 52.0 to 76.5
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-np6:
 
@@ -1739,14 +1815,52 @@ Measurement
    oxide survived.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure.
-   Equal to :ref:`NP4 <hvt-s-np4>`: polysilicon gains nothing beyond 4 µm. A
-   short on the second sweep: the oxide failed before the junction did.
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-np6`. The row
+   of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. Equal
+   to :ref:`NP4 <hvt-s-np4>`: polysilicon gains nothing beyond 4 µm. A short
+   on the second sweep: the oxide failed before the junction did.
 
 Limits
    The oxide limit and the junction limit are close, so a failure here
    cannot tell which length would have held more. Polysilicon is not allowed
    under NAT, so no NAT structure repeats it.
+
+.. list-table:: NP6: predicted breakdown voltage by process
+   :name: tab-hvt-sp-np6
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD, AnL, AnD
+     - 17.4
+     - –
+     - 17.4 to 17.4
+     - 12.2 to 20.0
+     - 0.98 of :ref:`NW0 <hvt-s-nw0>`
+   * - BL
+     - 96.4
+     - 91.3
+     - 91.3 to 91.6
+     - 77.6 to 114.5
+     - 1.36 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 96.7
+     - 91.6
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 60.3
+     - 60.3 to 60.3
+     - 51.3 to 75.4
+     - 0.99 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nm12:
 
@@ -1817,15 +1931,53 @@ Measurement
    Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1790, 3295 µm.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure.
-   Equal to :ref:`NPM12 <hvt-s-npm12>`: the polysilicon step adds nothing,
-   and the plate that NAT allows loses nothing. Below it: the polysilicon
-   step is worth its oxide stress. Against :ref:`NAM12 <hvt-s-nam12>`, what
-   NAT changes under the same plate.
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nm12`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. Equal
+   to :ref:`NPM12 <hvt-s-npm12>`: the polysilicon step adds nothing, and the
+   plate that NAT allows loses nothing. Below it: the polysilicon step is
+   worth its oxide stress. Against :ref:`NAM12 <hvt-s-nam12>`, what NAT
+   changes under the same plate.
 
 Limits
    Under assumption A the P-well beside the well limits it, as every plate
    on a plain well.
+
+.. list-table:: NM12: predicted breakdown voltage by process
+   :name: tab-hvt-sp-nm12
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD, AnL, AnD
+     - 17.5
+     - –
+     - 17.5 to 17.5
+     - 12.2 to 20.1
+     - 0.99 of :ref:`NW0 <hvt-s-nw0>`
+   * - BL
+     - 90.1
+     - 84.8
+     - 84.8 to 85.3
+     - 72.1 to 106.6
+     - 1.27 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 90.7
+     - 85.3
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 61.2
+     - 61.2 to 61.2
+     - 52.0 to 76.5
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nm1-6c:
 
@@ -1899,18 +2051,56 @@ Measurement
    same session.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure.
-   Under B the mean of :ref:`NM1_6 <hvt-s-nm1-6>`, :ref:`NM1_6b
-   <hvt-s-nm1-6b>` and this copy, over the group 1 value, the mean of
-   :ref:`NT20 <hvt-s-nt20>`, :ref:`NT20b <hvt-s-nt20b>`, :ref:`NT20c
-   <hvt-s-nt20c>` and :ref:`NT20d <hvt-s-nt20d>`, is compared with the
-   predicted ratio. A mean over both ends of the die cancels a gradient to
-   first order. The analysis gives the median over the dies of this copy
-   over its original on the same die, which agrees when it lies within 15 %
-   of 1, the tolerance of a ratio.
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nm1-6c`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. Under
+   B the mean of :ref:`NM1_6 <hvt-s-nm1-6>`, :ref:`NM1_6b <hvt-s-nm1-6b>`
+   and this copy, over the group 1 value, the mean of :ref:`NT20
+   <hvt-s-nt20>`, :ref:`NT20b <hvt-s-nt20b>`, :ref:`NT20c <hvt-s-nt20c>` and
+   :ref:`NT20d <hvt-s-nt20d>`, is compared with the predicted ratio. A mean
+   over both ends of the die cancels a gradient to first order. The analysis
+   gives the median over the dies of this copy over its original on the same
+   die, which agrees when it lies within 15 % of 1, the tolerance of a
+   ratio.
 
 Limits
    Three copies give a spread, not a distribution.
+
+.. list-table:: NM1_6c: predicted breakdown voltage by process
+   :name: tab-hvt-sp-nm1-6c
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD, AnL, AnD
+     - 17.5
+     - –
+     - 17.5 to 17.5
+     - 12.2 to 20.1
+     - 0.99 of :ref:`NW0 <hvt-s-nw0>`
+   * - BL
+     - 90.2
+     - 84.8
+     - 84.8 to 85.4
+     - 72.1 to 106.8
+     - 1.27 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 90.8
+     - 85.4
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 60.1
+     - 60.1 to 60.1
+     - 51.1 to 75.1
+     - 0.98 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-np4b:
 
@@ -1984,7 +2174,9 @@ Measurement
    every other breakdown sweep of the die.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure. The
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-np4b`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. The
    analysis gives the median over the dies of this copy over its original on
    the same die, which agrees when it lies within 15 % of 1, the tolerance
    of a ratio. A difference larger than that of the Metal2 pair points to
@@ -1992,6 +2184,42 @@ Predicted
 
 Limits
    An oxide failure on either copy ends the comparison on that die.
+
+.. list-table:: NP4b: predicted breakdown voltage by process
+   :name: tab-hvt-sp-np4b
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD, AnL, AnD
+     - 17.4
+     - –
+     - 17.4 to 17.4
+     - 12.2 to 20.0
+     - 0.98 of :ref:`NW0 <hvt-s-nw0>`
+   * - BL
+     - 94.4
+     - 89.2
+     - 89.2 to 89.5
+     - 75.8 to 111.9
+     - 1.33 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 94.7
+     - 89.5
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 60.3
+     - 60.3 to 60.3
+     - 51.3 to 75.4
+     - 0.99 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nm2-12b:
 
@@ -2064,13 +2292,51 @@ Measurement
    same session.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure. The
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nm2-12b`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. The
    analysis gives the median over the dies of this copy over its original on
    the same die, which agrees when it lies within 15 % of 1, the tolerance
    of a ratio.
 
 Limits
    One pair, as for the other copies.
+
+.. list-table:: NM2_12b: predicted breakdown voltage by process
+   :name: tab-hvt-sp-nm2-12b
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD, AnL, AnD
+     - 17.6
+     - –
+     - 17.6 to 17.6
+     - 12.3 to 20.2
+     - 0.99 of :ref:`NW0 <hvt-s-nw0>`
+   * - BL
+     - 87.7
+     - 82.3
+     - 82.3 to 83.0
+     - 70.0 to 103.8
+     - 1.23 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 88.4
+     - 83.0
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 61.2
+     - 61.2 to 61.2
+     - 52.0 to 76.5
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nm1-6c0b:
 
@@ -2142,14 +2408,52 @@ Measurement
    same session.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure. The
-   mean of :ref:`NM1_6C0 <hvt-s-nm1-6c0>` and this copy is the value of the
-   rescued vertex. The analysis gives the median over the dies of this copy
-   over its original on the same die, which agrees when it lies within 15 %
-   of 1, the tolerance of a ratio.
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nm1-6c0b`.
+   The row of each family's nominal process also gives the family's band,
+   its agreement range and the predicted ratio to the reference structure.
+   The mean of :ref:`NM1_6C0 <hvt-s-nm1-6c0>` and this copy is the value of
+   the rescued vertex. The analysis gives the median over the dies of this
+   copy over its original on the same die, which agrees when it lies within
+   15 % of 1, the tolerance of a ratio.
 
 Limits
    Two copies give a difference, not a distribution.
+
+.. list-table:: NM1_6C0b: predicted breakdown voltage by process
+   :name: tab-hvt-sp-nm1-6c0b
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD, AnL, AnD
+     - 17.5
+     - –
+     - 17.5 to 17.5
+     - 12.2 to 20.1
+     - 0.99 of :ref:`NW0 <hvt-s-nw0>`
+   * - BL
+     - 90.2
+     - 63.6
+     - 63.6 to 65.9
+     - 54.1 to 82.4
+     - 0.95 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 90.8
+     - 65.9
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 63.3
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.03 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-npm12b:
 
@@ -2228,7 +2532,9 @@ Measurement
    after every other breakdown sweep of the die.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure. The
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-npm12b`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. The
    analysis gives the median over the dies of this copy over its original on
    the same die, which agrees when it lies within 15 % of 1, the tolerance
    of a ratio.
@@ -2236,3 +2542,39 @@ Predicted
 Limits
    Its polysilicon step carries the oxide risk of :ref:`NP4 <hvt-s-np4>`, so
    a short on either copy ends the comparison on that die.
+
+.. list-table:: NPM12b: predicted breakdown voltage by process
+   :name: tab-hvt-sp-npm12b
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD, AnL, AnD
+     - 17.4
+     - –
+     - 17.4 to 17.4
+     - 12.2 to 20.0
+     - 0.98 of :ref:`NW0 <hvt-s-nw0>`
+   * - BL
+     - 92.4
+     - 87.2
+     - 87.2 to 87.6
+     - 74.1 to 109.5
+     - 1.30 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 92.9
+     - 87.6
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 60.1
+     - 60.1 to 60.1
+     - 51.1 to 75.1
+     - 0.98 of :ref:`NT20 <hvt-s-nt20>`

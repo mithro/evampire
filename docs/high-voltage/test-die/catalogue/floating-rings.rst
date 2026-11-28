@@ -1437,7 +1437,9 @@ Measurement
    Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1490, 3445 µm.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure.
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nr2-2`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure.
    Between :ref:`NR1_2 <hvt-s-nr1-2>` and :ref:`NR3_2 <hvt-s-nr3-2>`: each
    ring takes a share. Equal to :ref:`NR3_2 <hvt-s-nr3-2>`: the third ring
    is never reached, and two rings suffice.
@@ -1446,6 +1448,42 @@ Limits
    With only the count changing between :ref:`NR1_2 <hvt-s-nr1-2>`, this
    structure and :ref:`NR3_2 <hvt-s-nr3-2>`, a gain from a ring cannot be
    told from one of the longer termination that it brings.
+
+.. list-table:: NR2_2: predicted breakdown voltage by process
+   :name: tab-hvt-sp-nr2-2
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD, AnL, AnD
+     - 17.7
+     - –
+     - 17.7 to 17.7
+     - 12.4 to 20.4
+     - 1.00 of :ref:`NW0 <hvt-s-nw0>`
+   * - BL
+     - 105.6
+     - 101.1
+     - 101.1 to 102.4
+     - 85.9 to 128.0
+     - 1.51 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 106.6
+     - 102.4
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 61.2
+     - 61.2 to 61.2
+     - 52.0 to 76.5
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nr3-3:
 
@@ -1518,13 +1556,51 @@ Measurement
    Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1790, 3445 µm.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure.
-   Above :ref:`NR3_2 <hvt-s-nr3-2>`: wider gaps share the voltage better.
-   Below: the outer rings are reached too late.
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nr3-3`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. Above
+   :ref:`NR3_2 <hvt-s-nr3-2>`: wider gaps share the voltage better. Below:
+   the outer rings are reached too late.
 
 Limits
    Its P+ ring is 32 µm from the well. Under assumption A the P-well in the
    wider gaps limits it as it limits the other rings.
+
+.. list-table:: NR3_3: predicted breakdown voltage by process
+   :name: tab-hvt-sp-nr3-3
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD, AnL, AnD
+     - 17.7
+     - –
+     - 17.7 to 17.7
+     - 12.4 to 20.4
+     - 1.00 of :ref:`NW0 <hvt-s-nw0>`
+   * - BL
+     - 96.7
+     - 90.5
+     - 90.5 to 92.2
+     - 76.9 to 115.2
+     - 1.35 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 98.0
+     - 92.2
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 61.1
+     - 61.1 to 61.1
+     - 51.9 to 76.4
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nr1-2b:
 
@@ -1596,13 +1672,51 @@ Measurement
    same session.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure. The
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nr1-2b`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. The
    analysis reports the median over the dies of this copy over :ref:`NR1_2
    <hvt-s-nr1-2>` on the same die, which agrees when it lies within 15 % of
    1.
 
 Limits
    Two copies give a difference, not a distribution.
+
+.. list-table:: NR1_2b: predicted breakdown voltage by process
+   :name: tab-hvt-sp-nr1-2b
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD, AnL, AnD
+     - 17.7
+     - –
+     - 17.7 to 17.7
+     - 12.4 to 20.4
+     - 1.00 of :ref:`NW0 <hvt-s-nw0>`
+   * - BL
+     - 94.0
+     - 89.8
+     - 89.6 to 89.8
+     - 76.2 to 112.2
+     - 1.34 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 94.8
+     - 89.6
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 61.2
+     - 61.2 to 61.2
+     - 52.0 to 76.5
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nr3-2b:
 
@@ -1678,10 +1792,48 @@ Measurement
    same session.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure. The
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nr3-2b`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. The
    analysis reports the median over the dies of this copy over :ref:`NR3_2
    <hvt-s-nr3-2>` on the same die, which agrees when it lies within 15 % of
    1.
 
 Limits
    Two copies give a difference, not a distribution.
+
+.. list-table:: NR3_2b: predicted breakdown voltage by process
+   :name: tab-hvt-sp-nr3-2b
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD, AnL, AnD
+     - 17.7
+     - –
+     - 17.7 to 17.7
+     - 12.4 to 20.4
+     - 1.00 of :ref:`NW0 <hvt-s-nw0>`
+   * - BL
+     - 105.7
+     - 101.2
+     - 101.2 to 102.6
+     - 86.0 to 128.2
+     - 1.51 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 106.7
+     - 102.6
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 61.1
+     - 61.1 to 61.1
+     - 51.9 to 76.4
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`

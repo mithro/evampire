@@ -604,7 +604,9 @@ Measurement
    <hvt-s-ngm1>`.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure. The
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-ngm2`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. The
    work function of the plate is the same on both, so the difference between
    the flat-band voltages of :ref:`NGM1 <hvt-s-ngm1>` and this structure
    gives the oxide charge alone. A threshold out of range here while
@@ -616,6 +618,66 @@ Limits
    not on :ref:`NGM1 <hvt-s-ngm1>`, so the two flat-band voltages see
    slightly different charge. The threshold over P-well is out of reach, as
    for :ref:`NGM1 <hvt-s-ngm1>`.
+
+.. list-table:: NGM2: predicted breakdown voltage by process
+   :name: tab-hvt-sp-ngm2
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD, AnL, AnD
+     - 17.6
+     - –
+     - 17.6 to 17.6
+     - 12.3 to 20.2
+     - 0.99 of :ref:`NW0 <hvt-s-nw0>`
+   * - BL
+     - 87.5
+     - 82.1
+     - 82.1 to 82.8
+     - 69.8 to 103.5
+     - 1.23 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 88.1
+     - 82.8
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 61.2
+     - 61.2 to 61.2
+     - 52.0 to 76.5
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
+   * - GAL
+     - 17.8
+     - –
+     - –
+     - –
+     - –
+   * - GBL
+     - 67.2
+     - 61.0
+     - –
+     - –
+     - –
+   * - GBLq
+     - 70.1
+     - 63.7
+     - –
+     - –
+     - –
+   * - GBD
+     - 62.9
+     - 59.4
+     - –
+     - –
+     - –
 
 .. _hvt-s-nagm2:
 
@@ -694,7 +756,9 @@ Measurement
    <hvt-s-ngm2>`.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure. The
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nagm2`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. The
    difference between the flat-band voltages of :ref:`NAGM1 <hvt-s-nagm1>`
    and this structure is the oxide charge over NAT. Equal to that of
    :ref:`NGM1 <hvt-s-ngm1>` and :ref:`NGM2 <hvt-s-ngm2>`: NAT does not
@@ -703,6 +767,90 @@ Predicted
 Limits
    As for :ref:`NAGM1 <hvt-s-nagm1>`: the plate also covers the strip beside
    the well, and the reading mixes it with the silicon under NAT.
+
+.. list-table:: NAGM2: predicted breakdown voltage by process
+   :name: tab-hvt-sp-nagm2
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD
+     - 17.6
+     - –
+     - 17.6 to 17.6
+     - 12.3 to 20.2
+     - 0.99 of :ref:`NW0 <hvt-s-nw0>`
+   * - AnL
+     - 87.5
+     - 82.1
+     - 82.1 to 82.1
+     - 69.8 to 102.6
+     - 1.23 of :ref:`NA0p6 <hvt-s-na0p6>`
+   * - AnD
+     - 62.9
+     - 61.2
+     - 61.2 to 61.2
+     - 52.0 to 76.5
+     - 0.99 of :ref:`NA0p6 <hvt-s-na0p6>`
+   * - BL
+     - 87.5
+     - 82.1
+     - 82.1 to 82.8
+     - 69.8 to 103.5
+     - 1.23 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 88.1
+     - 82.8
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 61.2
+     - 61.2 to 61.2
+     - 52.0 to 76.5
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
+   * - GAL
+     - 17.8
+     - –
+     - –
+     - –
+     - –
+   * - GAnL
+     - 67.2
+     - 61.0
+     - –
+     - –
+     - –
+   * - GAnD
+     - 62.9
+     - 59.4
+     - –
+     - –
+     - –
+   * - GBL
+     - 67.2
+     - 61.0
+     - –
+     - –
+     - –
+   * - GBLq
+     - 70.1
+     - 63.7
+     - –
+     - –
+     - –
+   * - GBD
+     - 62.9
+     - 59.4
+     - –
+     - –
+     - –
 
 .. _hvt-s-dgm1:
 
@@ -806,62 +954,62 @@ Limits
      - Agreement range (V)
      - Predicted ratio
    * - AL, AnL
-     - 32.4
+     - 32.3
      - 31.3
      - 31.3 to 31.3
      - 26.6 to 39.1
      - 1.04 of :ref:`DT20 <hvt-s-dt20>`
    * - AD, AnD
-     - 32.4
+     - 32.3
      - 31.3
      - 31.3 to 31.3
      - 26.6 to 39.1
      - 1.00 of :ref:`DT20 <hvt-s-dt20>`
    * - BL
-     - 32.4
+     - 32.3
      - 30.3
-     - 30.3 to 31.3
-     - 25.8 to 39.1
+     - 30.3 to 31.0
+     - 25.8 to 38.8
      - 0.97 of :ref:`DT20 <hvt-s-dt20>`
    * - BLq
      - 32.3
-     - 31.3
+     - 31.0
      - –
      - –
      - –
    * - BD
-     - 32.4
+     - 32.3
      - 31.3
      - 31.3 to 31.3
      - 26.6 to 39.1
      - 1.00 of :ref:`DT20 <hvt-s-dt20>`
    * - GAL
-     - 32.4
-     - 31.1
+     - 32.3
+     - 31.3
      - –
      - –
      - –
    * - GAD
-     - 32.4
-     - 30.9
+     - 32.3
+     - 31.3
      - –
      - –
      - –
    * - GBL
-     - 32.4
-     - 31.3
+     - 32.3
+     - 30.4
      - –
      - –
      - –
    * - GBLq
      - 32.3
-     - 30.8
+     - 31.3
      - –
      - –
      - –
    * - GBD
-     - 32.4
-     - 30.9
+     - 32.3
+     - 31.3
      - –
      - –
      - –
@@ -941,7 +1089,9 @@ Measurement
    <hvt-s-ngm1>`, with the same settings and in the same session.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure. A
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-ngm1b`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. A
    flat-band voltage that differs from :ref:`NGM1 <hvt-s-ngm1>` by more than
    the spread between dies points to oxide charge that varies across the
    die. The analysis reports the median over the dies of this copy over
@@ -950,6 +1100,66 @@ Predicted
 
 Limits
    Two copies give a difference, not a distribution.
+
+.. list-table:: NGM1b: predicted breakdown voltage by process
+   :name: tab-hvt-sp-ngm1b
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD, AnL, AnD
+     - 17.5
+     - –
+     - 17.5 to 17.5
+     - 12.2 to 20.1
+     - 0.99 of :ref:`NW0 <hvt-s-nw0>`
+   * - BL
+     - 90.2
+     - 84.8
+     - 84.8 to 85.4
+     - 72.1 to 106.8
+     - 1.27 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 90.8
+     - 85.4
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 60.1
+     - 60.1 to 60.1
+     - 51.1 to 75.1
+     - 0.98 of :ref:`NT20 <hvt-s-nt20>`
+   * - GAL
+     - 18.0
+     - –
+     - –
+     - –
+     - –
+   * - GBL
+     - 61.7
+     - 57.2
+     - –
+     - –
+     - –
+   * - GBLq
+     - 64.0
+     - 59.1
+     - –
+     - –
+     - –
+   * - GBD
+     - 59.7
+     - 56.0
+     - –
+     - –
+     - –
 
 .. _hvt-s-nagm1b:
 
@@ -1028,7 +1238,9 @@ Measurement
    <hvt-s-nagm1>`, with the same settings and in the same session.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure. A
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nagm1b`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. A
    threshold that differs from :ref:`NAGM1 <hvt-s-nagm1>` while :ref:`NGM1b
    <hvt-s-ngm1b>` agrees with :ref:`NGM1 <hvt-s-ngm1>`: the surface under
    NAT varies across the die. The analysis reports the median over the dies
@@ -1037,3 +1249,87 @@ Predicted
 
 Limits
    Two copies give a difference, not a distribution.
+
+.. list-table:: NAGM1b: predicted breakdown voltage by process
+   :name: tab-hvt-sp-nagm1b
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD
+     - 17.5
+     - –
+     - 17.5 to 17.5
+     - 12.2 to 20.1
+     - 0.99 of :ref:`NW0 <hvt-s-nw0>`
+   * - AnL
+     - 90.2
+     - 84.8
+     - 84.8 to 84.8
+     - 72.1 to 106.0
+     - 1.27 of :ref:`NA0p6 <hvt-s-na0p6>`
+   * - AnD
+     - 62.9
+     - 60.1
+     - 60.1 to 60.1
+     - 51.1 to 75.1
+     - 0.97 of :ref:`NA0p6 <hvt-s-na0p6>`
+   * - BL
+     - 90.2
+     - 84.8
+     - 84.8 to 85.4
+     - 72.1 to 106.8
+     - 1.27 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 90.8
+     - 85.4
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 60.1
+     - 60.1 to 60.1
+     - 51.1 to 75.1
+     - 0.98 of :ref:`NT20 <hvt-s-nt20>`
+   * - GAL
+     - 17.9
+     - –
+     - –
+     - –
+     - –
+   * - GAnL
+     - 61.7
+     - 57.2
+     - –
+     - –
+     - –
+   * - GAnD
+     - 59.7
+     - 56.0
+     - –
+     - –
+     - –
+   * - GBL
+     - 61.7
+     - 57.2
+     - –
+     - –
+     - –
+   * - GBLq
+     - 64.0
+     - 59.1
+     - –
+     - –
+     - –
+   * - GBD
+     - 59.7
+     - 56.0
+     - –
+     - –
+     - –

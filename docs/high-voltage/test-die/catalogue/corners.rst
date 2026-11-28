@@ -512,7 +512,9 @@ Measurement
    whether the vertices still light first.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure. The
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nc2`. The row
+   of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. The
    series :ref:`NC0 <hvt-s-nc0>`, this structure, :ref:`NC4 <hvt-s-nc4>`,
    :ref:`NT20 <hvt-s-nt20>` and :ref:`NC15 <hvt-s-nc15>` is read against the
    sections of several radii in :numref:`tab-hvt-mc-radius`. A value near
@@ -523,6 +525,42 @@ Limits
    Its corner section is an arc of 2 µm radius, and its 135° vertices are
    not simulated, so the prediction is optimistic at the vertices: the
    measured value may be lower.
+
+.. list-table:: NC2: predicted breakdown voltage by process
+   :name: tab-hvt-sp-nc2
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD, AnL, AnD
+     - 17.7
+     - –
+     - 17.7 to 17.7
+     - 12.4 to 20.4
+     - 1.00 of :ref:`NW0 <hvt-s-nw0>`
+   * - BL
+     - 76.0
+     - 53.7
+     - 53.7 to 56.0
+     - 45.6 to 70.0
+     - 0.80 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 79.8
+     - 56.0
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 53.3
+     - 53.3 to 53.3
+     - 45.3 to 66.6
+     - 0.87 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nc4:
 
@@ -587,14 +625,52 @@ Measurement
    Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1790, 2845 µm.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure.
-   Equal to :ref:`NT20 <hvt-s-nt20>`: half the standard cut is enough, and a
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nc4`. The row
+   of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. Equal
+   to :ref:`NT20 <hvt-s-nt20>`: half the standard cut is enough, and a
    product can save the area. Below: the cut length still matters at this
    size.
 
 Limits
    As for :ref:`NC2 <hvt-s-nc2>`: the prediction is optimistic at the
    vertices.
+
+.. list-table:: NC4: predicted breakdown voltage by process
+   :name: tab-hvt-sp-nc4
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD, AnL, AnD
+     - 17.7
+     - –
+     - 17.7 to 17.7
+     - 12.4 to 20.4
+     - 1.00 of :ref:`NW0 <hvt-s-nw0>`
+   * - BL
+     - 76.0
+     - 61.1
+     - 61.1 to 64.0
+     - 51.9 to 80.0
+     - 0.91 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 79.8
+     - 64.0
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 59.8
+     - 59.8 to 59.8
+     - 50.8 to 74.8
+     - 0.98 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nh10:
 
@@ -663,7 +739,9 @@ Measurement
    bottom.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure. A
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nh10`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. A
    breakdown voltage equal to :ref:`NT20 <hvt-s-nt20>` and :ref:`NH35
    <hvt-s-nh35>`: size does not matter, and the result applies to wells of
    any size. One that rises with size: a small well carries more of a
@@ -674,6 +752,42 @@ Limits
    its prediction is that of :ref:`NT20 <hvt-s-nt20>`. The series cannot
    tell the vertices from the edge, since both stay the same; the corner
    series does that.
+
+.. list-table:: NH10: predicted breakdown voltage by process
+   :name: tab-hvt-sp-nh10
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD, AnL, AnD
+     - 17.7
+     - –
+     - 17.7 to 17.7
+     - 12.4 to 20.4
+     - 1.00 of :ref:`NW0 <hvt-s-nw0>`
+   * - BL
+     - 76.0
+     - 67.0
+     - 67.0 to 70.2
+     - 56.9 to 87.8
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 79.8
+     - 70.2
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 62.2
+     - 62.2 to 62.2
+     - 52.9 to 77.8
+     - 1.02 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nh35:
 
@@ -740,14 +854,52 @@ Measurement
    As for :ref:`NH10 <hvt-s-nh10>`.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure.
-   Equal to :ref:`NT20 <hvt-s-nt20>`: the edge is uniform and the vertices
-   limit as before. Lower: the longer edge holds a weaker spot, and a
-   product's larger wells would hold less than the standard well.
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nh35`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. Equal
+   to :ref:`NT20 <hvt-s-nt20>`: the edge is uniform and the vertices limit
+   as before. Lower: the longer edge holds a weaker spot, and a product's
+   larger wells would hold less than the standard well.
 
 Limits
    As for :ref:`NH10 <hvt-s-nh10>`: the prediction is that of :ref:`NT20
    <hvt-s-nt20>`.
+
+.. list-table:: NH35: predicted breakdown voltage by process
+   :name: tab-hvt-sp-nh35
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD, AnL, AnD
+     - 17.7
+     - –
+     - 17.7 to 17.7
+     - 12.4 to 20.4
+     - 1.00 of :ref:`NW0 <hvt-s-nw0>`
+   * - BL
+     - 76.0
+     - 67.0
+     - 67.0 to 70.2
+     - 56.9 to 87.8
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 79.8
+     - 70.2
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 62.2
+     - 62.2 to 62.2
+     - 52.9 to 77.8
+     - 1.02 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nc0c:
 
@@ -817,12 +969,50 @@ Measurement
    session.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure. The
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nc0c`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. The
    square-corner value is the mean of the three copies.
 
 Limits
    As for :ref:`NC0 <hvt-s-nc0>`: the corner prediction is probably
    pessimistic.
+
+.. list-table:: NC0c: predicted breakdown voltage by process
+   :name: tab-hvt-sp-nc0c
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD, AnL, AnD
+     - 17.7
+     - –
+     - 17.7 to 17.7
+     - 12.4 to 20.4
+     - 1.00 of :ref:`NW0 <hvt-s-nw0>`
+   * - BL
+     - 76.0
+     - 46.1
+     - 46.1 to 48.0
+     - 39.2 to 60.0
+     - 0.69 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 79.8
+     - 48.0
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 46.0
+     - 46.0 to 46.0
+     - 39.1 to 57.5
+     - 0.75 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nc15b:
 
@@ -894,9 +1084,47 @@ Measurement
    session.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure. The
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nc15b`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. The
    value of the longest cut is the mean of the two copies.
 
 Limits
    As for :ref:`NC15 <hvt-s-nc15>`: the prediction is optimistic at the
    vertices.
+
+.. list-table:: NC15b: predicted breakdown voltage by process
+   :name: tab-hvt-sp-nc15b
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD, AnL, AnD
+     - 17.7
+     - –
+     - 17.7 to 17.7
+     - 12.4 to 20.4
+     - 1.00 of :ref:`NW0 <hvt-s-nw0>`
+   * - BL
+     - 76.0
+     - 70.6
+     - 70.6 to 74.1
+     - 60.0 to 92.6
+     - 1.05 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 79.8
+     - 74.1
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 60.6
+     - 60.6 to 60.6
+     - 51.5 to 75.8
+     - 0.99 of :ref:`NT20 <hvt-s-nt20>`

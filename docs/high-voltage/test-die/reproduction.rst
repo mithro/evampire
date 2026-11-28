@@ -173,9 +173,9 @@ Records to predictions
 
 ``import_predictions.py`` builds ``predictions.json`` from the prediction
 records, in the order main, rest, rest2, rest3, mem, gaps, sharp, rest5,
-ring128, family and family3. A later record replaces an earlier one case by
-case. With ``--p5`` it builds ``p5.json`` from the records p5 and p5b,
-whose cases hold ring 1 at 0 V. A pass leaves both files unchanged:
+ring128, big, bigx, big2, family and family3. A later record replaces an
+earlier one case by case. With ``--p5`` it builds ``p5.json`` from the
+records p5, p5b, p5c and p5d, whose cases hold ring 1 at 0 V. A pass leaves both files unchanged:
 
 .. code-block:: sh
 
@@ -183,9 +183,10 @@ whose cases hold ring 1 at 0 V. A pass leaves both files unchanged:
    uv run python docs/high-voltage/test-die/import_predictions.py \
        $R/main.json $R/rest.json $R/rest2.json $R/rest3.json \
        $R/mem.json $R/gaps.json $R/sharp.json $R/rest5.json \
-       $R/ring128.json $R/family.json $R/family3.json
+       $R/ring128.json $R/big.json $R/bigx.json $R/big2.json \
+       $R/family.json $R/family3.json
    uv run python docs/high-voltage/test-die/import_predictions.py \
-       --p5 $R/p5.json $R/p5b.json
+       --p5 $R/p5.json $R/p5b.json $R/p5c.json $R/p5d.json
    git status --short docs/high-voltage/test-die
 
 The N-well capacitance under L and D, which the capacitance test of P2
