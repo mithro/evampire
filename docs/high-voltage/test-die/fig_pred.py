@@ -28,7 +28,7 @@ from svgdraw import BLUE, DEPL, GREY, INK, line, polyline, rect, svg, text
 GREEN = "#2e8b57"
 COLOUR = {"AL": DEPL, "AD": "#7b241c", "AnL": GREEN, "AnD": "#145a32",
           "BL": BLUE, "BD": "#1b3a6b"}
-ROW = 28
+ROW = 30
 
 
 def marker(x, y, kind, shape, col):
@@ -73,7 +73,7 @@ def chart(title, keys):
                           stroke="none", opacity=0.04))
         b.append(text(102, y + 4, nm, anchor="end", size=11))
         for j, f in enumerate(fams):
-            yy = y + (j - (len(fams) - 1) / 2) * 4.2
+            yy = y + (j - (len(fams) - 1) / 2) * 4.0
             e = pd.raw(nm, f)   # the nominal process is named as its family
             lo, hi, _ = pd.band(nm, f) if e else (None, None, None)
             if lo is not None:
@@ -135,19 +135,28 @@ def pred_ring():
     b += ax.frame(ticks, ticks, "well voltage (V)", "rise of ring 1 (V)")
     b.append(polyline([ax.px(0, 0), ax.px(vmax, vmax)], stroke=GREY,
                       dash="6 4", width=1.2))
-    cols = [BLUE, DEPL, GREEN, "#8e44ad"]
-    seen = []
+    # One colour per gap to ring 1: the structures of one gap share a curve.
+    cols = [BLUE, DEPL, GREEN, "#8e44ad", "#d68910", "#148f77", INK]
+    gaps = {}
+    for nm, _, _ in curves:
+        gaps.setdefault(pd.STRUCTS[nm]["rings"][0][0], [])
+        if nm not in gaps[pd.STRUCTS[nm]["rings"][0][0]]:
+            gaps[pd.STRUCTS[nm]["rings"][0][0]].append(nm)
+    order = sorted(gaps)
     for nm, f, pts in curves:
-        if nm not in seen:
-            seen.append(nm)
-        col = cols[seen.index(nm) % len(cols)]
+        col = cols[order.index(pd.STRUCTS[nm]["rings"][0][0]) % len(cols)]
         b.append(polyline([ax.px(*p) for p in pts], stroke=col,
                           width=2.2, dash=None if f == "BL" else "6 4"))
-    for k, nm in enumerate(seen):
-        b.append(text(ax.x0 + 10, ax.y0 + 20 + 18 * k, nm, anchor="start",
-                      size=12, fill=cols[k % len(cols)]))
-    b.append(text(20, h - 34, "Solid: process BL. Dashed: process BD.",
-                  anchor="start", size=12))
+    for k, g in enumerate(order):
+        y = ax.y0 + 20 + 18 * k
+        col = cols[k % len(cols)]
+        b.append(line(ax.x0 + 10, y - 4, ax.x0 + 30, y - 4, stroke=col,
+                      width=2.2))
+        b.append(text(ax.x0 + 36, y, f"{g:g} µm: " + ", ".join(gaps[g]),
+                      anchor="start", size=12))
+    b.append(text(20, h - 34, "Colour: gap from the well edge to ring 1. "
+                  "Solid: process BL. Dashed: process BD.", anchor="start",
+                  size=12))
     b.append(text(20, h - 16, "Grey diagonal: ring equal to well.",
                   anchor="start", size=12))
     if not curves:
@@ -165,7 +174,7 @@ def crosscheck():
              if c.get(k) is not None]
     lo = min(-1.0, int(min(diffs) - 1))
     hi = max(1.0, int(max(diffs) + 1))
-    ax = Axes(200, 50, 410, row * len(cases), (lo, hi), (0, 1), False,
+    ax = Axes(250, 50, 360, row * len(cases), (lo, hi), (0, 1), False,
               False)
     b = [text(20, 24, "Second simulator minus first, by case",
               anchor="start", weight="bold")]
@@ -176,8 +185,8 @@ def crosscheck():
     b.append(line(x0, ax.y0, x0, ax.y0 + ax.h, stroke=INK, width=1.2))
     for k, c in enumerate(cases):
         y = ax.y0 + row * (k + 0.5)
-        b.append(text(192, y - 2, c["name"], anchor="end", size=12))
-        b.append(text(192, y + 13, f"DEVSIM {c['devsim_v']:.2f} V",
+        b.append(text(242, y - 2, c["name"], anchor="end", size=12))
+        b.append(text(242, y + 13, f"DEVSIM {c['devsim_v']:.2f} V",
                       anchor="end", size=11, fill=GREY))
         for key, col, shape in (("charon_integral_v", BLUE, "edge"),
                                 ("charon_current_v", DEPL, "corner")):
@@ -201,7 +210,7 @@ def p5():
     gaps = sorted({pd.STRUCTS[n]["rings"][0][0] for n in one})
     vals = [e["punch_through_v"] or e["reached_v"] for n in one
             for e in px.P5.get(n, {}).values()]
-    vmax = 20 * (int(max(vals + [40]) / 20) + 1)
+    vmax = 20 * (int((max(vals + [40]) + 4) / 20) + 1)
     w, h = 640, 400
     ax = Axes(80, 44, 440, 270, (0, max(gaps) + 1), (0, vmax), False, False)
     b = [text(20, 24, "Predicted punch-through to a grounded ring against "
@@ -231,8 +240,10 @@ def p5():
         b += [marker(*ax.px(*q), "bv", "edge", col) for q in got]
         b += [marker(*ax.px(*q), "reached", "edge", col) for q in low]
         y = ax.y0 + 14 + 18 * seen
-        b.append(marker(ax.x0 + ax.w + 16, y - 4, "bv", "edge", col))
-        b.append(text(ax.x0 + ax.w + 26, y, label, anchor="start",
+        b.append(line(ax.x0 + ax.w + 8, y - 4, ax.x0 + ax.w + 32, y - 4,
+                      stroke=col, width=1.6, dash=dash))
+        b.append(marker(ax.x0 + ax.w + 20, y - 4, "bv", "edge", col))
+        b.append(text(ax.x0 + ax.w + 38, y, label, anchor="start",
                       size=11))
         seen += 1
     if not seen:
