@@ -154,8 +154,8 @@ E["NPM12"] = dict(
       "plates on {NAM12} and {DPM12} keep the same metal steps.")
 E["NM1_6b"] = dict(
     p="A second copy of the Metal1 plate of 6 µm, one of the three "
-      "plated wells whose ratio to the plain wells decides the "
-      "deep-layer question.",
+      "plated wells whose ratio to the plain wells is the first "
+      "breakdown ratio of the deep-layer question.",
     w="The drawing is identical to {NM1_6}. A plate raises the breakdown "
       "voltage of an edge and does nothing for a bottom. If a deep P "
       "layer makes the bottom fail first, the plated wells equal the "

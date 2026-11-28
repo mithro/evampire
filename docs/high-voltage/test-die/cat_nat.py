@@ -118,8 +118,8 @@ E["NAM1_6"] = dict(
     r="Equal to {NM1_6} under assumption B: NAT changes nothing that a "
       "plate cares about. Under An the mean of this structure and "
       "{NAM1_6b}, over the mean of {NA0p6} and its copies, is the "
-      "breakdown ratio that tells whether a deep P layer lies under the "
-      "N-wells.",
+      "breakdown ratio that bears on whether a deep P layer lies under "
+      "the N-wells.",
     l="Polysilicon may not lie under NAT, so the thinner-oxide plate "
       "that gains most elsewhere cannot be combined with it.")
 E["NAM1_10"] = dict(

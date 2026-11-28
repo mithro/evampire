@@ -246,8 +246,8 @@ E["NA0p6C0b"] = dict(
     l="As for {NA0p6C0}: the corner prediction is probably pessimistic.")
 E["NAM1_6b"] = dict(
     p="A second copy of {NAM1_6}, about 2.7 mm north of it. Under An it "
-      "is half of the ratio that decides whether a deep P layer lies "
-      "under N-wells.",
+      "is half of the breakdown ratio that bears on whether a deep P "
+      "layer lies under N-wells.",
     w="The drawing is identical to {NAM1_6}. A plate raises the "
       "breakdown voltage of an edge and does nothing for a bottom, so a "
       "plated well under NAT that equals the plain one points to a deep "

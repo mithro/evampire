@@ -284,7 +284,8 @@ E["NW6"] = dict(
       "{NT20} there has no end point.")
 E["NT20c"] = dict(
     p="A third copy of the reference well. The plain well is one half of "
-      "the ratio that decides whether a deep P layer lies under N-wells.",
+      "the breakdown ratio that bears on whether a deep P layer lies "
+      "under N-wells.",
     w="The drawing is identical to {NT20}. Whether a plate raises the "
       "breakdown voltage is read from the plated wells divided by the "
       "plain ones. Four plain wells give a mean, and a spread to set "

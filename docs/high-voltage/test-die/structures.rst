@@ -516,8 +516,9 @@ plate extends beyond the well edge. The plates on a deep N-well are in
 group 5, and the plates over NAT in group 8.
 
 The Metal1 plate of 6 µm has two copies, NM1_6b and NM1_6c, because the
-plated well against the plain well decides the deep-layer question and
-the spread on the die matters there. NM1_6L has the lead 30 µm wide.
+plated well against the plain well is the first breakdown ratio of the
+deep-layer question (:numref:`tab-hvt-deep`), and the spread on the die
+matters there. NM1_6L has the lead 30 µm wide.
 NM1_6C0 and its copy put the plate on a well with square corners, to see
 whether a plate rescues a 90° vertex.
 
