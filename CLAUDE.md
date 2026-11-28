@@ -120,7 +120,8 @@ helpers that the scripts above import, so run the script, not the helper:
 - `docs/high-voltage/`: `svgdraw.py` and every `fig_*.py`;
 - `docs/high-voltage/test-die/`: `tdkit.py`, `physics.py`, `tables.py`,
   `pred_data.py`, `pred_extra.py`, `gen_catalogue.py`, `catalogue.py`, every `cat_*.py` and
-  every `fig_*.py` (and `measure.py`, `decide.py`, `deeplayer.py`, `limits.py`, `p1rules.py`, `cv.py`, `procs.py`,
+  every `fig_*.py` (and `measure.py`, `decide.py`, `deeplayer.py`, `light.py`, `limits.py`,
+  `endsweeps.py`, `outcomes.py`, `p1rules.py`, `cv.py`, `procs.py`,
   `rules.py` and `synth.py`, the helpers of `analyse.py`; `rules.py` also
   writes `hvt-tab-pt-range.csv` through `figures.py`);
 - `docs/esd/gds/`: `gdskit.py`, `layfig.py`, `laykey.py` and every `figs_*.py`;
@@ -219,9 +220,12 @@ uv run --with klayout python silicon/hvtest/export.py silicon/hvtest/structures.
   compares measured sweep records (the CSV format of `method.rst`, table
   `tab-hvt-record`) with `predictions.json` and writes a Markdown report;
   `--example DIR` writes a synthetic set to try it on, and `--limits`
-  prints only the voltage limits of P2 and P5 on each die. Its helpers are
+  prints only the voltage limits of P2 and P5 on each die (`--lost DIE.STRUCTURE`
+  declares a reference structure that cannot be swept). Its helpers are
   `measure.py`, `decide.py`, `deeplayer.py` (the deep-layer decision),
-  `limits.py` (the voltage limits of P2 and P5),
+  `light.py` (the avalanche-light observation), `limits.py` (the voltage
+  limits of P2 and P5), `endsweeps.py` (the last P5 sweep and the oxide
+  sweep P6), `outcomes.py` (the table of process outcomes),
   `p1rules.py` (stand-in references), `cv.py` (P2), `procs.py` (P2 to P5),
   `rules.py` and `synth.py`. It takes every comparison rule of the
   breakdown voltages (reference, ratio, band, agreement range) from
@@ -229,8 +233,8 @@ uv run --with klayout python silicon/hvtest/export.py silicon/hvtest/structures.
   doping, equivalent gap, ring step, gated band) from `rules.py`, whose
   numbers `calc.py` section 5 prints; change a rule there and in
   `method.rst`, never in `decide.py` or `procs.py` alone. Its self-test
-  (`test_analyse.py`, `test_capacitance.py`, `test_decide.py` and
-  `test_records.py`) is
+  (`test_analyse.py`, `test_capacitance.py`, `test_decide.py`,
+  `test_light.py`, `test_endsweeps.py` and `test_records.py`) is
   `uv run --with pytest pytest docs/high-voltage/test-die`. A structure not
   yet simulated has no row in `predictions.json`; the pages say "not yet
   simulated" for it and the analysis reports it without a verdict.
