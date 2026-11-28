@@ -3,8 +3,8 @@
 Test structures
 ===============
 
-The test die holds 67 standard structures and five large wells on one
-gf180mcu die of 1936 µm by 2531 µm. Each structure is a well with one kind
+The test die holds 146 standard structures and 11 large wells on one
+gf180mcu die of 1936 µm by 5122 µm. Each structure is a well with one kind
 of edge termination, and differs from its neighbours in one drawn
 dimension. The layout comes from a generator, ``silicon/hvtest`` in the
 evampire repository, so every dimension quoted here is a parameter of that
@@ -34,9 +34,10 @@ Five things are not known: where the generated P-well lands, whether a
 heavily doped P layer lies a few micrometres under the wells, the doping
 profiles of the substrate and the wells, the charge in the oxide, and what
 each termination gains. The structures are grouped to answer these in
-order (:numref:`tab-hvt-questions`). Groups 1 to 4 find out what silicon
-surrounds a well. Groups 5 to 7 then measure terminations in that silicon,
-and groups 8 and 9 supply the doping and the reference for the instruments.
+order (:numref:`tab-hvt-questions`). Groups 1 to 6 find out what silicon
+surrounds a well. Groups 7 to 12 then measure terminations in that
+silicon, and groups 13 and 14 supply the doping and the reference for the
+instruments.
 
 .. list-table:: Questions and the structure groups that answer them
    :name: tab-hvt-questions
@@ -49,48 +50,68 @@ and groups 8 and 9 supply the doping and the reference for the instruments.
      - Comparison that answers it
    * - 1
      - Plain N-well
-     - What does an N-well with nothing drawn around it hold, and where
-       does it break down?
-     - Breakdown against the distance to the P+ ring and against the
-       corner cut; the same well in the 6 V area and under a wide lead
+     - What does an N-well with nothing drawn around it hold?
+     - Breakdown against the distance to the P+ ring; copies across the
+       die; the same well under a wide lead
    * - 2
+     - Corners and well size
+     - Where along its outline does a well break down?
+     - Breakdown against the corner cut, and against the length of the
+       straight edges
+   * - 3
      - Drawn P-well
      - Does a P-well near the edge lower the breakdown, and from what
        distance?
      - Breakdown against the distance at which a drawn P-well starts
-   * - 3
+   * - 4
      - NAT layer
      - Does the NAT layer keep the generated P-well away from the edge?
-     - Breakdown with NAT against group 1; floating and contacted rings
-       under NAT
-   * - 4
+     - Breakdown with NAT against group 1, at several widths of the strip
+       that NAT leaves uncovered
+   * - 5
      - Deep N-well
      - Does a deep N-well break down at its bottom, whatever surrounds its
        edge?
-     - The ring distance and the corner of group 1 on a deep N-well, with
-       NAT over its edge and with a Metal1 plate
-   * - 5
+     - The ring distance, P-well, corner, plates and NAT on a deep N-well
+   * - 6
+     - 6 V area
+     - Does the area of the 6 V transistors change what surrounds a well?
+     - Each structure against its twin in the 3.3 V area
+   * - 7
      - Field plates
      - How much does a plate of each layer and length raise the
        breakdown?
      - Breakdown against plate layer and length
-   * - 6
+   * - 8
+     - Plates under NAT
+     - What does a plate gain where NAT clears the edge?
+     - Breakdown against the length of a metal plate over NAT
+   * - 9
      - Floating rings
      - At what gap does a ring start to take voltage, and how many rings
        help?
-     - Breakdown against gap, count and width; ring potential on a pad
-   * - 7
+     - Breakdown against gap, count and width
+   * - 10
+     - Floating rings under NAT
+     - What do rings gain where no P-well lies between them?
+     - Breakdown against gap and count under NAT
+   * - 11
+     - Contacted rings
+     - How far apart must two wells at different voltages be?
+     - Ring potential on a pad, and punch-through to the ring held at
+       0 V, against the gap, plain and under NAT
+   * - 12
      - Gated diodes
      - What are the doping and the oxide charge at the surface beside the
        well?
      - Well current and breakdown against the voltage of a separate plate
-   * - 8
+   * - 13
      - Large wells
      - What is the doping profile under a well?
-     - Capacitance against voltage at two well sizes, and with NAT round
-       the well
-   * - 9
-     - Open reference
+     - Capacitance against voltage at three well sizes, with NAT round
+       the well, on a deep N-well and in the 6 V area
+   * - 14
+     - Open references
      - How much of a reading is the pad, the lead and the probe?
      - The same measurement with no junction
 
@@ -171,31 +192,34 @@ share.
      - Exceptions
    * - Side of the well
      - 30
-     - Large wells: 100 and 200
+     - Size series: 20 and 70; large wells: 50, 100 and 200
    * - Corner radius of the well
      - 8
-     - Corner series; large wells: 20
+     - Corner series: 0, 2, 4 and 15; large wells: 20
    * - N+ contact ring: distance inside the well edge, and width
      - 2 and 2
      - None
    * - Distance from the well edge to the P+ ring
      - 20
-     - Each table below; large wells: 6, and 20 on CVNA
+     - Each table below; large wells: 6, but 11 on CVNA2 and 20 on the
+       other wells under NAT
    * - Width of the P+ ring
      - 2
      - None
    * - Fill block beyond the P+ ring
      - 3
-     - CVN and CVD have none; CVNA blocks its termination zone only
+     - The large wells without NAT have none; those under NAT block their
+       termination zone only
    * - Width of the Metal5 lead
      - 6
-     - NT20L: 30 where it crosses the termination zone
+     - NT20L, NM1_6L, NR1_2L and NA0p6L: 30 where it crosses the
+       termination zone
    * - Pad, and its opening in the passivation
      - 100 and 90
      - None
    * - Site pitch, east and north
      - 300 and 150
-     - Large wells stand side by side, 60 µm apart
+     - Large wells stand side by side in two bands, 300 µm apart
 
 Naming scheme
 -------------
@@ -205,7 +229,8 @@ first letter is N for an N-well or D for a deep N-well. Letters for the
 feature follow, then its size in micrometres, with "p" for the decimal
 point. NW1p5 is an N-well with a drawn P-well that starts 1.5 µm from its
 edge. A dimension the name does not mention has the value in
-:numref:`tab-hvt-common`.
+:numref:`tab-hvt-common`. The Metal5 letters on the die are capitals
+only, so the lower-case suffix of a copy appears there as a capital.
 
 .. list-table:: Letters in a structure name
    :name: tab-hvt-names
@@ -246,68 +271,100 @@ edge. A dimension the name does not mention has the value in
    * - S
      - None, or the first gap: ring 1 has its own pad
      - NR1S2, NR4S
+   * - H
+     - Half the side of the well
+     - NH10, NH35
    * - CV
-     - None: a large well for capacitance; 2 marks the smaller size and
-       A a well with NAT round it
-     - CVN, CVN2, CVNA
-   * - b, L, V
-     - None, at the end of a name: a second and a third copy far from
-       the first, a Metal5 lead 30 µm wide, and a well in the 6 V area
-     - NT20b, NW0b, NT20c, NM1_6L, NT20V
+     - None: a large well for capacitance. N, D or NA for an N-well, a
+       deep N-well or an N-well under NAT; 2 and 3 mark the second and
+       third size, from the largest down
+     - CVN, CVD2, CVNA3, CVNV
+   * - b, c, d, L, V
+     - None, at the end of a name: a second, third and fourth copy, a
+       Metal5 lead 30 µm wide, and a structure in the 6 V area
+     - NT20b, NW0c, NT20d, NM1_6L, NT20V
 
 Plain N-well surroundings
 -------------------------
 
 Group 1 varies what lies around an N-well that has nothing drawn in its
 termination zone (:numref:`fig-hvt-surround`,
-:numref:`tab-hvt-surround`). The T series puts the P+ ring at 1 µm, 5 µm
-and 20 µm. If the substrate alone surrounds the well, the breakdown voltage
-rises with that distance until the :term:`depletion region` no longer
-reaches the ring. If P-well surrounds the well, the distance changes
-nothing. NT1, with the ring 1 µm away, tests another explanation of the
-published 14 V: a P+ region close to the well. The C series changes the
-corner cut from none to that of a 15 µm radius, which shows how much of
-the breakdown is set at the vertices (:ref:`hv-junctions`). NC0b is a
-second copy of NC0, the square-cornered well, far from the first.
+:numref:`tab-hvt-surround`). The T series puts the P+ ring at 1 µm, 2 µm,
+3 µm, 5 µm, 10 µm and 20 µm. If the substrate alone surrounds the well,
+the breakdown voltage rises with that distance until the :term:`depletion
+region` no longer reaches the ring. If P-well surrounds the well, the
+distance changes nothing. NT1, with the ring 1 µm away, tests another
+explanation of the published 14 V: a P+ region close to the well.
 
-Four more structures are NT20 with one change or none. NT20b and NT20c
-are copies elsewhere on the die, and the differences among the three are
-the spread across one die. NT20L has a Metal5 lead 30 µm wide in place of
-6 µm where it crosses the termination zone, which shows what the lead
-itself does to the junction below it. NT20V lies under the layer that
-marks the 6 V area. The two N-well diode models of the PDK have the same
-capacitance and different breakdown voltages, 11 V in the 3.3 V model and
-14 V in the 6 V model [HV-GF180-MODELS]_, and NT20 and NT20V show whether
-the silicon differs.
+NT20 has three copies elsewhere on the die, NT20b, NT20c and NT20d, and
+NT1 and NT5 one each. The die is 5 mm tall, so the copies in its northern
+half stand 2 mm to 3.3 mm from their originals. A gradient of the process
+along the die moves every such copy the same way against its original,
+and by more for the pairs further apart; random spread scatters them both
+ways. NT20L has a Metal5 lead 30 µm wide in place of 6 µm where it crosses
+the termination zone, which shows what the lead itself does to the
+junction below it.
 
 .. figure:: hvt-surround.svg
    :name: fig-hvt-surround
-   :alt: Top, a cross-section of structure NT5: an N-well, a bare
-         termination zone and a P+ ring 5 µm from the well edge, with the
-         distance T marked as 1, 5 or 20 µm. Bottom, plan views to
-         one scale of NC0, NT20 and NC15, whose wells have corner radii
-         of 0, 8 and 15 µm inside identical P+ rings.
+   :alt: A cross-section of structure NT5: an N-well, a bare termination
+         zone and a P+ ring 5 µm from the well edge, with the distance T
+         marked as 1, 2, 3, 5, 10 or 20 µm.
 
-   The two dimensions that group 1 varies: the distance to the P+ ring and
-   the corner radius.
+   The dimension that group 1 varies: the distance to the P+ ring.
 
 .. csv-table:: Group 1, plain N-wells
    :name: tab-hvt-surround
    :file: hvt-tab-surround.csv
    :header-rows: 1
 
+Corners and well size
+---------------------
+
+Group 2 changes the outline of the plain well (:numref:`fig-hvt-corners`,
+:numref:`tab-hvt-corners`). The C series cuts the corners for a nominal
+radius of 0 µm, 2 µm, 4 µm and 15 µm, beside the 8 µm of NT20, which shows
+how much of the breakdown is set at the vertices (:ref:`hv-junctions`).
+The simulated corner sections at radii from 0.5 µm to 8 µm
+(:numref:`tab-hvt-mc-radius`) give the trend the series is read against.
+NC0b and NC0c are copies of the square-cornered NC0, and NC15b of NC15.
+
+NH10 and NH35 have sides of 20 µm and 70 µm in place of 30 µm, with the
+same corners. Their eight vertices stay while their straight edges change
+length. A breakdown voltage that does not move with size is therefore set
+by the straight edge, or by the vertices equally in all three, and the
+leakage below breakdown should scale with perimeter and area. The
+simulation has one section for every size, so the two share the
+prediction of NT20.
+
+.. figure:: hvt-corners.svg
+   :name: fig-hvt-corners
+   :alt: Plan views to one scale. Top row, five wells 30 µm across inside
+         identical P+ rings: NC0 with square corners, then NC2, NC4, NT20
+         and NC15 with corner cuts for radii of 2, 4, 8 and 15 µm. Bottom
+         row, NH10, NT20 and NH35, wells 20, 30 and 70 µm across with the
+         same 8 µm corners.
+
+   The corner series and the size series of group 2.
+
+.. csv-table:: Group 2, corners and well size
+   :name: tab-hvt-corners
+   :file: hvt-tab-corners.csv
+   :header-rows: 1
+
 Drawn P-well distance
 ---------------------
 
-Group 2 draws a P-well that starts a set distance from the well edge and
+Group 3 draws a P-well that starts a set distance from the well edge and
 covers the rest of the termination zone, out to 1 µm beyond the P+ ring
 (:numref:`fig-hvt-pwell`, :numref:`tab-hvt-pwell`). At 0 µm the two wells
 touch, which is the junction suspected of setting the published 14 V. The
-series then steps the P-well out to 6 µm. The distance at which the
-breakdown stops rising is the clearance a high-voltage well needs from
-P-well, if the foundry adds no P-well of its own in the gap. NW0b is a
-second copy of NW0, because under assumption A the two together are the
-reference that every N-well is divided by (:ref:`hv-test-method`).
+series then steps the P-well out through 1.5 µm, 2 µm, 3 µm and 6 µm to
+10 µm. The distance at which the breakdown stops rising is the clearance
+a high-voltage well needs from P-well, if the foundry adds no P-well of
+its own in the gap. NW0 has two copies, NW0b and NW0c, because under
+assumption A the three together are the reference that every N-well is
+divided by (:ref:`hv-test-method`). NW1p5, NW3 and NW6 have one copy each.
 
 .. figure:: hvt-pwell.svg
    :name: fig-hvt-pwell
@@ -318,7 +375,7 @@ reference that every N-well is divided by (:ref:`hv-test-method`).
 
    A drawn P-well touching the well, and starting 3 µm from it.
 
-.. csv-table:: Group 2, N-wells with a drawn P-well
+.. csv-table:: Group 3, N-wells with a drawn P-well
    :name: tab-hvt-pwell
    :file: hvt-tab-pwell.csv
    :header-rows: 1
@@ -329,37 +386,29 @@ NAT layer distance
 The NAT layer marks the area of a :term:`native transistor`, whose channel
 is the bare substrate. The design manual says the P-well implant is
 blocked there after the P-well mask is generated [HV-GF180-DRM]_ (Section
-4.4). Group 3 covers the termination zone with NAT from a set distance
+4.4). Group 4 covers the termination zone with NAT from a set distance
 outwards, to 0.5 µm short of the P+ ring (:numref:`fig-hvt-nat`,
 :numref:`tab-hvt-nat`). Rule NAT.3 keeps NAT 0.5 µm from an N-well
 [HV-GF180-DRM]_ (Section 10.5), so the nearest start is 0.6 µm. A strip of
 silicon that NAT does not cover therefore always remains beside the well.
-Whether the foundry generates P-well in so narrow a strip is not known.
-The group repeats the corner, ring-distance and metal-plate variations of
-the other groups under NAT, and NA0p6b is a second copy of NA0p6 far from
-the first.
 
-Four members put rings under NAT: NAR1_2 with one floating ring, NAR3_2
-with three, and NAR1S3 and NAR1S8 with a contacted ring at 3 µm and 8 µm.
-A ring is N-well, so NAT is cut into strips that keep 0.6 µm from the well
-and from each side of every ring. If NAT is what clears an N-well edge,
-every ordinary ring structure is still limited by P-well, and these four
-measure rings and the spacing to a neighbouring well where it matters.
+Whether the foundry generates P-well in so narrow a strip is not known.
+NA1, NA2 and NA4 widen the strip to 1 µm, 2 µm and 4 µm, so that the
+width at which a generated P-well appears in it can be found. The group
+repeats the ring-distance and corner variations of groups 1 and 2 under
+NAT, has the wide-lead control NA0p6L, and has two copies of NA0p6, NA0p6b
+and NA0p6c.
 
 .. figure:: hvt-nat.svg
    :name: fig-hvt-nat
-   :alt: Two cross-sections. In NAR3_2 three floating N-well rings stand
-         between the well and the P+ ring. Dashed outlines mark the NAT
-         layer in strips: from 0.6 µm beyond the well edge to 0.6 µm short
-         of ring 1, between the rings 0.6 µm clear of each, and beyond
-         ring 3 to just short of the P+ ring. In NAM1_6 the NAT
-         layer starts 0.6 µm from the well edge and a Metal1 plate,
-         joined to the well, extends 6 µm beyond the edge above it.
+   :alt: Two cross-sections. In NA0p6 a dashed outline marks the NAT layer
+         from 0.6 µm beyond the well edge to just short of the P+ ring.
+         In NA4 the NAT layer starts 4 µm from the well edge, leaving a
+         wider strip of uncovered silicon beside the well.
 
-   The NAT layer in strips round three floating rings, and under a Metal1
-   field plate.
+   The NAT layer from 0.6 µm and from 4 µm.
 
-.. csv-table:: Group 3, N-wells with the NAT layer
+.. csv-table:: Group 4, N-wells with the NAT layer
    :name: tab-hvt-nat
    :file: hvt-tab-nat.csv
    :header-rows: 1
@@ -367,7 +416,7 @@ measure rings and the spacing to a neighbouring well where it matters.
 Deep N-well
 -----------
 
-Group 4 replaces the N-well with a :term:`deep N-well`
+Group 5 replaces the N-well with a :term:`deep N-well`
 (:numref:`fig-hvt-dnw`, :numref:`tab-hvt-dnw`). A band of N-well lies
 under its N+ contact ring, 0.3 µm wider than the ring on each side. The
 deep N-well alone is lightly doped at the surface, and the N-well makes
@@ -384,53 +433,83 @@ of a deep layer is wrong. The profile was fitted to the published value
 with the same ionisation integral, so the prediction for DT20 is a fit:
 the group tests only that nothing drawn at the edge changes the result.
 
-The group repeats, with fewer members, the ring-distance and corner
-variations of group 1, and has a Metal1 plate. Rule DF.18 keeps P+ in the
-substrate 2.5 µm from a deep N-well, and rule LPW.11 keeps a drawn P-well
-1.5 µm from it [HV-GF180-DRM]_ (Sections 7.5 and 7.3). The nearest P+ ring
-is therefore at 2.6 µm, and under assumption A a generated P-well starts
-1.5 µm out. DT20b is a second copy of DT20 at the other end of the die.
+The group repeats the ring-distance and corner variations of groups 1
+and 2 and the plates of group 7 on a deep N-well. Rule DF.18 keeps P+ in
+the substrate 2.5 µm from a deep N-well, and rule LPW.11 keeps a drawn
+P-well 1.5 µm from it [HV-GF180-DRM]_ (Sections 7.5 and 7.3). The nearest
+P+ ring is therefore at 2.6 µm, then 5 µm, 10 µm and 20 µm, and DW1p5
+draws the P-well that a generated one would be under assumption A. DT20
+has two copies, DT20b and DT20c, at opposite ends of the die.
 
-Two structures cover the edge of the deep N-well with NAT, which the
+Four structures cover the edge of the deep N-well with NAT, which the
 rule check allows on a deep N-well and not on an N-well
 (:numref:`tab-hvt-rules`). NAT starts 1 µm inside the edge, so no strip of
-uncovered silicon remains beside the junction. They repeat the plain edge
-and the Metal1 plate.
+uncovered silicon remains beside the junction. They repeat the plain
+edge, its copy, the square corner and the Metal1 plate.
 
 .. figure:: hvt-dnw.svg
    :name: fig-hvt-dnw
    :alt: Two cross-sections of a deep N-well, drawn deeper than an N-well,
          with an N+ contact ring. In DT20 the P+ ring is 20 µm from the
-         edge, and the distance T is 2.6 µm or 20 µm in the group. In DAo1
-         a dashed outline marks the NAT layer from 1 µm inside the edge of
-         the deep N-well to just short of the P+ ring. A band of N-well
-         lies under the N+ ring in both.
+         edge, and the distance T is 2.6, 5, 10 or 20 µm in the group. In
+         DAo1 a dashed outline marks the NAT layer from 1 µm inside the
+         edge of the deep N-well to just short of the P+ ring. A band of
+         N-well lies under the N+ ring in both.
 
    A deep N-well with a bare termination zone, and with the NAT layer over
    its edge.
 
-.. csv-table:: Group 4, deep N-wells
+.. csv-table:: Group 5, deep N-wells
    :name: tab-hvt-dnw
    :file: hvt-tab-dnw.csv
+   :header-rows: 1
+
+6 V area
+--------
+
+Group 6 lies under the layer that marks the area of the 6 V transistors,
+which covers each structure whole (:numref:`fig-hvt-dualgate`,
+:numref:`tab-hvt-dualgate`). The two N-well diode models of the PDK have
+the same capacitance and different breakdown voltages, 11 V in the 3.3 V
+model and 14 V in the 6 V model [HV-GF180-MODELS]_. Equal capacitance
+suggests the same well, so a difference would lie in what surrounds it.
+
+NT20V and its copy NT20Vb are the plain well, NW0V the well against a
+drawn P-well, and NM1_6V, NA0p6V and NR1_2V a plate, NAT and a ring, each
+against its twin in the 3.3 V area. The large well CVNV checks the equal
+capacitance (group 13).
+
+.. figure:: hvt-dualgate.svg
+   :name: fig-hvt-dualgate
+   :alt: Cross-section of structure NW0V: an N-well with its N+ ring, a
+         drawn P-well from the well edge past the P+ ring, and above the
+         whole structure a dashed band marking the layer of the 6 V area.
+
+   The 6 V area: the layer that selects the thick gate oxide covers the
+   whole structure.
+
+.. csv-table:: Group 6, structures in the 6 V area
+   :name: tab-hvt-dualgate
+   :file: hvt-tab-dualgate.csv
    :header-rows: 1
 
 Field plates
 ------------
 
-Group 5 adds a :term:`field plate` joined to the well, on an N-well
+Group 7 adds a :term:`field plate` joined to the well, on an N-well
 (:numref:`fig-hvt-plates`, :numref:`tab-hvt-plates`). Polysilicon lies on
 the trench oxide, 0.32 µm from the silicon, and acts strongly over a short
 length. Metal1 and Metal2 lie further up and act more weakly over a longer
 one. The stepped plates combine the layers, each reaching further than the
 one below it (:ref:`hv-grading`). Every plate length is the distance the
 plate extends beyond the well edge. The plates on a deep N-well are in
-group 4.
+group 5, and the plates over NAT in group 8.
 
-Three members repeat the Metal1 plate of 6 µm with one change or none.
-NM1_6b is a copy, because the plated well against the plain well decides
-the deep-layer question and the spread on the die matters there. NM1_6L
-has the lead 30 µm wide. NM1_6C0 puts the plate on a well with square
-corners, to see whether a plate rescues a 90° vertex.
+The Metal1 plate of 6 µm has two copies, NM1_6b and NM1_6c, because the
+plated well against the plain well decides the deep-layer question and
+the spread on the die matters there. NM1_6L has the lead 30 µm wide.
+NM1_6C0 and its copy put the plate on a well with square corners, to see
+whether a plate rescues a 90° vertex.
 
 .. figure:: hvt-plates.svg
    :name: fig-hvt-plates
@@ -442,30 +521,48 @@ corners, to see whether a plate rescues a 90° vertex.
 
    Field plates of polysilicon, of Metal1, and stepped over three layers.
 
-.. csv-table:: Group 5, wells with field plates joined to the well
+.. csv-table:: Group 7, N-wells with field plates joined to the well
    :name: tab-hvt-plates
    :file: hvt-tab-plates.csv
+   :header-rows: 1
+
+Plates under NAT
+----------------
+
+Group 8 puts metal plates over NAT from 0.6 µm (:numref:`fig-hvt-natplates`,
+:numref:`tab-hvt-natplates`). If NAT is what clears an N-well edge, every
+plate of group 7 is still limited by P-well, and these are the
+terminations that matter. Rules NAT.9 and NAT.12 forbid polysilicon under
+NAT [HV-GF180-DRM]_ (Section 10.5), so no member has a polysilicon plate,
+and the stepped plate NAM12 has Metal1 to 5 µm and Metal2 to 9 µm only.
+NAM1_6 has a copy, NAM1_6b, because under assumption An the two decide
+the deep-layer question.
+
+.. figure:: hvt-natplates.svg
+   :name: fig-hvt-natplates
+   :alt: Two cross-sections with a dashed NAT outline from 0.6 µm beyond
+         the well edge. NAM1_6 has a Metal1 plate joined to the well that
+         extends 6 µm. NAM12 has a Metal1 plate to 5 µm and a Metal2
+         plate above it to 9 µm.
+
+   Metal plates over the NAT layer.
+
+.. csv-table:: Group 8, N-wells with plates over NAT
+   :name: tab-hvt-natplates
+   :file: hvt-tab-natplates.csv
    :header-rows: 1
 
 Floating rings
 --------------
 
-Group 6 places :term:`floating field rings <floating field ring>` of
+Group 9 places :term:`floating field rings <floating field ring>` of
 N-well between the well and the P+ ring (:numref:`fig-hvt-rings`,
 :numref:`tab-hvt-rings`). One series has a single ring at gaps from 1.4 µm
-to 3 µm, which finds the gap at which the ring starts to take voltage.
-Others have three and five rings with gaps that widen outwards, rings
-1 µm and 3 µm wide, and three rings under a Metal1 plate. The P+ ring is
-at least 15 µm beyond the last ring, so that the rings and not the P+ ring
-limit the structure.
-
-Six structures bring ring 1 out to a second pad through an N+ contact, so
-that its potential can be measured directly. Five of them have a single
-ring of the same width, at 2 µm, 3 µm, 5 µm, 8 µm and 12 µm, and NR4S has
-four rings. Held at 0 V through its pad, a contacted ring is a
-neighbouring well, and the wide gaps give the spacing that a well at the
-working voltage needs from a well at another voltage. The rings under NAT
-are in group 3.
+to 5 µm, which finds the gap at which the ring starts to take voltage.
+Others have two, three and five rings with gaps that widen outwards,
+rings 1 µm and 3 µm wide, and three rings under a Metal1 plate. The P+
+ring is at least 15 µm beyond the last ring, so that the rings and not
+the P+ ring limit the structure.
 
 .. figure:: hvt-rings.svg
    :name: fig-hvt-rings
@@ -476,23 +573,76 @@ are in group 3.
 
    One floating ring, and three rings with gaps that widen outwards.
 
-.. csv-table:: Group 6, N-wells with floating rings
+.. csv-table:: Group 9, N-wells with floating rings
    :name: tab-hvt-rings
    :file: hvt-tab-rings.csv
+   :header-rows: 1
+
+Floating rings under NAT
+------------------------
+
+Group 10 repeats the rings with NAT over the gaps and beyond the last ring
+(:numref:`fig-hvt-natrings`, :numref:`tab-hvt-natrings`). A ring is
+N-well, so NAT is cut into strips that keep 0.6 µm from the well and from
+each side of every ring. If NAT is what clears an N-well edge, every ring
+of group 9 is still limited by P-well, and these measure rings where it
+matters: one ring at 2 µm and 3 µm, two, three and five rings, and three
+rings with a Metal1 plate.
+
+.. figure:: hvt-natrings.svg
+   :name: fig-hvt-natrings
+   :alt: Two cross-sections. In NAR1_2 one floating ring stands 2 µm from
+         the well, and dashed outlines mark the NAT layer in strips: from
+         0.6 µm beyond the well edge to 0.6 µm short of the ring, and from
+         0.6 µm beyond the ring to just short of the P+ ring. NAR3_2 has
+         three rings with NAT in a strip between each pair.
+
+   Floating rings with the NAT layer in strips between them.
+
+.. csv-table:: Group 10, N-wells with floating rings under NAT
+   :name: tab-hvt-natrings
+   :file: hvt-tab-natrings.csv
+   :header-rows: 1
+
+Contacted rings
+---------------
+
+Group 11 brings ring 1 out to a second pad through an N+ contact, so that
+its potential can be measured directly (:numref:`fig-hvt-contact`,
+:numref:`tab-hvt-contact`). Held at 0 V through its pad, a contacted ring
+is a neighbouring well, and the gap is the spacing that a well at the
+working voltage needs from a well at another voltage. The plain series
+has a single ring at 2 µm, 3 µm, 5 µm, 8 µm and 12 µm, and NR4S has four
+rings. The series under NAT repeats the five gaps. NR1S3, NR1S5 and NAR1S3
+have one copy each, at the other end of the die.
+
+.. figure:: hvt-contact.svg
+   :name: fig-hvt-contact
+   :alt: Two cross-sections. NR1S5 has one N-well ring 5 µm from the well,
+         with a Metal2 lead rising from its contact to the second pad.
+         NAR1S5 is the same with dashed outlines of the NAT layer in
+         strips either side of the ring.
+
+   A contacted ring, plain and under NAT.
+
+.. csv-table:: Group 11, contacted rings
+   :name: tab-hvt-contact
+   :file: hvt-tab-contact.csv
    :header-rows: 1
 
 Gated diodes
 ------------
 
-Group 7 has a plate that is not joined to the well. The plate starts
+Group 12 has a plate that is not joined to the well. The plate starts
 0.5 µm inside the well edge, extends over the termination zone, and has
 its own pad (:numref:`fig-hvt-gated`, :numref:`tab-hvt-gated`). Such a
 structure is a :term:`gated diode`: the plate's voltage sets the state of
-the silicon surface beside the junction while the well is measured. A
-Metal1 plate is 1.2 µm from the Metal1 of the well's via stack and 1.5 µm
-from the well's Metal1 ring, which limits the voltage between plate and
-well (:ref:`hv-test-method`). The three structures use polysilicon and
-Metal1 on an N-well, and Metal1 over NAT.
+the silicon surface beside the junction while the well is measured. The
+plate's metal is 1.2 µm from the metal of the well's via stack in the same
+layer, which limits the voltage between plate and well
+(:ref:`hv-test-method`). The plates are of polysilicon, Metal1 and Metal2
+on an N-well, of Metal1 and Metal2 over NAT, and of Metal1 on a deep
+N-well. NGM1 and NAGM1 have one copy each.
 
 .. figure:: hvt-gated.svg
    :name: fig-hvt-gated
@@ -504,51 +654,56 @@ Metal1 on an N-well, and Metal1 over NAT.
 
    The gated diode NGM1, whose Metal1 plate has its own pad.
 
-.. csv-table:: Group 7, gated diodes
+.. csv-table:: Group 12, gated diodes
    :name: tab-hvt-gated
    :file: hvt-tab-gated.csv
    :header-rows: 1
 
-Large wells and open reference
-------------------------------
+Large wells and open references
+-------------------------------
 
-Group 8 has five wells large enough for their capacitance to be measured
-(:numref:`fig-hvt-large`, :numref:`tab-hvt-large`). A plain N-well comes
-at sides of 200 µm and 100 µm, CVN and CVN2. Two sizes separate the
-capacitance of the flat bottom from that of the edge
+Group 13 has eleven wells large enough for their capacitance to be
+measured (:numref:`fig-hvt-large`, :numref:`tab-hvt-large`). A plain
+N-well comes at sides of 200 µm, 100 µm and 50 µm: CVN with its copy CVNb,
+CVN2 and CVN3. Three sizes separate the capacitance of the flat bottom
+from that of the edge, with a residual that checks the separation
 (:ref:`hv-test-method`). Their P+ ring is 6 µm from the well edge, to keep
-the resistance of the substrate path low, and neither has a fill block, so
-the pair differs in size alone. CVD is a deep N-well of 200 µm.
+the resistance of the substrate path low, and none has a fill block, so
+the sizes differ in size alone. CVD and CVD2 are deep N-wells of 200 µm
+and 100 µm, which separate the two parts for the deep N-well as well.
 
-CVNA and CVNA2 are N-wells of 100 µm and 200 µm with NAT round them from
-0.6 µm. If NAT clears the P-well from their edges, they break down later
-than the plain wells, and their capacitance can be followed to a higher
-voltage and so to a greater depth. That depth is where a deep P layer
-under the N-well would show. Their fill is blocked over the termination
-zone only.
+CVNA2, CVNA with its copy CVNAb, and CVNA3 are N-wells of 200 µm, 100 µm
+and 50 µm with NAT round them from 0.6 µm. If NAT clears the P-well from
+their edges, they break down later than the plain wells, and their
+capacitance can be followed to a higher voltage and so to a greater
+depth. That depth is where a deep P layer under the N-well would show.
+Their fill is blocked over the termination zone only. CVNV is an N-well of
+100 µm in the 6 V area. The PDK models give it the capacitance of CVN2,
+which it is compared with.
 
-Group 9 is the structure OPEN: a Metal5 lead and a pad on a standard site,
-with no junction (:numref:`tab-hvt-open`). It gives the capacitance and the
-leakage of a pad, its lead and the probe, which every other reading
-includes.
+Group 14 is OPEN and its copy OPENb: a Metal5 lead and a pad on a
+standard site, with no junction (:numref:`tab-hvt-open`). They give the
+capacitance and the leakage of a pad, its lead and the probe, which every
+other reading includes.
 
 .. figure:: hvt-large.svg
    :name: fig-hvt-large
-   :alt: Plan views to one scale. CVN is a well 200 µm across and CVN2 a
-         well 100 µm across, both with corners cut and a P+ ring close
-         around them. CVD is the shape of CVN in deep N-well. CVNA is a
-         well 100 µm across and CVNA2 one 200 µm across, each with the NAT
-         layer round it and its P+ ring further out. OPEN is a short
-         Metal5 lead joined to a pad, with no well.
+   :alt: Plan views to one scale, in two bands. The northern band holds
+         CVD2, a deep N-well 100 µm across; CVN3 and CVNA3, wells 50 µm
+         across without and with NAT; CVNb, 200 µm across; CVNV, 100 µm
+         across in the 6 V area; and CVNAb, 100 µm across with NAT. The
+         southern band holds CVN and CVD, 200 µm across; CVN2, 100 µm;
+         CVNA, 100 µm with NAT; and CVNA2, 200 µm with NAT. Beside them, a
+         short Metal5 lead and a pad with no well: OPEN and OPENb.
 
-   The large wells and the open reference.
+   The large wells in their two bands, and the open references.
 
-.. csv-table:: Group 8, large wells
+.. csv-table:: Group 13, large wells
    :name: tab-hvt-large
    :file: hvt-tab-large.csv
    :header-rows: 1
 
-.. csv-table:: Group 9, the open reference
+.. csv-table:: Group 14, the open references
    :name: tab-hvt-open
    :file: hvt-tab-open.csv
    :header-rows: 1
@@ -556,42 +711,60 @@ includes.
 Die floor plan
 --------------
 
-The die is the smallest wafer.space slot, 1936 µm by 2531 µm
+The die is the half slot 0p5x1 of wafer.space, 1936 µm by 5122 µm
 [HV-WS-PRECHECK]_. The standard structures stand on a grid of six columns
-(:numref:`fig-hvt-floorplan`). Each has its pad to its east, and the name
-of the structure is written above the pad in Metal5 letters 17.5 µm high.
-The letters are small, so a map of the die drawn from the pad positions
-helps to find a structure under the microscope. The eleven two-pad
-structures stand in the first and third rows. The first row holds the six
-ring-sense structures of group 6, and the third the three gated diodes,
-then NAR1S3 and NAR1S8. Each has its second pad in the site to its north. The large wells form a band along the north
-edge, each with a Metal1 strap from its P+ ring down to a bus along the
-top of the columns.
+and 28 rows, 168 sites, and each has its pad to its east
+(:numref:`fig-hvt-floorplan` and :numref:`fig-hvt-floorplan-north`). The
+name of the structure is written above the pad in Metal5 letters 17.5 µm
+high. The letters are small, so a map of the die drawn from the pad
+positions helps to find a structure under the microscope.
+
+The 22 two-pad structures stand in rows 0, 2, 14 and 16, counted from the
+south, and each has its second pad in the site to its north, so that the
+146 structures fill the 168 sites. Rows 0 to 13 hold the southern half
+(:numref:`fig-hvt-floorplan`). The copies far from their originals, the
+variants between the steps of each series and the 6 V area are in rows 14
+to 27 (:numref:`fig-hvt-floorplan-north`). The large wells form two bands
+along the north edge, each well with a Metal1 strap from its P+ ring down
+to a bus along the bottom of its band.
 
 Every P+ ring joins a Metal1 bus that runs up the west side of its column.
-The six buses join along the south edge, where six substrate pads connect
-to them, and a seventh substrate pad sits on the top bus at the east
-(:numref:`tab-hvt-pads`). All substrate pads are one net, and each is
-labelled SUB on the die; the numbers are those of the table. Positions
-are in micrometres from the south-west corner of the die, and the pad
-positions of each structure are in the table of its group.
+The six column buses join along the south edge, where six substrate pads
+connect to them. The bus under each band of large wells has one more
+substrate pad at its east end, and the two band buses join the column
+buses along the west edge (:numref:`tab-hvt-pads`). All eight substrate
+pads are one net, and each is labelled SUB on the die; the numbers are
+those of the table. Positions are in micrometres from the south-west
+corner of the die, and the pad positions of each structure are in the
+table of its group.
 
 .. figure:: hvt-floorplan.svg
    :name: fig-hvt-floorplan
-   :alt: Floor plan of the die, north up, with axes in micrometres. Six
-         substrate pads, SUB1 to SUB6, lie along the south edge at y of
-         126 µm, and a seventh, SUB7, in the north-east below the large
-         wells. Above them thirteen rows of sites at a pitch of 150 µm fill
-         six columns at a pitch of 300 µm. Each site shows a structure
-         with its named pad to the east, coloured by group. The lowest
-         row holds six structures with a pad on ring 1, and the third row
-         the three gated diodes and two more with a pad on ring 1, under
-         NAT. Their second pads, drawn dashed, are
-         in the row above each. Five large wells, CVN, CVD, CVN2, CVNA and
-         CVNA2 from west to east, form a band along the north edge at y of 2320 µm.
+   :alt: Southern half of the floor plan, north up, with axes in
+         micrometres. Six substrate pads, SUB1 to SUB6, lie along the
+         south edge at y of 126 µm. Above them fourteen rows of sites at a
+         pitch of 150 µm fill six columns at a pitch of 300 µm, up to y of
+         2245 µm. Each site shows a structure with its named pad to the
+         east, coloured by group. The lowest row holds the six contacted
+         rings of the plain series, and the third row the three gated
+         diodes of the first set and two contacted rings under NAT. Their
+         second pads, drawn dashed, are in the row above each.
 
-   Floor plan of the test die, drawn from the positions the layout
-   generator reports.
+   Floor plan of the southern half of the test die, drawn from the
+   positions the layout generator reports.
+
+.. figure:: hvt-floorplan-north.svg
+   :name: fig-hvt-floorplan-north
+   :alt: Northern half of the floor plan at the same scale. Rows 14 to 27
+         of sites, from y of 2395 µm to 4345 µm: row 14 holds three
+         contacted rings under NAT and three gated diodes, and row 16 the
+         copies of five two-pad structures, each with a dashed second pad
+         above it. Above the sites, two bands of large wells: CVN, CVD,
+         CVN2, CVNA and CVNA2 at y of 4570 µm, and CVD2, CVN3, CVNA3, CVNb,
+         CVNV and CVNAb at y of 4870 µm, with substrate pads SUB7 and SUB8
+         at the east end of each band.
+
+   Floor plan of the northern half of the test die.
 
 Seen from above, the die shows its Metal5 pads and names brightest, with
 the Metal1 buses and the wells dimmer beneath them
@@ -599,19 +772,20 @@ the Metal1 buses and the wells dimmer beneath them
 before the seal ring and the dummy metal fill are added, and its colours
 are chosen for legibility. A second pad carries its structure's name with
 the suffix .R for a ring or .G for a gated plate
-(:numref:`fig-hvt-die-view-detail`).
+(:numref:`fig-hvt-die-view-detail`). The large wells stand in their two
+bands at the north (:numref:`fig-hvt-die-view-north`).
 
 .. figure:: hvt-die-view.png
    :name: fig-hvt-die-view
    :width: 100%
    :alt: View of the whole die from above, north up. Pale square pads
-         stand in six columns and thirteen rows, each with its
-         structure's name above it and a thin lead running west to a
-         small octagonal structure. Grey bus lines frame each column and
-         join six pads marked SUB along the south edge and one at the
-         north-east. Five large wells with their pads, CVN, CVD, CVN2,
-         CVNA and CVNA2, lie along the north edge. One site, OPEN, has a
-         pad and a lead but no structure.
+         stand in six columns and 28 rows, each with its structure's name
+         above it and a thin lead running west to a small octagonal
+         structure. Grey bus lines frame each column and join six pads
+         marked SUB along the south edge. Two bands of large wells with
+         their pads lie along the north edge, eleven wells in all, with a
+         SUB pad at the east end of each band. Two sites, OPEN and OPENb,
+         have a pad and a lead but no structure.
 
    The die as drawn in the layout, seen from above
    (``silicon/hvtest/probe_view.py``).
@@ -626,8 +800,20 @@ the suffix .R for a ring or .G for a gated plate
          and NR1S3.R. Below the bus along the south edge are two pads
          marked SUB.
 
-   The south-west corner of the die: two ring-sense structures, their
-   second pads and two substrate pads.
+   The south-west corner of the die: two contacted rings, their second
+   pads and two substrate pads.
+
+.. figure:: hvt-die-view-north.png
+   :name: fig-hvt-die-view-north
+   :width: 100%
+   :alt: Close view of the north-west corner of the die. In the upper
+         band, CVD2, the small CVN3 and CVNA3 each have a lead east to its
+         pad and a grey strap south to the band's bus. In the lower band,
+         CVN and CVD, each 200 µm across, do the same. The bus of the lower
+         band runs along the top of the columns of standard sites, whose
+         first pads show at the bottom edge.
+
+   The north-west corner of the die: the two bands of large wells.
 
 .. csv-table:: Substrate pads and second pads
    :name: tab-hvt-pads
@@ -673,9 +859,9 @@ circuits at 6 V or less, so passing them says nothing about holding 57 V.
    * - DE.3 [HV-GF180-DRM]_ (Section 10.8)
      - A fill-blocking shape is at most 15000 µm²
      - Each standard structure blocks fill out to 3 µm beyond its P+
-       ring. The largest block is 120 µm square. The plain large wells
-       carry no block. CVNA and CVNA2 block fill over the termination
-       zone only
+       ring. The largest block is 120 µm square. The large wells without
+       NAT carry no block. Those under NAT block fill over the
+       termination zone only
    * - MDN.10f [HV-GF180-DRM]_ (Section 10.12.1)
      - Polysilicon more than 6 V from the substrate is "not allowed".
        No rule check exists for it
@@ -692,8 +878,8 @@ silicon, polysilicon and metal everywhere, and the fill script places
 floating squares to reach it. A floating square of active silicon or
 polysilicon inside a termination zone would change the field there. The
 layers NDMY and PMNDMY block the fill over each standard structure and
-over the termination zones of CVNA and CVNA2. Every large well receives
-fill inside the well, which adds no junction there.
+over the termination zones of the large wells under NAT. Every large well
+receives fill inside the well, which adds no junction there.
 
 The pads are bare squares of Metal5 with an opening in the passivation,
 and no protection device. Every pad cell in the gf180mcu libraries has
@@ -707,19 +893,20 @@ Open questions
 --------------
 
 * Where does the foundry's generated P-well land: against every N-well
-  edge, 1.5 µm from a deep N-well, and nowhere under NAT? Groups 1 to 4
+  edge, 1.5 µm from a deep N-well, and nowhere under NAT? Groups 1 to 6
   measure this (:ref:`hv-test-method`).
 * Does the foundry accept NAT over the edge of a deep N-well with no
   transistor in it? The rule check passes it.
-* Does the foundry generate P-well in the strips of 0.6 µm between an
-  N-well, or a ring, and the NAT layer of group 3?
+* Does the foundry generate P-well in the strips between an N-well, or a
+  ring, and the NAT layer? Groups 4 and 10 have strips of 0.6 µm to 4 µm.
 * How do the vertices break down against the corner sections of the
   simulation? A 135° vertex is not modelled, so its prediction is
   optimistic, and the section that stands in for a 90° vertex is probably
   pessimistic. The die compares the two angles, and no three-dimensional
   simulation exists.
 * How much does the Metal5 lead, which crosses every termination zone at
-  the well's voltage, change the breakdown? NT20L, NM1_6L and NR1_2L
-  bound it for a plain well, a plate and a ring.
+  the well's voltage, change the breakdown? NT20L, NM1_6L, NR1_2L and
+  NA0p6L bound it for a plain well, a plate, a ring and a well under
+  NAT.
 * Does the fill inside the large wells change their capacitance by an
   amount that matters?

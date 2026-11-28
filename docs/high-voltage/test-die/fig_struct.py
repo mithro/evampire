@@ -231,13 +231,33 @@ def natrings():
 
 
 def contact():
-    return panels(
-        "A contacted ring: ring 1 brought out to a second pad",
-        [("NR1S5", "ring 1 at 5 µm, its contact on a Metal2 lead", [],
-          [(0, 5, "gap 5")], False),
-         ("NAR1S5", "the same gap with NAT in strips", [],
-          [(0, 5, "gap 5")], False)],
-        height=215, top=70, legend=((NWELL, "N-well"), (PPLUS, "P+ ring")))
+    """NR1S5 and NAR1S5, with the Metal2 lead from the contact on ring 1."""
+    w, height, top = 640, 215, 70
+    rows = (("NR1S5", "ring 1 at 5 µm, its contact on a Metal2 lead"),
+            ("NAR1S5", "the same gap with NAT in strips"))
+    h = 40 + height * len(rows) + 22
+    b = [ARROW, text(20, 24, "A contacted ring: ring 1 brought out to a "
+                     "second pad", anchor="start", weight="bold")]
+    right = max(STRUCTS[n]["term"] for n, _ in rows) + 5.0
+    for k, (name, caption) in enumerate(rows):
+        y0 = 40 + k * height + top
+        p = STRUCTS[name]
+        sec = Section(p, 30, y0, 580, right=right)
+        b.append(text(30, y0 - top + 16, f"{name}: {caption}",
+                      anchor="start", size=13))
+        b += sec.silicon() + sec.nat() + sec.metal(False)
+        g, rw = p["rings"][0]
+        xr = sec.x(g + rw / 2)
+        b.append(rect(xr - 2, y0 - 34, 4, 34, "#6f7d8c", stroke="none"))
+        b.append(text(xr + 8, y0 - 22, "Metal2 lead to the second pad",
+                      anchor="start", size=12))
+        b += sec.dim(0, g, f"gap {num(g)}")
+    x = 30
+    for fill, label in ((NWELL, "N-well"), (PPLUS, "P+ ring")):
+        b.append(rect(x, h - 20, 16, 12, fill))
+        b.append(text(x + 22, h - 9, label, anchor="start", size=12))
+        x += 40 + 7 * len(label)
+    return svg(w, h, b)
 
 
 def dualgate():
