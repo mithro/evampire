@@ -129,10 +129,11 @@ MORE_TWO_PAD = [
     ("NGM2", s(plates={"m2": 6.0}, gate=True)),
     ("NAGM2", s(plates={"m2": 6.0}, gate=True, nat_gap=0.6)),
     ("DGM1", s(kind="dnw", plates={"m1": 6.0}, gate=True)),
-    # second copies of two-pad structures, far from the first
-    ("NR1S3b", s(rings=rings(3.0), sense=True)),
+    # a gap between 5 um and 8 um, where the spacing for a neighbour at the working voltage
+    # is expected to fall, plain and under NAT; and second copies far from the first
+    ("NR1S6p5", s(rings=rings(6.5), term=27.0, sense=True)),
     ("NR1S5b", s(rings=rings(5.0), term=25.0, sense=True)),
-    ("NAR1S3b", s(rings=rings(3.0), sense=True, nat_gap=0.6)),
+    ("NAR1S6p5", s(rings=rings(6.5), term=27.0, sense=True, nat_gap=0.6)),
     ("NGM1b", s(plates={"m1": 6.0}, gate=True)),
     ("NAGM1b", s(plates={"m1": 6.0}, gate=True, nat_gap=0.6)),
 ]
@@ -141,24 +142,29 @@ MORE_ONE_PAD = [
     # corners: cuts between the square corner and the standard 8 um, plain and under NAT, and
     # a plate on a square corner under NAT
     ("NC2", s(corner=2.0)), ("NC4", s(corner=4.0)),
-    ("NA0p6C4", s(nat_gap=0.6, corner=4.0)), ("NA0p6C15", s(nat_gap=0.6, corner=15.0)),
+    ("NA0p6C2", s(nat_gap=0.6, corner=2.0)), ("NA0p6C4", s(nat_gap=0.6, corner=4.0)),
     ("NAM1_6C0", s(nat_gap=0.6, plates={"m1": 6.0}, corner=0.0)),
-    # the 6 V area: the P-well reference, a plate, NAT and a ring beside the plain well NT20V
-    ("NW0V", s(pwell_gap=0.0, dualgate=True)), ("NM1_6V", s(plates={"m1": 6.0}, dualgate=True)),
-    ("NA0p6V", s(nat_gap=0.6, dualgate=True)), ("NR1_2V", s(rings=rings(2.0), dualgate=True)),
+    # the 6 V area: the P-well reference and NAT beside the plain well NT20V, and the plain
+    # well with only its well and edge, or only its termination, in that area
+    ("NW0V", s(pwell_gap=0.0, dualgate=True)), ("NT20Vw", s(dualgate="well")),
+    ("NA0p6V", s(nat_gap=0.6, dualgate=True)), ("NT20Vt", s(dualgate="term")),
     # drawn P-well and P+ ring distances between the first set's steps; NAT further out
     ("NW2", s(pwell_gap=2.0)), ("NW10", s(pwell_gap=10.0)),
     ("NT2", s(term=2.0)), ("NT3", s(term=3.0)), ("NA0p6T5", s(nat_gap=0.6, term=5.0)),
     ("NA1", s(nat_gap=1.0)), ("NA4", s(nat_gap=4.0)),
-    # plates: longer Metal1, shorter Metal2, longer polysilicon; under NAT longer Metal1,
-    # Metal2 at two lengths and the stepped plate of the two metals
-    ("NM1_15", s(plates={"m1": 15.0})), ("NM2_3", s(plates={"m2": 3.0})), ("NP6", s(plates={"poly": 6.0})),
-    ("NAM1_15", s(nat_gap=0.6, plates={"m1": 15.0})), ("NAM2_3", s(nat_gap=0.6, plates={"m2": 3.0})),
+    # plates: longer Metal1 (with the P+ ring moved out, so that the plate end stays 15 um
+    # from it), Metal2 between the first set's lengths, longer polysilicon, and the stepped
+    # plate of the two metals with no polysilicon; the same under NAT, where no plate may
+    # be polysilicon
+    ("NM1_15", s(plates={"m1": 15.0}, term=30.0)), ("NM2_9", s(plates={"m2": 9.0})),
+    ("NP6", s(plates={"poly": 6.0})), ("NM12", s(plates={"m1": 5.0, "m2": 9.0})),
+    ("NAM1_15", s(nat_gap=0.6, plates={"m1": 15.0}, term=30.0)),
+    ("NAM2_9", s(nat_gap=0.6, plates={"m2": 9.0})),
     ("NAM2_6", s(nat_gap=0.6, plates={"m2": 6.0})),
     ("NAM12", s(nat_gap=0.6, plates={"m1": 5.0, "m2": 9.0})),
-    # rings: two rings, one ring far out, three rings at wider gaps; under NAT one ring at
+    # rings: two rings, three rings at wider gaps; under NAT one ring at
     # 3 um, two, five, and three with a plate
-    ("NR2_2", s(rings=rings(2.0, 2.5), term=25.0)), ("NR1_5", s(rings=rings(5.0), term=25.0)),
+    ("NR2_2", s(rings=rings(2.0, 2.5), term=25.0)),
     ("NR3_3", s(rings=rings(3.0, 3.5, 4.0), term=32.0)),
     ("NAR1_3", s(rings=rings(3.0), nat_gap=0.6)),
     ("NAR2_2", s(rings=rings(2.0, 2.5), term=25.0, nat_gap=0.6)),
@@ -212,8 +218,8 @@ BAND_1 = [
 # the 6 V area and a second copy of CVNA.
 BAND_2 = [
     ("CVD2", {"kind": "dnw", "half": 50.0, **BIG}),
-    ("CVN3", {"half": 25.0, **BIG}),
-    ("CVNA3", {"half": 25.0, "corner": 20.0, "term": 20.0, "nat_gap": 0.6, "block": "ring"}),
+    ("CVN3", {"half": 38.0, **BIG}),
+    ("CVNA3", {"half": 38.0, "corner": 20.0, "term": 20.0, "nat_gap": 0.6, "block": "ring"}),
     ("CVNb", {"half": 100.0, **BIG}),
     # the N-well in the 6 V area, and a second copy of the well under NAT
     ("CVNV", {"half": 50.0, "dualgate": True, **BIG}),

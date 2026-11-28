@@ -26,7 +26,9 @@ Parameters (micrometres), with defaults in DEFAULTS:
              the well, making a gated diode; the plates then start 0.5 um inside the well edge
   lead_w     width of the Metal5 lead where it crosses the termination (6 by default; a
              wide lead is the control for the lead's own effect on the junction)
-  dualgate   True puts the structure in the 6 V (thick gate oxide) area
+  dualgate   True puts the structure in the 6 V (thick gate oxide) area; "well" puts only
+             the well and its edge there (to 0.5 um beyond the edge), "term" only what lies
+             outside that
   block      False leaves out the fill blocks (for wells too large for one NDMY shape);
              "ring" blocks fill only over the termination zone
 
@@ -197,7 +199,11 @@ def build(layout: kdb.Layout, name: str, params: dict) -> kdb.Cell:
         add(L.METAL2, kdb.Region(kdb.Box(nb.left, nb.bottom, nb.right, geom.nm(bh))))
 
     # keep dummy fill out of the whole structure
-    if p["dualgate"]:
+    if p["dualgate"] == "well":
+        add(L.DUALGATE, outline(p, 0.5))
+    elif p["dualgate"] == "term":
+        add(L.DUALGATE, geom.box(-bh, -bh, bh, bh) - outline(p, 0.5))
+    elif p["dualgate"]:
         add(L.DUALGATE, geom.box(-bh, -bh, bh, bh))
     if p["block"]:
         blk = geom.box(-bh, -bh, bh, bh)
