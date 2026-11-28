@@ -96,6 +96,10 @@ structures on a gf180mcu run would measure directly:
 The :ref:`test die <hv-test-die>` holds the first four kinds: wells,
 rings, plates and large wells, with simulated predictions for each. The
 polysilicon strips and the field and metal-gate transistors are not on it.
+Its eight gated diodes stand in for the plates of the fifth kind: a last
+sweep takes the oxide under a polysilicon, Metal1 or Metal2 plate to
+conduction, or to 150 V (:ref:`hvt-p6`). The outcome of the die selects
+among the routes (:numref:`tab-hvt-outcomes`).
 
 Open questions
 --------------
@@ -108,7 +112,8 @@ Open questions
 * What does the deep N-well hold to the substrate? Only the model's fitted
   value of about 30 V exists (:doc:`substrate`).
 * What do the field oxide and the dielectrics above it hold to the
-  substrate, continuously and as a short pulse?
+  substrate, continuously and as a short pulse? The test die measures the
+  first, up to 150 V (:ref:`hvt-p6`).
 * Does an available N layer have a charge per area close enough to the
   RESURF value? (:doc:`grading`)
 * What threshold does a transistor gated by each metal layer have, in the

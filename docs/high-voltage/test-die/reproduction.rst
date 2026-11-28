@@ -42,7 +42,7 @@ Each question about the die has one page or file that answers it
      - :ref:`hv-test-structures` for each group, and the
        :doc:`catalogue` for each structure
    * - How is it measured?
-     - :ref:`hv-test-method`, procedures P1 to P5, and the record format of
+     - :ref:`hv-test-method`, procedures P1 to P6, and the record format of
        :numref:`tab-hvt-record`
    * - What is predicted?
      - :ref:`hv-test-predictions`, read from ``predictions.json`` and
