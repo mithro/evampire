@@ -207,6 +207,10 @@ def test_ratio_lower_bound(tmp_path):
     """A structure without breakdown by 150 V gives a lower bound on its
     ratio, with a verdict that a lower bound allows."""
     _, r = run(tmp_path, "BL", factor=1.6)
+    # rings beyond 150 V hide the pattern of L, so the deep layer needs
+    # the capacitance here, and the family is named by hand
+    assert r.pwell == "B" and r.deep is None and "broke down" in r.deep_why
+    r = analyse.Result(tmp_path / "m", "BL")
     rows = {row["name"]: row for row in r.rows}
     nr4s = rows["NR4S"]
     assert nr4s["bound"] and nr4s["m_bound"] and nr4s["ref"] == "NT20"

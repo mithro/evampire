@@ -55,6 +55,7 @@ WALKOUT = 0.5          # V: one step; a larger move from sweep 1 to 3
 OPEN_FACTOR = 10       # a reading counts if ten times the OPEN current
 RING_LEVEL = 1.0       # V: P3, the ring has started to follow
 P5_LEVEL = 1e-9        # A: P5, punch-through
+P5_STEP = 0.5          # V: a P5 sweep may end one step beyond its limit
 BALANCE = 0.10         # well and returned currents differ by more: flagged
 BALANCE_FROM = 1e-7    # A: the balance is checked from this well current
 STEP_MIN = 2.0         # P4: a current step smaller than this is not seen
@@ -236,13 +237,16 @@ def punch(sw):
     """(punch-through volts or None, highest well volts, mechanism) of a P5
     sweep. The mechanism compares ring and substrate current at the last
     point: current into the ring is punch-through, into the substrate
-    avalanche."""
+    avalanche, and "neither" when the sweep ended at its voltage limit
+    with the ring below P5_LEVEL and the substrate below BALANCE_FROM."""
     v = sw.col("v_well_v")
     pt = crossing(v, sw.amps("i_aux_a"), P5_LEVEL)
     last = sw.rows[-1]
     ring = abs(last["i_aux_a"])
     sub = abs(last["i_sub_a"]) if last["i_sub_a"] is not None \
         else max(abs(last["i_well_a"]) - ring, 0.0)
+    if ring < P5_LEVEL and sub < BALANCE_FROM:
+        return pt, max(v), "neither"
     return pt, max(v), "punch-through" if ring >= sub else "avalanche"
 
 

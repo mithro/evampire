@@ -17,7 +17,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import analyse  # noqa: E402
 import measure  # noqa: E402
 import pred_data as pd  # noqa: E402
-import rules  # noqa: E402
+import limits  # noqa: E402
 import synth  # noqa: E402
 
 
@@ -90,7 +90,7 @@ def test_p5_with_two_channels(tmp_path):
     assert measure.punch([x for x in w if x.structure == "NR1S2"][0])[2] \
         == "punch-through"
     assert measure.punch([x for x in w if x.structure == "NR1S8"][0])[2] \
-        == "avalanche"
+        == "neither"                 # the sweep ended at its voltage limit
     assert all(measure.balance(x) is None for x in w)
     assert any(i.startswith("Substrate current not recorded in P5 on SYN1")
                for i in r.issues)
@@ -113,26 +113,43 @@ def test_p2_bias_limit(tmp_path):
     def first(n):
         return First(got[n]) if n in got else None
 
-    lim, by = rules.p2_bias_limit("CVN", first)
-    assert (round(lim, 1), by) == (14.4, "NW0")
-    assert round(rules.p2_bias_limit("CVNA", first)[0], 1) == 49.6
-    assert rules.p2_bias_limit("CVD", first) == (24.0, "DT20")
-    assert round(rules.p2_bias_limit("CVNV", first)[0], 1) == 12.8
-    assert rules.p2_bias_limit("CVN", lambda n: First(100.0))[0] == 60.0
-    assert rules.p2_bias_limit("CVN", lambda n: None) == (None, None)
+    lim, by, missing = limits.p2_bias_limit("CVN", first)
+    assert (round(lim, 1), by) == (14.4, "NW0") and "NT5b" in missing
+    assert round(limits.p2_bias_limit("CVNA", first)[0], 1) == 49.6
+    assert limits.p2_bias_limit("CVD", first)[:2] == (24.0, "DT20")
+    assert round(limits.p2_bias_limit("CVNV", first)[0], 1) == 12.8
+    assert limits.p2_bias_limit("CVN", lambda n: First(100.0))[::2] \
+        == (60.0, [])
+    assert limits.p2_bias_limit("CVN", lambda n: None)[:2] == (None, None)
+    # P5 ends at nine tenths of the plain well, with or without NAT
+    assert limits.p5_limit("NR1S8", first)[:2] == (0.9 * 76.0, "NT20")
+    assert limits.p5_limit("NAR1S8", first)[:2] == (0.9 * 62.0, "NA0p6")
     m = tmp_path / "m"
     synth.make(m, "AL", dies=1, extra=True)
-    assert not any("P2 bias" in i for i in analyse.Result(m).issues)
+    assert not any("beyond the limit" in i for i in analyse.Result(m).issues)
     rows = synth.cv_rows("CVN", "L")     # no simulated curve beyond 10 V
     rows += [{**r, "v_well_v": r["v_well_v"] + 10} for r in rows[2:]]
     synth.write(m, "SYN1", "CVN", "P2", 1, rows)
-    bad = [i for i in analyse.Result(m).issues if "P2 bias" in i]
+    r = analyse.Result(m)
+    bad = [i for i in r.issues if "beyond the limit" in i]
     assert len(bad) == 1 and bad[0].startswith(
-        "CVN on SYN1: P2 bias to 20.00 V, beyond the limit of")
+        "CVN on SYN1, P2: swept to 20.00 V, beyond the limit of")
+    text = analyse.report(r)
+    assert "## Voltage limits of P2 and P5" in text
+    assert "| SYN1 | CVN | P2 | 13.5 | NT20 |" in text and "| NR1S8 | P5 |" in text
+    # a reference not swept is named; with none swept there is no limit
+    for f in list(m.glob("SYN1.NT20V*.P1.1.csv")) + list(
+            m.glob("SYN1.NA0p6*.P1.1.csv")):
+        f.unlink()
+    issues = analyse.Result(m).issues
+    assert any(i.startswith("CVNV on SYN1, P2: the limit of") and
+               "not swept on that die: NT20V, NT20Vb" in i for i in issues)
+    assert any(i.startswith("CVNA on SYN1, P2: none of NA0p6") and
+               "no limit to be checked against" in i for i in issues)
     # a synthetic set stays within the limit of its own die
     synth.make(tmp_path / "low", "AL", factor=0.6, dies=1, extra=True)
     r = analyse.Result(tmp_path / "low")
-    assert not any("P2 bias" in i for i in r.issues)
+    assert not any("beyond the limit" in i for i in r.issues)
     top = max(max(w.col("v_well_v")) for w in r.sweeps
               if w.procedure == "P2" and w.structure == "CVN")
     assert 7.0 <= top < 10.0

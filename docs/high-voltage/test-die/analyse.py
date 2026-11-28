@@ -36,7 +36,7 @@ import measure  # noqa: E402
 import p1rules  # noqa: E402
 import pred_data as pd  # noqa: E402
 import procs  # noqa: E402
-import rules  # noqa: E402
+import limits  # noqa: E402
 
 
 class Result:
@@ -111,7 +111,11 @@ class Result:
                 out.append(f"{n} on {d}: walk-out, {b1.bv:.1f} V on the first "
                            f"sweep and {b3.bv:.1f} V on the third.")
         for (n, d), bh in sorted(self.hot.items()):
-            b1 = self.before.get((n, d))    # the last sweep at 25 °C
+            b1, earlier = self.before.get((n, d), (None, True))
+            if not earlier:
+                out.append(f"{n} on {d}: no sweep at 25 °C precedes the one "
+                           "at 85 °C; the hot knee is compared with the last "
+                           "sweep at 25 °C made after it.")
             if b1 and b1.kind == bh.kind == "bv" and bh.bv <= b1.bv:
                 out.append(f"{n} on {d}: the knee does not move up at 85 °C "
                            f"({b1.bv:.1f} V on the last sweep at 25 °C to "
@@ -122,19 +126,33 @@ class Result:
         return out
 
     def bias_check(self):
-        """P2: the bias stays within rules.p2_bias_limit of the same die."""
-        out = []
+        """P2 and P5: the sweep stays within the limit of the same die
+        (limits.py). self.limits lists every limit with its source."""
+        out, self.limits = [], []
         for w in self.sweeps:
-            if w.procedure != "P2" or pd.STRUCTS[w.structure]["kind"] == "open":
+            large = w.procedure == "P2" and \
+                pd.STRUCTS[w.structure]["kind"] != "open"
+            if not (large or w.procedure == "P5" and w.room):
                 continue
-            lim, by = rules.p2_bias_limit(
+            rule = limits.p2_bias_limit if large else limits.p5_limit
+            lim, by, missing = rule(
                 w.structure, lambda n, d=w.die: self.first.get((n, d)))
             top = max(w.col("v_well_v"))
-            if lim is not None and top > lim + 1e-6:
-                out.append(f"{w.structure} on {w.die}: P2 bias to {top:.2f} V"
-                           f", beyond the limit of {lim:.1f} V on that die "
-                           f"({100 * rules.P2_FRACTION:g} % of {by}, at most "
-                           f"{rules.P2_BIAS_MAX:g} V).")
+            self.limits.append((w.die, w.structure, w.procedure, lim, by,
+                                missing, top))
+            head = f"{w.structure} on {w.die}, {w.procedure}"
+            if lim is None:
+                out.append(f"{head}: none of {', '.join(missing)} was swept "
+                           "on that die, so the sweep has no limit to be "
+                           "checked against.")
+                continue
+            if missing:
+                out.append(f"{head}: the limit of {lim:.1f} V comes from "
+                           f"{by} alone among its references; not swept on "
+                           f"that die: {', '.join(missing)}.")
+            if top > lim + (1e-6 if large else measure.P5_STEP):
+                out.append(f"{head}: swept to {top:.2f} V, beyond the limit "
+                           f"of {lim:.1f} V on that die, set by {by}.")
         return out
 
     def balance_check(self):
@@ -242,6 +260,23 @@ def copies_md(r):
     return out
 
 
+def limits_md(r):
+    """The voltage limit of each P2 and P5 sweep and where it came from."""
+    if not r.limits:
+        return []
+    out = ["", "## Voltage limits of P2 and P5", "",
+           f"P2: {100 * limits.P2_FRACTION:g} % of the lowest breakdown of "
+           f"the reference wells on the same die, at most "
+           f"{limits.P2_BIAS_MAX:g} V. P5: {100 * limits.P5_FRACTION:g} % "
+           "of the lowest breakdown of the plain well and its copies.", "",
+           "| Die | Structure | Procedure | Limit (V) | Set by | References "
+           "not swept | Swept to (V) |", "|---|---|---|---|---|---|---|"]
+    out += [f"| {d} | {st} | {proc} | {v(lim)} | {by or '–'} | "
+            f"{', '.join(miss) or '–'} | {top:.2f} |"
+            for d, st, proc, lim, by, miss, top in r.limits]
+    return out
+
+
 def report(r):
     out = ["# Test die: measurements against predictions", "",
            f"{len(r.dies)} dies, {len(r.sweeps)} records read.", "",
@@ -280,6 +315,7 @@ def report(r):
     out += dies_md(r)
     out += copies_md(r)
     out += procs.markdown(r.other, r.families[0] if r.families else None)
+    out += limits_md(r)
     out += ["", "## Inconclusive items", ""]
     out += [f"- {i}" for i in r.issues] or ["- None."]
     out += ["", "## Files not used", ""]

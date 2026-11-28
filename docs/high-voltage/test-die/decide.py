@@ -319,18 +319,27 @@ def absolute(s, name, fam, rng):
 
 
 def summaries(sweeps):
-    """{structure: Summary} from the first P1 sweep at 25 C of each die,
-    and the per-die results of the third sweep, of the hot sweep, and of
-    the last sweep at 25 C made before the hot one (the last of all if
-    none was): walk-out has then moved the knee as far as it will, so the
-    hot knee is compared with that sweep."""
-    room, hot = {}, {}
+    """{structure: Summary} from the first breakdown sweep at 25 C of each
+    die, and the per-die results of the third sweep, of the hot sweep, and
+    of the last sweep at 25 C made before the hot one, each with whether
+    such a sweep existed (if not, the last sweep at 25 C of all): walk-out
+    has then moved the knee as far as it will, so the hot knee is compared
+    with that sweep. On a structure with a pad on ring 1 the sweep of P3
+    is the first breakdown sweep, when it reaches the breakdown level, and
+    the P1 sweeps follow it."""
+    room, hot, p3 = {}, {}, {}
     for w in sorted(sweeps, key=lambda w: w.sweep):
+        k = (w.structure, w.die)
         if w.procedure == "P1" and w.direction == "up":
             if w.room:
-                room.setdefault((w.structure, w.die), []).append(w)
+                room.setdefault(k, []).append(w)
             elif w.hot:
-                hot.setdefault((w.structure, w.die), w)
+                hot.setdefault(k, w)
+        elif w.procedure == "P3" and w.direction == "up" and w.room:
+            p3.setdefault(k, w)
+    for k, w in p3.items():
+        if measure.breakdown(w).kind == "bv":
+            room[k] = [w] + room.get(k, [])
     first = {k: measure.breakdown(ws[0]) for k, ws in room.items()}
     third = {k: measure.breakdown(ws[2]) for k, ws in room.items()
              if len(ws) >= 3}
@@ -339,8 +348,8 @@ def summaries(sweeps):
         per.setdefault(st, {})[die] = b
     before = {}
     for k, w in hot.items():
-        ws = [r for r in room.get(k, []) if r.sweep < w.sweep] or room.get(k)
-        if ws:
-            before[k] = measure.breakdown(ws[-1])
+        ws = [r for r in room.get(k, []) if r.sweep < w.sweep]
+        if ws or room.get(k):
+            before[k] = (measure.breakdown((ws or room[k])[-1]), bool(ws))
     return ({n: Summary(n, d) for n, d in per.items()}, first, third,
             {k: measure.breakdown(w) for k, w in hot.items()}, before)

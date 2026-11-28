@@ -18,6 +18,7 @@ import pathlib
 import random
 
 import cv
+import limits
 import measure
 import physics as ph
 import pred_data as pd
@@ -82,11 +83,12 @@ def ring_rows(bv, curve, factor):
     return rows
 
 
-def p5_rows(pt, bv):
+def p5_rows(pt, bv, top=TOP):
     """P5: ring current from punch-through at pt, substrate current from
-    avalanche at bv; either may be None."""
+    avalanche at bv; either may be None. The sweep ends at the ring or
+    substrate current of limits.py, or at `top` volts."""
     rows = []
-    for k in range(int(TOP / STEP) + 1):
+    for k in range(int(min(top, TOP) / STEP) + 1):
         v = k * STEP
         ring = 1e-15 if pt is None else 1e-9 * math.exp(min((v - pt) / 0.4, 50))
         sub = 1e-12 + (0 if bv is None else
@@ -96,7 +98,8 @@ def p5_rows(pt, bv):
         well = ring + sub
         rows.append({"v_well_v": v, "i_well_a": well, "i_sub_a": -sub,
                      "v_aux_v": 0.0, "i_aux_a": -ring})
-        if well >= LIMIT * 0.999:
+        if well >= LIMIT * 0.999 or ring >= limits.P5_RING \
+                or sub >= limits.P5_SUB:
             break
     return rows
 
@@ -135,8 +138,8 @@ def make(out, hyp, factor=1.0, dies=5, spread=0.03, seed=1, sweeps=1,
     rnd, edits, truth = random.Random(seed), edits or {}, {}
     names = [s["name"] for s in pd.MAN["sites"]]
     for k in range(1, dies + 1):
-        die = f"SYN{k}"
-        for st in names:
+        die, todo = f"SYN{k}", []
+        for st in names:        # the values first: the limits need them
             what = edits.get((st, k), edits.get((st, None)))
             nom = nominal(st, hyp)
             jitter = 1 + rnd.gauss(0, spread)
@@ -150,6 +153,8 @@ def make(out, hyp, factor=1.0, dies=5, spread=0.03, seed=1, sweeps=1,
             if what == "drop":
                 continue
             truth[(st, die)] = None if what == "short" else bv
+            todo.append((st, what, bv))
+        for st, what, bv in todo:
             leak = 1e-13 if pd.STRUCTS[st]["kind"] == "open" else 1e-12
             for idx in range(1, sweeps + 1):
                 walk = 0.1 * (idx - 1) if bv is not None else 0
@@ -159,7 +164,7 @@ def make(out, hyp, factor=1.0, dies=5, spread=0.03, seed=1, sweeps=1,
                             else 1.0))
             if extra:
                 extras(out, die, st, hyp, factor, bv, sweeps, dope,
-                       cv_top(st, die, truth))
+                       sweep_top(st, die, truth))
     if extra:
         (out / "README.txt").write_text(NOTE.format(
             hyp=hyp, factor=factor, spread=spread, seed=seed),
@@ -168,21 +173,25 @@ def make(out, hyp, factor=1.0, dies=5, spread=0.03, seed=1, sweeps=1,
 
 
 class _First:
-    """A breakdown voltage in the shape rules.p2_bias_limit reads."""
+    """A breakdown voltage in the shape limits.py reads."""
 
     def __init__(self, bv):
         self.kind, self.bv, self.limit = ("none" if bv is None else "bv",
                                           bv, TOP)
 
 
-def cv_top(st, die, truth):
-    """The top of the P2 sweep of a large well: 10 V, or less where the
-    bias limit of method.rst on that die is lower. The small wells stand
-    before the large ones in the floor plan, so their values are known."""
+def sweep_top(st, die, truth):
+    """The top of the P2 sweep of a large well, 10 V or the bias limit of
+    its die where that is lower, and of the P5 sweep of a contacted ring,
+    its limit on that die; 10 V for anything else."""
+    def first(n):
+        return _First(truth[(n, die)]) if (n, die) in truth else None
+    if pd.STRUCTS[st]["sense"]:
+        lim = limits.p5_limit(st, first)[0]
+        return TOP if lim is None else STEP * int(lim / STEP)
     if not tdkit.large(st):
         return 10.0
-    lim = rules.p2_bias_limit(st, lambda n: _First(truth[(n, die)])
-                              if (n, die) in truth else None)[0]
+    lim = limits.p2_bias_limit(st, first)[0]
     return 10.0 if lim is None else min(10.0, 0.25 * int(lim / 0.25))
 
 
@@ -200,10 +209,10 @@ def extras(out, die, st, hyp, factor, bv, sweeps, dope=1.0, top=10.0):
         k = rules.gap_fit(hyp, "P5")[0]
         write(out, die, st, "P5", 1, p5_rows(
             None if pt is None else rules.pt_scaled(pt, dope, k) * factor,
-            None if b5 is None else b5 * factor))
+            None if b5 is None else b5 * factor, top))
     if tdkit.large(st) or p["kind"] == "open":
         write(out, die, st, "P2", 1, cv_rows(st, pd.parse(hyp)[2], dope,
-                                             top))
+                                             min(top, 10.0)))
     if p["gate"]:
         gated(out, die, st, hyp, factor, bv)
 
