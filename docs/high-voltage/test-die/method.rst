@@ -1585,8 +1585,8 @@ A design exceeds when its ratio to the reference lies above the ratio
 predicted under D by more than 15 %. The share of the measured designs
 that exceed is the first test. At most a tenth points to D, and the few
 that exceed are named as outliers. Two thirds or more points to L. A
-share between the two decides nothing, as when one kind of structure
-alone, such as every Metal1 plate, reads high.
+share between the two says nothing without the second test, as when one
+kind of structure alone, such as every Metal1 plate, reads high.
 
 A large share is not enough for L. If the edge of the plain well is
 weaker than predicted, the reference is low, and under D every capped
@@ -1600,10 +1600,15 @@ The second test therefore compares two groups: the third of the measured
 designs that L predicts highest, and the third it predicts lowest. Their
 medians are predicted 1.23 apart as a quotient under L, and 1 under a
 cap. L needs the measured quotient above 1.15, the tolerance of "the
-same". A cap is read when the quotient lies within 0.075 of 1, half that
-tolerance, and no two designs differ by more than 15 %. The result is
-then D, with the plain well's edge weaker than its prediction. A quotient
-between the two leaves the question undecided.
+same". A quotient below 1.075, half that tolerance above 1, points to D
+at any share: the designs that L predicts highest are then no higher than
+the others. A quotient from 1.075 to 1.15 fits neither.
+
+The designs stop at one voltage when the quotient lies within 0.075 of 1
+and their ratios lie within 15 % of each other from the 10th to the 90th
+percentile. One design in ten at each end is left out, so that a single
+noisy design does not hide a cap. With all 33 designs measured, the three
+lowest and the three highest are left out.
 
 .. figure:: hvt-deep-pattern.svg
    :name: fig-hvt-deep-pattern
@@ -1618,35 +1623,95 @@ between the two leaves the question undecided.
    Capped designs under L, under D, and under D with a weak plain edge.
 
 The pattern cannot be tested when either third holds fewer than two
-designs, when L predicts the two thirds 1.15 apart or less, or when
-designs of the highest third did not break down within their sweep. That
-is the case when the rings are lost and only plates remain, or when one
+designs, or when L predicts the two thirds 1.15 apart or less. That is
+the case when the rings are lost and only plates remain, or when one
 design alone is measured, as in the first pass: there the plate of the
-first row is the only counted design, under B and under An alike. An
-excess is then a pointer to L, which the capacitance confirms or
-contradicts.
+first row is the only counted design, under B and under An alike.
 
-D needs one thing more than a share of a tenth or less: the ratio of the
-first row at 1 within 15 % and outside the range of its L prediction. If
-the first row is missing or disagrees, D needs ten measured designs and a
-capacitance call of D, and the first row is named as an outlier. Every
-reason in the report gives the count, as "30 of 33 measured capped
+A design that did not break down within its sweep gives a lower bound on
+its ratio. In the highest third such designs make the quotient a lower
+bound. Above 1.15 it still shows the pattern of L, and at 1.15 or below
+it is no test. In the lowest third they make the quotient an upper bound,
+which is no test either.
+
+The breakdown voltages give an answer, a pointer or nothing
+(:numref:`tab-hvt-deep-rule`). An answer stands without the capacitance.
+A pointer names the layer that the designs lean towards, and becomes the
+answer only when the capacitance call agrees with it.
+
+.. list-table:: Answers and pointers of the breakdown voltages on the deep
+                P layer
+   :name: tab-hvt-deep-rule
+   :header-rows: 1
+   :widths: 70 30
+
+   * - Observed on the measured capped designs
+     - Result
+   * - Two thirds or more exceed, at least two of them, and the quotient
+       is above 1.15
+     - L
+   * - A tenth or less exceed, and the ratio of the first row is 1 within
+       15 % and outside the range of its L prediction; six designs or
+       more, a ring design among them
+     - D
+   * - More than a tenth exceed, and all stop at one voltage that is the
+       same as the predicted cap; a ring design among them
+     - D, with the plain well's edge weaker than its prediction
+   * - A tenth or less exceed, but the first row is missing, a lower bound
+       or not at 1, or fewer than six designs are measured, or no ring
+       design is among them
+     - Pointer to D
+   * - More than a tenth exceed, and all stop at one voltage that is not
+       the predicted cap, or with no ring design among them
+     - Pointer to D
+   * - More than a tenth exceed, and the quotient is below 1.075 without
+       one common voltage
+     - Pointer to D
+   * - More than a tenth and fewer than two thirds exceed, and the
+       quotient is above 1.15
+     - Pointer to L
+   * - The quotient is from 1.075 to 1.15 or cannot be tested, and two
+       thirds or more of all designs, or of the ring designs, exceed
+     - Pointer to L
+   * - A tenth or less exceed while the quotient is above 1.15; or none
+       of the rows above
+     - Nothing
+
+D from the breakdown voltages alone needs six measured designs with a
+ring design among them. A plate that does not act, for instance over an
+oxide thicker than the simulated one, reads 1 under L as well. One plate
+at 1, as in the first pass, is therefore a pointer to D and no more, and
+so are plates at 1 on a die whose rings are all lost.
+
+The predicted cap is the median of the D predictions of the measured
+designs, 61.1 V under BD (:numref:`tab-hvt-pred-band`). The voltage found
+is the median of the designs that broke down. A common voltage that is
+"the same" as the predicted cap is the simulated deep layer. Any other
+common voltage is a limit that no simulated process holds, such as a
+layer at another depth. The reason then reads "a common limit at 85.0 V,
+not at the predicted cap of 61.1 V", and the result is a pointer to D.
+
+Every reason in the report gives the count, as "30 of 33 measured capped
 designs exceed". It also says where the first-row ratio lies when that
-ratio agrees with both predictions or with neither. Whether a structure
-lies above the agreement range of its D prediction in volts is reported
-beside the ratios, without deciding.
+ratio agrees with both predictions or with neither. When D rests on a
+pointer and the capacitance, the reason says why the first row does not
+decide, and lists its plate among the outliers only if that plate
+exceeds. Whether a structure lies above the agreement range of its D
+prediction in volts is reported beside the ratios, without deciding.
 
 As a worked example, take process BD with every N-well that is not capped
 reading 0.8 times its prediction. The plain wells then stand near 49 V
-and the capped designs near 61 V. All 33 designs exceed, at ratios of
-1.17 to 1.27. The highest third over the lowest third is 1.01, and the
-designs lie within 9 % of each other, so the result is D.
+and the capped designs near 61 V. All 33 designs exceed, at ratios near
+1.2. The highest third over the lowest third is 1.0, the ratios lie
+within a few per cent of each other, and 61 V is the predicted cap, so
+the result is D. With every design at 85 V above plain wells at 67 V,
+the same tests give a pointer to D.
 
 The capacitance call of `Capacitance against voltage (P2)`_ joins them.
-Under A it is the only answer. Under An and B it confirms the breakdown
-result; if the two disagree, the deep layer is undecided. If the
-breakdown ratios give no answer, the capacitance call stands alone. A
-pointer to L beside a capacitance call of D is undecided as well.
+Under A it is the only answer. Under An and B it confirms an answer or a
+pointer of the breakdown voltages. If it contradicts either, the deep
+layer is undecided, and the reason states both. It stands alone only when
+the breakdown voltages give nothing.
 
 .. list-table:: Measurements that show a deep P layer under the N-wells
    :name: tab-hvt-deep
@@ -1670,8 +1735,12 @@ pointer to L beside a capacitance call of D is undecided as well.
    * - The third of those designs that L predicts highest over the third
        it predicts lowest
      - Above 1.15: higher than the plain well by different amounts
-     - Within 0.075 of 1, and no two designs more than 15 % apart: all
-       stop at one voltage, set at the bottom of the well
+     - Below 1.075. Within 0.075 of 1, with the designs within 15 % of
+       each other from the 10th to the 90th percentile: all stop at one
+       voltage, set at the bottom of the well
+   * - That voltage against the cap predicted under D
+     - –
+     - The same, within 15 % or 3 V
    * - Ratio :math:`s` of each set of three sizes, at 5 V, 7 V or 10 V,
        where its residual is 2.5 % or less
      - Below the threshold of :numref:`tab-hvt-layer-rule`, down to 0.05
@@ -1952,9 +2021,18 @@ square corners read 20 % high, or NT1 alone 25 % high, or NW1p5 alone
 20 % high, or one or two capped designs 25 % to 30 % high: each still
 gives D. Every Metal1 plate 20 % high gives no answer. A plain edge at
 0.75 to 0.85 times its prediction gives D under BD and AnD, and L under
-BL. Values half-way between L and D are undecided. With every well under
-NAT at a flat 30 V and the others at 14 V, the square corner under NAT
-does not select L. The last sets hold names in capitals,
+BL. At 0.8 with a spread of 8 % between dies it gives D or a pointer to
+D, and never L. Values half-way between L and D are undecided. With every
+well under NAT at a flat 30 V and the others at 14 V, the square corner
+under NAT does not select L.
+
+Other sets put the capacitance call against the breakdown voltages. Every
+design capped at 75 V or 85 V, or BD with a weak plain edge or with every
+plate lost, stays undecided beside a capacitance call of L. BL with every
+plate 10 % or 20 % weak, or every ring 10 % weak, stays undecided beside a
+call of D. One
+ineffective plate in the first pass under BL gives a pointer to D, not D.
+The last sets hold names in capitals,
 a hot sweep after walk-out, P5 without a substrate current and a
 capacitance sweep beyond its bias limit:
 
