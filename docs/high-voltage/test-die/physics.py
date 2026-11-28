@@ -24,8 +24,10 @@ E_SWITCH = 4.0e5
 # capacitance (F/m^2), edge capacitance (F/m), built-in voltage (V) and
 # grading coefficient.
 NW_CA, NW_CP, NW_VBI, NW_M = 1.4914e-4, 5.8719e-10, 0.43905, 0.30525
-# Capacitance per area under a plate, Metal1 and polysilicon, F/cm^2.
-COX = {"m1": 2.9304e-9, "poly": 1.1067e-8}
+# Capacitance per area under a plate, Metal1, Metal2 and polysilicon,
+# F/cm^2; the metals over field oxide from the extraction file of
+# ../calc.py, section 7 (29.304 and 15.016 aF/um^2).
+COX = {"m1": 2.9304e-9, "m2": 1.5016e-9, "poly": 1.1067e-8}
 VFB_ILLUSTRATION = -0.9   # V, the flat-band voltage of metal-gate.rst
 
 

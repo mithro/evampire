@@ -101,6 +101,23 @@ def p5_rows(pt, bv):
     return rows
 
 
+# Structures whose two-dimensional section is that of another: a copy has
+# its original's, and a well of another size the reference well's.
+SAME_SECTION = {"NH10": "NT20", "NH35": "NT20"}
+
+
+def nominal(st, hyp):
+    """The prediction under hyp; a structure not yet simulated takes that
+    of the structure whose section it shares, so that a synthetic set
+    covers the whole die."""
+    nom = pd.nominal(st, hyp)
+    twin = SAME_SECTION.get(st) or (st[:-1] if st[-1] in "bcd"
+                                    and st[:-1] in pd.STRUCTS else None)
+    if nom is None and twin:
+        nom = pd.nominal(twin, hyp)
+    return nom
+
+
 def make(out, hyp, factor=1.0, dies=5, spread=0.03, seed=1, sweeps=1,
          extra=False, edits=None, dope=1.0):
     """Write a measurement set under process `hyp` into out, with the
@@ -117,7 +134,7 @@ def make(out, hyp, factor=1.0, dies=5, spread=0.03, seed=1, sweeps=1,
         die = f"SYN{k}"
         for st in names:
             what = edits.get((st, k), edits.get((st, None)))
-            nom = pd.nominal(st, hyp)
+            nom = nominal(st, hyp)
             jitter = 1 + rnd.gauss(0, spread)
             bv = None if nom is None or what == "none" else nom * factor * jitter
             if bv is not None and bv > TOP:
@@ -125,7 +142,7 @@ def make(out, hyp, factor=1.0, dies=5, spread=0.03, seed=1, sweeps=1,
             if what == "drop":
                 continue
             truth[(st, die)] = None if what == "short" else bv
-            leak = 1e-13 if st == "OPEN" else 1e-12
+            leak = 1e-13 if pd.STRUCTS[st]["kind"] == "open" else 1e-12
             for idx in range(1, sweeps + 1):
                 walk = 0.1 * (idx - 1) if bv is not None else 0
                 write(out, die, st, "P1", idx,
@@ -173,7 +190,7 @@ OPEN_C = 0.15e-12      # F
 def cv_rows(st, deep, dope=1.0, top=10.0):
     """P2 rows of a large well or OPEN under deep layer "L" or "D"."""
     volts = [0.25 * k for k in range(int(top / 0.25) + 1)]
-    area, per = (0, 0) if st == "OPEN" else ph.octagon(
+    area, per = (0, 0) if pd.STRUCTS[st]["kind"] == "open" else ph.octagon(
         pd.STRUCTS[st]["half"], pd.STRUCTS[st]["corner"])
     rows = []
     for v in volts:

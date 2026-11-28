@@ -67,7 +67,8 @@ class Result:
         self.families = [family] if family else decide.families(self.pwell,
                                                                 self.deep)
         order = [s["name"] for s in pd.MAN["sites"]
-                 if s["name"] in self.summ and s["name"] != "OPEN"]
+                 if s["name"] in self.summ
+                 and pd.STRUCTS[s["name"]]["kind"] != "open"]
         self.rows = [decide.compare(self.data, n, f)
                      for n in order for f in self.families]
         self.other = procs.procedures(
@@ -96,7 +97,7 @@ class Result:
             if s.no_knee:
                 out.append(f"{n}: no knee (100 nA and 1 µA more than "
                            f"{measure.KNEE:g} V apart) on {', '.join(s.no_knee)}.")
-            if s.open_dies and n != "OPEN":
+            if s.open_dies and pd.STRUCTS[n]["kind"] != "open":
                 out.append(f"{n}: no breakdown below " + ", ".join(
                     f"{s.per_die[d].limit:.1f} V on {d}" for d in s.open_dies)
                     + ".")
@@ -136,17 +137,25 @@ class Result:
         return out
 
     def open_check(self):
-        """A reading counts only if ten times the OPEN current there."""
-        opens = {w.die: w for w in self.sweeps if w.structure == "OPEN"
-                 and w.procedure == "P1" and w.room and w.direction == "up"}
-        out = [f"OPEN not measured on {d}: pad leakage not checked there."
-               for d in self.dies if d not in opens]
+        """A reading counts only if ten times the current of the open
+        references there: the larger of OPEN and OPENb."""
+        opens = {}
+        for w in self.sweeps:
+            if pd.STRUCTS[w.structure]["kind"] == "open" and \
+                    w.procedure == "P1" and w.room and w.direction == "up":
+                opens.setdefault(w.die, {}).setdefault(w.structure, w)
+        out = [f"OPEN and OPENb not measured on {d}: pad leakage not "
+               "checked there." for d in self.dies if d not in opens]
         for (n, d), b in sorted(self.first.items()):
-            if n == "OPEN" or b.kind != "bv" or d not in opens:
+            if pd.STRUCTS[n]["kind"] == "open" or b.kind != "bv" \
+                    or d not in opens:
                 continue
-            i = measure.current_at(opens[d], b.bv)
+            got = [measure.current_at(w, b.bv) for w in opens[d].values()]
+            got = [x for x in got if x is not None]
+            i = max(got) if got else None
             if i is not None and measure.OPEN_FACTOR * i > measure.BV_LEVEL:
-                out.append(f"{n} on {d}: OPEN carries {i:.2g} A at "
+                out.append(f"{n} on {d}: an open reference carries "
+                           f"{i:.2g} A at "
                            f"{b.bv:.1f} V, more than a tenth of 1 µA.")
         return out
 
@@ -182,6 +191,28 @@ def dies_md(r):
     out.append(f"{len(changed)} rows change verdict without "
                f"{', '.join(r.outliers)}" + (":" if changed else "."))
     out += [f"- {c}" for c in changed]
+    return out
+
+
+def copies_md(r):
+    """Each copy against its original on the same die."""
+    rows = p1rules.copy_ratios(r.first)
+    out = ["", "## Copies across the die", "",
+           "Each copy over its original on the same die, median over the "
+           f"dies, the same within {100 * pd.RATIO:g} %. A gradient along "
+           "the die puts the ratios on one side of 1, further from it for "
+           "the pairs further apart; spread scatters them both ways.", "",
+           "| Original | Copy | Distance (µm) | Copy over original | Dies "
+           "| Verdict |", "|---|---|---|---|---|---|"]
+    out += [f"| {o} | {c} | {d:.0f} | {m:.3f} | {n} | {v} |"
+            for o, c, d, m, n, v in rows] or ["| – | no pair measured | | | | |"]
+    if rows:
+        up = sum(1 for x in rows if x[3] > 1)
+        far = [x[3] for x in rows if x[2] > 1500]
+        out += ["", f"{up} of {len(rows)} copies lie above their original"
+                + (f"; median of the {len(far)} pairs more than 1.5 mm "
+                   f"apart {sorted(far)[len(far) // 2]:.3f}" if far else "")
+                + "."]
     return out
 
 
@@ -221,6 +252,7 @@ def report(r):
         out.append("| – | No family selected: nothing compared. |"
                    + " |" * 10)
     out += dies_md(r)
+    out += copies_md(r)
     out += procs.markdown(r.other, r.families[0] if r.families else None)
     out += ["", "## Inconclusive items", ""]
     out += [f"- {i}" for i in r.issues] or ["- None."]

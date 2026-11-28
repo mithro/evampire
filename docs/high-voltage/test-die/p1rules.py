@@ -22,20 +22,25 @@ import statistics
 import pred_data as pd
 
 # Stand-ins, tier by tier: the first tier with a measured member replaces
-# the reference. The copies of NT20 differ from it by up to 1.6 % in the
-# simulation (NT20c under BD), so 2 % is the simulation's own resolution.
+# the reference, which is the mean of its copies (pred_data.REF_MEMBERS).
+# The copies of NT20 differ from it by up to 1.6 % in the simulation (NT20c
+# under BD), so 2 % is the simulation's own resolution. A structure not
+# yet simulated has no prediction to compare, and is dropped from its tier
+# until it has one.
 SAME_PRED = 0.02
-G1 = ("NT20", "NT20b", "NT20c")
+G1 = pd.REF_MEMBERS["NT20"]
+NW0 = pd.REF_MEMBERS["NW0"]
+G3 = pd.REF_MEMBERS["NA0p6"]
+DT20 = pd.REF_MEMBERS["DT20"]
+LEAD_6V = ("NT20L", "NT20V", "NT20Vb")
 STAND_INS = {
-    ("NT20",): (("NT20b", "NT20c"), ("NT20L", "NT20V"), ("NT5",)),
-    G1: (("NT20L", "NT20V"), ("NT5",)),
-    ("NW0", "NW0b"): (G1, ("NT20L", "NT20V"), ("NT5",)),
-    ("NA0p6",): (("NA0p6b",), ("NA0p6T10",)),
-    ("NA0p6", "NA0p6b"): (("NA0p6T10",),),
-    ("DT20",): (("DT20b",), ("DT2p6",)),
+    G1: (LEAD_6V, ("NT5", "NT5b")),
+    NW0: (G1, LEAD_6V, ("NT5", "NT5b")),
+    G3: (("NA0p6T10",),),
+    DT20: (("DT10",), ("DT5",), ("DT2p6",)),
 }
 # NW0 is the reference only under A, and its stand-ins equal it only there.
-ONLY_UNDER = {("NW0", "NW0b"): "A"}
+ONLY_UNDER = {NW0: "A"}
 
 # Outlier check by die: a die whose median factor lies further than this
 # from 1 is flagged. It is the tolerance of "the same" and of a ratio.
@@ -125,7 +130,7 @@ def die_factors(first):
     value over the median of all dies, and the median of those per die."""
     by = {}
     for (st, die), b in first.items():
-        if st != "OPEN" and b.kind == "bv":
+        if pd.STRUCTS[st]["kind"] != "open" and b.kind == "bv":
             by.setdefault(st, {})[die] = b.bv
     per = {}
     for st, vals in by.items():
@@ -143,3 +148,33 @@ def outliers(factors):
     """The dies whose factor lies outside 1 +- DIE_BAND."""
     return sorted(d for d, (f, _) in factors.items()
                   if abs(f - 1) > DIE_BAND)
+
+
+def copies():
+    """[(original, copy, distance in um between their pads)] for every copy
+    on the die (a name ending in b, c or d whose stem is on the die), the
+    furthest first."""
+    pads = {s["name"]: s["pad"] for s in pd.MAN["sites"]}
+    out = []
+    for n in pads:
+        if n[-1] in "bcd" and n[:-1] in pads:
+            (x0, y0), (x1, y1) = pads[n[:-1]], pads[n]
+            out.append((n[:-1], n, ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5))
+    return sorted(out, key=lambda c: -c[2])
+
+
+def copy_ratios(first):
+    """[(original, copy, distance, median over the dies of copy over
+    original on the same die, dies, verdict)] for the pairs measured on at
+    least one common die. A gradient along the die shows as ratios on one
+    side of 1 that grow with the distance; spread scatters them both ways."""
+    out = []
+    for orig, cp, dist in copies():
+        rs = [first[(cp, d)].bv / b.bv for (st, d), b in first.items()
+              if st == orig and b.kind == "bv" and (cp, d) in first
+              and first[(cp, d)].kind == "bv"]
+        if rs:
+            m = statistics.median(rs)
+            out.append((orig, cp, dist, m, len(rs),
+                        "agrees" if pd.ratio_agrees(m, 1.0) else "differs"))
+    return out

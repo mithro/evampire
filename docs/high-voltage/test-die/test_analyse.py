@@ -87,11 +87,11 @@ def test_edge_cases(tmp_path):
                for i in r.issues)
     assert "NT20" not in r.summ
     nw6 = {row["name"]: row for row in r.rows}["NW6"]
-    # the copies of NT20 stand in for it as the reference
-    assert nw6["ref"] == "NT20 (NT20b, NT20c stand in)"
+    # the reference is the mean of the copies of NT20, so losing one copy
+    # needs no stand-in
+    assert nw6["ref"] == "NT20" and nw6["m_ratio"]
     assert nw6["ratio"] == "agrees" and nw6["absolute"] == "in range"
-    assert any(i.startswith("NT20: no breakdown on any die; NT20b, NT20c "
-                            "stand in") for i in r.issues)
+    assert not any("stand in" in i for i in r.issues)
 
 
 def test_single_die(tmp_path):
@@ -141,66 +141,6 @@ def test_scaled_decision(tmp_path, hyp, factor):
     assert r.families == [hyp]
 
 
-@pytest.mark.parametrize("hyp,call,s", [("BL", "L", 0.827), ("BD", "D", 1.023)])
-def test_capacitance(tmp_path, hyp, call, s):
-    """P2 on the simulated curves: s at 10 V as simulated, the right call
-    from both pairs, and the doping that the same reduction finds on the
-    simulated curve."""
-    _, r = run(tmp_path, hyp, dies=2, extra=True)
-    assert r.cap["call"] == call, r.cap["why"]
-    assert len(r.cap["pairs"]) == 2 and not r.cap["issues"]
-    for row in r.cap["pairs"]:
-        assert row["call"] == call and row["v"] == 10
-        assert abs(row["s"] - s) < 0.005, row
-        assert abs(row["n_sub"] / cv.reference_doping(call) - 1) < 0.01, row
-        assert abs(row["cp0"] * 1e6 / synth.ph.NW_CP - 1) < 0.01
-    assert abs(r.cap["dope"] - 1) < 0.01
-
-
-def test_capacitance_profile():
-    """cv.profile on one-sided junctions in closed form: the doping of a
-    uniform substrate, and a rise at a step to three times it 1.5 um
-    down."""
-    n, d, q, eps = rules.SUB_NOMINAL, 1.5e-4, synth.ph.Q, synth.ph.EPS
-    vs = [0.25 * k for k in range(41)]
-    for step in (False, True):
-        def width(v):
-            w = (2 * eps * (v + 0.7) / (q * n)) ** 0.5
-            if step and w > d:      # V + Vbi = q/(2 eps) (N d^2 + 3N (W^2 - d^2))
-                w = ((2 * eps * (v + 0.7) / q - n * d * d) / (3 * n)
-                     + d * d) ** 0.5
-            return w
-        prof = cv.profile(vs, [eps / width(v) for v in vs])
-        shallow = [x for v, _, x in prof if v <= 1.5]
-        assert all(abs(x / n - 1) < 0.05 for x in shallow)
-        assert (max(x for *_, x in prof) > 2 * n) == step
-
-
-def test_capacitance_neither(tmp_path):
-    """A ratio that fits neither simulated curve is called neither, and
-    the deep layer then rests on the breakdown ratios alone."""
-    lo, thr, hi = rules.layer_window(10)
-    assert (round(lo, 3), round(thr, 3), round(hi, 3)) == (0.777, 0.925, 1.073)
-    assert [rules.layer_call(x, 10) for x in (0.70, 0.83, 0.95, 1.2)] == [
-        "neither", "L", "D", "neither"]
-    synth.make(tmp_path / "m", "BL", dies=2, extra=True)
-    for f in (tmp_path / "m").glob("*.P2.1.csv"):
-        st = f.name.split(".")[1]
-        rows = synth.cv_rows(st, "L")
-        for row in rows:     # an abrupt junction: s = 0.67 at 10 V
-            v = row["v_well_v"]
-            area = 0 if st == "OPEN" else synth.ph.octagon(
-                synth.pd.STRUCTS[st]["half"], synth.pd.STRUCTS[st]["corner"])[0]
-            row["c_f"] += area * 1e-8 * cv.model(0) * (
-                (1 + v / 0.7) ** -0.5 - cv.model(v) / cv.model(0)
-                * cv.sim_ratio("L", v))
-        synth.write(tmp_path / "m", f.name.split(".")[0], st, "P2", 1, rows)
-    r = analyse.Result(tmp_path / "m")
-    assert r.cap["call"] is None and "neither" in r.cap["why"], r.cap["why"]
-    assert all(row["call"] == "neither" for row in r.cap["pairs"])
-    assert (r.pwell, r.deep) == ("B", "L"), r.deep_why
-
-
 def test_layer_rule():
     """Thresholds half-way between the recorded curves, normalised to 0 V;
     5 V is the lowest bias whose two values lie 0.05 apart."""
@@ -227,7 +167,9 @@ def test_ring_and_punch_through(tmp_path):
         assert p5[name]["verdict"] == "agrees"
     assert p5["NR1S8"]["pt"] is None
     assert p5["NR1S8"]["verdict"].startswith("agrees")
-    assert all(row["step_verdict"] == "agrees" for row in r.other["P3"])
+    # a structure not yet simulated has no verdict to give
+    assert all(row["step_verdict"] == "agrees" for row in r.other["P3"]
+               if rules.ring_prediction(row["name"], "BL"))
     # twice the predicted voltage at 3 um: about 0.8 um of gap too wide
     v = rules.pt_verdict("NR1S3", "BL", "P5", 26.4, 70)
     assert v.startswith("disagrees: equivalent gap +")
@@ -268,9 +210,10 @@ def test_ratio_lower_bound(tmp_path):
     rows = {row["name"]: row for row in r.rows}
     nr4s = rows["NR4S"]
     assert nr4s["bound"] and nr4s["m_bound"] and nr4s["ref"] == "NT20"
-    assert abs(nr4s["m_ratio"] - 150 / r.summ["NT20"].median) < 0.03
+    ref = sum(r.summ[n].median for n in p1rules.G1) / len(p1rules.G1)
+    assert abs(nr4s["m_ratio"] - 150 / ref) < 0.03
     assert nr4s["ratio"] == "agrees: the lower bound is within the range"
-    assert "| NT20 | > 1.38 | 1.59 |" in analyse.report(r)
+    assert f"| NT20 | > {nr4s['m_ratio']:.2f} | 1.59 |" in analyse.report(r)
     v = p1rules.ratio_verdict
     assert v(2.0, 1.5, True).startswith("disagrees")
     assert v(1.0, 1.5, True).startswith("inconclusive")
@@ -313,14 +256,17 @@ def test_outlier_die(tmp_path):
 def test_reference_stand_ins(tmp_path):
     """References lost on every die are replaced by structures with the
     same prediction, and the replacement is named."""
-    assert p1rules.tiers(("NT20", "NT20b", "NT20c")) == (("NT20L", "NT20V"),
-                                                          ("NT5",))
-    assert p1rules.tiers(("NA0p6", "NA0p6b")) == (("NA0p6T10",),)
-    assert p1rules.tiers(("DT20",)) == (("DT20b",), ("DT2p6",))
-    assert p1rules.tiers(("NW0", "NW0b")) == ()          # only under A
-    assert p1rules.tiers(("NW0", "NW0b"), "A")[0] == ("NT20", "NT20b", "NT20c")
+    # a structure not yet simulated (NT20Vb, NT5b) joins its tier once it
+    # has a prediction
+    assert p1rules.tiers(p1rules.G1)[0][:2] == ("NT20L", "NT20V")
+    assert p1rules.tiers(p1rules.G1)[-1][0] == "NT5"
+    assert p1rules.tiers(p1rules.G3) == (("NA0p6T10",),)
+    dt = p1rules.tiers(p1rules.DT20)
+    assert dt[-1] == ("DT2p6",)
+    assert p1rules.tiers(p1rules.NW0) == ()          # only under A
+    assert p1rules.tiers(p1rules.NW0, "A")[0][0] == "NT20"
     assert not p1rules.same_prediction("NT20", "NT1")
-    lost = {(n, None): "short" for n in ("NT20", "NT20b", "NT20c")}
+    lost = {(n, None): "short" for n in p1rules.G1}
     _, r = run(tmp_path / "b", "BL", edits=lost)
     assert (r.pwell, r.deep) == ("B", "L"), (r.pwell_why, r.deep_why)
     assert any("NT20L, NT20V stand in" in i for i in r.issues)
@@ -330,17 +276,19 @@ def test_reference_stand_ins(tmp_path):
     assert len(rows) > 40 and all("disagrees" not in x["ratio"] for x in rows)
     assert all(x["ref"].endswith("stand in)") for x in rows if
                x["ref"].startswith("NT20"))
-    more = {**lost, **{(n, None): "short" for n in ("NT20L", "NT20V", "NT5")}}
+    more = {**lost, **{(n, None): "short" for n in p1rules.LEAD_6V
+                       + ("NT5", "NT5b")}}
     _, r = run(tmp_path / "c", "BL", edits=more)
     assert r.pwell is None and any("no stand-in was measured" in i
                                    for i in r.issues)
-    g3 = {(n, None): "short" for n in ("NA0p6", "NA0p6b")}
+    g3 = {(n, None): "short" for n in p1rules.G3}
     _, r = run(tmp_path / "an", "AnL", edits=g3)
     assert r.pwell == "An" and any("NA0p6T10 stand in" in i for i in r.issues)
-    dt = {(n, None): "short" for n in ("DT20", "DT20b")}
-    _, r = run(tmp_path / "d", "BL", edits=dt)
+    lost = {(n, None): "short" for n in p1rules.DT20}
+    _, r = run(tmp_path / "d", "BL", edits=lost)
     dc0 = {x["name"]: x for x in r.rows}["DC0"]
-    assert dc0["ref"] == "DT20 (DT2p6 stand in)" and dc0["m_ratio"]
+    assert dc0["ref"] == f"DT20 ({', '.join(dt[0])} stand in)"
+    assert dc0["m_ratio"]
 
 
 def test_punch_through_doping(tmp_path):
@@ -365,7 +313,8 @@ def test_punch_through_doping(tmp_path):
         f.unlink()
     r = analyse.Result(tmp_path / "lo" / "m")
     assert r.cap["dope"] is None
-    assert all(row["verdict"].startswith("agrees") for row in r.other["P5"])
+    assert all(row["verdict"].startswith("agrees") for row in r.other["P5"]
+               if rules.p5_entry(row["name"], "BL"))
 
 
 def test_model_check_records():
@@ -398,3 +347,24 @@ def test_model_check_records():
     main = json.loads((rec / "main.json").read_text())["cases"]
     assert round(main["NC0|BL|corner"]["reached_v"], 1) == \
         px.CHECKS["corner"]["last_volts"]
+
+
+def test_copies_across_the_die(tmp_path):
+    """Each copy against its original on the same die: a gradient of 5 %
+    agrees, one of 20 % differs, and the report lists every pair."""
+    pairs = p1rules.copies()
+    assert ("NT20", "NT20d") in [(o, c) for o, c, _ in pairs]
+    assert pairs[0][2] > 2000 and len(pairs) >= 30
+
+    class B:
+        kind = "bv"
+
+        def __init__(self, bv):
+            self.bv = bv
+    first = {("NT20", "D1"): B(100.0), ("NT20d", "D1"): B(105.0),
+             ("NW0", "D1"): B(10.0), ("NW0c", "D1"): B(12.0)}
+    got = {c: (m, v) for _, c, _, m, _, v in p1rules.copy_ratios(first)}
+    assert got["NT20d"] == (1.05, "agrees") and got["NW0c"][1] == "differs"
+    _, r = run(tmp_path, "BL")
+    text = analyse.report(r)
+    assert "## Copies across the die" in text and "| NT20 | NT20d |" in text

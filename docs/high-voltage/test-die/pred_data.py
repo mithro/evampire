@@ -125,22 +125,27 @@ def served(name, fam):
 
 
 # The structures whose measured values are averaged, die by die, to give a
-# reference's measured value; a reference not named here is measured alone.
-REF_MEMBERS = {"NW0": ("NW0", "NW0b")}
+# reference's measured value: each reference and its copies, spread from
+# the south to the north of the die, so that the mean is the reference at
+# the middle of the die whatever gradient it has.
+REF_MEMBERS = {"NT20": ("NT20", "NT20b", "NT20c", "NT20d"),
+               "NW0": ("NW0", "NW0b", "NW0c"),
+               "NA0p6": ("NA0p6", "NA0p6b", "NA0p6c"),
+               "DT20": ("DT20", "DT20b", "DT20c")}
 
 
 def reference(name, fam):
     """The structure whose breakdown a ratio is taken against: DT20 for a
-    deep N-well; under A, NW0 (measured as the mean of NW0 and NW0b); under
-    An, NA0p6 for every other structure under NAT, since NT20 is limited
-    by P-well there and NA0p6 is not; NT20 otherwise."""
+    deep N-well; under A, NW0; under An, NA0p6 for every other structure
+    under NAT, since NT20 is limited by P-well there and NA0p6 is not; NT20
+    otherwise. Each is measured as the mean of REF_MEMBERS."""
     p = STRUCTS[name]
     if p["kind"] == "dnw":
         return "DT20"
     if parse(fam)[1] == "A":
         return "NW0"
     if parse(fam)[1] == "An" and p["nat_gap"] is not None \
-            and name not in ("NA0p6", "NA0p6b"):
+            and name not in REF_MEMBERS["NA0p6"]:
         return "NA0p6"
     return "NT20"
 

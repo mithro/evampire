@@ -25,10 +25,19 @@ SAME = (0.15, 3.0)     # "the same": less than 15 % of the lower or 3 V
 MUCH = 2.0             # "much higher": a factor of two or more
 FEW = 5                # fewer dies than this is reported
 G1 = p1rules.G1                          # the group 1 value
-G2 = (("NW0", "NW0b"), ("NW1p5",), ("NW3",), ("NW6",))   # by distance
-G3 = ("NA0p6", "NA0p6b")                 # NAT beside an N-well
+NT1, NT5 = ("NT1", "NT1b"), ("NT5", "NT5b")
+G2 = (p1rules.NW0, ("NW1p5", "NW1p5b"), ("NW3", "NW3b"),
+      ("NW6", "NW6b"))                   # by distance, each with its copy
+G3 = p1rules.G3                          # NAT beside an N-well
+SIX = ("NT20V", "NT20Vb")                # the plain well in the 6 V area
 RISE = ("NA0p6T10", "NA0p6")             # P+ ring at 10 um and at 20 um
-DEEP = {"B": (("NM1_6", "NM1_6b"), G1), "An": (("NAM1_6",), G3)}
+DEEP = {"B": (("NM1_6", "NM1_6b", "NM1_6c"), G1),
+        "An": (("NAM1_6", "NAM1_6b"), G3)}
+
+
+def names(ns):
+    """A list of structure names as text: "A, B and C"."""
+    return ns[0] if len(ns) == 1 else ", ".join(ns[:-1]) + " and " + ns[-1]
 
 
 class Summary:
@@ -138,17 +147,22 @@ def fmt(v):
 
 def pwell(data, ev):
     """(A, An, B or None, reason), with the evidence appended to ev."""
-    g1, nt1, nt5 = data.value(G1, True), data.value(("NT1",)), \
-        data.value(("NT5",))
+    g1, nt1, nt5 = data.value(G1, True), data.value(NT1), data.value(NT5)
     g2 = [data.value(m) for m in G2]
     g3 = data.value(G3, True)
-    ev.append(f"Group 1: NT1 {fmt(nt1)}, NT5 {fmt(nt5)}, mean of NT20, "
-              f"NT20b and NT20c {fmt(g1)}")
-    ev.append("Group 2 by P-well distance: " + ", ".join(
+    ev.append(f"Group 1, plain N-wells: NT1 {fmt(nt1)}, NT5 {fmt(nt5)}, mean of "
+              f"{names(G1)} {fmt(g1)} (NT1 and NT5 each the mean with its "
+              "copy)")
+    ev.append("Group 3, drawn P-well, by distance: " + ", ".join(
         f"{m[0]} {fmt(v)}" for m, v in zip(G2, g2))
-        + " (NW0 as the mean of NW0 and NW0b)")
-    ev.append(f"Group 3: mean of NA0p6 and NA0p6b {fmt(g3)}")
-    knee = [n for n in ("NT1", "NT5") + G1 + sum(G2, ()) + G3
+        + " (each the mean of the structure and its copies)")
+    ev.append(f"Group 4, NAT: mean of {names(G3)} {fmt(g3)}")
+    six = data.value(SIX)
+    if six is not None and g1 is not None:
+        ev.append(f"6 V area: mean of {names(SIX)} {fmt(six)}, "
+                  + ("the same as" if same(six, g1) else "not the same as")
+                  + " the group 1 value")
+    knee = [n for n in NT1 + NT5 + G1 + sum(G2, ()) + G3
             if n in data.s and 2 * len(data.s[n].no_knee) > data.s[n].n]
     if knee:
         return None, ("no knee on most dies of " + ", ".join(knee)
@@ -161,12 +175,13 @@ def pwell(data, ev):
                       "is reached first (last row of tab-hvt-decision)")
     if None in (g1, nt1, nt5, g3) or None in g2:
         miss = [n for n, v in (("group 1", g1), ("NT1", nt1), ("NT5", nt5),
-                               ("group 3", g3)) if v is None]
+                               ("group 4", g3)) if v is None]
         miss += [m[0] for m, v in zip(G2, g2) if v is None]
         why = "no resolved value for " + ", ".join(miss)
         if g2[0] is None:
-            why += (" (NW0 and NW0b are the only wells with P-well drawn "
-                    "against them, so nothing stands in for them here)")
+            why += (f" ({names(G2[0])} are the only wells in the 3.3 V "
+                    "area with P-well drawn against them, so nothing "
+                    "stands in for them here)")
         return None, why
     flat = same(nt1, g1) and same(nt5, g1) and all(same(v, g1) for v in g2)
     rising = all(b >= a or same(a, b) for a, b in zip(g2, g2[1:]))
@@ -176,7 +191,7 @@ def pwell(data, ev):
             return "An", "pattern of the first row of tab-hvt-decision"
         if same(g3, g1):
             return "A", "pattern of the second row of tab-hvt-decision"
-        return None, ("every N-well at one voltage, and group 3 neither the "
+        return None, ("every N-well at one voltage, and group 4 neither the "
                       "same nor much higher")
     if flat:
         return None, (f"every N-well at one voltage, {fmt(g1)}, which is not "
@@ -190,7 +205,7 @@ def pwell(data, ev):
                       "explain the published value")
         return "B", "pattern of the third row of tab-hvt-decision"
     if same(nt5, g1) and g2[-1] > g2[0] and not same(g2[-1], g2[0]):
-        return None, ("group 2 rising with distance without the pattern of "
+        return None, ("group 3 rising with distance without the pattern of "
                       "B: drawing P-well stops the generation (fourth row "
                       "of tab-hvt-decision), which no simulated family holds")
     return None, "the pattern matches no row of tab-hvt-decision"
@@ -205,7 +220,7 @@ def levels(ev, g1, nw0, g3):
                 + f" {NEAR[0]:g} V to {NEAR[1]:g} V"
                 + (f", above {HIGHER:g} V" if higher(v) else ""))
     ev.append(f"Absolute levels, beside the pattern: group 1 {where(g1)}; "
-              f"NW0 {where(nw0)}; group 3 {where(g3)}")
+              f"NW0 {where(nw0)}; group 4 {where(g3)}")
 
 
 def deep(data, pw, ev, cap=(None, "no capacitance result")):

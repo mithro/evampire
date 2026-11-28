@@ -1,10 +1,15 @@
 """Reduce the capacitance sweeps of procedure P2 (method.rst, hvt-p2).
 
-For each die and each pair of N-wells of one kind and two sizes (CVN with
-CVN2, CVNA2 with CVNA): OPEN is subtracted at each bias, the area and edge
-parts are separated, and the area part gives the doping against depth
-from the slope of 1/C^2. The substrate doping and the layer call follow
-the rules of rules.py. CVD has no partner and is reported alone.
+For each die and each set of wells of one kind at several sizes (SETS):
+the mean of OPEN and OPENb is subtracted at each bias, the area and edge
+parts are a least-squares fit over the sizes, with a residual when there
+are three, and the area part gives the doping against depth from the
+slope of 1/C^2. Members of one size (a well and its copy) are averaged.
+The substrate doping and the layer call follow the rules of rules.py; a
+set whose residual exceeds rules.CAP_RESID gives no call. The deep N-wells
+CVD and CVD2 are split the same way and reported against the published
+deep N-well model, with no call. CVNV, in the 6 V area, is compared with
+CVN2 bias by bias.
 
 sim_ratio() is the simulated area capacitance over the published model,
 under L or D, linear between the biases model_checks.json gives (0 V to
@@ -24,8 +29,13 @@ import physics as ph
 import pred_data as pd
 import rules
 
-PAIRS = (("CVN", "CVN2"), ("CVNA2", "CVNA"))   # (large, small)
-ALONE = ("CVD",)
+# sizes from the largest down; each size is a well and its copies
+SETS = ((("CVN", "CVNb"), ("CVN2",), ("CVN3",)),
+        (("CVNA2",), ("CVNA", "CVNAb"), ("CVNA3",)))
+DEEP = (("CVD",), ("CVD2",))
+DNW_MODEL = (2.2998e-4, 7.2369e-10)    # deep N-well, F/m2 and F/m
+SIX = ("CVNV", "CVN2")                 # 6 V area against 3.3 V area
+OPENS = ("OPEN", "OPENb")
 FREQ_AGREE = 0.01      # 100 kHz and 1 MHz differ by more: series resistance
 D_MAX = 0.1            # largest dissipation factor
 
@@ -111,21 +121,63 @@ def profile(vs, ca):
     return out
 
 
-def die_pair(big, small, opn):
-    """The reduction of one pair on one die, as a dict."""
+def fit(points):
+    """(Ca, Cp, worst relative residual or None) of C = Ca A + Cp P over
+    [(A, P, C)], weighted by 1/C so that each well counts by its relative
+    error. Two points are solved exactly and have no residual."""
+    w = [(a / c, p / c, 1.0) for a, p, c in points]
+    saa = sum(x * x for x, _, _ in w)
+    spp = sum(y * y for _, y, _ in w)
+    sap = sum(x * y for x, y, _ in w)
+    sa = sum(x for x, _, _ in w)
+    sp = sum(y for _, y, _ in w)
+    det = saa * spp - sap * sap
+    if det == 0:
+        return None, None, None
+    ca, cp = (sa * spp - sp * sap) / det, (sp * saa - sa * sap) / det
+    if len(points) < 3:
+        return ca, cp, None
+    return ca, cp, max(abs(ca * a + cp * p - c) / c for a, p, c in points)
+
+
+def opens_at(opens, freq):
+    """The OPEN curves of one die at one frequency."""
+    return [curve(w, freq) for w in opens if w is not None]
+
+
+def open_c(curves, v):
+    """The mean of the OPEN readings at bias v, or None."""
+    got = [at(c, v) for c in curves]
+    got = [c for c in got if c is not None]
+    return sum(got) / len(got) if got else None
+
+
+def die_set(sizes, opens):
+    """The reduction of one set on one die, as a dict, or None. sizes is a
+    list of [sweeps of one size], the largest first."""
+    big = sizes[0][0]
     freq = min(r["freq_hz"] for r in big.rows)
-    cb, cs, co = curve(big, freq), curve(small, freq), curve(opn, freq)
-    (a1, p1), (a2, p2) = geometry(big.structure), geometry(small.structure)
-    det = a1 * p2 - a2 * p1
-    vs, ca, cp = [], [], []
-    for v, c1 in cb:
-        c2, c0 = at(cs, v), at(co, v)
-        if c2 is None or c0 is None:
+    curves = [[curve(w, freq) for w in ws] for ws in sizes]
+    geo = [geometry(ws[0].structure) for ws in sizes]
+    oc = opens_at(opens, freq)
+    vs, ca, cp, res = [], [], [], []
+    for v, _ in curves[0][0]:
+        c0 = open_c(oc, v)
+        pts = []
+        for (a, p), cs in zip(geo, curves):
+            got = [at(c, v) for c in cs]
+            if c0 is None or None in got:
+                break
+            pts.append((a, p, sum(got) / len(got) - c0))
+        if len(pts) < len(sizes) or min(c for _, _, c in pts) <= 0:
             continue
-        c1, c2 = c1 - c0, c2 - c0
+        a, b, r = fit(pts)
+        if a is None:
+            continue
         vs.append(v)
-        ca.append((c1 * p2 - c2 * p1) / det * 1e8)      # F/um^2 to F/cm^2
-        cp.append((c2 * a1 - c1 * a2) / det)            # F/um
+        ca.append(a * 1e8)                              # F/um^2 to F/cm^2
+        cp.append(b)                                    # F/um
+        res.append(r)
     if len(vs) < 2 or vs[0] > 1e-9 or min(ca) <= 0:
         return None
     prof = profile(vs, ca)
@@ -133,10 +185,11 @@ def die_pair(big, small, opn):
     r0 = ca[0] / model(0)
     s = {v: at(list(zip(vs, ca)), v) / model(v) / r0 for v in rules.CAP_L
          if rules.layer_rule(v) and v <= vs[-1] + 1e-9}
+    resid = None if res[0] is None else max(res)
     return {"n_sub": min(deep) if deep else None, "s": s,
-            "v": rules.layer_bias(vs[-1]),
-            "r0": r0, "cp0": cp[0], "depth": prof[-1][1] if prof else None,
-            "top": vs[-1], "freq": freq}
+            "v": rules.layer_bias(vs[-1]), "r0": r0, "ca0": ca[0],
+            "cp0": cp[0], "depth": prof[-1][1] if prof else None,
+            "top": vs[-1], "freq": freq, "resid": resid}
 
 
 def first(sweeps):
@@ -153,72 +206,156 @@ def med(xs):
     return statistics.median(xs) if xs else None
 
 
+def gather(f, sizes, die):
+    """[[sweeps of one size on the die]] for a set: a size whose members
+    are all missing is left out."""
+    got = [[f[(n, die)] for n in size if (n, die) in f] for size in sizes]
+    return [g for g in got if g]
+
+
+def reduce_set(f, sizes, issues):
+    """The row of one set over the dies, or None."""
+    big = sizes[0]
+    dies = sorted({d for (st, d) in f if st in big})
+    got = {}
+    for d in dies:
+        ws = gather(f, sizes, d)
+        opens = [f.get((n, d)) for n in OPENS]
+        label = "/".join(s[0] for s in sizes)
+        if len(ws) < 2 or not any(opens):
+            issues.append(f"{label} on {d}: "
+                          + ("no OPEN measured there" if not any(opens)
+                             else "fewer than two sizes measured there")
+                          + "; not reduced")
+            continue
+        if len(ws) < len(sizes):
+            issues.append(f"{label} on {d}: one size missing; the fit has "
+                          "no residual there")
+        r = die_set(ws, opens)
+        if r is None:
+            issues.append(f"{label} on {d}: no common bias from 0 V, or a "
+                          "negative area part")
+        else:
+            got[d] = r
+    if not got:
+        return None
+    row = {"pair": tuple(s[0] for s in sizes), "dies": len(got)}
+    for key in ("n_sub", "r0", "ca0", "cp0", "depth", "top"):
+        row[key] = med([r[key] for r in got.values()])
+    rs = [r["resid"] for r in got.values() if r["resid"] is not None]
+    row["resid"] = max(rs) if rs else None
+    vstars = [r["v"] for r in got.values()]
+    row["v"] = None if None in vstars else min(vstars)
+    row["s"] = med([r["s"][row["v"]] for r in got.values()]) \
+        if row["v"] else None
+    row["call"] = rules.layer_call(row["s"], row["v"]) \
+        if row["v"] and row["s"] is not None else None
+    if row["call"] and row["resid"] is not None \
+            and row["resid"] > rules.CAP_RESID:
+        row["withheld"] = row["call"]
+        row["call"] = None
+    return row
+
+
+def deep_split(f, issues):
+    """The area and edge parts of the deep N-well at the first bias, median
+    over the dies, against the published deep N-well model."""
+    out = []
+    for d in sorted({d for (st, d) in f if st == DEEP[0][0]}):
+        ws = gather(f, DEEP, d)
+        opens = [f.get((n, d)) for n in OPENS]
+        if len(ws) < 2 or not any(opens):
+            continue
+        freq = min(r["freq_hz"] for r in ws[0][0].rows)
+        oc = opens_at(opens, freq)
+        v0 = ws[0][0].rows[0]["v_well_v"]
+        pts = []
+        for size in ws:
+            a, p = geometry(size[0].structure)
+            cs = [at(curve(w, freq), v0) for w in size]
+            c0 = open_c(oc, v0)
+            if None in cs or c0 is None:
+                break
+            pts.append((a, p, sum(cs) / len(cs) - c0))
+        if len(pts) == 2:
+            ca, cp, _ = fit(pts)
+            out.append((ca * 1e12, cp * 1e6))     # F/m2 and F/m
+    if not out:
+        return None
+    return {"dies": len(out), "ca": med([a for a, _ in out]),
+            "cp": med([b for _, b in out]), "model": DNW_MODEL}
+
+
+def six_volt(f):
+    """CVNV over CVN2 on the same die, at each common bias, median over the
+    dies: (ratio at the first bias, worst ratio, dies), or None."""
+    per = []
+    for d in sorted({d for (st, d) in f if st == SIX[0]}):
+        if (SIX[1], d) not in f:
+            continue
+        a, b = f[(SIX[0], d)], f[(SIX[1], d)]
+        freq = min(r["freq_hz"] for r in a.rows)
+        oc = opens_at([f.get((n, d)) for n in OPENS], freq)
+        ca, cb = curve(a, freq), curve(b, freq)
+        rs = []
+        for v, c in ca:
+            c2, c0 = at(cb, v), open_c(oc, v) if oc else 0.0
+            if c2 is not None and c0 is not None and c2 - c0 > 0:
+                rs.append((c - c0) / (c2 - c0))
+        if rs:
+            per.append((rs[0], max(rs, key=lambda r: abs(r - 1))))
+    if not per:
+        return None
+    return (med([p[0] for p in per]), med([p[1] for p in per]), len(per))
+
+
+def open_spread(f):
+    """|OPEN - OPENb| at the first bias, median over the dies, F."""
+    ds = []
+    for d in sorted({d for (st, d) in f if st == OPENS[0]}):
+        if (OPENS[1], d) in f:
+            a, b = (f[(n, d)].rows[0]["c_f"] for n in OPENS)
+            ds.append(abs(a - b))
+    return med(ds)
+
+
 def reduce(sweeps):
-    """{"pairs": [...], "alone": [...], "issues": [...], "call": L, D or
-    None, "why": reason}."""
+    """{"pairs": [...], "deep": ..., "six": ..., "open": ..., "issues":
+    [...], "call": L, D or None, "why": reason}."""
     f = first(sweeps)
     issues = [f"{st} on {d}: {p}" for (st, d), w in sorted(f.items())
               for p in checks(w)]
-    pairs = []
-    for big, small in PAIRS:
-        dies = sorted({d for (st, d) in f if st == big})
-        got = {}
-        for d in dies:
-            ws = [f.get((n, d)) for n in (big, small, "OPEN")]
-            if None in ws:
-                issues.append(f"{big} on {d}: "
-                              + ", ".join(n for n, w in zip(
-                                  (small, "OPEN"), ws[1:]) if w is None)
-                              + " not measured there; not reduced")
-                continue
-            r = die_pair(*ws)
-            if r is None:
-                issues.append(f"{big} and {small} on {d}: no common bias "
-                              "from 0 V, or a negative area part")
-            else:
-                got[d] = r
-        if not got:
-            continue
-        row = {"pair": (big, small), "dies": len(got)}
-        for key in ("n_sub", "r0", "cp0", "depth", "top"):
-            row[key] = med([r[key] for r in got.values()])
-        vstars = [r["v"] for r in got.values()]
-        row["v"] = None if None in vstars else min(vstars)
-        row["s"] = med([r["s"][row["v"]] for r in got.values()]) \
-            if row["v"] else None
-        row["call"] = rules.layer_call(row["s"], row["v"]) \
-            if row["v"] and row["s"] is not None else None
-        pairs.append(row)
-    alone = []
-    for name in ALONE:
-        cs = [(d, w) for (st, d), w in f.items() if st == name]
-        if cs:
-            c0 = [w.rows[0]["c_f"] - (at(curve(f[("OPEN", d)], w.rows[0][
-                "freq_hz"]), w.rows[0]["v_well_v"]) or 0)
-                  if ("OPEN", d) in f else None for d, w in cs]
-            alone.append((name, len(cs), med(c0)))
+    pairs = [r for r in (reduce_set(f, s, issues) for s in SETS) if r]
+    deep = deep_split(f, issues)
+    six = six_volt(f)
     calls = {r["call"] for r in pairs if r["call"]}
     odd = [r for r in pairs if r["call"] == "neither"]
+    held = [r for r in pairs if r.get("withheld")]
+    label = lambda r: "/".join(r["pair"])  # noqa: E731
     if odd:
         call, why = None, "the area capacitance falls as under neither L " \
             "nor D (" + "; ".join(
-                f"{r['pair'][0]} and {r['pair'][1]}: {r['s']:.3f} at "
-                f"{r['v']:g} V, outside {window(r['v'])}" for r in odd) + ")"
+                f"{label(r)}: {r['s']:.3f} at {r['v']:g} V, outside "
+                f"{window(r['v'])}" for r in odd) + ")"
     elif len(calls) == 1:
         call = calls.pop()
         why = "the area capacitance falls as under " + call + " (" + \
-            "; ".join(f"{r['pair'][0]} and {r['pair'][1]}: "
-                      f"{r['s']:.3f} at {r['v']:g} V against a threshold of "
-                      f"{rules.layer_rule(r['v'])[2]:.3f}"
+            "; ".join(f"{label(r)}: {r['s']:.3f} at {r['v']:g} V against "
+                      f"a threshold of {rules.layer_rule(r['v'])[2]:.3f}"
                       for r in pairs if r["call"]) + ")"
     elif calls:
-        call, why = None, "the two pairs of large wells disagree"
+        call, why = None, "the two sets of large wells disagree"
     else:
         call = None
-        why = ("no pair of large wells reduced to a bias where L and D "
+        why = ("no set of large wells reduced to a bias where L and D "
                "separate" if pairs else "no P2 records of the large wells")
-    return {"pairs": pairs, "alone": alone, "issues": issues, "call": call,
-            "why": why}
+    if held:
+        why += "; withheld for a residual above " + \
+            f"{100 * rules.CAP_RESID:g} %: " + "; ".join(
+                f"{label(r)} ({100 * r['resid']:.1f} %, would give "
+                f"{r['withheld']})" for r in held)
+    return {"pairs": pairs, "deep": deep, "six": six, "open": open_spread(f),
+            "alone": [], "issues": issues, "call": call, "why": why}
 
 
 def window(v):
@@ -236,14 +373,19 @@ def doping_factor(cap, deep):
 
 
 def nat_effect(sweeps):
-    """CVNA over CVN2 at 0 V, median over the dies, or None; the two have
-    the same area and perimeter, so the ratio shows what NAT changes."""
+    """The mean of CVNA and CVNAb over CVN2 at the first bias, median over
+    the dies, or None; the two sizes are equal, so the ratio shows what NAT
+    changes."""
     f = first(sweeps)
     rs = []
-    for (st, d), w in f.items():
-        if st == "CVNA" and ("CVN2", d) in f and ("OPEN", d) in f:
-            o = f[("OPEN", d)].rows[0]["c_f"]
-            a, b = w.rows[0]["c_f"] - o, f[("CVN2", d)].rows[0]["c_f"] - o
-            if b > 0:
-                rs.append(a / b)
+    for d in sorted({d for (_, d) in f}):
+        opens = [f[(n, d)] for n in OPENS if (n, d) in f]
+        nat = [f[(n, d)] for n in ("CVNA", "CVNAb") if (n, d) in f]
+        if not opens or not nat or ("CVN2", d) not in f:
+            continue
+        o = sum(w.rows[0]["c_f"] for w in opens) / len(opens)
+        a = sum(w.rows[0]["c_f"] for w in nat) / len(nat) - o
+        b = f[("CVN2", d)].rows[0]["c_f"] - o
+        if b > 0:
+            rs.append(a / b)
     return med(rs)

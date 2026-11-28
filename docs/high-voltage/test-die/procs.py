@@ -225,35 +225,57 @@ def pair(r):
 
 def p2_md(c):
     out = ["### P2, capacitance against voltage", ""]
-    if not c["pairs"] and not c["alone"]:
+    if not c["pairs"] and not c.get("deep") and not c.get("six"):
         return out + ["- No P2 records reduced.", ""]
-    out += ["| Pair | Dies | Substrate doping (cm⁻³) | Against the simulation "
-            "| Zero-bias area capacitance over the model | Ratio s | Bias (V) "
-            "| Layer | Profile depth (µm) | Edge part at 0 V (fF/µm) |",
-            "|---|---|---|---|---|---|---|---|---|---|"]
+    out += ["| Set, largest first | Dies | Substrate doping (cm⁻³) "
+            "| Against the simulation | Zero-bias area capacitance over the "
+            "model | Worst residual of the fit | Ratio s | Bias (V) | Layer "
+            "| Profile depth (µm) | Edge part at 0 V (fF/µm) |",
+            "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in c["pairs"]:
         n = r["n_sub"]
+        res = r.get("resid")
+        layer = r["call"] or (f"withheld ({r['withheld']})"
+                              if r.get("withheld") else "no call")
         out.append(
-            f"| {r['pair'][0]} and {r['pair'][1]} | {r['dies']} | "
+            f"| {', '.join(r['pair'])} | {r['dies']} | "
             + ("–" if n is None else rules.sci(n))
             + f" | {rules.doping_rule(n)} | "
             + ("–" if r["r0"] is None else f"{r['r0']:.3f}") + " | "
-            + ("–" if r["s"] is None else f"{r['s']:.3f}") + " | "
+            + ("two sizes: none" if res is None else
+               f"{100 * res:.1f} % (limit {100 * rules.CAP_RESID:g} %)")
+            + " | " + ("–" if r["s"] is None else f"{r['s']:.3f}") + " | "
             + ("–" if r["v"] is None else f"{r['v']:g}") + " | "
-            + (r["call"] or "no call") + " | "
+            + layer + " | "
             + ("–" if r["depth"] is None else f"{r['depth'] * 1e4:.2f}")
             + " | " + ("–" if r["cp0"] is None else f"{r['cp0'] * 1e15:.3f}")
             + " (published model "
             + f"{ph.NW_CP * 1e9:.3f}; no prediction) |")
     out += ["", f"- Layer call: **{c['call'] or 'none'}**: {c['why']}."]
-    for name, n, c0 in c["alone"]:
-        out.append(f"- {name}: {n} dies, "
-                   + ("–" if c0 is None else f"{c0 * 1e12:.3f} pF")
-                   + " at the first bias, OPEN subtracted; no partner to "
-                   "separate the edge, and no prediction.")
+    dp = c.get("deep")
+    if dp:
+        out.append(f"- Deep N-well, CVD and CVD2 on {dp['dies']} dies: area "
+                   f"{dp['ca'] * 1e4:.3f} and edge {dp['cp'] * 1e10:.3f} at "
+                   f"the first bias, against {dp['model'][0] * 1e4:.3f} and "
+                   f"{dp['model'][1] * 1e10:.3f} in the published model "
+                   "(10⁻⁴ F/m² and 10⁻¹⁰ F/m); no prediction.")
+    six = c.get("six")
+    if six:
+        r0, worst, n = six
+        ok = abs(worst - 1) <= rules.CAP_RESID
+        out.append(f"- CVNV over CVN2 on {n} dies: {r0:.3f} at the first "
+                   f"bias, {worst:.3f} at the bias furthest from 1: "
+                   + ("agrees with the models, which give the 6 V area the "
+                      "same capacitance" if ok else
+                      "differs from the models by more than "
+                      f"{100 * rules.CAP_RESID:g} %") + ".")
+    if c.get("open") is not None:
+        out.append(f"- OPEN and OPENb differ by {c['open'] * 1e15:.1f} fF "
+                   "at the first bias, median over the dies; their mean is "
+                   "subtracted.")
     if c.get("nat") is not None:
-        out.append(f"- CVNA over CVN2 at 0 V: {c['nat']:.3f}; what NAT "
-                   "changes has no prediction.")
+        out.append(f"- CVNA and CVNAb over CVN2 at 0 V: {c['nat']:.3f}; what "
+                   "NAT changes has no prediction.")
     out += [f"- {i}" for i in c["issues"]]
     return out + [""]
 

@@ -36,6 +36,10 @@ CAP_L = dict(zip(CAP["volts"], CAP["without_layer"]))
 CAP_D = dict(zip(CAP["volts"], CAP["with_layer"]))
 CAP_SEPARATION = 0.05  # least gap between the L and D values of s
 CAP_TOL = 0.05         # error of s: 2.5 % in reading, OPEN or area
+# The same 2.5 %: a three-size fit of area and edge whose worst well lies
+# further than this from the fit withholds that set's layer call, and the
+# N-well in the 6 V area agrees with the models when within it of CVN2.
+CAP_RESID = CAP_TOL / 2
 SUB_FROM = 1.0         # V: profile windows centred below this are left out
 WINDOW = 1.0           # V: width of the least-squares window of 1/C^2
 
