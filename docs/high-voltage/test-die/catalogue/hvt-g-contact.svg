@@ -8,6 +8,8 @@
 <text x="142.1" y="331" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">3</text>
 <line x1="211.0" y1="44" x2="211.0" y2="314" stroke="#dddddd" stroke-width="1"/>
 <text x="211.0" y="331" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">5</text>
+<line x1="262.8" y1="44" x2="262.8" y2="314" stroke="#dddddd" stroke-width="1"/>
+<text x="262.8" y="331" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">6.5</text>
 <line x1="314.5" y1="44" x2="314.5" y2="314" stroke="#dddddd" stroke-width="1"/>
 <text x="314.5" y="331" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">8</text>
 <line x1="452.4" y1="44" x2="452.4" y2="314" stroke="#dddddd" stroke-width="1"/>
