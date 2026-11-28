@@ -207,17 +207,17 @@
    "aux_role": "ring1"
   },
   {
-   "name": "NR1S12",
+   "name": "NR1S4",
    "params": {
     "kind": "nw",
     "half": 15.0,
     "corner": 8.0,
     "inset": 2.0,
     "ncomp_w": 2.0,
-    "term": 32.0,
+    "term": 24.0,
     "rings": [
      [
-      12.0,
+      4.0,
       2.0
      ]
     ],
@@ -2429,17 +2429,17 @@
    "aux_role": "ring1"
   },
   {
-   "name": "NAR1S12",
+   "name": "NAR1S4",
    "params": {
     "kind": "nw",
     "half": 15.0,
     "corner": 8.0,
     "inset": 2.0,
     "ncomp_w": 2.0,
-    "term": 32.0,
+    "term": 24.0,
     "rings": [
      [
-      12.0,
+      4.0,
       2.0
      ]
     ],
@@ -3236,7 +3236,7 @@
    ]
   },
   {
-   "name": "NM2_9",
+   "name": "NM2_3",
    "params": {
     "kind": "nw",
     "half": 15.0,
@@ -3246,7 +3246,7 @@
     "term": 20.0,
     "rings": [],
     "plates": {
-     "m2": 9.0
+     "m2": 3.0
     },
     "pwell_gap": null,
     "nat_gap": null,
@@ -3357,7 +3357,7 @@
    ]
   },
   {
-   "name": "NAM2_9",
+   "name": "NM1_1p5",
    "params": {
     "kind": "nw",
     "half": 15.0,
@@ -3367,10 +3367,10 @@
     "term": 20.0,
     "rings": [],
     "plates": {
-     "m2": 9.0
+     "m1": 1.5
     },
     "pwell_gap": null,
-    "nat_gap": 0.6,
+    "nat_gap": null,
     "sense": false,
     "gate": false,
     "block": true,

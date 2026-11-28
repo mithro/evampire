@@ -42,7 +42,7 @@ TWO_PAD = [
     # voltage is reached (punch-through), for wells up to the full working voltage
     ("NR1S5", s(rings=rings(5.0), term=25.0, sense=True)),
     ("NR1S8", s(rings=rings(8.0), term=28.0, sense=True)),
-    ("NR1S12", s(rings=rings(12.0), term=32.0, sense=True)),
+    ("NR1S4", s(rings=rings(4.0), term=24.0, sense=True)),
     ("NGP4", s(plates={"poly": 4.0}, gate=True)),
     ("NGM1", s(plates={"m1": 6.0}, gate=True)),
     ("NAGM1", s(plates={"m1": 6.0}, gate=True, nat_gap=0.6)),
@@ -124,7 +124,7 @@ MORE_TWO_PAD = [
     # neighbouring wells where no P-well lies between them
     ("NAR1S2", s(rings=rings(2.0), sense=True, nat_gap=0.6)),
     ("NAR1S5", s(rings=rings(5.0), term=25.0, sense=True, nat_gap=0.6)),
-    ("NAR1S12", s(rings=rings(12.0), term=32.0, sense=True, nat_gap=0.6)),
+    ("NAR1S4", s(rings=rings(4.0), term=24.0, sense=True, nat_gap=0.6)),
     # gated diodes: a Metal2 plate (thicker oxide), the same under NAT, and the deep N-well.
     # Polysilicon may not lie under NAT (rules NAT.9 and NAT.12), so no plate there is poly.
     ("NGM2", s(plates={"m2": 6.0}, gate=True)),
@@ -157,10 +157,10 @@ MORE_ONE_PAD = [
     # from it), Metal2 between the first set's lengths, longer polysilicon, and the stepped
     # plate of the two metals with no polysilicon; the same under NAT, where no plate may
     # be polysilicon
-    ("NM1_15", s(plates={"m1": 15.0}, term=30.0)), ("NM2_9", s(plates={"m2": 9.0})),
+    ("NM1_15", s(plates={"m1": 15.0}, term=30.0)), ("NM2_3", s(plates={"m2": 3.0})),
     ("NP6", s(plates={"poly": 6.0})), ("NM12", s(plates={"m1": 5.0, "m2": 9.0})),
     ("NAM1_15", s(nat_gap=0.6, plates={"m1": 15.0}, term=30.0)),
-    ("NAM2_9", s(nat_gap=0.6, plates={"m2": 9.0})),
+    ("NM1_1p5", s(plates={"m1": 1.5})),
     ("NAM2_6", s(nat_gap=0.6, plates={"m2": 6.0})),
     ("NAM12", s(nat_gap=0.6, plates={"m1": 5.0, "m2": 9.0})),
     # rings: two rings, three rings at wider gaps; under NAT one ring at
