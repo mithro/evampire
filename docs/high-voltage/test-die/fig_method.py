@@ -1,6 +1,6 @@
 """Draw the figures of the measurement-method page.
 
-hvt-conn-p1.svg ... hvt-conn-p5.svg  the connections of each procedure,
+hvt-conn-p1.svg ... hvt-conn-p6.svg  the connections of each procedure,
                                      on a cross-section of the structure.
 hvt-iv.svg         the shapes of reverse current against voltage.
 hvt-ring-follow.svg  ring potential against well voltage.
@@ -115,13 +115,24 @@ def p4():
 def p5():
     return conn("P5: punch-through to a contacted ring, shown on NR1S2",
                 "NR1S2", [
-        ("well", ["SMU channel A, well pad", "force 0 V upwards",
-                  "limit 10 µA"]),
-        ("ring", ["SMU channel B, ring 1 pad", "force 0 V",
-                  "measure current"]),
-        ("sub", ["Substrate pads", "0 V, measure current"])],
-        "Current that enters the ring pad is punch-through; current that "
-        "enters the substrate pads is avalanche.")
+        ("well", ["SMU channel A, well pad", "0 V up to the voltage",
+                  "limit of the die; 10 µA"]),
+        ("ring", ["SMU channel B, ring 1 pad", "force 0 V, measure current",
+                  "the sweep stops at 100 nA"]),
+        ("sub", ["Substrate pads, channel C", "0 V, measure current",
+                 "the sweep stops at 100 nA"])],
+        "Ring current is punch-through, substrate current avalanche. The "
+        "last sweep has only the 10 µA limit.")
+
+
+def p6():
+    return conn("P6: oxide under a plate, shown on NGM1", "NGM1", [
+        ("well", ["Well pad", "joined to the substrate", "needle, 0 V"]),
+        ("plate", ["SMU channel A, plate pad", "0 V to 150 V, 1 V steps",
+                   "stop at 100 nA; limit 1 µA"]),
+        ("sub", ["Substrate pads and chuck", "0 V, low terminal"])],
+        "The last sweep on a die: plate current means the oxide under the "
+        "plate conducts, which destroys it.")
 
 
 def logline(ax, f, lo, hi, n=160, **kw):
@@ -289,24 +300,27 @@ def deep_pattern():
 
 def order():
     steps = [
-        ("1", "Contact check", "substrate needles; OPEN and OPENb to "
+        ("1", "Contact check", "well needle on NT1; OPEN and OPENb to "
          "150 V"),
         ("2", "First pass: P1", "the 29 structures of the decision tables"),
-        ("3", "First pass: P2, decision", "CVN, CVNb, CVN2, CVN3; the "
+        ("3", "Script limits; P2; decision", "CVN, CVNb, CVN2, CVN3; the "
          "assumption"),
-        ("4", "P1, then P2", "DT20, DT5, NT20V and copies; other large "
-         "wells"),
+        ("4", "P1; script limits; P2", "DT20, DT5, NT20V and copies; other "
+         "large wells"),
         ("5", "P4, first part", "the 8 gated diodes, before any breakdown"),
-        ("6", "P5, P3, then P1 twice", "the 14 contacted rings; P3 is "
-         "sweep 1"),
+        ("6", "P5, P3, P1 twice, P5 to 10 µA", "the 14 contacted rings; "
+         "P3 is sweep 1"),
         ("7", "P1 on single-pad structures", "not polysilicon; large wells "
          "on one die"),
         ("8", "P1, then P4 second part", "gated diodes with metal plates"),
         ("9", "P1 and P4 first part at 85 °C", "a subset; the 8 gated "
          "diodes"),
-        ("10", "Avalanche light", "on copies: NT20c, NC0b and NC15b"),
+        ("10", "Avalanche light", "copies: NT20c, NC0b, NC15b, DT20c, "
+         "NR3_2b"),
         ("11", "Polysilicon plates", "P1 last: the oxide may fail first"),
-        ("12", "Comparison", "each structure against its prediction"),
+        ("12", "P6, the oxide sweep", "the 8 gated diodes; it destroys "
+         "them"),
+        ("13", "Comparison", "each structure against its prediction"),
     ]
     return flow("Order of work on each die", steps)
 
@@ -364,7 +378,7 @@ def flow(title, steps):
 
 FIGURES = {"hvt-conn-p1.svg": p1, "hvt-conn-p2.svg": p2,
            "hvt-conn-p3.svg": p3, "hvt-conn-p4.svg": p4,
-           "hvt-conn-p5.svg": p5, "hvt-iv.svg": iv,
+           "hvt-conn-p5.svg": p5, "hvt-conn-p6.svg": p6, "hvt-iv.svg": iv,
            "hvt-ring-follow.svg": ring_follow, "hvt-gated-iv.svg": gated_iv,
            "hvt-order.svg": order, "hvt-deep-pattern.svg": deep_pattern,
            "hvt-build.svg": build,
