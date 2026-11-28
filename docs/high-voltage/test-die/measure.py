@@ -25,6 +25,9 @@ balance()     P1, P3 and P5: how far the current returned by the substrate
               100 nA; None when the substrate current was not recorded.
 gated_levels() P4, first part: the flat-band voltage and field threshold.
 
+A P1 record may hold one more column, `light`: where the avalanche light
+was seen on the photograph taken before that sweep (LIGHT; light.py).
+
 analyse.py calls this module. Standard library only.
 
 SPDX-License-Identifier: Apache-2.0
@@ -46,6 +49,7 @@ NEEDS = {"P1": ("v_well_v", "i_well_a"),
          "P3": ("v_well_v", "i_well_a", "v_aux_v"),
          "P4": ("v_well_v", "i_well_a", "v_aux_v", "i_aux_a"),
          "P5": ("v_well_v", "i_well_a", "i_aux_a")}
+LIGHT = ("bottom", "edge", "none seen")   # the optional column `light`
 NAME = re.compile(r"^([A-Za-z0-9-]+)\.([A-Za-z0-9_]+)\.(P[1-5])\.([0-9]+)"
                   r"\.csv$")
 
@@ -72,8 +76,9 @@ class Sweep:
     """One file: its identity and its rows, in the order measured."""
 
     def __init__(self, path, die, structure, procedure, sweep, direction,
-                 temperature, rows):
+                 temperature, rows, light=None):
         self.path, self.die, self.structure = path, die, structure
+        self.light = light      # where the avalanche light was seen, P1
         self.procedure, self.sweep, self.direction = procedure, sweep, direction
         self.temperature, self.rows = temperature, rows
 
@@ -121,7 +126,7 @@ def read(path):
         raise RecordError(f"{path}: row 1: missing columns "
                           + ", ".join(missing))
     want = dict(zip(("die", "structure", "procedure", "sweep"), m.groups()))
-    rows, ident = [], None
+    rows, ident, light = [], None, None
     for line, raw in enumerate(reader, start=2):
         if None in raw or any(v is None for v in raw.values()):
             raise RecordError(f"{path}: row {line}: wrong number of cells")
@@ -141,6 +146,11 @@ def read(path):
             raise RecordError(f"{path}: row {line}: direction or temperature "
                               "differs from row 2; one file holds one sweep")
         ident = here
+        seen = (raw.get("light") or "").strip()
+        if seen and seen not in LIGHT:
+            raise RecordError(f"{path}: row {line}: light is {seen!r}, not "
+                              "one of " + ", ".join(LIGHT))
+        light = light or seen or None
         row = {}
         for key in NUMERIC:
             cell = raw[key].strip()
@@ -153,7 +163,8 @@ def read(path):
     if not rows:
         raise RecordError(f"{path}: no rows")
     return Sweep(path, want["die"], want["structure"], want["procedure"],
-                 int(want["sweep"]), ident[4], rows[0]["temperature_c"], rows)
+                 int(want["sweep"]), ident[4], rows[0]["temperature_c"], rows,
+                 light)
 
 
 def canonical(name, known):

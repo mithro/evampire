@@ -69,9 +69,11 @@ class Result:
         self.evidence = []
         self.cap = procs.p2(known)
         self.pwell, self.pwell_why = decide.pwell(self.data, self.evidence)
+        self.light = decide.light.call(
+            decide.light.observations(known), self.pwell)
         self.deep, self.deep_why = decide.deep(
             self.data, self.pwell, self.evidence,
-            (self.cap["call"], self.cap["why"]))
+            (self.cap["call"], self.cap["why"]), self.light)
         self.forced = family
         self.families = [family] if family else decide.families(self.pwell,
                                                                 self.deep)

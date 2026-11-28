@@ -177,7 +177,10 @@ def test_flat_nat_does_not_select_l(tmp_path):
              for n, p in pd.STRUCTS.items() if p["kind"] == "nw"}
     r = run(tmp_path, "AL", edits=edits)
     assert (r.pwell, r.deep) != ("An", "L"), (r.pwell_why, r.deep_why)
-    assert r.pwell == "An" and r.deep == "D", (r.pwell_why, r.deep_why)
+    # 30 V is not the predicted cap of 61 V: a pointer to D, not D
+    assert r.pwell == "An" and r.deep is None, (r.pwell_why, r.deep_why)
+    assert "point to D" in r.deep_why and "not at the predicted cap" \
+        in r.deep_why, r.deep_why
 
 
 def test_correct_answers_still_hold(tmp_path):

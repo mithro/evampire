@@ -34,16 +34,19 @@ NOTE = ("SYNTHETIC DATA. These files were written by synth.py from the "
         "measurements.\n")
 
 
-def write(out, die, st, proc, idx, rows, temp=25.0, direction="up"):
+def write(out, die, st, proc, idx, rows, temp=25.0, direction="up",
+          light=None):
+    """One record; light adds the optional column of that name."""
     path = pathlib.Path(out) / f"{die}.{st}.{proc}.{idx}.csv"
-    lines = [",".join(measure.COLUMNS)]
+    lines = [",".join(measure.COLUMNS + (("light",) if light else ()))]
     for k, r in enumerate(rows):
         r = {"die": die, "structure": st, "procedure": proc, "sweep": idx,
              "direction": direction, "temperature_c": temp,
              "time_s": round(0.1 * k, 3), **r}
         lines.append(",".join("" if r.get(c) is None else
                               (f"{r[c]:.6g}" if isinstance(r[c], float)
-                               else str(r[c])) for c in measure.COLUMNS))
+                               else str(r[c])) for c in measure.COLUMNS)
+                     + (f",{light}" if light else ""))
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

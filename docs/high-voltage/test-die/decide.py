@@ -18,6 +18,7 @@ import statistics
 import measure
 import p1rules
 from deeplayer import DEEP, deep  # noqa: F401  (analyse.py calls decide.deep)
+import light  # noqa: F401  (analyse.py calls decide.light)
 import pred_data as pd
 
 NEAR = (8.0, 25.0)     # V: "near 14 V", a secondary statement only

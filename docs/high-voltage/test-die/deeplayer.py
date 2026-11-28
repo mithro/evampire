@@ -20,12 +20,15 @@ pattern()  whether the designs that hold most under L exceed those that
 breakdown()  an answer, or a pointer. L needs L_SHARE of the measured
            designs above their D prediction by more than pred_data.RATIO
            and the pattern of L. D needs N_MIN designs, a ring design
-           among them, and either at most D_SHARE above with the plate
-           ratio of the first row at 1, or all at one voltage that is the
-           predicted cap. Anything less that leans one way is a pointer.
-deep()     joins the capacitance call of cv.py: it confirms a pointer, a
-           contradiction between the two is undecided, and it stands
-           alone only when the breakdown ratios show nothing.
+           among them, at the voltage of the predicted cap, and either
+           at most D_SHARE above with the plate ratio of the first row at
+           1, or all at one voltage. Anything less that leans one way is
+           a pointer.
+deep()     joins the capacitance call of cv.py and the avalanche light of
+           light.py: either confirms a pointer, a contradiction is
+           undecided, and the capacitance stands alone only when the
+           breakdown ratios show nothing. D from the breakdown voltages
+           alone says that L with terminations that add nothing fits too.
 
 decide.py and analyse.py call this module. Standard library only.
 
@@ -251,7 +254,8 @@ def breakdown(data, pw, ev):
         if kind == "L":
             return None, (f"{count}, but {quot}, as L predicts ({pred:.2f})"
                           + out + first), None
-        if plate_d and len(rows) >= N_MIN and rings:
+        at_cap = v is not None and p1rules.same(v, capv)
+        if plate_d and len(rows) >= N_MIN and rings and at_cap:
             return "D", (f"the plate ratio is 1: the plate adds nothing; "
                          f"{count}" + out), None
         if plate_d:
@@ -259,7 +263,10 @@ def breakdown(data, pw, ev):
                 f"only {len(rows)} capped design"
                 + ("s were" if len(rows) > 1 else " was")
                 + f" measured, and D needs {N_MIN}" if len(rows) < N_MIN else
-                "no ring design is among those measured, and D needs one")
+                "no ring design is among those measured, and D needs one"
+                if not rings else "no capped design broke down" if v is None
+                else f"the designs stand at {v:.1f} V, not at the predicted "
+                f"cap of {capv:.1f} V")
         return None, f"{plate_why}; {count}" + out, "D"
     if kind == "one":
         text = (f"{count}, but plates and rings all stop at one voltage, "
@@ -310,11 +317,18 @@ def beside(data, pw, ev):
                   "range of their D prediction: " + ", ".join(above))
 
 
-def deep(data, pw, ev, cap=(None, "no capacitance result")):
+ALONE = ("; or L with terminations that add nothing; the capacitance or "
+         "the avalanche light confirms")
+
+
+def deep(data, pw, ev, cap=(None, "no capacitance result"),
+         light=(None, "no photograph recorded")):
     """(L, D or None, reason) from tab-hvt-deep: the breakdown ratios where
-    some N-well edge is clear of P-well, and the capacitance call of cv.py
-    (cap = (call, reason)) in every case. The capacitance stands alone
-    only when the breakdown ratios show nothing either way."""
+    some N-well edge is clear of P-well, with the capacitance call of
+    cv.py (cap = (call, reason)) and the avalanche light of light.py
+    (light = (call, reason)). Either confirms a pointer, and either
+    contradicts. The capacitance stands alone when the breakdown ratios
+    show nothing either way; the light never does."""
     if pw is None:
         return None, "the P-well question is undecided"
     bd, why, lean = (None, "under A every N-well breaks down at its "
@@ -322,23 +336,35 @@ def deep(data, pw, ev, cap=(None, "no capacitance result")):
         else breakdown(data, pw, ev)
     ev.append(f"Deep layer from the capacitance (P2): {cap[0] or 'none'}: "
               f"{cap[1]}")
-    if bd and cap[0] and bd != cap[0]:
-        return None, (f"breakdown selects {bd} ({why}) and capacitance "
-                      f"selects {cap[0]}")
+    ev.append(f"Deep layer from the avalanche light: {light[0] or 'none'}: "
+              f"{light[1]}")
+    seen = [(c, f"{what} selects {c}", r) for what, (c, r) in
+            (("the capacitance", cap), ("the avalanche light", light)) if c]
+    if len({c for c, _, _ in seen}) == 2:
+        return None, (f"the capacitance selects {cap[0]} ({cap[1]}), while "
+                      f"the avalanche light selects {light[0]} ({light[1]})")
+    conf = seen[0][0] if seen else None
+    said = " and ".join(t for _, t, _ in seen)
+    by = " and ".join(t.split(" selects")[0] for _, t, _ in seen)
+    because = "; ".join(r for _, _, r in seen)
+    if bd and conf and bd != conf:
+        return None, f"breakdown selects {bd} ({why}) and {said}"
     if bd:
-        return bd, why + ("; the capacitance agrees" if cap[0] else "")
-    if lean and cap[0] and lean != cap[0]:
+        return bd, why + (f"; {by} agree{'s' if len(seen) == 1 else ''}"
+                          if conf else ALONE if bd == "D" else "")
+    if lean and conf and lean != conf:
         return None, (f"the breakdown ratios point to {lean} ({why}), "
-                      f"while the capacitance selects {cap[0]}: {cap[1]}")
-    if lean and cap[0]:
-        return cap[0], (f"the breakdown ratios point to {lean} without "
-                        f"deciding ({why}), and the capacitance confirms "
-                        f"it: {cap[1]}")
+                      f"while {said}: {because}")
+    if lean and conf:
+        return conf, (f"the breakdown ratios point to {lean} without "
+                      f"deciding ({why}), and {by} confirm"
+                      f"{'s' if len(seen) == 1 else ''} it: {because}")
     if cap[0]:
         return cap[0], (f"the breakdown ratios show nothing either way "
                         f"({why}); the capacitance selects {cap[0]}: "
                         f"{cap[1]}")
+    alone = f"; {said}, which does not decide alone" if conf else ""
     if lean:
         return None, (f"the breakdown ratios point to {lean} without "
-                      f"deciding ({why}); capacitance: {cap[1]}")
-    return None, f"{why}; capacitance: {cap[1]}"
+                      f"deciding ({why}); capacitance: {cap[1]}" + alone)
+    return None, f"{why}; capacitance: {cap[1]}" + alone
