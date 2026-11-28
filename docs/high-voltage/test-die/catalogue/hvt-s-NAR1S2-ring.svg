@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" font-family="sans-serif" font-size="13">
+<rect width="640" height="360" fill="white"/>
+<text x="20" y="24" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">NAR1S2: predicted rise of ring 1</text>
+<rect x="90" y="40" width="520" height="260" rx="0" fill="none" stroke="#222222"/>
+<line x1="90.0" y1="40" x2="90.0" y2="300" stroke="#dddddd" stroke-width="1"/>
+<text x="90.0" y="317" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">0</text>
+<line x1="194.0" y1="40" x2="194.0" y2="300" stroke="#dddddd" stroke-width="1"/>
+<text x="194.0" y="317" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">20</text>
+<line x1="298.0" y1="40" x2="298.0" y2="300" stroke="#dddddd" stroke-width="1"/>
+<text x="298.0" y="317" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">40</text>
+<line x1="402.0" y1="40" x2="402.0" y2="300" stroke="#dddddd" stroke-width="1"/>
+<text x="402.0" y="317" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">60</text>
+<line x1="506.0" y1="40" x2="506.0" y2="300" stroke="#dddddd" stroke-width="1"/>
+<text x="506.0" y="317" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">80</text>
+<line x1="610.0" y1="40" x2="610.0" y2="300" stroke="#dddddd" stroke-width="1"/>
+<text x="610.0" y="317" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">100</text>
+<line x1="90" y1="300.0" x2="610" y2="300.0" stroke="#dddddd" stroke-width="1"/>
+<text x="84" y="304.0" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">0</text>
+<line x1="90" y1="248.0" x2="610" y2="248.0" stroke="#dddddd" stroke-width="1"/>
+<text x="84" y="252.0" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">20</text>
+<line x1="90" y1="196.0" x2="610" y2="196.0" stroke="#dddddd" stroke-width="1"/>
+<text x="84" y="200.0" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">40</text>
+<line x1="90" y1="144.0" x2="610" y2="144.0" stroke="#dddddd" stroke-width="1"/>
+<text x="84" y="148.0" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">60</text>
+<line x1="90" y1="92.0" x2="610" y2="92.0" stroke="#dddddd" stroke-width="1"/>
+<text x="84" y="96.0" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">80</text>
+<line x1="90" y1="40.0" x2="610" y2="40.0" stroke="#dddddd" stroke-width="1"/>
+<text x="84" y="44.0" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">100</text>
+<text x="350.0" y="338" text-anchor="middle" font-size="13" font-weight="normal" fill="#222222">well voltage (V)</text>
+<text x="40" y="170.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#222222" transform="rotate(-90 40 170.0)">rise of ring 1 (V)</text>
+<polyline points="90.0,300.0 610.0,40.0" stroke="#666666" stroke-width="1.2" fill="none" stroke-dasharray="6 4"/>
+<polyline points="90.0,300.0 92.0,299.9 94.9,299.9 99.3,299.9 105.9,299.2 115.7,295.5 119.4,294.0 125.0,291.7 133.3,288.3 145.8,283.1 161.4,276.5 169.2,273.2 175.0,270.7 183.8,267.0 190.4,264.2 200.3,260.0 215.1,253.7 230.7,247.1 238.5,243.8 250.2,238.9 265.8,232.3 281.4,225.7 285.3,224.1 291.1,221.6 299.9,217.9 306.5,215.2 316.4,211.1 331.2,204.9 346.8,198.4 362.4,191.9 378.0,185.4 393.6,179.0 409.2,172.5 424.8,166.1 440.4,159.7 456.0,153.4 471.6,147.0 487.2,140.6 502.8,134.4 518.4,128.0 534.0,121.8 549.6,115.5 565.2,109.3 580.8,103.1 596.4,97.0 612.0,90.9" stroke="#2e86de" stroke-width="2.2" fill="none"/>
+<text x="100" y="60" text-anchor="start" font-size="12" font-weight="normal" fill="#2e86de">process AnL</text>
+<polyline points="90.0,300.0 92.0,299.9 94.9,299.9 97.1,299.9 100.3,299.8 105.3,299.3 112.7,296.7 118.2,294.5 126.6,291.1 139.1,285.9 154.7,279.4 170.3,273.0 185.9,266.6 201.5,260.3 217.1,254.0 224.9,250.9 236.6,246.3 252.2,240.2 267.8,234.2 283.4,228.2 299.0,222.3 314.6,216.5 322.4,213.6 334.1,209.3 349.7,203.6 365.3,198.1 380.9,192.5 396.5,187.0 412.1,181.6 427.7,176.2 443.3,171.0" stroke="#1b3a6b" stroke-width="2.2" fill="none"/>
+<text x="100" y="78" text-anchor="start" font-size="12" font-weight="normal" fill="#1b3a6b">process AnD</text>
+<polyline points="90.0,300.0 92.0,299.9 94.9,299.9 99.3,299.9 105.9,299.2 115.7,295.5 130.5,289.4 146.1,282.9 161.7,276.3 163.7,275.5 166.6,274.3 171.0,272.4 177.6,269.7 182.5,267.6 189.9,264.4 201.0,259.7 208.8,256.4 214.6,253.9 223.4,250.2 230.0,247.4 239.9,243.2 254.7,237.0 270.3,230.4 274.2,228.7 277.1,227.5 281.5,225.7 288.1,222.9 297.9,218.8 305.4,215.7 316.5,211.0 332.1,204.5 347.7,198.0 363.3,191.5 378.9,185.1 394.5,178.6 410.1,172.2 425.7,165.8 441.3,159.4 456.9,153.0 472.5,146.6 488.1,140.3 503.7,134.0 519.3,127.7 534.9,121.4 550.5,115.2 566.1,109.0 581.7,102.8 597.3,96.7 612.9,90.5" stroke="#2e8b57" stroke-width="2.2" fill="none"/>
+<text x="100" y="96" text-anchor="start" font-size="12" font-weight="normal" fill="#2e8b57">process BL</text>
+<polyline points="90.0,300.0 92.0,299.9 94.9,299.9 99.3,299.9 105.9,299.2 115.7,295.5 130.5,289.4 146.1,283.0 161.7,276.5 177.3,270.1 192.9,263.7 208.5,257.4 224.1,251.2 239.7,245.1 255.3,239.0 270.9,233.0 286.5,227.0 302.1,221.1 317.7,215.3 333.3,209.6 348.9,203.9 364.5,198.3 380.1,192.8 395.7,187.3 411.3,181.9 426.9,176.5 442.5,171.2" stroke="#c0392b" stroke-width="2.2" fill="none"/>
+<text x="100" y="114" text-anchor="start" font-size="12" font-weight="normal" fill="#c0392b">process BD</text>
+<line x1="90" y1="300" x2="610" y2="300" stroke="#222222" stroke-width="1"/>
+</svg>
