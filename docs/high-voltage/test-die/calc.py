@@ -273,21 +273,34 @@ def timing():
     sense = [n for n in names if structs[n]["sense"]]
     gate = [n for n in names if structs[n]["gate"]]
     # assumptions (choices, not measurements): a P1 sweep of 300 steps of
-    # 100 ms to 150 V; 60 s to place probes; P2 at 2 readings of 0.5 s per
-    # step of 0.25 V; P3 3 s per step of 0.5 V to 70 V; P4 1 s per step of
-    # 0.25 V over 80 V, twice, and four breakdown sweeps
+    # 100 ms to 150 V; 60 s to place probes; P2 at 1 s of settling and, at
+    # each of two frequencies, 16 readings of 0.2 s (4 on the wells 200 um
+    # across) per step of 0.25 V; P3 3 s per step of 0.5 V to 70 V; P4 1 s
+    # per step of 0.25 V over 80 V, twice, and four breakdown sweeps; the
+    # avalanche light on three copies, 300 s of exposure and a sweep each
     probe, sweep = 60.0, 300 * 0.1
     t1 = (3 * sweep + probe) / 60
-    t2 = (2 * 0.5 * 41 + probe) / 60, (2 * 0.5 * 241 + probe) / 60
+
+    def cv_step(name=None):
+        big = name is not None and structs[name]["half"] >= 100
+        return 1.0 + 2 * (4 if big else 16) * 0.2
+
+    def cv_time(name, steps):
+        return (cv_step(name) * steps + probe) / 60
+
+    t2 = cv_time(None, 41), cv_time(None, 241)
+    light = 3 * (300 + sweep + probe) / 60
     t3 = (140 * 3 + 2 * probe) / 60
     t5 = (sweep + probe) / 60
     t4 = (2 * 320 * 1.0 + 4 * sweep + 2 * probe) / 60
     print(f"  per structure, minutes: P1 {t1:.1f} (three sweeps), P2 "
-          f"{t2[0]:.1f} to 10 V and {t2[1]:.1f} to 60 V, P3 {t3:.1f}, "
-          f"P4 {t4:.1f}, P5 {t5:.1f}")
+          f"{t2[0]:.1f} to 10 V and {t2[1]:.1f} to 60 V at 16 readings, "
+          f"P3 {t3:.1f}, P4 {t4:.1f}, P5 {t5:.1f}; avalanche light "
+          f"{light:.0f} per die")
     hot = 7
-    tot = {"P1": len(p1) * t1 + hot * (sweep + probe) / 60,
-           "P2": len(large) * (t2[0] + t2[1]) / 2 + 2 * t2[0],
+    tot = {"P1": len(p1) * t1 + hot * (sweep + probe) / 60 + light,
+           "P2": sum((cv_time(n, 41) + cv_time(n, 241)) / 2 for n in large)
+           + 2 * t2[0],
            "P3": len(sense) * t3, "P4": len(gate) * t4,
            "P5": len(sense) * t5}
     print(f"  structures: P1 {len(p1)}, P2 {len(large)} and 2 open, P3 "
@@ -297,7 +310,7 @@ def timing():
           + f"; total {sum(tot.values()) / 60:.1f}")
     print(f"  five dies: {5 * sum(tot.values()) / 60:.0f} h")
     f1 = len(decide.FIRST_P1) * t1
-    f2 = 4 * t2[0] + 2 * t2[0]
+    f2 = sum(cv_time(n, 41) for n in decide.FIRST_P2[:4]) + 2 * t2[0]
     print(f"  first pass: P1 on {len(decide.FIRST_P1)} structures and P2 on "
           f"{len(decide.FIRST_P2)}: {(f1 + f2) / 60:.1f} h per die, "
           f"{5 * (f1 + f2) / 60:.1f} h on five dies")

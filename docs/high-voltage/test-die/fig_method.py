@@ -239,19 +239,21 @@ def gated_iv():
 
 def order():
     steps = [
-        ("1", "Contact check", "substrate pad to substrate pad; OPEN and "
-         "OPENb to 150 V"),
+        ("1", "Contact check", "substrate needles; OPEN and OPENb to "
+         "150 V"),
         ("2", "First pass: P1", "the 29 structures of the decision tables"),
-        ("3", "First pass: P2, decision", "CVN, CVNb, CVN2, CVN3; select "
-         "the process assumption"),
-        ("4", "P2 on the other large wells", "to 10 V where breakdown "
-         "allows"),
-        ("5", "P1 on every other structure", "except polysilicon plates"),
-        ("6", "P3 and P5", "contacted rings: potential and punch-through"),
-        ("7", "P4", "gated diodes"),
-        ("8", "P1 at 85 °C", "a subset, to separate the mechanisms"),
-        ("9", "P1 on polysilicon plates", "the oxide may fail first"),
-        ("10", "Comparison", "each structure against its prediction"),
+        ("3", "First pass: P2, decision", "CVN, CVNb, CVN2, CVN3; the "
+         "assumption"),
+        ("4", "P2 on the other large wells", "within the bias limit of the "
+         "die"),
+        ("5", "P4, first part", "the 8 gated diodes, before any breakdown"),
+        ("6", "P5, then P3, then P1", "the 14 contacted rings"),
+        ("7", "P1 on single-pad structures", "except polysilicon plates"),
+        ("8", "P1, then P4 second part", "gated diodes with metal plates"),
+        ("9", "P1 at 85 °C", "a subset, to separate the mechanisms"),
+        ("10", "Avalanche light", "on copies: NT20c, NC0b and NC15b"),
+        ("11", "Polysilicon plates", "P1 last: the oxide may fail first"),
+        ("12", "Comparison", "each structure against its prediction"),
     ]
     return flow("Order of work on each die", steps)
 
