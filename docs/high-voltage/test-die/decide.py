@@ -168,7 +168,10 @@ def pwell(data, ev):
     if six is not None and g1 is not None:
         ev.append(f"6 V area: mean of {names(SIX)} {fmt(six)}, "
                   + ("the same as" if same(six, g1) else "not the same as")
-                  + " the group 1 value")
+                  + " the group 1 value; the layer over the well only "
+                  f"(NT20Vw) {fmt(data.value(('NT20Vw',)))}, over the "
+                  f"termination only (NT20Vt) "
+                  f"{fmt(data.value(('NT20Vt',)))}")
     knee = [n for n in NT1 + NT5 + G1 + sum(G2, ()) + G3
             if n in data.s and 2 * len(data.s[n].no_knee) > data.s[n].n]
     if knee:

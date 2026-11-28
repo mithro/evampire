@@ -24,6 +24,13 @@ NAT = "#2e8b57"        # outline of the NAT layer
 STRUCTURES = HERE.parents[2] / "silicon" / "hvtest" / "structures.json"
 MANIFEST = HERE / "manifest.json"
 
+# Where the Dualgate layer (the 6 V area) lies, by the value of the
+# structure's "dualgate" parameter (junction.py).
+DUALGATE = {True: "the whole structure",
+            "well": "the well and its edge, to 0.5 µm beyond the edge",
+            "term": "the termination only, outside 0.5 µm beyond the edge"}
+
+
 def large(name):
     """A well too large for a standard site: the capacitance wells."""
     return name.startswith("CV")

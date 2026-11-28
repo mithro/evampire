@@ -103,7 +103,8 @@ def p5_rows(pt, bv):
 
 # Structures whose two-dimensional section is that of another: a copy has
 # its original's, and a well of another size the reference well's.
-SAME_SECTION = {"NH10": "NT20", "NH35": "NT20"}
+SAME_SECTION = {"NH10": "NT20", "NH35": "NT20", "NT20Vw": "NT20",
+                "NT20Vt": "NT20"}
 
 
 def nominal(st, hyp):

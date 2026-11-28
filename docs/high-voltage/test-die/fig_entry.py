@@ -53,8 +53,12 @@ def summary(p):
                         f"{num(-p['nat_gap'])} µm")
     if p["lead_w"] != 6.0:
         out.append(f"Metal5 lead {num(p['lead_w'])} µm wide")
-    if p["dualgate"]:
+    if p["dualgate"] is True:
         out.append("in the 6 V area")
+    elif p["dualgate"]:
+        out.append("6 V area over " + {"well": "the well only",
+                                         "term": "the termination only"}
+                   [p["dualgate"]])
     return "; ".join(out) or "nothing drawn in the termination zone"
 
 
@@ -141,6 +145,13 @@ def section_panel(p, y0):
         spans.append((p["pwell_gap"], p["term"] + p["ncomp_w"] + 1.0,
                       "drawn P-well"))
     b += sec.silicon(spans) + sec.nat() + sec.metal(True)
+    if p["dualgate"]:       # the 6 V area: whole, well side or termination
+        a0, a1 = {True: (sec.left, sec.right), "well": (sec.left, 0.5),
+                  "term": (0.5, sec.right)}[p["dualgate"]]
+        b.append(rect(sec.x(a0), y0 - 8, (a1 - a0) * sec.s, 66, "none",
+                      stroke=GREY, dash="2 3"))
+        b.append(text(sec.x((a0 + a1) / 2), y0 + 78, "6 V area (Dualgate)",
+                      size=11, fill=GREY))
     b.append(text(sec.x(-3), y0 - 42, "+V", size=12, weight="bold"))
     if p["sense"]:
         g, rw = p["rings"][0]

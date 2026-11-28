@@ -261,18 +261,27 @@ def contact():
 
 
 def dualgate():
-    w, h = 640, 330
-    p = STRUCTS["NW0V"]
-    sec = Section(p, 30, 170, 580)
-    far = p["term"] + p["ncomp_w"] + 1.0
-    b = [ARROW, text(20, 24, "NW0V: the drawn P-well against the well, in "
-                     "the 6 V area", anchor="start", weight="bold")]
-    b.append(rect(30, 52, 580, 14, "#d8d8d8", stroke=INK, dash="5 3"))
-    b.append(text(320, 63, "Dualgate layer (6 V area) over the whole "
-                  "structure", size=12))
-    b += sec.silicon([(0, far, "drawn P-well")]) + sec.metal(False)
-    b.append(text(30, h - 12, "The same layer covers NT20V, NT20Vb, NM1_6V, "
-                  "NA0p6V and NR1_2V.", anchor="start", size=12))
+    """NT20V, NT20Vw and NT20Vt: where the layer of the 6 V area lies."""
+    w, height, top = 640, 175, 64
+    rows = ("NT20V", "NT20Vw", "NT20Vt")
+    what = {True: "over the whole structure",
+            "well": "over the well and 0.5 µm beyond its edge",
+            "term": "over the termination, from 0.5 µm beyond the edge"}
+    h = 40 + height * len(rows) + 10
+    b = [ARROW, text(20, 24, "Where the layer of the 6 V area (Dualgate) "
+                     "lies", anchor="start", weight="bold")]
+    for k, name in enumerate(rows):
+        p = STRUCTS[name]
+        y0 = 40 + k * height + top
+        sec = Section(p, 30, y0, 580)
+        b.append(text(30, y0 - top + 16, f"{name}: {what[p['dualgate']]}",
+                      anchor="start", size=13))
+        b += sec.silicon() + sec.metal(False)
+        a0, a1 = {True: (sec.left, sec.right), "well": (sec.left, 0.5),
+                  "term": (0.5, sec.right)}[p["dualgate"]]
+        b.append(rect(sec.x(a0), y0 - 8, (a1 - a0) * sec.s, 70, "none",
+                      stroke=INK, dash="5 3"))
+        b.append(text(sec.x((a0 + a1) / 2), y0 + 80, "6 V area", size=12))
     return svg(w, h, b)
 
 

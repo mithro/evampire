@@ -69,8 +69,10 @@ def note(n, p, s):
     out = []
     if p["lead_w"] != 6.0:
         out.append(f"Metal5 lead {num(p['lead_w'])} µm wide")
-    if p["dualgate"]:
+    if p["dualgate"] is True:
         out.append("In the 6 V area")
+    elif p["dualgate"]:
+        out.append(f"6 V area over {tdkit.DUALGATE[p['dualgate']]}")
     if original(n):
         out.append(f"{COPY[n[-1]]} copy of {original(n)}")
     return "; ".join(out) or "–"
@@ -103,7 +105,9 @@ COLUMNS = {
     "pwell": [PW, T, NOTE, PAD],
     "nat": [NAT, T, C, NOTE, PAD],
     "dnw": [T, C, PW, NAT, PLATE, NOTE, PAD],
-    "dualgate": [PW, NAT, PLATE, GAPS, NOTE, PAD],
+    "dualgate": [("6 V area over", lambda n, p, s:
+                  tdkit.DUALGATE[p["dualgate"]].capitalize()), PW, NAT, NOTE,
+                 PAD],
     "plates": PLATES + [C, NOTE, PAD],
     "natplates": [NAT] + PLATES[1:] + [C, NOTE, PAD],
     "rings": [COUNT, GAPS,

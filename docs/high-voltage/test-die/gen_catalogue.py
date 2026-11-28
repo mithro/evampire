@@ -149,8 +149,8 @@ def param_rows(name):
                              ", cut into strips that keep 0.6 µm clear of "
                              "each ring" if p["rings"] else "")])
         if p["dualgate"]:
-            rows.append(["Area", "6 V: the thick-oxide layer covers the "
-                         "structure"])
+            rows.append(["Area", "6 V: the thick-oxide layer covers "
+                         + tdkit.DUALGATE[p["dualgate"]]])
         rows.append(["Fill block", {True: "Whole structure", False: "None",
                                     "ring": "Termination zone only"}
                      [p["block"]]])
