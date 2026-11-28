@@ -9,36 +9,55 @@ E = {}
 
 # ---- field plates joined to an N-well -------------------------------------
 E["NM1_15"] = dict(
-    p="The longest Metal1 plate, 15 µm: finds where a plate that reaches "
-      "towards the P+ ring starts to cost voltage.",
-    w="The plate ends 5 µm from the P+ ring. Beyond the depletion width "
-      "it adds nothing, but the voltage that the plate carries to its end "
-      "must then fall across the 5 µm of substrate left, so the field "
-      "there rises as it does beside a close ring.",
-    c=[("NM1_10", "a plate of 15 µm in place of 10 µm"),
-       ("NT5", "a plate end 5 µm from the P+ ring in place of the well "
-               "edge"),
+    p="The longest Metal1 plate, 15 µm: whether length beyond 10 µm gains "
+      "anything once the plate's end keeps its distance from the P+ ring.",
+    w="The P+ ring is 30 µm out, so the plate's end stays 15 µm from it, "
+      "as the end of a shorter plate on a standard well does. Beyond the "
+      "depletion width the plate has nothing more to deplete; the extra "
+      "length only moves the field peak further out over silicon that "
+      "holds little voltage.",
+    c=[("NM1_10", "a plate of 15 µm in place of 10 µm, and the P+ ring at "
+                  "30 µm in place of 20 µm"),
        ("NAM1_15", "no NAT under the plate in place of NAT")],
     m="",
-    r="Equal to {NM1_10}: plate length beyond the depletion width is "
-      "harmless up to 5 µm from the ring. Below it: the plate's end acts "
-      "as the well's edge would, and {NT5} shows the same loss.",
-    l="Its plate end is the closest to a P+ ring of any plate on the "
-      "die, so it bounds the effect only for Metal1.")
-E["NM2_3"] = dict(
-    p="The shortest Metal2 plate, 3 µm: the short end of the Metal2 "
-      "series, beside {NM1_3} at the same length.",
+    r="Equal to {NM1_10}: the gain has stopped by 10 µm. Higher: a "
+      "Metal1 plate keeps gaining with length when its end stays clear "
+      "of the P+ ring.",
+    l="Its P+ ring is further out than that of {NM1_10}, so the two "
+      "differ in two dimensions; the distance from plate end to ring is "
+      "kept, which is the one that matters.")
+E["NM2_9"] = dict(
+    p="A Metal2 plate of 9 µm, between {NM2_6} and {NM2_12}: the length "
+      "of the last step of {NPM12} and {NM12}.",
     w="Over 2.33 µm of oxide the plate couples to the surface about half "
-      "as strongly as Metal1. At 3 µm it reaches only part of the "
-      "depletion width, so it relieves little of the curved edge.",
-    c=[("NM2_6", "a plate of 3 µm in place of 6 µm"),
-       ("NM1_3", "Metal2 in place of Metal1 at the same length"),
-       ("NAM2_3", "no NAT under the plate in place of NAT")],
+      "as strongly as Metal1, so it needs more length for the same "
+      "effect. At 9 µm it reaches past the unaided depletion width and "
+      "spreads the surface potential over a longer distance.",
+    c=[("NM2_6", "a plate of 9 µm in place of 6 µm"),
+       ("NM2_12", "a plate of 9 µm in place of 12 µm"),
+       ("NM12", "Metal2 alone in place of Metal1 to 5 µm under it"),
+       ("NAM2_9", "no NAT under the plate in place of NAT")],
     m="",
-    r="Close to {NT20}: a short plate over thick oxide does almost "
-      "nothing, and Metal2 needs its length.",
-    l="It is the weakest plate on the die, so its gain over {NT20} may "
-      "be no larger than the spread between the copies of {NT20}.")
+    r="Between {NM2_6} and {NM2_12}: the Metal2 series rises with length "
+      "over this range. Equal to {NM2_12}: 9 µm is enough.",
+    l="The plate's end is 11 µm from the P+ ring.")
+E["NM12"] = dict(
+    p="A stepped plate of two metals on a plain well: Metal1 to 5 µm and "
+      "Metal2 to 9 µm, with no polysilicon and no NAT.",
+    w="Each layer ends where the next, over thicker oxide, takes over, "
+      "so the surface potential falls in two stages. It is {NPM12} "
+      "without its polysilicon step, and {NAM12} without NAT, so it "
+      "separates the two differences between those structures.",
+    c=[("NPM12", "no polysilicon step in place of polysilicon to 2 µm"),
+       ("NAM12", "no NAT in place of NAT under the plates"),
+       ("NM2_9", "Metal1 to 5 µm under the Metal2 in place of none")],
+    m="",
+    r="Equal to {NPM12}: the polysilicon step adds nothing, and the "
+      "plate that NAT allows loses nothing. Below it: the polysilicon "
+      "step is worth its oxide stress. Against {NAM12}, what NAT changes "
+      "under the same plate.",
+    l="Under assumption A the P-well beside the well limits it, as every "
+      "plate on a plain well.")
 E["NP6"] = dict(
     p="The longest polysilicon plate, 6 µm: whether polysilicon gains "
       "beyond 4 µm, and what its oxide holds over a longer edge.",

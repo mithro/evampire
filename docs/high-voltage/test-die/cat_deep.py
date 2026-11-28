@@ -154,11 +154,11 @@ E["CVN2"] = dict(
     w="Its area is a quarter of that of {CVN} and its perimeter about "
       "half, so the edge supplies a larger share of its capacitance: "
       "about 13 % at 0 V by the published model, against 7 % for {CVN} "
-      "and 23 % for {CVN3}. Two unknowns and three sizes leave one "
+      "and 17 % for {CVN3}. Two unknowns and three sizes leave one "
       "degree of freedom, which shows whether area and edge alone "
       "describe the wells.",
     c=[("CVN", "100 µm across in place of 200 µm"),
-       ("CVN3", "100 µm across in place of 50 µm"),
+       ("CVN3", "100 µm across in place of 76 µm"),
        ("CVNA", "no NAT and a ring at 6 µm in place of NAT and a ring "
                 "at 20 µm"),
        ("CVNV", "the 3.3 V area in place of the 6 V area")],
@@ -178,7 +178,7 @@ E["CVNA"] = dict(
       "heavily doped P layer there, it stops widening and the "
       "capacitance stops falling.",
     c=[("CVNA2", "100 µm across in place of 200 µm"),
-       ("CVNA3", "100 µm across in place of 50 µm"),
+       ("CVNA3", "100 µm across in place of 76 µm"),
        ("CVNAb", "nothing: a second copy"),
        ("CVN2", "NAT and a ring at 20 µm in place of neither"),
        ("NA0p6", "a well 100 µm across in place of 30 µm")],

@@ -88,27 +88,29 @@ E["NA0p6C4"] = dict(
     w="The cut takes 2.3 µm off each side, so the eight 135° vertices "
       "stand closer together than on {NA0p6}. If NAT clears the edge, "
       "the field at each vertex is set by bare substrate, as for {NC4}.",
-    c=[("NA0p6C0", "eight 135° vertices in place of four of 90°"),
+    c=[("NA0p6C2", "a cut of 2.3 µm in place of 1.2 µm"),
        ("NA0p6", "a cut of 2.3 µm in place of 4.7 µm"),
        ("NC4", "NAT over the termination zone in place of none")],
     m="",
-    r="The corner series under NAT, {NA0p6C0}, this structure, {NA0p6} "
-      "and {NA0p6C15}, follows the plain series {NC0}, {NC4}, {NT20} and "
-      "{NC15} if silicon under NAT behaves as bare substrate.",
+    r="The corner series under NAT, {NA0p6C0}, {NA0p6C2}, this structure "
+      "and {NA0p6}, follows the plain series {NC0}, {NC2}, {NC4} and "
+      "{NT20} if silicon under NAT behaves as bare substrate.",
     l="Its corner section is an arc of the nominal radius and its "
       "vertices are not simulated, so the prediction is optimistic at "
       "the vertices. Under A the strip's P-well hides the corner.")
-E["NA0p6C15"] = dict(
-    p="The longest corner cut under NAT, for a 15 µm radius: the round "
-      "end of the corner series under NAT.",
-    w="The cut takes 8.8 µm off each side and leaves an almost regular "
-      "octagon. Its vertices are 135°, as on {NA0p6}, and stand further "
-      "apart. A difference from {NA0p6} measures the cut length alone.",
-    c=[("NA0p6", "a cut of 8.8 µm in place of 4.7 µm"),
-       ("NC15", "NAT over the termination zone in place of none")],
+E["NA0p6C2"] = dict(
+    p="A corner cut for a 2 µm radius under NAT: the step after the "
+      "square corner of {NA0p6C0} in the corner series under NAT.",
+    w="The cut takes 1.2 µm off each side, so the eight 135° vertices "
+      "stand close together, near the point where the square corner had "
+      "its single 90° vertex. If NAT clears the edge, the field at each "
+      "vertex is set by bare substrate, as for {NC2}.",
+    c=[("NA0p6C0", "eight 135° vertices in place of four of 90°"),
+       ("NA0p6C4", "a cut of 1.2 µm in place of 2.3 µm"),
+       ("NC2", "NAT over the termination zone in place of none")],
     m="",
-    r="Equal to {NA0p6}: the vertex angle decides under NAT as well, and "
-      "the nominal radius means little.",
+    r="Above {NA0p6C0} by as much as {NC2} is above {NC0}: the silicon "
+      "under NAT behaves as bare substrate at the corners too.",
     l="As for {NA0p6C4}.")
 E["NA0p6L"] = dict(
     p="Shows whether the Metal5 lead changes a well under NAT, where no "
@@ -153,29 +155,32 @@ E["NAM1_15"] = dict(
     p="The longest Metal1 plate under NAT, 15 µm: the end of the Metal1 "
       "length series under NAT.",
     w="The plate reaches well past the depletion region of the well, so "
-      "it has nothing more to deplete. Its end lies 5 µm from the P+ "
-      "ring, so the voltage must fall across that silicon, between the "
-      "plate's end and the ring.",
-    c=[("NAM1_10", "a plate of 15 µm in place of 10 µm"),
+      "it has nothing more to deplete. The P+ ring is 30 µm out, so the "
+      "plate's end stays 15 µm from it, as the shorter plates' ends stay "
+      "clear of theirs.",
+    c=[("NAM1_10", "a plate of 15 µm in place of 10 µm, and the P+ ring "
+                   "at 30 µm in place of 20 µm"),
        ("NM1_15", "NAT under the plate in place of none")],
     m="",
-    r="Equal to {NAM1_10}: the gain stopped before 10 µm. Lower: the "
-      "plate's end has come close enough to the P+ ring to limit it.",
-    l="Plate length and the distance from its end to the P+ ring change "
-      "together, so a fall cannot be assigned to either alone.")
-E["NAM2_3"] = dict(
-    p="The shortest Metal2 plate under NAT, 3 µm: the start of the Metal2 "
-      "length series under NAT.",
+    r="Equal to {NAM1_10}: the gain stopped before 10 µm. Higher: a plate "
+      "over NAT keeps gaining with length.",
+    l="Its P+ ring is further out than that of {NAM1_10}, so the two "
+      "differ in two dimensions; the distance from plate end to ring is "
+      "the one kept.")
+E["NAM2_9"] = dict(
+    p="A Metal2 plate of 9 µm under NAT, between {NAM2_6} and {NAM2_12}: "
+      "the length of the Metal2 step of {NAM12}.",
     w="Metal2 lies over 2.33 µm of oxide, about twice that under Metal1, "
-      "so it couples to the surface about half as strongly. At 3 µm it "
-      "ends well inside the unaided depletion width, and moves the field "
-      "peak only a little.",
-    c=[("NAM1_3", "Metal2 in place of Metal1 at the same length"),
-       ("NAM2_6", "a plate of 3 µm in place of 6 µm"),
-       ("NM2_3", "NAT under the plate in place of none")],
+      "so it couples to the surface about half as strongly and needs more "
+      "length. At 9 µm it reaches past the unaided depletion width over "
+      "NAT and spreads the surface potential further.",
+    c=[("NAM2_6", "a plate of 9 µm in place of 6 µm"),
+       ("NAM2_12", "a plate of 9 µm in place of 12 µm"),
+       ("NAM12", "Metal2 alone in place of Metal1 to 5 µm under it"),
+       ("NM2_9", "NAT under the plate in place of none")],
     m="",
-    r="Below {NAM1_3}: at a short length the thinner oxide wins. Barely "
-      "above {NA0p6}: a short Metal2 plate is not worth drawing.",
+    r="Between {NAM2_6} and {NAM2_12}: the Metal2 series under NAT rises "
+      "with length, as on a plain well.",
     l="The Metal2 plate starts over the well's Metal1 contact ring, which "
       "screens its innermost part from the silicon.")
 E["NAM2_6"] = dict(
@@ -186,13 +191,13 @@ E["NAM2_6"] = dict(
       "silicon under the plate's end. The pair {NAM1_6} and this "
       "structure separates layer from length.",
     c=[("NAM1_6", "Metal2 in place of Metal1 at the same length"),
-       ("NAM2_3", "a plate of 6 µm in place of 3 µm"),
+       ("NAM2_9", "a plate of 6 µm in place of 9 µm"),
        ("NAM2_12", "a plate of 6 µm in place of 12 µm"),
        ("NM2_6", "NAT under the plate in place of none")],
     m="",
     r="Below {NAM1_6}: at this length Metal1 is the better plate under "
       "NAT, as it is on a plain well against {NM2_6}.",
-    l="As for {NAM2_3}.")
+    l="As for {NAM2_9}.")
 E["NAM12"] = dict(
     p="A stepped plate under NAT: Metal1 to 5 µm and Metal2 to 9 µm, "
       "with no polysilicon step.",
@@ -200,7 +205,8 @@ E["NAM12"] = dict(
       "so the surface potential falls in two stages and no single plate "
       "end carries the whole field peak. Rules NAT.9 and NAT.12 forbid "
       "polysilicon under NAT, so the first step of {NPM12} is left out.",
-    c=[("NPM12", "NAT and no polysilicon step in place of no NAT and a "
+    c=[("NM12", "NAT under the plates in place of none"),
+       ("NPM12", "NAT and no polysilicon step in place of no NAT and a "
                  "polysilicon step to 2 µm"),
        ("NAM1_6", "a stepped plate of two metals in place of Metal1 "
                   "alone"),
@@ -209,8 +215,9 @@ E["NAM12"] = dict(
     m="",
     r="Above every single-metal plate under NAT: stepping is worth its "
       "area there. Equal to the best of them: one metal is enough.",
-    l="No plain well has the same two metal steps, so against {NPM12} "
-      "the NAT layer and the missing polysilicon step change together.")
+    l="Against {NPM12} the NAT layer and the missing polysilicon step "
+      "change together; {NM12}, the same plate without NAT, separates "
+      "them.")
 
 # ---- second copies, far from the first -------------------------------------
 E["NA0p6c"] = dict(

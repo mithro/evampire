@@ -177,40 +177,43 @@ E["CVD2"] = dict(
     l="Two sizes leave no residual, so a third part, such as the N-well "
       "band under the contact, is counted as edge. It has no fill block.")
 E["CVN3"] = dict(
-    p="The smallest N-well: 50 µm across, the third size of the plain "
+    p="The smallest N-well: 76 µm across, the third size of the plain "
       "N-wells.",
-    w="By the published model its edge supplies about 23 % of its "
+    w="By the published model its edge supplies about 17 % of its "
       "capacitance at 0 V, the largest share of the three sizes. A third "
       "size turns the two equations of a pair into a fit of two "
       "unknowns to three values, and the residual shows whether the "
       "capacitance is area and edge alone.",
-    c=[("CVN2", "50 µm across in place of 100 µm"),
+    c=[("CVN2", "76 µm across in place of 100 µm"),
        ("CVNA3", "no NAT and a ring at 6 µm in place of NAT and a ring "
                  "at 20 µm")],
-    m="As for {CVN}. Its capacitance at 10 V is under 0.2 pF by the "
+    m="As for {CVN}. Its capacitance at 10 V is about 0.4 pF by the "
       "published model, so each reading is averaged until its scatter is "
       "below 2 fF.",
     r="A residual above 2.5 % of a well's capacitance withholds the "
       "layer call of the plain wells: the area cannot then be separated "
       "within the error that the call allows.",
-    l="At 10 V the pad and lead add up to a third as much again, so the OPEN "
-      "subtraction weighs more here than on any other well. Its corners "
-      "cut 11.7 µm off each 50 µm side, so it is nearly an octagon, and "
-      "a part that grows at the vertices would show in the residual.")
+    l="The OPEN subtraction weighs more here than on any larger well. "
+      "Its corners cut 11.7 µm off each 76 µm side, a larger share of "
+      "the outline than on the larger wells, so a part that grows at "
+      "the vertices would show in the residual.")
 E["CVNA3"] = dict(
-    p="The smallest N-well with NAT: 50 µm across, the third size of the "
+    p="The smallest N-well with NAT: 76 µm across, the third size of the "
       "wells under NAT.",
-    w="It repeats {CVNA} at a quarter of the area, with the same NAT "
+    w="It repeats {CVNA} at about 57 % of the area, with the same NAT "
       "from 0.6 µm and the same P+ ring 20 µm out. Its edge supplies the "
       "largest share of the three sizes, so it weighs most in the edge "
       "part of the fit.",
-    c=[("CVNA", "50 µm across in place of 100 µm"),
+    c=[("CVNA", "76 µm across in place of 100 µm"),
        ("CVN3", "NAT and a ring at 20 µm in place of neither")],
     m="As for {CVNA}, with readings averaged as for {CVN3}.",
     r="With {CVNA}, {CVNAb} and {CVNA2}, the area and edge parts under "
       "NAT and the residual of that fit, read as for {CVN3}.",
     l="As for {CVN3}, the OPEN subtraction weighs most here. Like "
-      "{CVNA}, it blocks fill over its termination zone only.")
+      "{CVNA}, it blocks fill over its termination zone only. Its P+ "
+      "ring is 20 µm out, as on {CVNA}, while {CVNA2} has its ring at "
+      "11 µm, the most the fill-block limit allows on the largest well, "
+      "so the fit under NAT mixes two edges.")
 E["CVNb"] = dict(
     p="A second copy of {CVN}, in the second band, about 0.8 mm "
       "from the first.",

@@ -36,21 +36,6 @@ E["NR2_2"] = dict(
     l="With only the count changing between {NR1_2}, this structure and "
       "{NR3_2}, a gain from a ring cannot be told from one of the longer "
       "termination that it brings.")
-E["NR1_5"] = dict(
-    p="One floating ring at a gap of 5 µm: the end of the single-ring "
-      "gap series.",
-    w="The well's depletion region must cross 5 µm before the ring takes "
-      "any voltage. The voltage needed rises roughly with the square of "
-      "the gap, so the well's own edge may break down first and the ring "
-      "then changes nothing. {NR1S5} measures that onset directly.",
-    c=[("NR1_3", "a gap of 5 µm in place of 3 µm"),
-       ("NR1S5", "no contact on the ring in place of one"),
-       ("NT20", "one ring at 5 µm in place of none")],
-    m="",
-    r="Equal to {NT20}: a ring 5 µm out is never reached, and the useful "
-      "gaps lie below it. Between {NT20} and {NR1_3}: the best gap lies "
-      "between 3 µm and 5 µm.",
-    l="Its P+ ring is 25 µm from the well, further than that of {NT20}.")
 E["NR3_3"] = dict(
     p="Three rings at gaps of 3 µm, 3.5 µm and 4 µm: the multi-ring "
       "series at wider gaps.",
@@ -115,7 +100,7 @@ E["NAR1S5"] = dict(
       "25 µm out.",
     c=[("NR1S5", "NAT over the gap in place of none"),
        ("NAR1S3", "a gap of 5 µm in place of 3 µm"),
-       ("NAR1S8", "a gap of 5 µm in place of 8 µm")],
+       ("NAR1S6p5", "a gap of 5 µm in place of 6.5 µm")],
     m="As for {NR1S5}: {P5} is the main procedure.",
     r="The well voltage at which ring current starts is what two wells "
       "5 µm apart under NAT can differ by.",
@@ -138,47 +123,53 @@ E["NAR1S12"] = dict(
       "neighbouring well 12 µm away under NAT changes nothing.",
     l="As for {NAR1S3}. If ring current still flows here, the die has no "
       "wider gap under NAT to show where it stops.")
-E["NR1S3b"] = dict(
-    p="A second copy of {NR1S3}, far to its north: the spread of a "
-      "floating ring's onset and of punch-through across the die.",
-    w="The drawing is identical to {NR1S3}. Punch-through depends on the "
-      "printed gap more than on anything else, so a gradient in "
-      "lithography shows here first. " + _FAR,
-    c=[("NR1S3", "nothing but the position on the die: 2.4 mm apart"),
-       ("NR1S5b", "the same check at a gap of 5 µm")],
-    m="As for {NR1S3}, with the same settings and in the same session.",
-    r="A difference in onset or punch-through is read as a difference "
-      "in equivalent gap, by the equation of {P3}. A shift beyond the "
-      "0.6 µm tolerance of {P3} and {P5}, in the same direction as "
-      "{NR1S5b}, points to a gradient in the printed gap.",
-    l=_TWO)
+E["NR1S6p5"] = dict(
+    p="A contacted ring 6.5 µm from the well: the gap between 5 µm and "
+      "8 µm, where the spacing to a neighbour at the working voltage is "
+      "expected to fall.",
+    w="With its pad at 0 V the ring is a neighbouring well. The well's "
+      "depletion region must cross 6.5 µm of substrate before current "
+      "flows to it, at a voltage that rises roughly with the square of "
+      "the gap. The P+ ring is 27 µm out, 18.5 µm beyond the ring.",
+    c=[("NR1S5", "a gap of 6.5 µm in place of 5 µm"),
+       ("NR1S8", "a gap of 6.5 µm in place of 8 µm"),
+       ("NAR1S6p5", "no NAT over the gap in place of NAT")],
+    m="As for {NR1S5}: {P5} is the main procedure, and {P3} records the "
+      "floating potential.",
+    r="Ring current before breakdown here, and none at {NR1S8}: the "
+      "spacing for wells at different voltages lies between 6.5 µm and "
+      "8 µm. Substrate current first: 6.5 µm is already enough.",
+    l="As for {NR1S5}: under assumption A the P-well in the gap fails "
+      "first. Its P+ ring is further out than that of {NR1S5}.")
 E["NR1S5b"] = dict(
     p="A second copy of {NR1S5}, far to its north: the spread of the "
       "spacing between wells at a gap of 5 µm.",
-    w="The drawing is identical to {NR1S5}. At 5 µm an error of the gap "
-      "moves the punch-through voltage less in proportion than at 3 µm, "
-      "so this pair and {NR1S3b} separate an error of the gap from one "
-      "of the doping. " + _FAR,
-    c=[("NR1S5", "nothing but the position on the die: 2.5 mm apart"),
-       ("NR1S3b", "the same check at a gap of 3 µm")],
+    w="The drawing is identical to {NR1S5}. Punch-through depends on the "
+      "printed gap more than on anything else, so a gradient in "
+      "lithography shows in it as a shift of the equivalent gap. " + _FAR,
+    c=[("NR1S5", "nothing but the position on the die: 2.5 mm apart")],
     m="As for {NR1S5}, with the same settings and in the same session.",
-    r="The same equivalent-gap shift at 3 µm and 5 µm points to the "
-      "gap. A shift in volts in the same proportion at both points to "
-      "the doping.",
+    r="A difference in punch-through is read as a difference in "
+      "equivalent gap, by the equation of {P3}. A shift beyond the 0.6 µm "
+      "tolerance of {P3} and {P5} points to a gradient in the printed "
+      "gap, or to the doping if the same shift in volts appears on the "
+      "other copies.",
     l=_TWO)
-E["NAR1S3b"] = dict(
-    p="A second copy of {NAR1S3}, far to its north: the spread of the "
-      "spacing under NAT.",
-    w="The drawing is identical to {NAR1S3}. Under NAT the gap also "
-      "depends on how the NAT mask aligns with the well and the ring, "
-      "which sets the width of each 0.6 µm strip. " + _FAR,
-    c=[("NAR1S3", "nothing but the position on the die: 2.1 mm apart"),
-       ("NR1S3b", "the same check without NAT")],
-    m="As for {NAR1S3}, with the same settings and in the same session.",
-    r="A spread larger than that of {NR1S3} and {NR1S3b} points to the "
-      "strips, whose width two masks set.",
-    l=_TWO)
-
+E["NAR1S6p5"] = dict(
+    p="A contacted ring under NAT 6.5 µm from the well: the gap between "
+      "5 µm and 8 µm where NAT clears the P-well.",
+    w="It is {NR1S6p5} with NAT over the gap, cut 0.6 µm clear of the "
+      "well and of the ring. If NAT clears the P-well, the depletion "
+      "region crosses 6.5 µm of bare substrate before ring current "
+      "flows.",
+    c=[("NR1S6p5", "NAT over the gap in place of none"),
+       ("NAR1S5", "a gap of 6.5 µm in place of 5 µm"),
+       ("NAR1S8", "a gap of 6.5 µm in place of 8 µm")],
+    m="As for {NR1S5}: {P5} is the main procedure.",
+    r="With {NAR1S5} and {NAR1S8}, the spacing for wells at different "
+      "voltages where NAT clears the edge, to within 1.5 µm.",
+    l="As for {NAR1S3}. If NAT does not clear the strips, the structure "
+      "repeats {NR1S6p5} under assumption A.")
 # ---- gated diodes ----------------------------------------------------------
 E["NGM2"] = dict(
     p="A Metal2 plate on its own pad beside a plain N-well: a second "

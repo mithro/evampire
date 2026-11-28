@@ -178,16 +178,20 @@ E["NT20V"] = dict(
       "well, so the difference would lie in what surrounds it.",
     c=[("NT20", "the 6 V area in place of the 3.3 V area"),
        ("NT20Vb", "nothing: a second copy"),
-       ("NW0V", "no drawn P-well in place of one against the edge")],
+       ("NW0V", "no drawn P-well in place of one against the edge"),
+       ("NT20Vw", "the layer over the whole structure in place of over "
+                  "the well and its edge only")],
     m="It is compared as the mean of this structure and {NT20Vb} against "
       "the group 1 value.",
     r="A difference in the direction of the models, of about the 3 V "
       "between their published values, confirms that the surroundings of "
-      "the well differ between the two areas. {NW0V}, {NM1_6V}, {NA0p6V} "
-      "and {NR1_2V} then show which surroundings.",
-    l="The layer covers the termination zone as well as the well, so a "
-      "difference cannot be assigned to one of them. A difference counts "
-      "only if it exceeds the spread of the copies of {NT20}.")
+      "the well differ between the two areas. {NT20Vw} and {NT20Vt} then "
+      "show whether the well or its termination carries the difference, "
+      "and {NW0V} and {NA0p6V} which surrounding.",
+    l="The layer covers the termination zone as well as the well, so "
+      "this structure alone cannot assign a difference to either; the "
+      "split pair does. A difference counts only if it exceeds the "
+      "spread of the copies of {NT20}.")
 
 # ---- drawn P-well ----------------------------------------------------------
 E["NW0"] = dict(

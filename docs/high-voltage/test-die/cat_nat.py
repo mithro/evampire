@@ -95,7 +95,7 @@ E["NAM1_3"] = dict(
       "part of the way.",
     c=[("NA0p6", "a Metal1 plate of 3 µm in place of none"),
        ("NAM1_6", "a plate of 3 µm in place of 6 µm"),
-       ("NAM2_3", "Metal1 in place of Metal2 at the same length"),
+       ("NAM2_6", "Metal1 to 3 µm in place of Metal2 to 6 µm"),
        ("NM1_3", "NAT under the plate in place of none")],
     m="",
     r="Above {NA0p6}: a plate works on the silicon under NAT.",
@@ -142,7 +142,7 @@ E["NAM2_12"] = dict(
     w="Metal2 lies over 2.33 µm of oxide, so it draws the depletion "
       "region out more weakly than Metal1 and leaves a lower field at "
       "its own end. It needs more length for the same effect.",
-    c=[("NAM2_6", "a plate of 12 µm in place of 6 µm"),
+    c=[("NAM2_9", "a plate of 12 µm in place of 9 µm"),
        ("NAM1_10", "Metal2 to 12 µm in place of Metal1 to 10 µm"),
        ("NM2_12", "NAT under the plate in place of none"),
        ("NAM2_12b", "nothing: a second copy, at the north of the die")],
@@ -150,5 +150,4 @@ E["NAM2_12"] = dict(
     r="Above {NAM2_6}: Metal2 under NAT wants more length than 6 µm. "
       "Above {NAM1_10}: thicker oxide is the better trade under NAT.",
     l="The plate's end is 8 µm from the P+ ring, so a loss against "
-      "{NAM2_6} could come from that distance; only {NAM1_15} ends "
-      "closer to its ring.")
+      "{NAM2_9} could come from that distance and not from the length.")

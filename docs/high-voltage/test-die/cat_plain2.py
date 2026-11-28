@@ -294,18 +294,30 @@ E["NW0V"] = dict(
       "while {NT20V} differs from {NT20}: the difference lies elsewhere.",
     l="Under assumption B it lies in the other regime from {NT20V}, as "
       "{NW0} does from {NT20}.")
-E["NM1_6V"] = dict(
-    p="The Metal1 plate of 6 µm in the 6 V area.",
-    w=_DG + "Thick gate oxide is grown on active silicon, and the plate "
-      "lies over trench oxide, so the plate's oxide should not change. "
-      "Any change comes from the silicon under it.",
-    c=[("NM1_6", "the 6 V area in place of the 3.3 V area"),
-       ("NT20V", "a Metal1 plate of 6 µm in place of none")],
+E["NT20Vw"] = dict(
+    p="The plain well with only the well and its edge in the 6 V area: "
+      "half of the pair that locates where the 6 V area changes the "
+      "junction.",
+    w="The Dualgate layer, which marks where the thick gate oxide of the "
+      "6 V transistors is grown, covers the well and ends 0.5 µm beyond "
+      "its edge; the termination zone lies in the 3.3 V area. If the "
+      "6 V area changes the N-well itself or its edge, this structure "
+      "carries the change; if it changes what lies beside the well, "
+      "{NT20Vt} does.",
+    c=[("NT20", "the well and its edge in the 6 V area in place of "
+                "nothing"),
+       ("NT20V", "the layer over the well and its edge only in place of "
+                 "over the whole structure"),
+       ("NT20Vt", "the layer over the well in place of over the "
+                  "termination")],
     m="",
-    r="Its ratio to {NT20V} equal to that of {NM1_6} to {NT20}: a plate "
-      "works the same in either area.",
-    l="It has no copy, so a difference counts only if it exceeds the "
-      "spread of {NM1_6} and its copies.")
+    r="Equal to {NT20V} and different from {NT20}: the well or its edge "
+      "carries the difference. Equal to {NT20}: the termination does, "
+      "and {NT20Vt} should equal {NT20V}.",
+    l="The layer's edge 0.5 µm beyond the well's edge lies inside the "
+      "depletion region, so a change confined to that strip shows in "
+      "either structure. It has no copy, and the simulation has no 6 V "
+      "section, so its prediction is that of {NT20}.")
 E["NA0p6V"] = dict(
     p="NAT from 0.6 µm in the 6 V area.",
     w=_DG + "NAT blocks the P-well implant for native transistors, which "
@@ -316,14 +328,23 @@ E["NA0p6V"] = dict(
     m="",
     r="Equal to {NA0p6}: NAT acts the same in both areas.",
     l="As for {NA0p6}: a strip of 0.6 µm always remains beside the well.")
-E["NR1_2V"] = dict(
-    p="One floating ring at 2 µm in the 6 V area.",
-    w=_DG + "The ring is N-well, so if the 6 V area changes the N-well "
-      "or the substrate beside it, the gap between well and ring changes "
-      "too, and with it the voltage at which the ring is reached.",
-    c=[("NR1_2", "the 6 V area in place of the 3.3 V area"),
-       ("NT20V", "one floating ring at 2 µm in place of none")],
+E["NT20Vt"] = dict(
+    p="The plain well with only its termination in the 6 V area: the "
+      "other half of the pair with {NT20Vw}.",
+    w="The Dualgate layer covers everything outside a line 0.5 µm beyond "
+      "the well's edge, out to the edge of the fill block; the well and "
+      "its edge lie in the 3.3 V area. A P-well or a surface implant "
+      "that the 6 V area places beside a well acts here and not in "
+      "{NT20Vw}.",
+    c=[("NT20", "the termination in the 6 V area in place of nothing"),
+       ("NT20V", "the layer over the termination only in place of over "
+                 "the whole structure"),
+       ("NT20Vw", "the layer over the termination in place of over the "
+                  "well")],
     m="",
-    r="Its ratio to {NT20V} equal to that of {NR1_2} to {NT20}: a ring "
-      "works the same in either area.",
-    l="As for {NM1_6V}: one copy only.")
+    r="Equal to {NT20V} and different from {NT20}: what surrounds the "
+      "well in the 6 V area carries the difference, and {NW0V} and "
+      "{NA0p6V} show which surrounding.",
+    l="As for {NT20Vw}. A difference that neither structure carries "
+      "alone needs the layer over both the well and its surroundings, "
+      "as in {NT20V}.")

@@ -162,24 +162,28 @@ GROUPS = {
     "dualgate": dict(
         file="six-volt", title="6 V area",
         what="These structures lie under the Dualgate layer, which marks "
-             "the area of the thick-oxide 6 V transistors. They repeat the "
-             "plain well, the drawn P-well, a plate, NAT and a ring of the "
-             "3.3 V area, where every other structure lies.",
+             "the area of the thick-oxide 6 V transistors, wholly or in "
+             "part. They repeat the plain well, the drawn P-well and NAT "
+             "of the 3.3 V area, where every other structure lies.",
         works="The foundry's two N-well diode models have the same "
               "capacitance and different breakdown voltages, 11 V in the "
               "3.3 V area and 14 V in the 6 V area. Equal capacitance "
               "suggests the same well, so a difference would lie in what "
               "surrounds it: a P-well, or a surface implant, that differs "
               "between the two areas.",
-        read="Each member is compared with its twin in the 3.3 V area. "
-             "The mean of {NT20V} and {NT20Vb} against the group 1 value "
-             "says whether the area matters at all. {NW0V} against {NW0} "
-             "says whether it changes the N-well to P-well junction that "
-             "under A sets every N-well. The large well {CVNV} checks the "
-             "equal capacitance.",
-        limits="The layer covers the termination zone as well as the well, "
-               "so a difference cannot be assigned to either. The members "
-               "are simulated with the sections of their twins."),
+        read="The mean of {NT20V} and {NT20Vb} against the group 1 value "
+             "says whether the area matters at all. {NT20Vw}, with the "
+             "layer over the well and its edge only, and {NT20Vt}, with it "
+             "over the termination only, say which of the two carries a "
+             "difference. {NW0V} against {NW0} says whether the area "
+             "changes the N-well to P-well junction that under A sets "
+             "every N-well, and {NA0p6V} against {NA0p6} whether NAT acts "
+             "alike. The large well {CVNV} checks the equal capacitance.",
+        limits="The layer's edge on {NT20Vw} and {NT20Vt} lies 0.5 µm "
+               "beyond the well's edge, inside the depletion region, so a "
+               "change confined to that strip shows in both. No member "
+               "has a copy but {NT20V}, and the members are simulated "
+               "with the sections of their twins."),
     "plates": dict(
         file="field-plates", title="Field plates",
         what="A field plate is a conductor joined to the well that extends "
@@ -258,12 +262,12 @@ GROUPS = {
               "ring takes current once the well's depletion region reaches "
               "it, and that punch-through voltage rises roughly with the "
               "square of the gap ({P5}). The plain series has gaps of "
-              "2 µm, 3 µm, 5 µm, 8 µm and 12 µm, and the series under NAT "
+              "2 µm, 3 µm, 5 µm, 6.5 µm, 8 µm and 12 µm, and the series under NAT "
               "repeats them.",
         read="Under B the plain series and under An the series under NAT "
              "give the spacing rule. Under A the P-well in the gap fails "
              "before the ring is reached, and every member shows only "
-             "that. The copies show whether the gap prints alike across "
+             "that. The copy {NR1S5b} shows whether the gap prints alike across "
              "the die.",
         limits="The pad, its lead and the meter's cable load the ring with "
                "capacitance and leakage that a floating ring does not "
@@ -325,6 +329,6 @@ GROUPS = {
                "well's own edge. Every large well receives dummy fill "
                "inside the well. Series resistance in the well and the "
                "substrate distorts the reading at high frequency. The "
-               "smallest wells, 50 µm across, have the least capacitance, "
+               "smallest wells, 76 µm across, have the least capacitance, "
                "so the meter's resolution weighs most on them."),
 }
