@@ -364,8 +364,10 @@ def generate():
                      link(first_sentence(cat.E[n]["p"]), n)])
     title = "Structure catalogue"
     out = [".. _hvt-catalogue:", "", title, "=" * len(title), "",
-           wrap(f"Each of the {len(ORDER)} structures on the test die has "
-                f"an entry that states the one question it answers, how it "
+           wrap(f"Each of the {sum(not tdkit.large(n) for n in ORDER)} "
+                f"standard structures and "
+                f"{sum(tdkit.large(n) for n in ORDER)} large wells on the "
+                f"test die has an entry that states the one question it answers, how it "
                 f"works, what it is compared with, how it is measured, what "
                 f"the simulation predicts and what it cannot show. The "
                 f"entries are grouped by what the structures vary.", ""), ""]
