@@ -133,7 +133,10 @@ COLUMNS = {
 
 
 def write(rows):
+    """CSV text of a table. An @ is escaped, because reStructuredText turns
+    a word around one into a mailto link."""
     out = io.StringIO()
+    rows = [[str(c).replace("@", "\\@") for c in r] for r in rows]
     csv.writer(out, lineterminator="\n").writerows(rows)
     return out.getvalue()
 
