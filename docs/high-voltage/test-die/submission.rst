@@ -66,10 +66,10 @@ questions the quarter slot leaves open (:numref:`tab-hvt-half-slot`).
    * - NA1, NA2, NA4; NA0p6L
      - The width at which the strip beside NAT fills with P-well; the lead
        over a well under NAT
-   * - NAM1_15, NAM2_6, NAM2_9, NAM12; NAR1_3, NAR2_2, NAR5_2, NAR3M1
+   * - NAM1_15, NAM2_6, NAM12; NAR1_3, NAR2_2, NAR5_2, NAR3M1
      - Plates and rings where NAT clears the edge, as complete as the
        series without NAT
-   * - NR1S6p5; NAR1S2, NAR1S5, NAR1S6p5, NAR1S12
+   * - NR1S6p5; NAR1S2, NAR1S4, NAR1S5, NAR1S6p5
      - The spacing between two wells, at 6.5 µm between 5 µm and 8 µm, and
        under NAT at every gap of the series without NAT
    * - NGM2, NAGM2, DGM1
@@ -78,9 +78,12 @@ questions the quarter slot leaves open (:numref:`tab-hvt-half-slot`).
    * - NT20Vb, NT20Vw, NT20Vt, NW0V, NA0p6V; CVNV
      - What differs in the 6 V area, whether the well or its termination
        carries it, and whether its capacitance differs
-   * - NM1_15, NM2_9, NP6, NM12; NR2_2, NR3_3; DW1p5, DM1_10, DPM12
-     - The lengths, counts and gaps between the steps of the first set;
-       NM12 separates the polysilicon step of NPM12 from the NAT of NAM12
+   * - NM1_1p5, NM1_15, NM2_3, NP6, NM12; NR2_2, NR3_3; DW1p5, DM1_10,
+       DPM12
+     - The lengths, counts and gaps below, between and beyond the steps
+       of the first set; NM1_1p5 and NM2_3 lie where the metal series
+       still rise; NM12 separates the polysilicon step of NPM12 from the
+       NAT of NAM12
    * - CVN3, CVNA3, CVD2, CVNb, CVNAb, OPENb
      - Area and edge capacitance from three sizes with a residual, the
        same split for the deep N-well, and a second open reference

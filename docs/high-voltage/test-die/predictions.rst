@@ -535,7 +535,7 @@ under AnL and AnD equal those under BL and BD, and
    :name: fig-hvt-p5
    :alt: Graph of the predicted well voltage at which the current into a
          grounded ring reaches 1 nA, against the gap from the well to the
-         ring at 2, 3, 5, 6.5, 8 and 12 µm, one curve per process, solid
+         ring at 2, 3, 4, 5, 6.5 and 8 µm, one curve per process, solid
          for the plain series and dashed for the series under NAT, with an
          open triangle where the current did not reach 1 nA by the end of
          the sweep. Under BL and BD the voltage rises from 3.8 V at 2 µm to
@@ -552,8 +552,8 @@ under AnL and AnD equal those under BL and BD, and
          well leave zero within the first volts and the rings 3 µm away
          after about 12 V. Each then rises nearly parallel to the
          diagonal, a step below it. The rings at 5 µm rise by less than
-         8 V by the end of the sweep, and those at 6.5 µm, 8 µm and 12 µm
-         stay at zero. The BD curves follow the BL ones and end earlier.
+         8 V by the end of the sweep, and those at 6.5 µm and 8 µm stay at
+         zero. The BD curves follow the BL ones and end earlier.
 
    Predicted rise of ring 1 against well voltage.
 
@@ -601,8 +601,8 @@ Only under BL do the terminations differ, in ways the die can test:
   A. It still costs a third at 1.5 µm and a little at 3 µm.
 * Plates of Metal1, Metal2 and polysilicon all raise the edge, by 14 % to
   27 %. The polysilicon plate of 6 µm gains most. A Metal2 plate gains the
-  same at 6 µm, 9 µm and 12 µm, and a Metal1 plate gains little beyond
-  6 µm.
+  same at 6 µm and 12 µm and a little less at 3 µm, and a Metal1 plate
+  gains little beyond 6 µm.
 * One floating ring raises the edge about as much as a plate, more at a
   gap of 2 µm or 3 µm than at 1.4 µm, and almost nothing at 5 µm or
   beyond.

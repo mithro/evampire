@@ -621,7 +621,7 @@ its potential can be measured directly (:numref:`fig-hvt-contact`,
 :numref:`tab-hvt-contact`). Held at 0 V through its pad, a contacted ring
 is a neighbouring well, and the gap is the spacing that a well at the
 working voltage needs from a well at another voltage. The plain series
-has a single ring at 2 µm, 3 µm, 5 µm, 6.5 µm, 8 µm and 12 µm, and NR4S
+has a single ring at 2 µm, 3 µm, 4 µm, 5 µm, 6.5 µm and 8 µm, and NR4S
 has four rings. The series under NAT repeats the six gaps. NR1S5 has one
 copy, NR1S5b, 2.5 mm to its north.
 

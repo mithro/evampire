@@ -534,7 +534,7 @@ reaches it, and then follows the well at a fixed step below it
 (:ref:`hv-grading`). The well voltage at which the ring starts to follow is
 the :term:`punch-through` voltage of the gap. The procedure applies to
 the 14 structures with a pad on ring 1 (:numref:`fig-hvt-conn-p3`), six
-of them under NAT. On the rings at 5 µm, 6.5 µm, 8 µm and 12 µm, plain
+of them under NAT. On the rings at 4 µm, 5 µm, 6.5 µm and 8 µm, plain
 and under NAT, the ring is reached late or not at all, so P5 is their main
 procedure. Their floating potential is recorded all the same.
 
@@ -1022,12 +1022,14 @@ simulated range of dopings when P2 gives none.
 
 The result is the spacing rule for wells at different voltages. Rule NW.2b
 allows 1.4 µm, for circuits at 6 V or less (:numref:`tab-hvt-rules`). The
-rings at 1.6 µm, 2 µm and 3 µm are reached at low voltages. NR1S5,
-NR1S6p5, NR1S8 and NR1S12, with a ring at 5 µm, 6.5 µm, 8 µm and 12 µm,
-show what spacing a well at the working voltage needs from a neighbour at
-another voltage. Their gaps have no NAT, so under assumption An they are
-limited by P-well as under A. NAR1S2 to NAR1S12 repeat the six gaps under
-NAT, and give the spacing where NAT is what clears the edge.
+rings at 1.6 µm, 2 µm and 3 µm are reached at low voltages. NR1S4, NR1S5,
+NR1S6p5 and NR1S8, with a ring at 4 µm, 5 µm, 6.5 µm and 8 µm, show what
+spacing a well at the working voltage needs from a neighbour at another
+voltage. NR1S4 lies where the punch-through voltage rises most steeply
+with the gap, between the 3 µm and 5 µm values of :numref:`tab-hvt-p5`.
+Their gaps have no NAT, so under assumption An they are limited by P-well
+as under A. NAR1S2 to NAR1S8 repeat the six gaps under NAT, and give the
+spacing where NAT is what clears the edge.
 
 The onset in P3 and the punch-through voltage here are not the same
 number. P3 responds to femtoamperes and this procedure to 1 nA, six
