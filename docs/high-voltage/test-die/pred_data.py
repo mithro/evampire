@@ -100,14 +100,17 @@ def raw(name, proc):
 
 def stands_in(name, proc):
     """The process whose entry serves for a missing one, or None. An
-    equals A on a structure without NAT, and on an N-well under A the L
-    entry serves for D."""
+    equals A on a structure with no strip between an N-well and NAT: one
+    without NAT, or a deep N-well whose edge NAT overlaps (nat_gap of 0
+    or less, junction.py). On an N-well under A the L entry serves for
+    D."""
     gated, pw, deep, mod = parse(proc)
     if raw(name, proc) or name not in STRUCTS:
         return None
     g = "G" if gated else ""
     tries = []
-    if pw == "An" and STRUCTS[name]["nat_gap"] is None:
+    nat = STRUCTS[name]["nat_gap"]
+    if pw == "An" and (nat is None or nat <= 0):
         tries.append(g + "A" + deep + mod)
         pw = "A"
     if pw == "A" and deep == "D" and STRUCTS[name]["kind"] == "nw":

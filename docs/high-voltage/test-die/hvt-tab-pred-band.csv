@@ -183,8 +183,8 @@ DM1_6,"AL, AnL",30.4 to 31.3,25.8 to 39.1,DT20,1.04,None
 DM1_6,"AD, AnD",31.3 to 31.3,26.6 to 39.1,DT20,1.00,None
 DM1_6,BL,30.3 to 31.3,25.8 to 39.1,DT20,0.97,None
 DM1_6,BD,30.1 to 31.3,25.6 to 39.1,DT20,1.00,None
-DAo1,AL,31.1 to 31.3,26.4 to 39.1,DT20,1.04,None
-DAo1,AD,31.3 to 31.3,26.6 to 39.1,DT20,1.00,None
+DAo1,"AL, AnL",31.1 to 31.3,26.4 to 39.1,DT20,1.04,None
+DAo1,"AD, AnD",31.3 to 31.3,26.6 to 39.1,DT20,1.00,None
 DAo1,BL,30.3 to 31.3,25.8 to 39.1,DT20,1.00,None
 DAo1,BD,31.2 to 31.3,26.5 to 39.1,DT20,1.00,None
 NAR1_2,"AL, AD",17.7 to 17.7,12.4 to 20.4,NW0,1.00,AL corner not simulated
@@ -197,8 +197,8 @@ NAR3_2,AnL,101.2 to 101.2,86.0 to 126.5,NA0p6,1.51,None
 NAR3_2,AnD,60.1 to 60.1,51.1 to 75.1,NA0p6,0.97,None
 NAR3_2,BL,101.2 to 102.6,86.0 to 128.2,NT20,1.51,None
 NAR3_2,BD,61.1 to 61.1,51.9 to 76.4,NT20,1.00,None
-DAo1M1_6,AL,30.3 to 30.3,25.8 to 37.9,DT20,1.01,None
-DAo1M1_6,AD,31.3 to 31.3,26.6 to 39.1,DT20,1.00,None
+DAo1M1_6,"AL, AnL",30.3 to 30.3,25.8 to 37.9,DT20,1.01,None
+DAo1M1_6,"AD, AnD",31.3 to 31.3,26.6 to 39.1,DT20,1.00,None
 DAo1M1_6,BL,30.3 to 31.3,25.8 to 39.1,DT20,0.97,None
 DAo1M1_6,BD,31.3 to 31.3,26.6 to 39.1,DT20,1.00,None
 NT20b,"AL, AD, AnL, AnD",17.7 to 17.7,12.4 to 20.4,NW0,1.00,AL corner not simulated
@@ -250,8 +250,8 @@ DPM12,"AL, AnL",31.0 to 31.0,26.3 to 38.8,DT20,1.03,None
 DPM12,"AD, AnD",31.3 to 31.3,26.6 to 39.1,DT20,1.00,None
 DPM12,BL,31.3 to 31.3,26.6 to 39.1,DT20,1.00,None
 DPM12,BD,31.3 to 31.3,26.6 to 39.1,DT20,1.00,None
-DAo1C0,AL,32.4 to 32.4,27.5 to 40.5,DT20,1.08,None
-DAo1C0,AD,32.4 to 32.4,27.5 to 40.5,DT20,1.04,None
+DAo1C0,"AL, AnL",32.4 to 32.4,27.5 to 40.5,DT20,1.08,None
+DAo1C0,"AD, AnD",32.4 to 32.4,27.5 to 40.5,DT20,1.04,None
 DAo1C0,BL,32.3 to 32.4,27.5 to 40.5,DT20,1.04,None
 DAo1C0,BD,32.4 to 32.4,27.5 to 40.5,DT20,1.04,None
 NAR1S2,"AL, AD",17.7 to 17.7,12.4 to 20.4,NW0,1.00,AL corner not simulated
@@ -520,8 +520,8 @@ DM1_6b,"AL, AnL",31.3 to 31.3,26.6 to 39.1,DT20,1.04,None
 DM1_6b,"AD, AnD",31.3 to 31.3,26.6 to 39.1,DT20,1.00,None
 DM1_6b,BL,30.3 to 31.3,25.8 to 39.1,DT20,0.97,None
 DM1_6b,BD,31.3 to 31.3,26.6 to 39.1,DT20,1.00,None
-DAo1b,AL,31.3 to 31.3,26.6 to 39.1,DT20,1.04,None
-DAo1b,AD,30.4 to 30.4,25.8 to 38.0,DT20,0.97,None
+DAo1b,"AL, AnL",31.3 to 31.3,26.6 to 39.1,DT20,1.04,None
+DAo1b,"AD, AnD",30.4 to 30.4,25.8 to 38.0,DT20,0.97,None
 DAo1b,BL,31.3 to 31.3,26.6 to 39.1,DT20,1.00,None
 DAo1b,BD,30.4 to 30.4,25.8 to 38.0,DT20,0.97,None
 NR3_2b,"AL, AD, AnL, AnD",17.7 to 17.7,12.4 to 20.4,NW0,1.00,AL corner not simulated
