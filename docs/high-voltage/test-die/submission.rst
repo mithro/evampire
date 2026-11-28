@@ -166,6 +166,46 @@ or wire-bonded by the user to a carrier of their own. The chip-on-board
 option of wafer.space needs the library's pad ring at its standard
 positions, which this die does not have.
 
+An order for the die states the items of :numref:`tab-hvt-order-list`.
+
+.. list-table:: Items of the order
+   :name: tab-hvt-order-list
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Item
+     - Value
+   * - Run
+     - wafer.space run 3
+   * - Slot
+     - 0p5x1 (:numref:`tab-hvt-slots`)
+   * - File
+     - ``silicon/hvtest/hvtest.oas``, whose SHA-256 checksum equals the
+       one in :numref:`tab-hvt-precheck`
+   * - Top cell
+     - ``hvtest``
+   * - Delivery
+     - Bare dies, not chip-on-board
+   * - Dies
+     - At least five, from different positions along the reel
+       (:ref:`hvt-sample`)
+   * - Precheck
+     - Passed on the date in :numref:`tab-hvt-precheck`, with the image
+       named there
+
+The precheck handles four cells of the wafer.space library that identify
+a die: ``gf180mcu_ws_ip__qrcode_id``, ``gf180mcu_ws_ip__shuttle_id``,
+``gf180mcu_ws_ip__project_id`` and ``gf180mcu_ws_ip__marker``. Its script
+``scripts/klayout/generate_id.py``, in release 1.7.3 of the precheck
+[HV-WS-PRECHECK]_, requires them only for a chip-on-board order. Each
+must then be placed once, at a fixed position: three in the south-west
+corner and the marker in the north-east corner.
+
+For any order the script fills those of the four cells that are present,
+and it passes a layout without them. This die has none of the four, and
+is ordered as bare dies. Whether the upload of the platform accepts such
+a layout is an open question.
+
 Independent reviews
 -------------------
 
@@ -181,7 +221,9 @@ review on the same day examined the layout with the exchange of that
 review and the corrected method; its findings are the rows marked
 "Follow-up". A verification on the same day ran the analysis on synthetic
 measurement sets and read the method as a technician would; its findings
-are the rows marked "Verification".
+are the rows marked "Verification". A final assessment on the same day
+judged the die and the method against four criteria; its findings are the
+rows marked "Assessment".
 
 .. list-table:: Findings of the reviews and what changed
    :name: tab-hvt-reviews
@@ -414,6 +456,40 @@ are the rows marked "Verification".
      - Balance checked on P3; such a P5 sweep listed as inconclusive; the
        example follows the order of work and gives each such structure
        its neighbour's value
+   * - Assessment
+     - A shorted junction puts a step of 60 V on the capacitance meter's
+       high potential input through the bias tee; the safety rules left
+       out the substrate needle and the chuck at −60 V
+     - The meter's ratings, a clamp or the maker's fixture
+       (:numref:`tab-hvt-tee`); both named under safety
+   * - Assessment
+     - Under L with plates and rings that add nothing, the breakdown
+       voltages gave a confident D
+     - D needs the designs at the predicted cap and names the other
+       reading in its reason; the avalanche light confirms or contradicts
+       it (:numref:`tab-hvt-deep`)
+   * - Assessment
+     - The simulated breakdown with ring 1 at 0 V was never measured, and
+       a punch-through voltage above the limit of P5 could not be read
+     - A last sweep of P5 to the current limit, after the breakdown
+       sweeps (:numref:`tab-hvt-order`)
+   * - Assessment
+     - No measurement gave what the oxide under a plate holds, and no
+       table led from each outcome to a design step
+     - The oxide sweep P6 on the gated diodes (:numref:`tab-hvt-p6`); the
+       outcomes tabulated (:numref:`tab-hvt-outcomes`)
+   * - Assessment
+     - The figures of P5 and of the order of work left out stops and
+       steps; a limit was printed before its wells were swept; the sweeps
+       of P3 and P5 were not given as programs; NGP4 has no copy
+     - Figures completed; a limit waits for its wells; both programs
+       listed (:ref:`hv-test-method`); the limit of NGP4 stated in the
+       :doc:`catalogue`
+   * - Assessment
+     - The page named no items of the order, and did not say whether the
+       identification cells of the library are needed
+     - :numref:`tab-hvt-order-list`; the cells are required for
+       chip-on-board orders only
 
 The final review also put numbers on its confidence three times: for the
 die and method as it found them, after the corrections of the rows marked
@@ -672,6 +748,60 @@ alone, and no estimate exists for the state after those changes.
    * - The decision is correct and not undecided
      - 75 % for the surface P-well and 50 % for the deep layer
 
+The final assessment judged four criteria: a layout that can be
+submitted, a method comparable with the simulation, tests that work, and
+variants that suffice. It judged each met, with minor issues, which are
+the rows marked "Assessment". It recommended no change to the layout.
+
+Its own checks agreed with the record. The SHA-256 checksum of the file
+equals that of the precheck (:numref:`tab-hvt-precheck`). The layout has
+187 pad openings at the pad centres of the floor plan, 179 signal pads on
+179 distinct nets, and the 8 substrate pads on one net. The drawn
+dimensions and the connections of twelve structures equal the floor plan.
+The assessment reproduced the circuit of the bias tee and its arithmetic,
+and the constants of the pages equal those of the code.
+
+It ran the analysis on 660 synthetic measurement sets. The decision on
+the surface P-well was never wrong. With no capacitance call, or one that
+agreed, the deep-layer decision gave no wrong answer under faults of the
+usual kinds. It gave 17 confident wrong answers of one kind, which the
+second row marked "Assessment" addresses. Such an answer now names the
+other reading, and rests on the capacitance or the avalanche light to
+confirm it.
+
+The assessment also read all 20 pages of the test die as rendered, at
+widths of 1280 px and 400 px, in light and in dark mode. No page scrolled
+sideways, and 18 problems of figures and tables were corrected.
+
+Its estimates describe the die, the method and the analysis as it found
+them, before the changes in the rows marked "Assessment"
+(:numref:`tab-hvt-confidence-8`). They are that reviewer's alone, and no
+estimate exists for the state after those changes. The last figure is
+limited by the process, not by the set of variants
+(:numref:`tab-hvt-outcomes`).
+
+.. list-table:: Confidence stated by the final assessment
+   :name: tab-hvt-confidence-8
+   :header-rows: 1
+   :widths: 60 40
+
+   * - Statement
+     - As found
+   * - The platform accepts the file
+     - About 90 %
+   * - Most structures give a usable breakdown value
+     - 88 %
+   * - The decision is correct, or honestly undecided
+     - 96 % for the surface P-well and 88 % for the deep layer
+   * - The decision is correct and not undecided
+     - 78 % for the surface P-well and 55 % for the deep layer
+   * - The die gives a usable result of some kind, a firm negative
+       included
+     - About 85 %
+   * - The die gives a termination or a spacing rule that holds 57 V or
+       more with margin
+     - 35 % to 40 %
+
 The reviews left four things open. No simulation represents a vertex in
 three dimensions. The effect of the Metal5 lead is bounded by four
 structures, for a plain well, a plate, a ring and a well under NAT, and
@@ -686,3 +816,6 @@ Open questions
   same file? The local precheck is one release behind.
 * Does the Metal4 fill under a pad change what the pad holds at 150 V? The
   fill floats, 0.9 µm below the pad.
+* Does the upload of the platform accept a bare-die layout without the
+  four identification cells? The precheck does. To be confirmed with
+  wafer.space before purchase.

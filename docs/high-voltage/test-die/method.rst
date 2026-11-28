@@ -2599,6 +2599,8 @@ nominal predictions.
    :header-rows: 1
    :widths: 10 30 30 30
 
+.. _hvt-sample:
+
 Sample size and records
 -----------------------
 
