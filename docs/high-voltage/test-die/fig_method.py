@@ -31,15 +31,15 @@ STRUCTS, _ = tdkit.load()
 BOX = "#eef3f8"
 
 
-def conn(title, name, boxes, note):
+def conn(title, name, boxes, note, sub_label="0 V"):
     """A connection diagram. boxes: (terminal, lines) with terminal one of
-    well, sub, ring, plate."""
+    well, sub, ring, plate. sub_label: the text over the P+ contact."""
     w, h = 640, 380
     y0 = 250
     p = STRUCTS[name]
     sec = Section(p, 40, y0, 560)
     b = [ARROW, text(20, 24, title, anchor="start", weight="bold")]
-    b += sec.silicon() + sec.metal(False)
+    b += sec.silicon() + sec.metal(False, sub_label)
     ins, wd, term = p["inset"], p["ncomp_w"], p["term"]
     where = {"well": (sec.x(-ins - wd / 2), y0 - 36),
              "sub": (sec.x(term + wd / 2), y0 - 58)}
@@ -88,7 +88,7 @@ def p2():
         ("sub", ["LCR meter, high terminal", "on the substrate pads and",
                  "the chuck; DC bias to −60 V"])],
         "The chuck is joined to the high terminal or left floating, never "
-        "grounded; repeat on OPEN and subtract.")
+        "grounded; repeat on OPEN and subtract.", sub_label=None)
 
 
 def p3():
@@ -178,23 +178,25 @@ def ring_follow():
                       dash="6 4", width=1.2))
     b.append(text(*ax.px(60, 66), "ring = well", anchor="end", size=12,
                   fill=GREY))
-    b.append(polyline([ax.px(0, 0), ax.px(28, 0), ax.px(34, 3),
-                       ax.px(100, 66)], stroke=BLUE, width=2.4))
-    x, y = ax.px(28, 0)
-    b.append(text(x, y - 46, "punch-through voltage:", size=12))
-    b.append(text(x, y - 30, "the ring starts to follow", size=12))
-    b.append(line(x, y - 24, x, y - 4, marker=True, width=1.2))
+    b.append(polyline([ax.px(0, 0), ax.px(45, 0), ax.px(51, 3),
+                       ax.px(100, 50)], stroke=BLUE, width=2.4))
+    x, y = ax.px(45, 0)
+    b.append(text(x + 30, y - 66, "punch-through voltage:", anchor="end",
+                  size=12))
+    b.append(text(x + 30, y - 50, "the ring starts to follow", anchor="end",
+                  size=12))
+    b.append(line(x, y - 44, x, y - 4, marker=True, width=1.2))
     xa, ya = ax.px(80, 80)
-    _, yb = ax.px(80, 47)
+    _, yb = ax.px(80, 31)
     b.append(line(xa, ya + 2, xa, yb - 2, marker=True, start=True,
                   width=1.2))
     b.append(text(xa + 8, (ya + yb) / 2 + 4, "step held", anchor="start",
                   size=12))
     b.append(text(xa + 8, (ya + yb) / 2 + 20, "by the gap", anchor="start",
                   size=12))
-    b.append(text(*ax.px(42, 5.5), "below it, the reading is set by",
+    b.append(text(*ax.px(12, 7), "below it, the reading is set",
                   anchor="start", size=12, fill=GREY))
-    b.append(text(*ax.px(42, 1.5), "the meter and by leakage",
+    b.append(text(*ax.px(12, 2), "by the meter and by leakage",
                   anchor="start", size=12, fill=GREY))
     return svg(w, h, b)
 
@@ -222,20 +224,19 @@ def gated_iv():
     b.append(text(*ax.px(6, 8.5), "(low well voltage)", size=11, fill=DEPL))
     for v, s, col, yv in ((-2, "flat-band voltage", INK, 0.6),
                           (14, "field threshold", DEPL, 0.6),
-                          (36, "field threshold at a", BLUE, 1.2)):
+                          (36, "field threshold at a", BLUE, 1.9)):
         x, _ = ax.px(v, 0)
         b.append(line(x, ax.y0, x, ax.y0 + ax.h, stroke=col, dash="2 4",
                       width=1))
-        b.append(text(x + 4, ax.px(0, yv)[1], s, anchor="start", size=12,
-                      fill=col))
-    b.append(text(ax.px(36, 0)[0] + 4, ax.px(0, 0.6)[1],
-                  "higher well voltage", anchor="start", size=12, fill=BLUE))
+        end = col == BLUE       # left of its line, inside the frame
+        b.append(text(x - 4 if end else x + 4, ax.px(0, yv)[1], s,
+                      anchor="end" if end else "start", size=12, fill=col))
+    b.append(text(ax.px(36, 0)[0] - 4, ax.px(0, 1.3)[1],
+                  "higher well voltage", anchor="end", size=12, fill=BLUE))
     b.append(text(*ax.px(-21, 2.1), "junction leakage only", anchor="start",
                   size=12))
-    b.append(text(*ax.px(1, 5.6), "plus generation at the", anchor="start",
-                  size=12))
-    b.append(text(*ax.px(1, 5.0), "depleted surface", anchor="start",
-                  size=12))
+    for k, s in enumerate(("plus generation", "at the depleted", "surface")):
+        b.append(text(*ax.px(1, 5.6 - 0.55 * k), s, anchor="start", size=11))
     return svg(w, h, b)
 
 
@@ -262,7 +263,7 @@ def deep_pattern():
     _, y = ax.px(0, 1.15)
     b.append(line(ax.x0, y, ax.x0 + ax.w, y, stroke=GREY, dash="5 4",
                   width=1))
-    b.append(text(ax.x0 + ax.w - 4, y + 13, "1.15: exceeds D", anchor="end",
+    b.append(text(ax.x0 + ax.w - 14, y + 13, "1.15: exceeds D", anchor="end",
                   size=10, fill=GREY))
     series = (("under L", DEPL, [rl for rl, _ in rows]),
               ("under D", INK, [rd for _, rd in rows]),
