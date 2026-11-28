@@ -782,19 +782,67 @@ Measurement
    ring at 4 µm, a gap that no floating-ring structure has.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure. The
-   well voltage at which ring current starts places the punch-through curve
-   between :ref:`NR1S3 <hvt-s-nr1s3>` and :ref:`NR1S5 <hvt-s-nr1s5>`, and
-   tests the equivalent-gap equation of :ref:`P3 <hvt-p3>` at a gap it was
-   not fitted to alone. The breakdown voltage with the ring floating shows
-   on which side of 4 µm the best gap of a single ring lies. The prediction
-   with ring 1 held at 0 V, as in :ref:`P5 <hvt-p5>`, is in
-   :numref:`tab-hvt-p5`, where it is not yet simulated.
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nr1s4`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. The
+   simulation predicts ring current from 29.5 V under BL, between the 13.2 V
+   of :ref:`NR1S3 <hvt-s-nr1s3>` and the 55.1 V of :ref:`NR1S5
+   <hvt-s-nr1s5>`: a neighbour 4 µm away is safe to about half the working
+   voltage. With the ring floating it predicts 89.6 V at the edge and 74.7 V
+   at the corner section, below :ref:`NR1S3 <hvt-s-nr1s3>`, so the best gap
+   of a single ring lies under 4 µm. The prediction with ring 1 held at 0 V,
+   as in :ref:`P5 <hvt-p5>`, is in :numref:`tab-hvt-p5`.
+   :numref:`fig-hvt-sr-nr1s4` plots the predicted rise of ring 1.
 
 Limits
    As for :ref:`NR1S5 <hvt-s-nr1s5>`. As a floating ring it carries the
    capacitance and leakage of the ring's pad and lead, which :ref:`NR1_3
    <hvt-s-nr1-3>` does not have.
+
+.. list-table:: NR1S4: predicted breakdown voltage by process
+   :name: tab-hvt-sp-nr1s4
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD, AnL, AnD
+     - 17.7
+     - –
+     - 17.7 to 17.7
+     - 12.4 to 20.4
+     - 1.00 of :ref:`NW0 <hvt-s-nw0>`
+   * - BL
+     - 89.6
+     - 74.7
+     - 74.7 to 83.4
+     - 63.5 to 104.2
+     - 1.11 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 91.2
+     - 83.4
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 61.0
+     - 61.0 to 61.0
+     - 51.9 to 76.2
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
+
+.. figure:: hvt-s-NR1S4-ring.svg
+   :name: fig-hvt-sr-nr1s4
+   :alt: Graph of the predicted rise of ring 1 of NR1S4 against well
+         voltage, one curve per process that has a result, with a diagonal
+         marking ring voltage equal to well voltage. Each curve leaves zero
+         after a few volts and then rises below the diagonal.
+
+   Predicted rise of ring 1 of NR1S4.
 
 .. _hvt-s-nar1s3:
 
@@ -1447,17 +1495,78 @@ Measurement
    at 4 µm under NAT.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure.
-   Under An the punch-through follows :ref:`NR1S4 <hvt-s-nr1s4>` under B,
-   and with :ref:`NAR1S3 <hvt-s-nar1s3>` and :ref:`NAR1S5 <hvt-s-nar1s5>` it
-   gives the shape of the curve under NAT. Under A, P-well in the strips
-   limits it, as for :ref:`NR1S3 <hvt-s-nr1s3>`. The prediction with ring 1
-   held at 0 V, as in :ref:`P5 <hvt-p5>`, is in :numref:`tab-hvt-p5`, where
-   it is not yet simulated.
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nar1s4`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. Under
+   An the simulation predicts the values of :ref:`NR1S4 <hvt-s-nr1s4>` under
+   B: ring current from 29.5 V, and 89.6 V at the edge with the ring
+   floating. With :ref:`NAR1S3 <hvt-s-nar1s3>` and :ref:`NAR1S5
+   <hvt-s-nar1s5>` it gives the shape of the curve under NAT. Under A,
+   P-well in the strips limits it, as for :ref:`NR1S3 <hvt-s-nr1s3>`. The
+   prediction with ring 1 held at 0 V, as in :ref:`P5 <hvt-p5>`, is in
+   :numref:`tab-hvt-p5`. :numref:`fig-hvt-sr-nar1s4` plots the predicted
+   rise of ring 1.
 
 Limits
    As for :ref:`NAR1S3 <hvt-s-nar1s3>`. If NAT does not clear the strips,
    the structure repeats :ref:`NR1S4 <hvt-s-nr1s4>` under assumption A.
+
+.. list-table:: NAR1S4: predicted breakdown voltage by process
+   :name: tab-hvt-sp-nar1s4
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD
+     - 17.7
+     - –
+     - 17.7 to 17.7
+     - 12.4 to 20.4
+     - 1.00 of :ref:`NW0 <hvt-s-nw0>`
+   * - AnL
+     - 89.6
+     - 74.7
+     - 74.7 to 74.7
+     - 63.5 to 93.4
+     - 1.11 of :ref:`NA0p6 <hvt-s-na0p6>`
+   * - AnD
+     - 62.9
+     - 61.9
+     - 61.9 to 61.9
+     - 52.6 to 77.4
+     - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
+   * - BL
+     - 89.6
+     - 74.7
+     - 74.7 to 83.4
+     - 63.5 to 104.2
+     - 1.11 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 91.2
+     - 83.4
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 61.0
+     - 61.0 to 61.0
+     - 51.9 to 76.2
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
+
+.. figure:: hvt-s-NAR1S4-ring.svg
+   :name: fig-hvt-sr-nar1s4
+   :alt: Graph of the predicted rise of ring 1 of NAR1S4 against well
+         voltage, one curve per process that has a result, with a diagonal
+         marking ring voltage equal to well voltage. Each curve leaves zero
+         after a few volts and then rises below the diagonal.
+
+   Predicted rise of ring 1 of NAR1S4.
 
 .. _hvt-s-nr1s6p5:
 

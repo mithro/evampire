@@ -1706,8 +1706,8 @@ Predicted
    The simulated breakdown voltages are in :numref:`tab-hvt-sp-nm2-3`. The
    row of each family's nominal process also gives the family's band, its
    agreement range and the predicted ratio to the reference structure. Below
-   :ref:`NM2_6 <hvt-s-nm2-6>`, which the simulation predicts by a little at
-   the straight edge and by more at the corner section: the Metal2 series
+   :ref:`NM2_6 <hvt-s-nm2-6>`, which the simulation predicts by 0.8 V at the
+   straight edge and 3.2 V at the corner section under BL: the Metal2 series
    still rises between 3 µm and 6 µm. Equal to it: 3 µm of Metal2 is already
    enough.
 
@@ -2057,16 +2057,55 @@ Measurement
    Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 590, 3445 µm.
 
 Predicted
-   Not yet simulated: the results file has no entry for this structure.
-   Between :ref:`NT20 <hvt-s-nt20>` and :ref:`NM1_3 <hvt-s-nm1-3>`: the gain
-   of a Metal1 plate grows with length below 3 µm, and the pair with
-   :ref:`NM1_3 <hvt-s-nm1-3>` gives its slope. Equal to :ref:`NM1_3
-   <hvt-s-nm1-3>`: a Metal1 plate has its full gain within 1.5 µm.
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nm1-1p5`. The
+   row of each family's nominal process also gives the family's band, its
+   agreement range and the predicted ratio to the reference structure. Below
+   :ref:`NM1_3 <hvt-s-nm1-3>` by about 2 V, which the simulation predicts,
+   86.6 V against 88.5 V at the edge under BL: a Metal1 plate has nearly its
+   full gain within 1.5 µm. Half-way between :ref:`NT20 <hvt-s-nt20>` and
+   :ref:`NM1_3 <hvt-s-nm1-3>`: the gain grows with length below 3 µm.
 
 Limits
-   The simulation predicts the Metal1 series flat from 3 µm to 15 µm, so
-   this is its only member on the rising part. No structure under NAT
-   repeats this length.
+   From 3 µm to 15 µm the simulated Metal1 series rises by about 2 V more,
+   so the whole series is nearly flat, and the 2 V to :ref:`NM1_3
+   <hvt-s-nm1-3>` is far inside the 15 % tolerance of a ratio. No structure
+   under NAT repeats this length.
+
+.. list-table:: NM1_1p5: predicted breakdown voltage by process
+   :name: tab-hvt-sp-nm1-1p5
+   :header-rows: 1
+   :widths: 18 16 16 17 17 16
+
+   * - Process
+     - Straight edge (V)
+     - Corner section (V)
+     - Family band (V)
+     - Agreement range (V)
+     - Predicted ratio
+   * - AL, AD, AnL, AnD
+     - 17.5
+     - –
+     - 17.5 to 17.5
+     - 12.2 to 20.1
+     - 0.99 of :ref:`NW0 <hvt-s-nw0>`
+   * - BL
+     - 86.6
+     - 81.5
+     - 81.5 to 82.0
+     - 69.3 to 102.5
+     - 1.22 of :ref:`NT20 <hvt-s-nt20>`
+   * - BLq
+     - 87.2
+     - 82.0
+     - –
+     - –
+     - –
+   * - BD
+     - 62.9
+     - 60.2
+     - 60.2 to 60.2
+     - 51.2 to 75.2
+     - 0.98 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nm1-6c:
 
