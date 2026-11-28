@@ -68,13 +68,13 @@ def half(north):
         x, y = px(*site["pad"])
         b.append(rect(cx, cy - 0.7, x - cx, 1.4, METAL, stroke="none"))
         b.append(rect(x - pad / 2, y - pad / 2, pad, pad, COLOUR[key]))
-        b.append(text(x, y - pad / 2 - 2, name, size=fit(name)))
+        b.append(text(x, y - pad / 2 - 3, name, size=fit(name)))
         if "aux_pad" in site:
             x, y = px(*site["aux_pad"])
             b.append(rect(x - pad / 2, y - pad / 2, pad, pad, COLOUR[key],
                           dash="3 2"))
             aux = f"{name}.{site['aux_role'][0].upper()}"
-            b.append(text(x, y - pad / 2 - 2, aux, size=fit(aux)))
+            b.append(text(x, y - pad / 2 - 3, aux, size=fit(aux)))
     k = 0
     for n, (x, y) in enumerate(man["sub_pads"]):
         if not inside(y):
