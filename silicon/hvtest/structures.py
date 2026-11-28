@@ -10,8 +10,9 @@ micrometres (a "p" stands for the decimal point). Unless a name says otherwise t
   P / M1 / M2   field plate of poly / Metal1 / Metal2, length beyond the well edge
   R   floating rings (number, then first gap)
   G   gated diode: the plate has its own pad      S  ring 1 has its own pad
-  b, c  further copies                             L  wide Metal5 lead
-  V   in the 6 V (Dualgate) area                   H  half the side of the well
+  b, c, d  further copies                          L  wide Metal5 lead
+  V   in the 6 V (Dualgate) area; Vw the well and its edge only, Vt the termination only
+  H   half the side of the well
 
 The first 78 sites (rows 0 to 12) are the die as first laid out for the quarter slot. The
 sites after them (MORE_ONE_PAD_FIRST onwards) fill the rest of the half slot 0p5x1: variants

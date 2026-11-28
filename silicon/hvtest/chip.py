@@ -27,7 +27,7 @@ PAD_OPEN = 90.0
 SITE_W, SITE_H = 300.0, 150.0  # site pitch
 LARGE_BAND = 300.0  # height of one band at the top for wells too big for a site
 BUS_W = 6.0
-LABEL_H = 20.0  # height of the Metal5 labels
+LABEL_H = 20.0  # line height of the Metal5 labels; the capitals are 17.5 um high
 
 
 def pad_cell(layout):
