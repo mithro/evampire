@@ -23,7 +23,7 @@
 <rect x="20.0" y="44" width="186" height="70" rx="5" fill="#eef3f8" stroke="#222222"/>
 <text x="113.0" y="64" text-anchor="middle" font-size="12" font-weight="bold" fill="#222222">SMU channel A, well pad</text>
 <text x="113.0" y="80" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">force 0 V to 150 V</text>
-<text x="113.0" y="96" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">limit 10 µA</text>
+<text x="113.0" y="96" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">the sweep ends at 1 µA</text>
 <polyline points="110.0,114 110.0,150 110.0,150 110.0,214" stroke="#222222" stroke-width="1.6" fill="none"/>
 <circle cx="110.0" cy="214.0" r="3.5" fill="#222222"/>
 <rect x="227.0" y="44" width="186" height="70" rx="5" fill="#eef3f8" stroke="#222222"/>
