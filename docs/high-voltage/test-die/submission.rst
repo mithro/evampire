@@ -305,7 +305,8 @@ a whole, and its findings are the rows marked "Fifth".
        voltage rises from 13 V to 55 V, and no metal plate was shorter
        than 3 µm
      - NR1S12, NAR1S12, NM2_9 and NAM2_9 replaced on their sites by
-       NR1S4, NAR1S4, NM2_3 and NM1_1p5
+       NR1S4, NAR1S4, NM2_3 and NM1_1p5. The gap of 4 µm is predicted to
+       punch through at 29.5 V (:numref:`tab-hvt-p5`)
    * - Fifth
      - One N-well structure above its D prediction selected L, and the
        square corners and the short-distance series can lie there under
@@ -504,7 +505,8 @@ method and the analysis in the rows marked "Fifth" corrected before any
 measurement. The exchange of four structures in the first of those rows
 followed the review, so the extraction above describes the layout before
 the exchange. The connection check of the build flow (`Build steps`_)
-ran on the layout with the exchange, and passed.
+ran on the layout with the exchange. It checked 157 sites and reported no
+problem.
 
 The review gave its confidence once (:numref:`tab-hvt-confidence-5`),
 before the corrections. The estimates are that reviewer's alone. The last

@@ -538,8 +538,10 @@ under AnL and AnD equal those under BL and BD, and
          ring at 2, 3, 4, 5, 6.5 and 8 µm, one curve per process, solid
          for the plain series and dashed for the series under NAT, with an
          open triangle where the current did not reach 1 nA by the end of
-         the sweep. Under BL and BD the voltage rises from 3.8 V at 2 µm to
-         55 V and 59 V at 5 µm, and every wider gap has a triangle.
+         the sweep. Under BL and BD the voltage rises from 3.8 V at 2 µm
+         through 13 V at 3 µm and 30 V at 4 µm to 55 V and 59 V at 5 µm,
+         and every wider gap has a triangle. Under AL every gap has a
+         triangle near 20 V.
 
    Predicted punch-through voltage to a grounded ring against the gap.
 
@@ -551,7 +553,9 @@ under AnL and AnD equal those under BL and BD, and
          voltage equal to well voltage. The rings 1.6 µm and 2 µm from the
          well leave zero within the first volts and the rings 3 µm away
          after about 12 V. Each then rises nearly parallel to the
-         diagonal, a step below it. The rings at 5 µm rise by less than
+         diagonal, a step below it. The rings 4 µm away leave zero after
+         about 30 V and reach about 30 V at a well voltage of 95 V under
+         BL. The rings at 5 µm rise by less than
          8 V by the end of the sweep, and those at 6.5 µm and 8 µm stay at
          zero. The BD curves follow the BL ones and end earlier.
 
@@ -601,11 +605,12 @@ Only under BL do the terminations differ, in ways the die can test:
   A. It still costs a third at 1.5 µm and a little at 3 µm.
 * Plates of Metal1, Metal2 and polysilicon all raise the edge, by 14 % to
   27 %. The polysilicon plate of 6 µm gains most. A Metal2 plate gains the
-  same at 6 µm and 12 µm and a little less at 3 µm, and a Metal1 plate
-  gains little beyond 6 µm.
+  same at 6 µm and 12 µm and about 1 V less at 3 µm. A Metal1 plate gains
+  about 2 V less at 1.5 µm than at 3 µm, and little beyond 6 µm.
 * One floating ring raises the edge about as much as a plate, more at a
-  gap of 2 µm or 3 µm than at 1.4 µm, and almost nothing at 5 µm or
-  beyond.
+  gap of 2 µm or 3 µm than at 1.4 µm. At 4 µm it still adds 14 V at the
+  edge and 8 V at the corner section, and at 5 µm or beyond almost
+  nothing.
 * Two rings from a gap of 2 µm raise the edge to about 106 V, and a third
   to a fifth ring add nothing to that. Three to five rings from a gap of
   1.4 µm to 1.6 µm reach about 110 V, the highest values on the die.

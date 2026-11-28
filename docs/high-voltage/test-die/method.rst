@@ -806,8 +806,8 @@ one at a narrow gap. The simulated values follow
 
 The fit is a least-squares line of :math:`\sqrt{V}` against the gap,
 under B, where every gap is bare substrate. Under BL it gives
-:math:`k = 3.46` V/µm² and :math:`g_0 = 0.93` µm for the ring onsets of
-P3, and :math:`k = 3.37` V/µm² and :math:`g_0 = 0.97` µm for the values
+:math:`k = 3.42` V/µm² and :math:`g_0 = 0.93` µm for the ring onsets of
+P3, and :math:`k = 3.33` V/µm² and :math:`g_0 = 0.97` µm for the values
 of P5 (:download:`calc.py <calc.py>`, section 5). NAT gives the same values
 under An, and under A only gaps of 1.6 µm or less punch through before
 breakdown, so each family uses the fit of B with its own deep layer.
@@ -829,11 +829,11 @@ NR1S2 under BL predicts 3.8 V:
 
 .. math::
 
-   \sqrt{3.8 / 3.37} &= 1.062\ \text{µm} \\
-   V_\text{low} &= 3.37 \times (1.062 - 0.6)^2 = 0.7\ \text{V} \\
-   V_\text{high} &= 3.37 \times (1.062 + 0.6)^2 = 9.3\ \text{V}
+   \sqrt{3.8 / 3.33} &= 1.068\ \text{µm} \\
+   V_\text{low} &= 3.33 \times (1.068 - 0.6)^2 = 0.7\ \text{V} \\
+   V_\text{high} &= 3.33 \times (1.068 + 0.6)^2 = 9.3\ \text{V}
 
-The same 0.6 µm is 0 V to 5.2 V at 1.6 µm, but 40.0 V to 72.7 V at 5 µm,
+The same 0.6 µm is 0 V to 5.2 V at 1.6 µm, but 40.0 V to 72.6 V at 5 µm,
 27 % below and 32 % above (:download:`calc.py <calc.py>`, section 5). A
 rule in volts would therefore be too strict at the narrow gaps or too
 loose at the wide ones.
@@ -908,7 +908,7 @@ Moving the effective gap by a fixed amount per e-fold of doping fits both
      - Coefficient of the fit of `Floating-ring potential (P3)`_
      - V/µm\ :sup:`2`
    * - :math:`S`
-     - Change of the effective gap per e-fold of doping, 0.322 µm, by
+     - Change of the effective gap per e-fold of doping, 0.324 µm, by
        least squares to NR3_2
      - µm
 
@@ -921,9 +921,9 @@ substrate. At :math:`2 \times 10^{15}` cm\ :sup:`-3`:
 .. math::
 
    f &= 2 / 3.56 = 0.562 \\
-   \sqrt{55.1 / 3.37} + 0.322 \ln 0.562 &= 4.044 - 0.186
-     = 3.858\ \text{µm} \\
-   V &= 3.37 \times 0.562 \times 3.858^2 = 28.2\ \text{V}
+   \sqrt{55.1 / 3.33} + 0.324 \ln 0.562 &= 4.068 - 0.187
+     = 3.881\ \text{µm} \\
+   V &= 3.33 \times 0.562 \times 3.881^2 = 28.2\ \text{V}
 
 .. figure:: hvt-pt-doping.svg
    :name: fig-hvt-pt-doping
@@ -932,7 +932,7 @@ substrate. At :math:`2 \times 10^{15}` cm\ :sup:`-3`:
          at 1.55 V, 4.00 V and 6.88 V. A dashed straight line through the
          nominal point, proportion alone, passes above the low point and
          below the high one. A solid curve with the effective gap moving
-         0.322 µm per e-fold passes through all three.
+         0.324 µm per e-fold passes through all three.
 
    Ring onset of NR3_2 against substrate doping: proportion alone and with
    the moving edge.
@@ -1210,7 +1210,9 @@ rings at 1.6 µm, 2 µm and 3 µm are reached at low voltages. NR1S4, NR1S5,
 NR1S6p5 and NR1S8, with a ring at 4 µm, 5 µm, 6.5 µm and 8 µm, show what
 spacing a well at the working voltage needs from a neighbour at another
 voltage. NR1S4 lies where the punch-through voltage rises most steeply
-with the gap, between the 3 µm and 5 µm values of :numref:`tab-hvt-p5`.
+with the gap. Under BL the simulation gives 13.2 V at 3 µm, 29.5 V at
+4 µm and 55.1 V at 5 µm (:numref:`tab-hvt-p5`), the last just under the
+57 V working voltage, and no punch-through before breakdown from 6.5 µm.
 Their gaps have no NAT, so under assumption An they are limited by P-well
 as under A. NAR1S2 to NAR1S8 repeat the six gaps under NAT, and give the
 spacing where NAT is what clears the edge.
@@ -1463,7 +1465,10 @@ within 0.05 of 1 under D and at least 1.15 under L
 (:numref:`tab-hvt-pred-band`). The 0.05 covers the spread of the D
 predictions of those structures, at most 0.04, and the 1.15 is the
 tolerance of a ratio. A structure and its copies count once, as their
-mean.
+mean. Every plate on a well with cut corners counts, from NM1_1p5
+upwards, and most ring structures whose first gap is 3 µm or less.
+NR1_1p4 and NR1S4 do not, since both are predicted at 1.11 under L, nor
+do the wider contacted gaps, predicted at 1.
 
 Square corners do not count, nor do the series that bring the P+ ring or
 a drawn P-well close to the well: NC0 and NA0p6C0, NT1 and NT2, NW1p5 and
@@ -2036,7 +2041,7 @@ Open questions
   gap for punch-through, 15 % or 1 V for the ring step, and the
   capacitance threshold half-way between L and D? Each rests on the
   simulation's own spread, not on silicon.
-* Does the shift of the effective gap with doping, 0.322 µm per e-fold,
+* Does the shift of the effective gap with doping, 0.324 µm per e-fold,
   hold at gaps other than 2 µm? Only NR3_2 was simulated at three
   dopings.
 * Is a band of 0.85 to 1.15 right for the outlier check by die? It rests
