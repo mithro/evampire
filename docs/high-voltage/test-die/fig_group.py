@@ -35,6 +35,22 @@ def point(name, proc):
     return (min(low), "reached") if low else (None, None)
 
 
+def ref_label(ax, y, s, data):
+    """The label of a dashed reference line at height y, at the place along
+    the line where the fewest points of the data lie under it."""
+    wid = 5.4 * len(s)
+    best = None
+    for dy in (-4, 11):                 # above the line, then below it
+        for frac in (1, 0, 0.5, 0.75, 0.25):
+            x1 = ax.x0 + 4 + wid + (ax.w - 8 - wid) * frac
+            hits = sum(1 for px, py in data
+                       if x1 - wid - 6 < px < x1 + 6
+                       and y + dy - 14 < py < y + dy + 6)
+            if best is None or hits < best[0]:
+                best = (hits, x1, y + dy)
+    return text(best[1], best[2], s, anchor="end", size=10, fill=GREY)
+
+
 def trend(title, xlabel, xticks, curves, note=""):
     """curves: (label, process, [(x, structure), ...]). xticks: (x, text)."""
     xs = [x for x, _ in xticks]
@@ -47,13 +63,13 @@ def trend(title, xlabel, xticks, curves, note=""):
     b = [text(20, 24, title, anchor="start", weight="bold")]
     b += ax.frame(xticks, [(v, str(v)) for v in range(0, int(vmax) + 1, 20)],
                   xlabel, "predicted breakdown (V)")
+    refs, data = [], []
     for v, s in ((14, "published 14 V"), (57, "57 V")):
         if v < vmax:
             _, y = ax.px(xs[0], v)
             b.append(line(ax.x0, y, ax.x0 + ax.w, y, stroke=GREY, dash="5 4",
                           width=1))
-            b.append(text(ax.x0 + ax.w - 4, y - 4, s, anchor="end", size=10,
-                          fill=GREY))
+            refs.append((y, s))
     seen = 0
     for label, proc, pts, *rest in curves:
         fam = pd.family(proc)
@@ -68,10 +84,18 @@ def trend(title, xlabel, xticks, curves, note=""):
         for x, v, k in got:
             if k:
                 b.append(marker(*ax.px(x, v), k, "edge", col))
+                data.append(ax.px(x, v))
+        if len(solid) > 1 and xlabel != "structure":
+            for (xa, ya), (xb, yb) in zip(solid, solid[1:]):
+                m = max(2, int(abs(xb - xa) / 4))
+                data += [(xa + (xb - xa) * i / m, ya + (yb - ya) * i / m)
+                         for i in range(m + 1)]
         y = ax.y0 + 14 + 18 * seen
         b.append(marker(ax.x0 + ax.w + 16, y - 4, "bv", "edge", col))
         b.append(text(ax.x0 + ax.w + 26, y, label, anchor="start", size=11))
         seen += 1
+    for y, s in refs:
+        b.append(ref_label(ax, y, s, data))
     if not seen:
         b.append(text(ax.x0 + ax.w / 2, ax.y0 + ax.h / 2,
                       "not yet simulated", size=13))
@@ -133,11 +157,15 @@ def dualgate():
     twins = ["NT20", "NT20", "NT20", "NW0", "NA0p6"]
     pts = list(enumerate(names))
     curves = []
-    for f in ("AL", "BL"):
+    # The twin sits beside its structure, in a lighter tint of the colour
+    # of the process, so that equal values do not hide each other.
+    for f, tint in (("AL", "#e8a79f"), ("BL", "#a9cdf0")):
         if f in pd.PRED["processes"]:
-            curves.append((f"6 V area, {f}", f, pts))
-            curves.append((f"3.3 V area, {f}", f, list(enumerate(twins)),
-                           GREY))
+            curves.append((f"6 V area, {f}", f,
+                           [(k - 0.12, n) for k, n in pts]))
+            curves.append((f"3.3 V area, {f}", f,
+                           [(k + 0.12, n) for k, n in enumerate(twins)],
+                           tint))
     return trend("6 V area: each structure against its twin in the 3.3 V "
                  "area", "structure", [(k, n) for k, n in pts], curves)
 
@@ -213,7 +241,7 @@ def contact():
     return trend("Contacted rings, floating: breakdown against the gap",
                  "gap from the well edge to ring 1 (µm)",
                  [(x, f"{x:g}") for x, _ in plain], curves,
-                 "With ring 1 at 0 V the prediction is in tab-hvt-p5.")
+                 "With ring 1 at 0 V the prediction is in Table hvt-p5.")
 
 
 def gated():
