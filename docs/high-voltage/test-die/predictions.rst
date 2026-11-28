@@ -367,7 +367,11 @@ BLq with oxide charge. A leading G is the same process on a gated diode
 whose plate is held at 0 V; without it, the plate is joined to the well.
 Under A, an N-well structure breaks down at its surface long before a
 layer 4 µm down can matter, so it is simulated once and the AL value
-stands for AD as well.
+stands for AD as well. It is simulated on the straight section only, on
+the assumption that the same surface junction limits the corner, so its
+prediction under A is the straight-edge value. A structure with no strip
+between an N-well and NAT is the same under A and An, and its A value
+stands for both. That includes the deep N-wells with NAT over their edge.
 
 .. figure:: hvt-assumptions.svg
    :name: fig-hvt-assumptions
@@ -400,13 +404,19 @@ Each cell holds the straight-edge and the corner value. A value written
 "> 36.3" is not a prediction. The sweep ended at that voltage without
 breakdown, at its limit or because the solver stopped converging, so the
 structure holds at least that much in the simulation. "Failed" marks a run
-that gave no result, and a dash a case that was not simulated. Structures
-that are absent from a table have no result yet: their catalogue entries
-say "not yet simulated", and the comparison of :ref:`hv-test-method`
-reports their measured values without a verdict. The failed cases under AL
-are three-ring structures, where the solver gives up at 0 V with P-well
-between the rings; their counterparts that did run all give the value of
-the plain well under AL.
+that gave no result, and a dash a case that was not simulated, such as
+the corner section of an N-well under A. OPEN and OPENb have no junction
+and are in no table. Of the large wells only CVN3 and CVNA3 are simulated,
+with the 20 µm corners and the ring distances of the large wells. A
+structure without a resolved value under a family has no band there, and
+the comparison of :ref:`hv-test-method` reports its measured values
+without a verdict.
+
+Two ring structures are not resolved under AL: the sweeps of NR3_1p5 and
+NR5_1p4 ended at 16.7 V and 12.2 V. Their first gaps are 1.5 µm and
+1.4 µm. NR1_1p4, the single ring at 1.4 µm, holds 21.8 V under AL against
+the 17.7 V of the plain well, so the two may hold more than the plain well
+as well.
 
 .. csv-table:: Source of the predictions
    :name: tab-hvt-pred-source
@@ -490,9 +500,14 @@ last column lists what the simulation left open.
    :file: hvt-tab-pred-band.csv
    :header-rows: 1
 
-Copies and lead controls have no simulation of their own. A copy is the
-same drawing, and a two-dimensional section cannot contain the Metal5
-lead, so each takes the section and the values of its original.
+Copies, lead controls, the size series and the structures in the 6 V area
+are simulated with the section of their original. A two-dimensional
+section holds neither the position on the die, the Metal5 lead, the size
+of the well nor the 6 V area. Those runs used a different voltage ramp from
+the runs of the originals, so a value can differ from the original's by up
+to about 1 V: 2.9 % at worst, for DT20c under BD. That is the resolution of
+the interpolation between the steps of a ramp, and a difference of that
+size between two structures is not a prediction.
 
 For the contacted rings, the structures with a pad on ring 1, the
 simulation also records how far the potential of the ring rises at each
@@ -506,7 +521,9 @@ reaches 1 nA is the predicted punch-through voltage
 (:numref:`tab-hvt-p5`, :numref:`fig-hvt-p5`). The second value of each
 cell is the breakdown voltage with the ring grounded. Where the first
 value is above the second, or is a lower bound, the junction breaks down
-before the ring draws 1 nA.
+before the ring draws 1 nA. For the six structures under NAT, the values
+under AnL and AnD equal those under BL and BD, and
+:numref:`tab-hvt-pt-range` lists them.
 
 .. csv-table:: Predicted punch-through voltage and breakdown voltage
                with ring 1 held at 0 V
@@ -518,22 +535,25 @@ before the ring draws 1 nA.
    :name: fig-hvt-p5
    :alt: Graph of the predicted well voltage at which the current into a
          grounded ring reaches 1 nA, against the gap from the well to the
-         ring at 2, 3, 5, 8 and 12 µm, one curve per process, with an open
-         triangle where the current did not reach 1 nA by the end of the
-         sweep. The graph reads "not yet simulated" until the results file
-         of these runs exists.
+         ring at 2, 3, 5, 6.5, 8 and 12 µm, one curve per process, solid
+         for the plain series and dashed for the series under NAT, with an
+         open triangle where the current did not reach 1 nA by the end of
+         the sweep. Under BL and BD the voltage rises from 3.8 V at 2 µm to
+         55 V and 59 V at 5 µm, and every wider gap has a triangle.
 
    Predicted punch-through voltage to a grounded ring against the gap.
 
 .. figure:: hvt-pred-ring.svg
    :name: fig-hvt-pred-ring
    :alt: Graph of the predicted rise of ring 1 against well voltage for
-         the ring-sense structures that have a result, solid under
+         the fourteen structures with a pad on ring 1, solid under
          process BL and dashed under BD. A grey diagonal marks ring
-         voltage equal to well voltage. The ring 2 µm from the well leaves
-         zero within the first volts and the ring 3 µm away after about
-         12 V. Each then rises nearly parallel to the diagonal, a step
-         below it. The BD curves follow the BL ones and end earlier.
+         voltage equal to well voltage. The rings 1.6 µm and 2 µm from the
+         well leave zero within the first volts and the rings 3 µm away
+         after about 12 V. Each then rises nearly parallel to the
+         diagonal, a step below it. The rings at 5 µm rise by less than
+         8 V by the end of the sweep, and those at 6.5 µm, 8 µm and 12 µm
+         stay at zero. The BD curves follow the BL ones and end earlier.
 
    Predicted rise of ring 1 against well voltage.
 
@@ -553,7 +573,9 @@ below both:
 
 * Under A, every N-well structure breaks down at almost the same low
   voltage, whatever its termination. The junction between the N-well and
-  the P-well at the surface fails before any plate or ring can act.
+  the P-well at the surface fails before any plate or ring can act. The
+  one resolved exception is NR1_1p4, a ring 1.4 µm from the well, at
+  21.8 V against 17.7 V.
 * Under An, the N-wells with NAT behave as under B.
 * Under BD, every N-well with a clear edge stops at one voltage a little
   above 57 V, whatever its termination. The flat bottom of the well
@@ -577,14 +599,21 @@ Only under BL do the terminations differ, in ways the die can test:
   but not to the published value.
 * A drawn P-well at 0 µm brings the edge down to the value of assumption
   A. It still costs a third at 1.5 µm and a little at 3 µm.
-* Plates of Metal1, Metal2 and polysilicon all raise the edge, by a tenth
-  to a quarter. A polysilicon plate of 4 µm gains most.
+* Plates of Metal1, Metal2 and polysilicon all raise the edge, by 14 % to
+  27 %. The polysilicon plate of 6 µm gains most. A Metal2 plate gains the
+  same at 6 µm, 9 µm and 12 µm, and a Metal1 plate gains little beyond
+  6 µm.
 * One floating ring raises the edge about as much as a plate, more at a
-  gap of 2 µm or 3 µm than at 1.4 µm.
+  gap of 2 µm or 3 µm than at 1.4 µm, and almost nothing at 5 µm or
+  beyond.
+* Two rings from a gap of 2 µm raise the edge to about 106 V, and a third
+  to a fifth ring add nothing to that. Three to five rings from a gap of
+  1.4 µm to 1.6 µm reach about 110 V, the highest values on the die.
 * A gated plate held at 0 V lowers the breakdown voltage below that of
   the plain well.
-* Oxide charge of 10\ :sup:`11` cm\ :sup:`-2` moves the results by a few
-  volts at most.
+* Oxide charge of 10\ :sup:`11` cm\ :sup:`-2` moves the breakdown voltages
+  by 7 V at most. It moves the onset of a floating ring 5 µm from the well
+  much further, from 58.8 V to 34.3 V (:numref:`tab-hvt-pt-range`).
 
 Sharp corners are the exception to these results
 (:numref:`tab-hvt-pred-key`). The section of a square corner, at a radius
@@ -604,8 +633,9 @@ The later result agrees with that estimate (:numref:`tab-hvt-mc-corner`).
 The last point of the stalled sweep is in the main record of gf180-tcad.
 The integral there and its extrapolation are the review's estimate, and
 no record holds them.
-How much the square-corner result depends on the assumed radius of 1 µm
-is the subject of a run at radii of 0.5 µm to 4 µm
+The square-corner result depends little on the assumed radius below 1 µm
+and strongly above it. Under BL the section gives 45.4 V at 0.5 µm, 46.1 V
+at 1 µm, 53.7 V at 2 µm and 61.1 V at 4 µm
 (:numref:`tab-hvt-mc-radius`).
 
 .. csv-table:: Earlier extrapolation of the sharp-corner section against
