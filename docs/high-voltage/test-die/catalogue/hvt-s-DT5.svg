@@ -32,7 +32,7 @@
 <rect x="439.4" y="440" width="68.2" height="10" rx="0" fill="#7fa7d6" stroke="#222222"/>
 <text x="166.5" y="462" text-anchor="middle" font-size="11" font-weight="normal" fill="#222222">N+</text>
 <text x="473.5" y="462" text-anchor="middle" font-size="11" font-weight="normal" fill="#222222">P+</text>
-<text x="604" y="528" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">P substrate</text>
+<text x="433.4" y="528" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">P substrate</text>
 <rect x="164.5" y="412" width="4" height="28" rx="0" fill="#9aa5b1" stroke="none"/>
 <rect x="132.4" y="404" width="68.2" height="8" rx="0" fill="#9aa5b1" stroke="#222222"/>
 <rect x="471.5" y="412" width="4" height="28" rx="0" fill="#9aa5b1" stroke="none"/>
@@ -41,7 +41,7 @@
 <rect x="164.5" y="356" width="4" height="48" rx="0" fill="#9aa5b1" stroke="none"/>
 <rect x="158.5" y="348" width="451.5" height="8" rx="0" fill="#9aa5b1" stroke="#222222"/>
 <text x="606" y="342" text-anchor="end" font-size="11" font-weight="normal" fill="#222222">Metal5 lead to the well pad</text>
-<text x="166.5" y="398" text-anchor="middle" font-size="12" font-weight="bold" fill="#222222">+V</text>
+<text x="172.5" y="401" text-anchor="start" font-size="12" font-weight="bold" fill="#222222">+V</text>
 <line x1="268.8" y1="440" x2="268.8" y2="552" stroke="#666666" stroke-width="1" stroke-dasharray="2 3"/>
 <line x1="439.4" y1="440" x2="439.4" y2="552" stroke="#666666" stroke-width="1" stroke-dasharray="2 3"/>
 <line x1="269.8" y1="552" x2="438.4" y2="552" stroke="#222222" stroke-width="1.2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
