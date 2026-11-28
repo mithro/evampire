@@ -50,6 +50,17 @@ DIE_BAND = 0.15
 DIE_MIN = 3            # dies needed before one can stand out
 
 
+SAME = (0.15, 3.0)     # "the same": less than 15 % of the lower or 3 V
+
+
+def same(a, b):
+    """Two voltages are "the same" (method.rst): they differ by less than
+    15 % of the lower or 3 V, whichever is larger."""
+    if a is None or b is None:
+        return False
+    return abs(a - b) < max(SAME[0] * min(a, b), SAME[1])
+
+
 def same_prediction(ref, cand, pw=None):
     """True when cand's prediction (the lower of edge and corner) is within
     SAME_PRED of ref's under every process, of P-well pw if given, in

@@ -17,21 +17,23 @@ pattern()  whether the designs that hold most under L exceed those that
            hold least, as L predicts, or all stop at one voltage, as a cap
            makes them. An excess over the D prediction alone cannot tell L
            from D with a plain well whose edge is weaker than predicted.
-breakdown()  L needs L_SHARE of the measured designs above their D
-           prediction by more than pred_data.RATIO and the pattern of L;
-           D needs at most D_SHARE above, and the plate ratio of the first
-           row at 1 or, failing that, D_MIN designs and a capacitance call
-           of D. D also follows when the designs exceed but stop at one
-           voltage.
-deep()     joins the capacitance call of cv.py: a contradiction between
-           the two is undecided, and a pointer is confirmed or
-           contradicted by the capacitance.
+breakdown()  an answer, or a pointer. L needs L_SHARE of the measured
+           designs above their D prediction by more than pred_data.RATIO
+           and the pattern of L. D needs N_MIN designs, a ring design
+           among them, and either at most D_SHARE above with the plate
+           ratio of the first row at 1, or all at one voltage that is the
+           predicted cap. Anything less that leans one way is a pointer.
+deep()     joins the capacitance call of cv.py: it confirms a pointer, a
+           contradiction between the two is undecided, and it stands
+           alone only when the breakdown ratios show nothing.
 
 decide.py and analyse.py call this module. Standard library only.
 
 SPDX-License-Identifier: Apache-2.0
 """
 
+import collections
+import math
 import statistics
 
 import p1rules
@@ -41,7 +43,7 @@ CAPPED = 0.05          # D prediction within this of the reference: capped
 L_SHARE = 2 / 3        # of the measured designs must exceed for L
 D_SHARE = 0.1          # at most this share may exceed for D
 L_MIN = 2              # designs that must exceed before L is considered
-D_MIN = 10             # designs needed for D when the first row disagrees
+N_MIN = 6              # designs needed for D from the breakdown alone
 GROUP_MIN = 2          # designs in each third of the pattern test
 # The first row of tab-hvt-deep: the plate of 6 um over the plain well.
 DEEP = {"B": (("NM1_6", "NM1_6b", "NM1_6c"), p1rules.G1),
@@ -109,43 +111,61 @@ def voters(pw):
     return out
 
 
+class Row(collections.namedtuple("Row", "r rl bound ring high")):
+    """One measured design: its ratio to the reference, the ratio under L,
+    whether the ratio is a lower bound, whether the design has rings, and
+    whether it exceeds its D prediction by more than pd.RATIO."""
+
+
+def spread(vals):
+    """The 90th over the 10th percentile of vals. One design in ten at
+    each end is left out, so a single noisy design does not hide a cap."""
+    xs = sorted(vals)
+    return xs[math.ceil(0.9 * len(xs)) - 1] / xs[int(0.1 * len(xs))]
+
+
 def pattern(rows):
     """(kind, measured, predicted): the third of the measured designs that
     L predicts highest over the third it predicts lowest, as medians of
-    their ratios to the reference. kind is "L" when the measured quotient
-    exceeds 1 + RATIO, "one" when it lies within half of RATIO of 1 and
-    every design lies within RATIO of every other, "between" otherwise,
-    and None when it cannot be tested: each third has fewer than GROUP_MIN
-    designs, L predicts a quotient of 1 + RATIO or less, or the quotient
-    is not above 1 + RATIO while designs of the highest third did not
-    break down by the end of their sweep, which makes it a lower bound.
-    rows: (measured ratio, ratio under L, whether a lower bound)."""
-    rows = sorted(rows, key=lambda r: r[1])
+    their ratios to the reference. kind is
+
+    "L"        the quotient exceeds 1 + RATIO. Designs of the highest third
+               without breakdown make it a lower bound, which stands;
+    "one"      it lies within half of RATIO of 1 and spread() of the
+               designs is at most 1 + RATIO: they stop at one voltage;
+    "flat"     it lies below 1 + RATIO / 2 without that: the designs L
+               predicts highest are no higher than the others;
+    "between"  it lies from 1 + RATIO / 2 to 1 + RATIO;
+    None       it cannot be tested: a third has fewer than GROUP_MIN
+               designs, L predicts 1 + RATIO or less, designs of the
+               lowest third did not break down (the quotient is then an
+               upper bound), or the quotient is not above 1 + RATIO while
+               designs of the highest third did not break down."""
+    rows = sorted(rows, key=lambda r: r.rl)
     k = len(rows) // 3
     if k < GROUP_MIN:
         return None, None, None
     low, high = rows[:k], rows[-k:]
-    pred = statistics.median(r[1] for r in high) \
-        / statistics.median(r[1] for r in low)
-    meas = statistics.median(r[0] for r in high) \
-        / statistics.median(r[0] for r in low)
-    if pred <= 1 + pd.RATIO:
+    pred = statistics.median(r.rl for r in high) \
+        / statistics.median(r.rl for r in low)
+    meas = statistics.median(r.r for r in high) \
+        / statistics.median(r.r for r in low)
+    if pred <= 1 + pd.RATIO or any(r.bound for r in low):
         return None, meas, pred
-    spread = max(r[0] for r in rows) / min(r[0] for r in rows)
     if meas > 1 + pd.RATIO:
         return "L", meas, pred
-    if any(r[2] for r in high):
+    if any(r.bound for r in high):
         return None, meas, pred
-    if abs(meas - 1) < pd.RATIO / 2 and spread <= 1 + pd.RATIO:
+    if meas >= 1 + pd.RATIO / 2:
+        return "between", meas, pred
+    if meas > 1 - pd.RATIO / 2 and spread(r.r for r in rows) <= 1 + pd.RATIO:
         return "one", meas, pred
-    return "between", meas, pred
+    return "flat", meas, pred
 
 
-def breakdown(data, pw, ev, cap=None):
-    """(L, D or None, reason, pointer): the answer of the breakdown rows of
-    tab-hvt-deep, and the answer the structures point to when they do not
-    decide. cap is the capacitance call, which D needs when the plate of
-    the first row disagrees."""
+def first_row(data, pw, ev):
+    """(ratio or None, whether it selects D, why it does not, a clause for
+    a reason that is undecided) of the plate of the first row."""
     num, den = DEEP[pw]
     m, n, mb = data.ratio(num, den, pw)
     pl = pd.ratio_value(num[0], pw + "L")[1]
@@ -154,16 +174,43 @@ def breakdown(data, pw, ev, cap=None):
               + ("–" if m is None else
                  f"{'> ' if mb else ''}{m:.2f} on {n} dies")
               + f"; predicted {pl:.2f} under {pw}L and 1 under {pw}D")
-    high, rows, volts = [], [], []
+    ok_l = ok_d = None
+    if m is not None and mb:    # a bound rules out only what lies below it
+        ok_l, ok_d = m <= pl * (1 + pd.RATIO), m <= 1 + pd.RATIO
+    elif m is not None:
+        ok_l, ok_d = pd.ratio_agrees(m, pl), pd.ratio_agrees(m, 1.0)
+    why = ("no die has both " + num[0] + " and its reference measured"
+           if m is None else
+           f"the plate ratio is only a lower bound, > {m:.2f}" if mb
+           else "the plate ratio agrees with both L and D"
+           if ok_l and ok_d else
+           f"the plate ratio, {m:.2f}, does not agree with D")
+    first = ""
+    if m is not None and not mb and bool(ok_l) == bool(ok_d):
+        first = (f"; the first-row ratio, {m:.2f}, lies between the two "
+                 f"predictions, 1 and {pl:.2f}" if 1 < m < pl else
+                 f"; the first-row ratio, {m:.2f}, agrees with neither "
+                 f"prediction, 1 or {pl:.2f}")
+    return m, bool(ok_d) and not ok_l and not mb, why, first
+
+
+def breakdown(data, pw, ev):
+    """(L, D or None, reason, pointer): the answer of the breakdown rows of
+    tab-hvt-deep, and the answer the structures point to when they do not
+    decide. The pointer is None only when they show nothing either way."""
+    m, plate_d, plate_why, first = first_row(data, pw, ev)
+    high, rows, volts, caps = [], [], [], []
     for orig, (members, refs, rd, rl) in sorted(voters(pw).items()):
         r, _, bound = data.ratio(members, refs, pw)  # a bound counts too
         if r is None:
             continue
-        rows.append((r, rl, bound))
+        up = r > rd * (1 + pd.RATIO)
+        rows.append(Row(r, rl, bound, bool(pd.STRUCTS[orig]["rings"]), up))
+        caps.append(pd.nominal(orig, pw + "D"))
         v = data.value(members)
         if v is not None:
             volts.append(v)
-        if r > rd * (1 + pd.RATIO):
+        if up:
             high.append(f"{orig} ({r:.2f} against {rd:.2f})")
     count = (f"{len(high)} of {len(rows)} measured capped designs exceed "
              f"their D prediction by more than {100 * pd.RATIO:.0f} %")
@@ -176,63 +223,75 @@ def breakdown(data, pw, ev, cap=None):
                   f"it predicts lowest: measured {meas:.2f}; {pred:.2f} "
                   "under L, 1 under a cap" + ("" if kind else
                                               ": not a test"))
+    v = statistics.median(volts) if volts else None
+    capv = statistics.median(caps) if caps else None
+    if v is not None:
+        ev.append(f"The capped designs that broke down stand at {v:.1f} V "
+                  f"(median); the cap predicted under {pw}D is {capv:.1f} V")
     beside(data, pw, ev)
-    ok_l = ok_d = None
-    if m is not None and mb:    # a bound rules out only what lies below it
-        ok_l, ok_d = m <= pl * (1 + pd.RATIO), m <= 1 + pd.RATIO
-    elif m is not None:
-        ok_l, ok_d = pd.ratio_agrees(m, pl), pd.ratio_agrees(m, 1.0)
-    plate_d = bool(ok_d) and not ok_l and not mb
-    first = ""
-    if m is not None and not mb and bool(ok_l) == bool(ok_d):
-        first = (f"; the first-row ratio, {m:.2f}, lies between the two "
-                 f"predictions, 1 and {pl:.2f}" if 1 < m < pl else
-                 f"; the first-row ratio, {m:.2f}, agrees with neither "
-                 f"prediction, 1 or {pl:.2f}")
     if not rows:
         return None, "no capped plate or ring structure was measured", None
     share = len(high) / len(rows)
+    rings = [r for r in rows if r.ring]
+    up = sum(1 for r in rings if r.high)
+    ring_l = len(rings) >= GROUP_MIN and up >= L_SHARE * len(rings)
+    ring_txt = (f"; {up} of {len(rings)} ring designs stand above the plain "
+                "well") if ring_l else ""
+    quot = ("" if meas is None else
+            f"the designs that L predicts highest stand at {meas:.2f} times "
+            "the lowest")
+    out = ("; outliers: " + ", ".join(high)) if high else ""
+    mid = count if share >= L_SHARE else (
+        f"{count}: more than a tenth, which D allows, and fewer than the "
+        "two thirds that L needs")
     if share >= L_SHARE and len(high) < L_MIN:
         return None, (f"only {high[0]} lies above its D prediction, and L "
                       f"needs {L_MIN} independent designs"), "L"
-    if share >= L_SHARE:
+    if share <= D_SHARE:
         if kind == "L":
-            return "L", (f"{count}, and the designs that L predicts highest "
-                         f"stand at {meas:.2f} times the lowest, as L "
-                         f"predicts ({pred:.2f})" + first), None
-        if kind == "one":
-            v = statistics.median(volts)
-            return "D", (f"{count}, but plates and rings all stop at one "
-                         f"voltage, about {v:.1f} V, above the plain well: "
-                         "the deep layer caps them, and the edge of the "
-                         "plain well is weaker than its prediction"), None
-        if kind == "between":
-            return None, (f"{count}, but the designs that L predicts highest "
-                          f"stand at {meas:.2f} times the lowest, neither "
-                          f"the 1 of a cap nor the {pred:.2f} of L"
-                          + first), None
+            return None, (f"{count}, but {quot}, as L predicts ({pred:.2f})"
+                          + out + first), None
+        if plate_d and len(rows) >= N_MIN and rings:
+            return "D", (f"the plate ratio is 1: the plate adds nothing; "
+                         f"{count}" + out), None
+        if plate_d:
+            plate_why = "the plate ratio is 1, but " + (
+                f"only {len(rows)} capped design"
+                + ("s were" if len(rows) > 1 else " was")
+                + f" measured, and D needs {N_MIN}" if len(rows) < N_MIN else
+                "no ring design is among those measured, and D needs one")
+        return None, f"{plate_why}; {count}" + out, "D"
+    if kind == "one":
+        text = (f"{count}, but plates and rings all stop at one voltage, "
+                f"about {v:.1f} V, above the plain well")
+        if not p1rules.same(v, capv):
+            return None, (f"{text}: a common limit at {v:.1f} V, not at the "
+                          f"predicted cap of {capv:.1f} V"), "D"
+        if not rings:
+            return None, (f"{text}, the {capv:.1f} V of the predicted cap, "
+                          "but no ring design is among them, and D needs "
+                          "one"), "D"
+        return "D", (f"{text}: the deep layer caps them, at the "
+                     f"{capv:.1f} V predicted, and the edge of the plain "
+                     "well is weaker than its prediction"), None
+    if kind == "L":
+        why = f"{quot}, as L predicts ({pred:.2f})"
+        if share >= L_SHARE:
+            return "L", f"{count}, and {why}" + first, None
+        return None, f"{mid}, but {why}" + first, "L"
+    if kind == "flat":
+        return None, (f"{mid}; {quot}, not above them as L predicts "
+                      f"({pred:.2f}), without all stopping at one voltage"
+                      + first), "D"
+    lean = "L" if share >= L_SHARE or ring_l else None
+    if kind == "between":
+        return None, (f"{mid}, but {quot}, neither the 1 of a cap nor the "
+                      f"{pred:.2f} of L" + ring_txt + first), lean
+    if share >= L_SHARE:
         return None, (f"{count}, but too few designs of different kinds "
                       "broke down within their sweep to tell the pattern of "
                       "L from a cap above a weak plain well"), "L"
-    if share <= D_SHARE:
-        out = ("; outliers: " + ", ".join(high)) if high else ""
-        if plate_d:
-            return "D", (f"the plate ratio is 1: the plate adds nothing; "
-                         f"{count}" + out), None
-        if len(rows) >= D_MIN and cap == "D":
-            return "D", (f"{count}, and the capacitance selects D; the "
-                         "plate ratio of the first row, "
-                         + ("not measured" if m is None else f"{m:.2f}")
-                         + ", does not decide" + out), None
-        why = ("no die has both " + num[0] + " and its reference measured"
-               if m is None else
-               f"the plate ratio is only a lower bound, > {m:.2f}" if mb
-               else "the plate ratio agrees with both L and D"
-               if ok_l and ok_d else
-               f"the plate ratio, {m:.2f}, does not agree with D")
-        return None, f"{why}; {count}" + out, None
-    return None, (f"{count}: more than a tenth, which D allows, and fewer "
-                  "than the two thirds that L needs" + first), None
+    return None, mid + ring_txt + first, lean
 
 
 def beside(data, pw, ev):
@@ -254,12 +313,13 @@ def beside(data, pw, ev):
 def deep(data, pw, ev, cap=(None, "no capacitance result")):
     """(L, D or None, reason) from tab-hvt-deep: the breakdown ratios where
     some N-well edge is clear of P-well, and the capacitance call of cv.py
-    (cap = (call, reason)) in every case."""
+    (cap = (call, reason)) in every case. The capacitance stands alone
+    only when the breakdown ratios show nothing either way."""
     if pw is None:
         return None, "the P-well question is undecided"
     bd, why, lean = (None, "under A every N-well breaks down at its "
                      "surface", None) if pw == "A" \
-        else breakdown(data, pw, ev, cap[0])
+        else breakdown(data, pw, ev)
     ev.append(f"Deep layer from the capacitance (P2): {cap[0] or 'none'}: "
               f"{cap[1]}")
     if bd and cap[0] and bd != cap[0]:
@@ -268,13 +328,17 @@ def deep(data, pw, ev, cap=(None, "no capacitance result")):
     if bd:
         return bd, why + ("; the capacitance agrees" if cap[0] else "")
     if lean and cap[0] and lean != cap[0]:
-        return None, (f"{why}, while the capacitance selects {cap[0]}: "
-                      f"{cap[1]}")
+        return None, (f"the breakdown ratios point to {lean} ({why}), "
+                      f"while the capacitance selects {cap[0]}: {cap[1]}")
     if lean and cap[0]:
         return cap[0], (f"the breakdown ratios point to {lean} without "
                         f"deciding ({why}), and the capacitance confirms "
                         f"it: {cap[1]}")
     if cap[0]:
-        return cap[0], (f"the breakdown ratios do not decide ({why}); the "
-                        f"capacitance selects {cap[0]}: {cap[1]}")
+        return cap[0], (f"the breakdown ratios show nothing either way "
+                        f"({why}); the capacitance selects {cap[0]}: "
+                        f"{cap[1]}")
+    if lean:
+        return None, (f"the breakdown ratios point to {lean} without "
+                      f"deciding ({why}); capacitance: {cap[1]}")
     return None, f"{why}; capacitance: {cap[1]}"

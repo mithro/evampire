@@ -22,7 +22,7 @@ import pred_data as pd
 
 NEAR = (8.0, 25.0)     # V: "near 14 V", a secondary statement only
 HIGHER = 40.0          # V: "above 40 V", a secondary statement only
-SAME = (0.15, 3.0)     # "the same": less than 15 % of the lower or 3 V
+SAME = p1rules.SAME    # "the same": less than 15 % of the lower or 3 V
 MUCH = 2.0             # "much higher": a factor of two or more
 FEW = 5                # fewer dies than this is reported
 G1 = p1rules.G1                          # the group 1 value
@@ -82,10 +82,7 @@ def much(a, b):
     return a is not None and b is not None and a >= MUCH * b
 
 
-def same(a, b):
-    if a is None or b is None:
-        return False
-    return abs(a - b) < max(SAME[0] * min(a, b), SAME[1])
+same = p1rules.same
 
 
 class Data:
