@@ -230,7 +230,11 @@ feature follow, then its size in micrometres, with "p" for the decimal
 point. NW1p5 is an N-well with a drawn P-well that starts 1.5 µm from its
 edge. A dimension the name does not mention has the value in
 :numref:`tab-hvt-common`. The Metal5 letters on the die are capitals
-only, so the lower-case suffix of a copy appears there as a capital.
+only, so every lower-case letter of a name appears there as a capital:
+NA0P6 for NA0p6, NR3_2B for NR3_2b, CVNAB for CVNAb and NT20VW for
+NT20Vw. No two names differ in case alone, so a name read from the die
+identifies one structure, and the analysis script takes either form
+(:ref:`hv-test-method`).
 
 .. list-table:: Letters in a structure name
    :name: tab-hvt-names

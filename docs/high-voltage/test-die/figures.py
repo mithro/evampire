@@ -48,8 +48,10 @@ PAGES = ("structures.rst", "method.rst", "predictions.rst", "submission.rst",
 
 def check_names(out, files):
     """Stop if a hand-written page names a structure that is not on the
-    die. Names of removed structures are allowed on the submission page."""
+    die. Names of removed structures are allowed on the submission page,
+    and a name in the capitals that the die prints (NA0P6) anywhere."""
     on_die = set(tdkit.load()[0])
+    on_die |= {n.upper() for n in on_die}
     bad = []
     for page in PAGES:
         text = (out / page).read_text(encoding="utf-8")
