@@ -176,7 +176,10 @@ layout and the method together, and a fourth, fresh review with no prior
 involvement. Each changed the die (:numref:`tab-hvt-reviews`). Some
 structures those reviews removed for lack of room are on the half slot
 again. A fifth review, on 29 November 2026, examined the half-slot die as
-a whole, and its findings are the rows marked "Fifth".
+a whole, and its findings are the rows marked "Fifth". A follow-up
+review on the same day examined the layout with the exchange of that
+review and the corrected method; its findings are the rows marked
+"Follow-up".
 
 .. list-table:: Findings of the reviews and what changed
    :name: tab-hvt-reviews
@@ -331,6 +334,40 @@ a whole, and its findings are the rows marked "Fifth".
        needed a substrate current in P5 that two channels do not give
      - Names taken in any letter case; P5 read without the substrate
        current, with the balance reported as not checked
+   * - Follow-up
+     - Under D with a plain edge weaker than predicted, every capped
+       plate and ring exceeds the plain well, and the count of structures
+       above their D prediction selected L
+     - L needs two thirds of the measured designs above and the pattern
+       of L among them; designs that all stop at one voltage are D
+       (:numref:`tab-hvt-deep`, :numref:`fig-hvt-deep-pattern`)
+   * - Follow-up
+     - A structure and its twin under NAT counted as two under B; one
+       kind of structure reading high could reach two votes; the reasons
+       of some verdicts read as undecided
+     - Twins counted as one design; a share between a tenth and two
+       thirds decides nothing; each reason gives the count and the place
+       of the first-row ratio
+   * - Follow-up
+     - On the contacted rings P5 and P3 ran to the current limit, so the
+       first P1 sweep was the second or third breakdown
+     - P5 ends below avalanche, at 90 % of the plain well of the same
+       die; the sweep of P3 is the first breakdown sweep
+       (:numref:`tab-hvt-order`)
+   * - Follow-up
+     - The bias limit of CVNV used wells swept after it; the seat check
+       named OPEN, which has no junction; the bias tee could discharge
+       1.8 mJ into a shorted junction; the first part of P4 asked for
+       10 fA where the step may be 12 fA
+     - NT20V and NT20Vb swept before CVNV, and each limit reported with
+       its source; seat check on NT1; series resistor and film capacitors
+       (:numref:`tab-hvt-tee`); 1 fA resolution
+   * - Follow-up
+     - The time estimate left out the work at 85 °C and the corrections;
+       the order figure and its table differed; the source table of the
+       predictions named structures that are not on the die
+     - Estimate extended (:ref:`hv-test-method`); figure and table agree;
+       the source table covers the structures on the die
 
 The final review also put numbers on its confidence three times: for the
 die and method as it found them, after the corrections of the rows marked
@@ -531,6 +568,34 @@ capped near 63 V.
      - 45 %
    * - The variants suffice for a design decision between 60 V and 100 V
      - 40 %
+
+The follow-up review made its own extraction of the committed layout with
+the exchange. It found 187 pad openings at the pad centres of the floor
+plan, 179 signal pads on 179 distinct nets, and the 8 substrate pads on
+one net. The four exchanged structures have the drawn dimensions of the
+floor plan, and their well pads, ring pads and plates are connected as
+intended. A comparison with the layout before the exchange showed
+differences only in the four sites, their labels and the dummy fill near
+them. The review found nothing that blocks tape-out.
+
+Its estimates describe the method and the analysis as it found them,
+before the changes in the rows marked "Follow-up"
+(:numref:`tab-hvt-confidence-6`). They are that reviewer's alone, and no
+estimate exists for the state after those changes.
+
+.. list-table:: Confidence stated by the follow-up review
+   :name: tab-hvt-confidence-6
+   :header-rows: 1
+   :widths: 70 30
+
+   * - Statement
+     - As found
+   * - Most structures give a usable breakdown measurement
+     - 85 %
+   * - The method and the analysis as written lead to a correct process
+       decision
+     - 70 %: about 85 % for the surface P-well and 65 % to 70 % for the
+       deep layer
 
 The reviews left four things open. No simulation represents a vertex in
 three dimensions. The effect of the Metal5 lead is bounded by four
