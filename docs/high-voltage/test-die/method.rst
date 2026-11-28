@@ -873,8 +873,8 @@ for D (:download:`calc.py <calc.py>`, section 5). The record holds one
 depth of the deep P layer, so the D side carries no allowance for that
 depth. A set outside both selects neither. Its capacitance then
 falls in a way that no simulated profile gives, such as that of an abrupt
-junction, 0.673 at 10 V, and the deep layer rests on the breakdown ratios
-alone.
+junction, 0.673 at 10 V, and the capacitance then confirms nothing
+(:numref:`tab-hvt-deep-rule`).
 
 .. list-table:: Thresholds of the capacitance test for the deep P layer
    :name: tab-hvt-layer-rule
@@ -1721,6 +1721,13 @@ probing.
      - P2 to 10 V, or to the bias limit of the die
        (:numref:`tab-hvt-p2-limit`) where that is lower
 
+The first pass settles the surface P-well. For the deep layer its
+breakdown sweeps give only a pointer, from one plate, which the
+capacitance call of step 3 confirms or contradicts
+(:numref:`tab-hvt-deep-rule`). The deep-layer decision is made only after
+P2 and the photographs of step 10, since the avalanche light is the one
+check on a capacitance call.
+
 The rest of the die follows, with the least stressful procedure first on
 each structure (:numref:`tab-hvt-order`). The capacitance of a large well
 is measured before its own breakdown sweep, within the bias limit of the
@@ -1952,12 +1959,18 @@ one empty, so their prediction equals that of NA0p6 under every process. A
 ratio to NA0p6 that disagrees is therefore the result, and the three
 widths locate where the strip fills.
 
-The second question is answered by breakdown voltages only if some N-well
-edge is clear of P-well, under An or B (:numref:`tab-hvt-deep`). Under A
+Three kinds of evidence bear on the second question: the breakdown
+voltages, the capacitance of the large wells and the avalanche light
+(:numref:`tab-hvt-deep`). Under An and B the answer is L or D only when
+two kinds agree and none contradicts. One kind alone, however clear, is
+reported as what it points to, and the deep layer stays undecided.
+
+The breakdown voltages bear on the question only if some N-well edge is
+clear of P-well, under An or B. Under A
 every N-well breaks down at its surface first. Under An the plate on a
 plain N-well is limited by P-well, so the plate under NAT, NAM1_6, takes
-its place in the first row. The capacitance of the large wells answers the
-question in every case.
+its place in the first row. The capacitance of the large wells bears on
+the question in every case, and under A it is the only kind of evidence.
 
 A deep P layer caps every N-well at the breakdown voltage of its flat
 bottom. Only a structure whose edge would hold more than the bottom can
@@ -2037,73 +2050,74 @@ bound. Above 1.15 it still shows the pattern of L, and at 1.15 or below
 it is no test. In the lowest third they make the quotient an upper bound,
 which is no test either.
 
-The breakdown voltages give an answer, a pointer or nothing
-(:numref:`tab-hvt-deep-rule`). An answer stands without the capacitance.
-A pointer names the layer that the designs lean towards, and becomes the
-answer only when the capacitance call agrees with it.
+The breakdown voltages point to L, point to D or show nothing
+(:numref:`tab-hvt-deep-rule`). They never decide alone. What they point
+to becomes the answer only when the capacitance call or the avalanche
+light agrees with it.
 
-.. list-table:: Answers and pointers of the breakdown voltages on the deep
-                P layer
+.. list-table:: What the breakdown voltages point to on the deep P layer
    :name: tab-hvt-deep-rule
    :header-rows: 1
-   :widths: 70 30
+   :widths: 44 12 44
 
    * - Observed on the measured capped designs
-     - Result
+     - Points to
+     - Stated in the reason
    * - Two thirds or more exceed, at least two of them, and the quotient
        is above 1.15
      - L
-   * - A tenth or less exceed, and the ratio of the first row is 1 within
-       15 % and outside the range of its L prediction; six designs or
-       more, a ring design among them, at a voltage that is the same as
-       the predicted cap
+     - The count and the quotient
+   * - A tenth or less exceed, and the quotient is not above 1.15
      - D
-   * - More than a tenth exceed, and all stop at one voltage that is the
-       same as the predicted cap; a ring design among them
-     - D, with the plain well's edge weaker than its prediction
-   * - A tenth or less exceed, but the first row is missing, a lower bound
-       or not at 1, or fewer than six designs are measured, or no ring
-       design is among them, or the designs do not stand at the predicted
-       cap
-     - Pointer to D
-   * - More than a tenth exceed, and all stop at one voltage that is not
-       the predicted cap, or with no ring design among them
-     - Pointer to D
+     - Whether the ratio of the first row is 1 within 15 % and outside
+       the range of its L prediction; whether six designs are measured,
+       a ring design among them; whether they stand at a voltage that is
+       the same as the predicted cap
+   * - More than a tenth exceed, and all stop at one voltage
+     - D
+     - Whether that voltage is the same as the predicted cap, so that
+       the plain well's edge is weaker than its prediction; whether a
+       ring design is among them
    * - More than a tenth exceed, and the quotient is below 1.075 without
        one common voltage
-     - Pointer to D
+     - D
+     - The count and the quotient
    * - More than a tenth and fewer than two thirds exceed, and the
        quotient is above 1.15
-     - Pointer to L
+     - L
+     - The count and the quotient
    * - The quotient is from 1.075 to 1.15 or cannot be tested, and two
        thirds or more of all designs, or of the ring designs, exceed
-     - Pointer to L
+     - L
+     - Why the pattern shows nothing, and the share of the ring designs
    * - A tenth or less exceed while the quotient is above 1.15; or none
        of the rows above
      - Nothing
+     - What was observed
 
-D from the breakdown voltages alone needs six measured designs with a
-ring design among them. A plate that does not act, for instance over an
-oxide thicker than the simulated one, reads 1 under L as well. One plate
-at 1, as in the first pass, is therefore a pointer to D and no more, and
-so are plates at 1 on a die whose rings are all lost.
+The breakdown voltages point to D most clearly with six measured designs,
+a ring design among them, at the predicted cap. A plate that does not
+act, for instance over an oxide thicker than the simulated one, reads 1
+under L as well. One plate at 1, as in the first pass, is therefore weak
+evidence, and so are plates at 1 on a die whose rings are all lost. The
+reason names each such shortfall.
 
-The designs must also stand at the predicted cap, in this row as in the
-next. Plates and rings that add nothing stand at the plain well's
-voltage under L too. With every structure at 84 V against a predicted cap
-of 61.1 V, the ratios are those of D and the voltage is not, and the
-result is a pointer to D. The cap is an absolute voltage. A model that
-reads more than 15 % high or low for every structure therefore turns
-this answer into a pointer, which the capacitance or the avalanche light
-confirms.
+The reason also states the voltage of the designs beside the predicted
+cap. Plates and rings that add nothing stand at the plain well's voltage
+under L too. With every structure at 84 V against a predicted cap of
+61.1 V, the ratios are those of D and the voltage is not. The cap is an
+absolute voltage, so a model that reads more than 15 % high or low for
+every structure gives the same reason.
 
 Near the predicted cap the breakdown voltages cannot tell D from L with
 terminations that add nothing. Plates and rings within 5 % of a plain
 well at 56 V fit both. So do plates and rings that all stop at one
-voltage 1.2 to 1.3 times the plain well, between 64 V and 69 V. Every D
-that rests on the breakdown voltages alone therefore says so in its
-reason: "or L with terminations that add nothing; the capacitance or the
-avalanche light confirms".
+voltage 1.2 to 1.3 times the plain well, between 64 V and 69 V. The
+breakdown voltages therefore never decide alone. Without a capacitance
+call and without a photograph, the reason says that neither the
+capacitance nor the avalanche light confirms it, with the state of each.
+The deep layer is then undecided, and the comparison runs under both
+families of the surface P-well, whose decision is unaffected.
 
 The predicted cap is the median of the D predictions of the measured
 designs, 61.1 V under BD (:numref:`tab-hvt-pred-band`). The voltage found
@@ -2111,14 +2125,13 @@ is the median of the designs that broke down. A common voltage that is
 "the same" as the predicted cap is the simulated deep layer. Any other
 common voltage is a limit that no simulated process holds, such as a
 layer at another depth. The reason then reads "a common limit at 85.0 V,
-not at the predicted cap of 61.1 V", and the result is a pointer to D.
+not at the predicted cap of 61.1 V", and still points to D.
 
 Every reason in the report gives the count, as "30 of 33 measured capped
 designs exceed". It also says where the first-row ratio lies when that
-ratio agrees with both predictions or with neither. When D rests on a
-pointer and the capacitance, the reason says why the first row does not
-decide, and lists its plate among the outliers only if that plate
-exceeds. Whether a structure lies above the agreement range of its D
+ratio agrees with both predictions or with neither. It says why the first
+row falls short when it does, and lists its plate among the outliers only
+if that plate exceeds. Whether a structure lies above the agreement range of its D
 prediction in volts is reported beside the ratios, without deciding.
 
 As a worked example, take process BD with every N-well that is not capped
@@ -2126,26 +2139,34 @@ reading 0.8 times its prediction. The plain wells then stand near 49 V
 and the capped designs near 61 V. All 33 designs exceed, at ratios near
 1.2. The highest third over the lowest third is 1.0, the ratios lie
 within a few per cent of each other, and 61 V is the predicted cap, so
-the result is D. With every design at 85 V above plain wells at 67 V,
-the same tests give a pointer to D.
+the breakdown voltages point to D. Alone they leave the deep layer
+undecided. A capacitance ratio of 1.0 at 10 V lies above the threshold of
+0.925 (:numref:`tab-hvt-layer-rule`) and calls D, and the result is then
+D. A ratio of 0.83 calls L, and the result is undecided with both stated.
+With every design at 85 V above plain wells at 67 V, the same tests point
+to D, and the reason names 85 V as a limit that is not the predicted cap.
 
-The capacitance call of `Capacitance against voltage (P2)`_ joins them.
-Under A it is the only answer. Under An and B it confirms an answer or a
-pointer of the breakdown voltages. If it contradicts either, the deep
-layer is undecided, and the reason states both. It stands alone only when
-the breakdown voltages give nothing.
+The capacitance call of `Capacitance against voltage (P2)`_ is the second
+kind of evidence. Under An and B it confirms what the breakdown voltages
+point to, and the answer is then L or D. If it contradicts them, the deep
+layer is undecided, and the reason states both. Beside breakdown voltages
+that show nothing it does not decide alone. Under A the capacitance is
+the only kind of evidence. Its call is the answer there, and the reason
+says that it rests on one kind.
 
-The avalanche light joins them on the same footing
+The avalanche light is the third kind
 (`Breakdown sweep (P1)`_). Light across the well bottom, on a capped
 design or on a plain well, selects D. Light at the edge or at the corner
 vertices of a capped design selects L: the edge limits that design, and
 no cap does. At the edge of a plain well alone it decides nothing, since
 a weak plain edge shows it under D as well.
 
-The light confirms an answer or a pointer of the breakdown voltages. If
-it contradicts them, or the capacitance call, the deep layer is
-undecided. Beside breakdown voltages that give nothing it does not
-decide, and under A it shows only where the surface limits a well.
+The light confirms what the breakdown voltages point to, as the
+capacitance does. If it contradicts them, or the capacitance call, the
+deep layer is undecided, and the reason states each. Beside breakdown
+voltages that show nothing, the capacitance and the light decide together
+when they agree, and neither decides alone. Under A the light shows only
+where the surface limits a well.
 
 .. list-table:: Measurements that show a deep P layer under the N-wells
    :name: tab-hvt-deep
@@ -2459,7 +2480,9 @@ deep layer, linear between its biases.
 ``test_light.py``, ``test_endsweeps.py`` and ``test_records.py`` run the
 script on such sets under five families,
 also with every prediction scaled by 0.7 and by 1.5. They check that the
-script recovers each family, the doping of the simulated curve within
+script recovers each family from a set with its capacitance sweeps, and
+without them the surface P-well with a pointer for the deep layer. They
+check the doping of the simulated curve within
 1 %, the punch-through voltages within one step and a flagged current
 balance, in P1 and in the record of P3. They check the limits of P5
 without a plain well, the table of limits before any P2 or P5 sweep, and
@@ -2470,27 +2493,32 @@ capacitance that fits neither curve or leaves a residual above 2.5 %, the
 copies against their originals, the first pass alone, and P5 at another
 substrate doping.
 
-Further sets are built to mislead the deep-layer decision. Under BD, the
+Further sets are built to mislead the deep-layer decision. They hold no
+capacitance sweep and no photograph, so each can only point to an answer.
+Under BD, the
 square corners read 20 % high, or NT1 alone 25 % high, or NW1p5 alone
 20 % high, or one or two capped designs 25 % to 30 % high: each still
-gives D. Every Metal1 plate 20 % high gives no answer. A plain edge at
-0.75 to 0.85 times its prediction gives D under BD and AnD, and L under
-BL. At 0.8 with a spread of 8 % between dies it gives D or a pointer to
-D, and never L. Values half-way between L and D are undecided. With every
+points to D. Every Metal1 plate 20 % high points nowhere. A plain edge at
+0.75 to 0.85 times its prediction points to D under BD and AnD, and to L
+under BL. At 0.8 with a spread of 8 % between dies it points to D, and
+never to L. Values half-way between L and D are undecided. With every
 well under NAT at a flat 30 V and the others at 14 V, the square corner
-under NAT does not select L.
+under NAT does not point to L.
 
-Other sets put the capacitance call against the breakdown voltages. Every
+Other sets put the capacitance call beside the breakdown voltages. A call
+that agrees with them gives the answer. Every
 design capped at 75 V or 85 V, or BD with a weak plain edge or with every
 plate lost, stays undecided beside a capacitance call of L. BL with every
 plate 10 % or 20 % weak, or every ring 10 % weak, stays undecided beside a
-call of D. One
-ineffective plate in the first pass under BL gives a pointer to D, not D.
+call of D. One ineffective plate in the first pass under BL points to D,
+and a call of L leaves it undecided.
 
 Under BL and AnL with every plate and ring held within 5 % of its plain
-well, a set at 84 V gives a pointer to D. A set at 56 V gives D, with
-the reason naming the other reading. Light at the edge of NR3_2b then
-leaves it undecided, and light across the bottom confirms it.
+well, a set at 84 V and a set at 56 V both point to D, and neither gives
+D. Light at the edge of NR3_2b then leaves each undecided, and light
+across the bottom gives D. Beside breakdown voltages that show nothing, a
+capacitance call alone and the light alone decide nothing, and the two
+together decide. Under A the capacitance call stands alone.
 
 Further sets check the last sweep of P5: under BD it reads the
 punch-through voltage of the gap of 5 µm, which the first sweep cannot,
@@ -2527,10 +2555,12 @@ structures, and some not at all (:numref:`tab-hvt-tell`).
        (:numref:`tab-hvt-decision`)
    * - Deep P layer under N-wells or not (D or L), when some N-well edge
        is clear of P-well
-     - Yes, indirectly
+     - Yes, by two kinds of evidence that agree
      - The mean of the three Metal1 plates of 6 µm over the mean of the
-       four plain wells, the share of the other plates and rings that
-       exceed with the pattern among them, and the capacitance wells. Plain wells alone cannot: their predictions under L, under
+       four plain wells, and the share of the other plates and rings that
+       exceed with the pattern among them; with them the capacitance
+       wells or the avalanche light (:numref:`tab-hvt-deep-rule`). Plain
+       wells alone cannot: their predictions under L, under
        L with heavier substrate and under D lie within a few volts
        (:numref:`tab-hvt-pred-b`)
    * - Deep P layer under N-wells (D), or none with terminations that
@@ -2557,7 +2587,8 @@ structures, and some not at all (:numref:`tab-hvt-tell`).
      - By capacitance only
      - The three plain N-wells at 7 V or 10 V, or less firmly at 5 V
        (:numref:`tab-hvt-layer-rule`). No
-       breakdown voltage differs
+       breakdown voltage differs, and no second kind of evidence checks
+       the call
    * - Under A: P-well in the strip beside NAT, or NAT that blocks
        nothing
      - No
@@ -2582,6 +2613,13 @@ If P-well lies against every N-well and NAT does not clear it, the die
 says nothing about terminations: every N-well structure breaks down at the
 same low voltage. That is a valid result. It would show that no junction
 of an N-well to the substrate reaches 57 V in this process as it stands.
+
+A wrong capacitance call can still give a wrong deep-layer answer in two
+cases. Under A the call is believed, because nothing else bears on the
+question. Under An and B it stands when the breakdown voltages point the
+same way and no photograph is recorded. Terminations that add nothing
+under L, beside a capacitance that calls D, give D. The photographs are
+the check under An and B, and under A the die has none.
 
 Each outcome of the decision leads to a design step
 (:numref:`tab-hvt-outcomes`). Under L with a clear edge, a termination and
