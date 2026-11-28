@@ -5,10 +5,10 @@ the prediction of predictions.json under one process, times a factor,
 with a die-to-die spread drawn from a fixed seed, and capacitance sweeps
 that follow the simulated curve of model_checks.json. They follow the record
 format of method.rst (table tab-hvt-record), so that analyse.py can be
-tried without silicon, and test_analyse.py uses them to check it. No
+tried without silicon, and its self-tests use them to check it. No
 value in them is a measurement.
 
-analyse.py --example and test_analyse.py call this module.
+analyse.py --example and the test_*.py files call this module.
 
 SPDX-License-Identifier: Apache-2.0
 """
