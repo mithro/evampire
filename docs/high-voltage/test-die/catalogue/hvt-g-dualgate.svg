@@ -25,37 +25,37 @@
 <text x="280.0" y="352" text-anchor="middle" font-size="13" font-weight="normal" fill="#222222">structure</text>
 <text x="30" y="179.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#222222" transform="rotate(-90 30 179.0)">predicted breakdown (V)</text>
 <line x1="80" y1="266.8" x2="480" y2="266.8" stroke="#666666" stroke-width="1" stroke-dasharray="5 4"/>
-<text x="476" y="262.8" text-anchor="end" font-size="10" font-weight="normal" fill="#666666">published 14 V</text>
 <line x1="80" y1="121.6" x2="480" y2="121.6" stroke="#666666" stroke-width="1" stroke-dasharray="5 4"/>
-<text x="476" y="117.6" text-anchor="end" font-size="10" font-weight="normal" fill="#666666">57 V</text>
-<circle cx="107.6" cy="254.3" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
-<circle cx="193.8" cy="254.3" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
-<circle cx="280.0" cy="254.3" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
-<circle cx="366.2" cy="254.3" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
-<circle cx="452.4" cy="254.3" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
+<circle cx="97.2" cy="254.3" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
+<circle cx="183.4" cy="254.3" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
+<circle cx="269.7" cy="254.3" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
+<circle cx="355.9" cy="254.3" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
+<circle cx="442.1" cy="254.3" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="496.0" cy="54.0" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
 <text x="506" y="58" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">6 V area, AL</text>
-<circle cx="107.6" cy="254.3" r="3.6" fill="#666666" stroke="#222222" stroke-width="0.6"/>
-<circle cx="193.8" cy="254.3" r="3.6" fill="#666666" stroke="#222222" stroke-width="0.6"/>
-<circle cx="280.0" cy="254.3" r="3.6" fill="#666666" stroke="#222222" stroke-width="0.6"/>
-<circle cx="366.2" cy="254.3" r="3.6" fill="#666666" stroke="#222222" stroke-width="0.6"/>
-<circle cx="452.4" cy="254.3" r="3.6" fill="#666666" stroke="#222222" stroke-width="0.6"/>
-<circle cx="496.0" cy="72.0" r="3.6" fill="#666666" stroke="#222222" stroke-width="0.6"/>
+<circle cx="117.9" cy="254.3" r="3.6" fill="#e8a79f" stroke="#222222" stroke-width="0.6"/>
+<circle cx="204.1" cy="254.3" r="3.6" fill="#e8a79f" stroke="#222222" stroke-width="0.6"/>
+<circle cx="290.3" cy="254.3" r="3.6" fill="#e8a79f" stroke="#222222" stroke-width="0.6"/>
+<circle cx="376.6" cy="254.3" r="3.6" fill="#e8a79f" stroke="#222222" stroke-width="0.6"/>
+<circle cx="462.8" cy="254.3" r="3.6" fill="#e8a79f" stroke="#222222" stroke-width="0.6"/>
+<circle cx="496.0" cy="72.0" r="3.6" fill="#e8a79f" stroke="#222222" stroke-width="0.6"/>
 <text x="506" y="76" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">3.3 V area, AL</text>
-<circle cx="107.6" cy="87.9" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
-<circle cx="193.8" cy="87.9" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
-<circle cx="280.0" cy="87.9" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
-<circle cx="366.2" cy="253.9" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
-<circle cx="452.4" cy="87.9" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<circle cx="97.2" cy="87.9" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<circle cx="183.4" cy="87.9" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<circle cx="269.7" cy="87.9" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<circle cx="355.9" cy="253.9" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<circle cx="442.1" cy="87.9" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
 <circle cx="496.0" cy="90.0" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
 <text x="506" y="94" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">6 V area, BL</text>
-<circle cx="107.6" cy="87.9" r="3.6" fill="#666666" stroke="#222222" stroke-width="0.6"/>
-<circle cx="193.8" cy="87.9" r="3.6" fill="#666666" stroke="#222222" stroke-width="0.6"/>
-<circle cx="280.0" cy="87.9" r="3.6" fill="#666666" stroke="#222222" stroke-width="0.6"/>
-<circle cx="366.2" cy="253.9" r="3.6" fill="#666666" stroke="#222222" stroke-width="0.6"/>
-<circle cx="452.4" cy="87.9" r="3.6" fill="#666666" stroke="#222222" stroke-width="0.6"/>
-<circle cx="496.0" cy="108.0" r="3.6" fill="#666666" stroke="#222222" stroke-width="0.6"/>
+<circle cx="117.9" cy="87.9" r="3.6" fill="#a9cdf0" stroke="#222222" stroke-width="0.6"/>
+<circle cx="204.1" cy="87.9" r="3.6" fill="#a9cdf0" stroke="#222222" stroke-width="0.6"/>
+<circle cx="290.3" cy="87.9" r="3.6" fill="#a9cdf0" stroke="#222222" stroke-width="0.6"/>
+<circle cx="376.6" cy="253.9" r="3.6" fill="#a9cdf0" stroke="#222222" stroke-width="0.6"/>
+<circle cx="462.8" cy="87.9" r="3.6" fill="#a9cdf0" stroke="#222222" stroke-width="0.6"/>
+<circle cx="496.0" cy="108.0" r="3.6" fill="#a9cdf0" stroke="#222222" stroke-width="0.6"/>
 <text x="506" y="112" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">3.3 V area, BL</text>
+<text x="476.0" y="277.8" text-anchor="end" font-size="10" font-weight="normal" fill="#666666">published 14 V</text>
+<text x="476.0" y="117.6" text-anchor="end" font-size="10" font-weight="normal" fill="#666666">57 V</text>
 <text x="20" y="372" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">Each point: the lower of the straight-edge and corner values. Open triangle: a lower bound.</text>
 <text x="20" y="388" text-anchor="start" font-size="11" font-weight="normal" fill="#222222"></text>
 </svg>
