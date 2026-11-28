@@ -24,13 +24,15 @@ import pred_data as pd
 # Stand-ins, tier by tier: the first tier with a measured member replaces
 # the reference, which is the mean of its copies (pred_data.REF_MEMBERS).
 # The copies of NT20 differ from it by up to 1.6 % in the simulation (NT20c
-# under BD), so 2 % is the simulation's own resolution. A structure not
-# yet simulated has no prediction to compare, and is dropped from its tier
-# until it has one.
+# under BD), so a stand-in within 2 % differs no more than a copy does. A
+# copy is simulated with its original's section in a run with a different
+# voltage ramp, and the interpolation between ramp steps resolves about 1 V:
+# 2.9 % at worst, for DT20c under BD. A structure with no prediction under
+# any process is dropped from its tier.
 SAME_PRED = 0.02
 G1 = pd.REF_MEMBERS["NT20"]
 NW0 = pd.REF_MEMBERS["NW0"]
-G3 = pd.REF_MEMBERS["NA0p6"]
+G3 = pd.REF_MEMBERS["NA0p6"]   # group 4 of structures.rst, the NAT layer
 DT20 = pd.REF_MEMBERS["DT20"]
 LEAD_6V = ("NT20L", "NT20V", "NT20Vb")
 STAND_INS = {

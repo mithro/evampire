@@ -102,15 +102,17 @@ def p5_rows(pt, bv):
 
 
 # Structures whose two-dimensional section is that of another: a copy has
-# its original's, and a well of another size the reference well's.
+# its original's, and a well of another size the reference well's. Each has
+# its own entry in predictions.json, so the twin serves only where a value
+# is missing under a process.
 SAME_SECTION = {"NH10": "NT20", "NH35": "NT20", "NT20Vw": "NT20",
                 "NT20Vt": "NT20"}
 
 
 def nominal(st, hyp):
-    """The prediction under hyp; a structure not yet simulated takes that
-    of the structure whose section it shares, so that a synthetic set
-    covers the whole die."""
+    """The prediction under hyp; a structure with no value under hyp takes
+    that of the structure whose section it shares, so that a synthetic
+    set covers the whole die."""
     nom = pd.nominal(st, hyp)
     twin = SAME_SECTION.get(st) or (st[:-1] if st[-1] in "bcd"
                                     and st[:-1] in pd.STRUCTS else None)

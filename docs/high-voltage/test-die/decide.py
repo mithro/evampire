@@ -26,6 +26,8 @@ MUCH = 2.0             # "much higher": a factor of two or more
 FEW = 5                # fewer dies than this is reported
 G1 = p1rules.G1                          # the group 1 value
 NT1, NT5 = ("NT1", "NT1b"), ("NT5", "NT5b")
+# G2 and G3 are groups 3 and 4 of structures.rst: the names predate the
+# corner group, and the texts of this module use the page's numbers.
 G2 = (p1rules.NW0, ("NW1p5", "NW1p5b"), ("NW3", "NW3b"),
       ("NW6", "NW6b"))                   # by distance, each with its copy
 G3 = p1rules.G3                          # NAT beside an N-well
