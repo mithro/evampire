@@ -30,25 +30,31 @@
 <text x="476" y="262.8" text-anchor="end" font-size="10" font-weight="normal" fill="#666666">published 14 V</text>
 <line x1="80" y1="121.6" x2="480" y2="121.6" stroke="#666666" stroke-width="1" stroke-dasharray="5 4"/>
 <text x="476" y="117.6" text-anchor="end" font-size="10" font-weight="normal" fill="#666666">57 V</text>
-<polyline points="107.6,254.3 159.3,254.3 211.0,254.3 314.5,254.3" stroke="#c0392b" stroke-width="1.6" fill="none"/>
+<polyline points="107.6,254.3 159.3,254.3 176.6,254.3 211.0,254.3 314.5,254.3 452.4,254.3" stroke="#c0392b" stroke-width="1.6" fill="none"/>
 <circle cx="107.6" cy="254.3" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="159.3" cy="254.3" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
+<circle cx="176.6" cy="254.3" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="211.0" cy="254.3" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="314.5" cy="254.3" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
+<circle cx="452.4" cy="254.3" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="496.0" cy="54.0" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
 <text x="506" y="58" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">AL</text>
-<polyline points="107.6,253.9 159.3,140.9 211.0,93.9 314.5,87.9" stroke="#2e86de" stroke-width="1.6" fill="none"/>
+<polyline points="107.6,253.9 159.3,140.9 176.6,115.2 211.0,93.9 314.5,87.9 452.4,87.9" stroke="#2e86de" stroke-width="1.6" fill="none"/>
 <circle cx="107.6" cy="253.9" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
 <circle cx="159.3" cy="140.9" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<circle cx="176.6" cy="115.2" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
 <circle cx="211.0" cy="93.9" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
 <circle cx="314.5" cy="87.9" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<circle cx="452.4" cy="87.9" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
 <circle cx="496.0" cy="72.0" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
 <text x="506" y="76" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">BL</text>
-<polyline points="107.6,253.9 159.3,141.9 211.0,107.4 314.5,105.8" stroke="#1b3a6b" stroke-width="1.6" fill="none" stroke-dasharray="6 4"/>
+<polyline points="107.6,253.9 159.3,141.9 176.6,117.9 211.0,107.4 314.5,105.8 452.4,104.1" stroke="#1b3a6b" stroke-width="1.6" fill="none" stroke-dasharray="6 4"/>
 <circle cx="107.6" cy="253.9" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="159.3" cy="141.9" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
+<circle cx="176.6" cy="117.9" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="211.0" cy="107.4" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="314.5" cy="105.8" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
+<circle cx="452.4" cy="104.1" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="496.0" cy="90.0" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
 <text x="506" y="94" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">BD</text>
 <text x="20" y="372" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">Each point: the lower of the straight-edge and corner values. Open triangle: a lower bound.</text>
