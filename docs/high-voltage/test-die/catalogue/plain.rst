@@ -7,10 +7,11 @@ The plain wells have nothing drawn between the well and the P+ ring. They
 show what the process itself puts beside an N-well, and every other group is
 read against them.
 
-The group has 10 structures: :ref:`NT1 <hvt-s-nt1>`, :ref:`NT5 <hvt-s-nt5>`,
-:ref:`NT20 <hvt-s-nt20>`, :ref:`NC0 <hvt-s-nc0>`, :ref:`NC15 <hvt-s-nc15>`,
-:ref:`NC0b <hvt-s-nc0b>`, :ref:`NT20b <hvt-s-nt20b>`, :ref:`NT20L
-<hvt-s-nt20l>`, :ref:`NT20c <hvt-s-nt20c>`, :ref:`NT20V <hvt-s-nt20v>`.
+The group has 12 structures: :ref:`NT1 <hvt-s-nt1>`, :ref:`NT5 <hvt-s-nt5>`,
+:ref:`NT20 <hvt-s-nt20>`, :ref:`NT20b <hvt-s-nt20b>`, :ref:`NT20L
+<hvt-s-nt20l>`, :ref:`NT20c <hvt-s-nt20c>`, :ref:`NT10 <hvt-s-nt10>`,
+:ref:`NT2 <hvt-s-nt2>`, :ref:`NT3 <hvt-s-nt3>`, :ref:`NT20d <hvt-s-nt20d>`,
+:ref:`NT1b <hvt-s-nt1b>`, :ref:`NT5b <hvt-s-nt5b>`.
 
 Mechanism
 ---------
@@ -19,44 +20,42 @@ A reverse-biased well empties the more lightly doped silicon beside it of
 carriers. That depletion region widens with voltage, and the field at the
 well's edge rises with it until avalanche starts. Anything that stops the
 depletion region early forces the same voltage across less silicon, so the
-field reaches its limit sooner.
+field reaches its limit sooner. The P+ ring at 1 µm, 2 µm, 3 µm, 5 µm, 10 µm
+and 20 µm is such a stop.
 
 Expected results
 ----------------
 
 If the foundry generates P-well against the well, every member breaks down
-near the published 14 V, whatever its ring distance or corner. If only
-substrate lies beside the well, the values are much higher and fall only
-when the P+ ring comes within reach. If a deep P layer lies under the well,
-the values with a distant ring all stop at the breakdown of the well's flat
-bottom. :numref:`fig-hvt-g-plain` shows the trend that the simulation
-predicts.
+near the published 14 V, whatever its ring distance. If only substrate lies
+beside the well, the values are much higher and fall only when the P+ ring
+comes within reach, which the series locates between two of its steps. If a
+deep P layer lies under the well, the values with a distant ring all stop at
+the breakdown of the well's flat bottom. The four copies of :ref:`NT20
+<hvt-s-nt20>`, two of them in the northern half of the die, give the group 1
+value as their mean. :numref:`fig-hvt-g-plain` shows the trend that the
+simulation predicts.
 
 .. figure:: hvt-g-surround.svg
    :name: fig-hvt-g-plain
    :alt: Graph of predicted breakdown voltage, the lower of the
          straight-edge and corner values, against the distance from the well
-         edge to the P+ ring, 1 µm, 5 µm and 20 µm, one curve per process,
+         edge to the P+ ring, from 1 µm to 20 µm, one curve per process,
          with dashed lines at the published 14 V and at 57 V and an open
          triangle where a sweep ended without breakdown. The structures of
-         the group are NT1, NT5, NT20, NC0, NC15, NC0b, NT20b, NT20L, NT20c,
-         NT20V. The plotted values are those of the tables in the entries.
+         the group are NT1, NT5, NT20, NT20b, NT20L, NT20c, NT10, NT2, NT3,
+         NT20d, NT1b, NT5b. The plotted values are those of the tables in
+         the entries.
 
    Trend that the simulation predicts across the group.
 
 Limits of the group
 -------------------
 
-Every corner on the die is a 45° cut, because the design rules allow no
-other angle on a well. The corner sections err in two directions. A cut
-corner is simulated as an arc of the nominal radius, and its 135° vertices
-are not modelled, so its prediction is optimistic there. A square corner is
-simulated as a cylinder of 1 µm radius, a thin post far smaller than the
-depletion region, so its prediction is probably pessimistic. The Metal5 lead
-crosses the termination zone of every member, and only :ref:`NT20L
-<hvt-s-nt20l>` varies it. The copies and the lead control have the simulated
-section of :ref:`NT20 <hvt-s-nt20>`, because a two-dimensional section
-cannot contain the lead.
+The Metal5 lead crosses the termination zone of every member, and only the
+members with a wide lead vary it. The copies and the lead control have the
+simulated section of :ref:`NT20 <hvt-s-nt20>`, because a two-dimensional
+section cannot contain the lead or the position on the die.
 
 .. _hvt-s-nt1:
 
@@ -101,7 +100,7 @@ NT1
    * - Well pad, centre x, y
      - 1790, 745 µm
    * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
    Tests whether a P+ region 1 µm from an N-well, with no P-well, is enough
@@ -115,13 +114,16 @@ How it works
    with a distant ring.
 
 Compared with
+   * :ref:`NT2 <hvt-s-nt2>`: the P+ ring is at 1 µm in place of 2 µm.
    * :ref:`NT5 <hvt-s-nt5>`: the P+ ring is at 1 µm in place of 5 µm.
    * :ref:`NW1p5 <hvt-s-nw1p5>`: a P+ ring in place of a P-well at a similar distance.
+   * :ref:`NT1b <hvt-s-nt1b>`: nothing: a second copy.
 
 Measurement
    Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1790, 745 µm.
    The knee is expected well below that of the other plain wells, so a sweep
-   that ends early is not a fault.
+   that ends early is not a fault. Its value in the decision is the mean of
+   this structure and :ref:`NT1b <hvt-s-nt1b>`.
 
 Predicted
    The simulated breakdown voltages are in :numref:`tab-hvt-sp-nt1`. The row
@@ -219,7 +221,7 @@ NT5
    * - Well pad, centre x, y
      - 290, 895 µm
    * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
    Finds whether a P+ ring 5 µm away already limits the well.
@@ -233,11 +235,15 @@ How it works
    on.
 
 Compared with
-   * :ref:`NT1 <hvt-s-nt1>`: the ring is at 5 µm in place of 1 µm.
+   * :ref:`NT3 <hvt-s-nt3>`: the ring is at 5 µm in place of 3 µm.
+   * :ref:`NT10 <hvt-s-nt10>`: the ring is at 5 µm in place of 10 µm.
    * :ref:`NT20 <hvt-s-nt20>`: the ring is at 5 µm in place of 20 µm.
+   * :ref:`NT5b <hvt-s-nt5b>`: nothing: a second copy.
 
 Measurement
-   Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 290, 895 µm.
+   Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 290, 895 µm. Its
+   value in the decision is the mean of this structure and :ref:`NT5b
+   <hvt-s-nt5b>`.
 
 Predicted
    The simulated breakdown voltages are in :numref:`tab-hvt-sp-nt5`. The row
@@ -248,8 +254,9 @@ Predicted
    shorter than under a flat junction.
 
 Limits
-   No plain well has a ring between 5 µm and 20 µm, so the distance at which
-   the ring stops mattering is bracketed, not found.
+   Between 5 µm and 20 µm the series has only :ref:`NT10 <hvt-s-nt10>`, so
+   the distance at which the ring stops mattering is located to within a
+   step of 5 µm or 10 µm.
 
 .. list-table:: NT5: predicted breakdown voltage by process
    :name: tab-hvt-sp-nt5
@@ -330,7 +337,7 @@ NT20
    * - Well pad, centre x, y
      - 590, 895 µm
    * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
    The reference structure of the die: a plain N-well with the default
@@ -347,16 +354,20 @@ How it works
 
 Compared with
    * :ref:`NT20b <hvt-s-nt20b>`: nothing: a second copy elsewhere on the die.
+   * :ref:`NT20c <hvt-s-nt20c>`: nothing: a third copy.
+   * :ref:`NT20d <hvt-s-nt20d>`: nothing: a fourth copy, near the north of the die.
    * :ref:`NT20L <hvt-s-nt20l>`: the Metal5 lead is 6 µm wide in place of 30 µm.
    * :ref:`NT20V <hvt-s-nt20v>`: the 3.3 V area in place of the 6 V area.
-   * :ref:`NT20c <hvt-s-nt20c>`: nothing: a third copy.
-   * :ref:`NT5 <hvt-s-nt5>`: the ring is at 20 µm in place of 5 µm.
+   * :ref:`NT10 <hvt-s-nt10>`: the ring is at 20 µm in place of 10 µm.
+   * :ref:`NH10 <hvt-s-nh10>`: a well 30 µm across in place of 20 µm.
+   * :ref:`NC4 <hvt-s-nc4>`: a corner radius of 8 µm in place of 4 µm.
 
 Measurement
    Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 590, 895 µm. It
    is the first structure swept on each die, and is swept again at 85 °C. It
    is one of the three on which the light of the avalanche is always
-   photographed at the current limit.
+   photographed at the current limit. The group 1 value that other groups
+   are compared with is the mean of this structure and its three copies.
 
 Predicted
    The simulated breakdown voltages are in :numref:`tab-hvt-sp-nt20`. The
@@ -442,386 +453,6 @@ Limits
      - –
      - –
 
-.. _hvt-s-nc0:
-
-NC0
----
-
-.. figure:: hvt-s-NC0.svg
-   :name: fig-hvt-s-nc0
-   :alt: Plan view and cross-section of NC0: an N-well 30 µm across
-         with square corners, an N+ contact ring inside its edge and a P+
-         ring 20 µm outside it; nothing drawn in the termination zone. A
-         Metal5 lead joins the well to a pad at 1190, 895 µm.
-
-   NC0 in plan view and in cross-section.
-
-.. list-table:: NC0: drawn parameters and position
-   :name: tab-hvt-s-nc0
-   :header-rows: 1
-   :widths: 35 65
-
-   * - Parameter
-     - Value
-   * - Well
-     - N-well
-   * - Side of the well
-     - 30 µm
-   * - Corners
-     - Square; four vertices of 90°
-   * - Area and perimeter
-     - 900 µm² and 120.0 µm
-   * - N+ contact ring
-     - 2 µm wide, 2 µm inside the well edge
-   * - P+ ring
-     - 2 µm wide, 20 µm from the well edge
-   * - Fill block
-     - Whole structure
-   * - Metal5 lead
-     - 6 µm wide
-   * - Site
-     - Column 4 from the west, row 5 from the south
-   * - Well pad, centre x, y
-     - 1190, 895 µm
-   * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
-
-Purpose
-   Measures what a square corner costs against a corner cut at 45°.
-   :numref:`fig-hvt-s-nc0` shows the structure and :numref:`tab-hvt-s-nc0`
-   lists what is drawn.
-
-How it works
-   At a vertex the depletion region wraps round a point, so field lines
-   converge from more directions than along a straight side and the field is
-   higher at the same voltage. A 90° vertex is the sharpest the layout can
-   draw. Diffusion of the implant rounds it to a radius of about the well's
-   lateral spread.
-
-Compared with
-   * :ref:`NT20 <hvt-s-nt20>`: four 90° vertices in place of eight of 135°.
-   * :ref:`NC15 <hvt-s-nc15>`: no cut in place of the longest cut.
-   * :ref:`NM1_6C0 <hvt-s-nm1-6c0>`: no plate in place of a Metal1 plate.
-   * :ref:`NC0b <hvt-s-nc0b>`: nothing: a second copy.
-
-Measurement
-   Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1190, 895 µm.
-   Swept again at 85 °C. The light of the avalanche is always photographed
-   at the current limit; the four vertices should light first.
-
-Predicted
-   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nc0`. The row
-   of each family's nominal process also gives the family's band, its
-   agreement range and the predicted ratio to the reference structure. Below
-   :ref:`NT20 <hvt-s-nt20>`: the vertices set the breakdown, and a cut is
-   worth having. Equal: something other than the corner limits both.
-
-Limits
-   The corner section is a cylinder of 1 µm radius, and the depletion region
-   at breakdown is 4 µm to 6 µm wide. The section therefore models a thin
-   post whose field converges from all round, while a 90° vertex is a wedge
-   with less convergence. The corner prediction is probably pessimistic: the
-   measured value may be higher. Under assumption A the surface junction
-   fails first and hides the corner.
-
-.. list-table:: NC0: predicted breakdown voltage by process
-   :name: tab-hvt-sp-nc0
-   :header-rows: 1
-   :widths: 18 16 16 17 17 16
-
-   * - Process
-     - Straight edge (V)
-     - Corner section (V)
-     - Family band (V)
-     - Agreement range (V)
-     - Predicted ratio
-   * - AL, AD, AnL, AnD
-     - 17.7
-     - –
-     - 17.7 to 17.9
-     - 12.4 to 20.6
-     - 1.00 of :ref:`NW0 <hvt-s-nw0>`
-   * - ALhi
-     - 17.9
-     - –
-     - –
-     - –
-     - –
-   * - BL
-     - 76.0
-     - 46.1
-     - 44.1 to 52.1
-     - 37.5 to 65.1
-     - 0.69 of :ref:`NT20 <hvt-s-nt20>`
-   * - BLhi
-     - 66.7
-     - 44.1
-     - –
-     - –
-     - –
-   * - BLlo
-     - 94.4
-     - 49.4
-     - –
-     - –
-     - –
-   * - BLq
-     - 79.9
-     - 48.0
-     - –
-     - –
-     - –
-   * - BLq3
-     - 86.2
-     - 52.1
-     - –
-     - –
-     - –
-   * - BD
-     - 62.9
-     - 46.0
-     - 44.1 to 49.3
-     - 37.5 to 61.6
-     - 0.75 of :ref:`NT20 <hvt-s-nt20>`
-   * - BDhi
-     - 62.9
-     - 44.1
-     - –
-     - –
-     - –
-   * - BDlo
-     - 62.5
-     - 49.3
-     - –
-     - –
-     - –
-
-.. _hvt-s-nc15:
-
-NC15
-----
-
-.. figure:: hvt-s-NC15.svg
-   :name: fig-hvt-s-nc15
-   :alt: Plan view and cross-section of NC15: an N-well 30 µm across
-         with corners cut 8.8 µm along each side, an N+ contact ring inside
-         its edge and a P+ ring 20 µm outside it; nothing drawn in the
-         termination zone. A Metal5 lead joins the well to a pad at 1490,
-         895 µm.
-
-   NC15 in plan view and in cross-section.
-
-.. list-table:: NC15: drawn parameters and position
-   :name: tab-hvt-s-nc15
-   :header-rows: 1
-   :widths: 35 65
-
-   * - Parameter
-     - Value
-   * - Well
-     - N-well
-   * - Side of the well
-     - 30 µm
-   * - Corners
-     - Cut of 8.8 µm along each side, for a nominal radius of 15 µm; eight vertices of 135°
-   * - Area and perimeter
-     - 745 µm² and 99.4 µm
-   * - N+ contact ring
-     - 2 µm wide, 2 µm inside the well edge
-   * - P+ ring
-     - 2 µm wide, 20 µm from the well edge
-   * - Fill block
-     - Whole structure
-   * - Metal5 lead
-     - 6 µm wide
-   * - Site
-     - Column 5 from the west, row 5 from the south
-   * - Well pad, centre x, y
-     - 1490, 895 µm
-   * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
-
-Purpose
-   Tells whether the length of the corner cut matters once the vertex is
-   135°. :numref:`fig-hvt-s-nc15` shows the structure and
-   :numref:`tab-hvt-s-nc15` lists what is drawn.
-
-How it works
-   The cut for a 15 µm radius takes 8.8 µm off each side and leaves an
-   almost regular octagon. Its vertices have the same angle as those of
-   :ref:`NT20 <hvt-s-nt20>` and stand further apart. If the corners behaved
-   like arcs of the nominal radius, a larger radius would hold more.
-
-Compared with
-   * :ref:`NT20 <hvt-s-nt20>`: a cut of 8.8 µm in place of 4.7 µm.
-   * :ref:`NC0 <hvt-s-nc0>`: the longest cut in place of none.
-
-Measurement
-   Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1490, 895 µm.
-   The light of the avalanche is always photographed at the current limit,
-   to see whether it sits at the eight vertices.
-
-Predicted
-   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nc15`. The
-   row of each family's nominal process also gives the family's band, its
-   agreement range and the predicted ratio to the reference structure. Equal
-   to :ref:`NT20 <hvt-s-nt20>`: the vertex angle decides and the nominal
-   radius means little. Higher: the cut length matters as a radius would.
-
-Limits
-   The well cannot be rounder than this at 30 µm across, so a trend that
-   continues has no further point. Its corner section is an arc of the
-   nominal radius and its 135° vertices are not simulated, so the prediction
-   is optimistic at the vertices: the measured value may be lower.
-
-.. list-table:: NC15: predicted breakdown voltage by process
-   :name: tab-hvt-sp-nc15
-   :header-rows: 1
-   :widths: 18 16 16 17 17 16
-
-   * - Process
-     - Straight edge (V)
-     - Corner section (V)
-     - Family band (V)
-     - Agreement range (V)
-     - Predicted ratio
-   * - AL, AD, AnL, AnD
-     - 17.7
-     - –
-     - 17.7 to 17.7
-     - 12.4 to 20.4
-     - 1.00 of :ref:`NW0 <hvt-s-nw0>`
-   * - BL
-     - 76.0
-     - 70.6
-     - 70.6 to 74.1
-     - 60.0 to 92.6
-     - 1.05 of :ref:`NT20 <hvt-s-nt20>`
-   * - BLq
-     - 79.9
-     - 74.1
-     - –
-     - –
-     - –
-   * - BD
-     - 62.9
-     - 59.6
-     - 59.6 to 59.6
-     - 50.7 to 74.5
-     - 0.97 of :ref:`NT20 <hvt-s-nt20>`
-
-.. _hvt-s-nc0b:
-
-NC0b
-----
-
-.. figure:: hvt-s-NC0b.svg
-   :name: fig-hvt-s-nc0b
-   :alt: Plan view and cross-section of NC0b: an N-well 30 µm across
-         with square corners, an N+ contact ring inside its edge and a P+
-         ring 20 µm outside it; nothing drawn in the termination zone. A
-         Metal5 lead joins the well to a pad at 1490, 1045 µm.
-
-   NC0b in plan view and in cross-section.
-
-.. list-table:: NC0b: drawn parameters and position
-   :name: tab-hvt-s-nc0b
-   :header-rows: 1
-   :widths: 35 65
-
-   * - Parameter
-     - Value
-   * - Well
-     - N-well
-   * - Side of the well
-     - 30 µm
-   * - Corners
-     - Square; four vertices of 90°
-   * - Area and perimeter
-     - 900 µm² and 120.0 µm
-   * - N+ contact ring
-     - 2 µm wide, 2 µm inside the well edge
-   * - P+ ring
-     - 2 µm wide, 20 µm from the well edge
-   * - Fill block
-     - Whole structure
-   * - Metal5 lead
-     - 6 µm wide
-   * - Site
-     - Column 5 from the west, row 6 from the south
-   * - Well pad, centre x, y
-     - 1490, 1045 µm
-   * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
-
-Purpose
-   A second copy of the square-cornered well :ref:`NC0 <hvt-s-nc0>`, for the
-   spread of a breakdown set at a vertex. :numref:`fig-hvt-s-nc0b` shows the
-   structure and :numref:`tab-hvt-s-nc0b` lists what is drawn.
-
-How it works
-   The drawing is identical to :ref:`NC0 <hvt-s-nc0>`. A vertex concentrates
-   the field on a small volume, so its breakdown depends on how the implant
-   rounds that one point, and may vary more across the die than an edge
-   does.
-
-Compared with
-   * :ref:`NC0 <hvt-s-nc0>`: nothing but the position on the die.
-   * :ref:`NT20b <hvt-s-nt20b>`: the same check on a well with cut corners.
-
-Measurement
-   Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1490, 1045 µm.
-   Swept with the same settings as :ref:`NC0 <hvt-s-nc0>` and in the same
-   session.
-
-Predicted
-   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nc0b`. The
-   row of each family's nominal process also gives the family's band, its
-   agreement range and the predicted ratio to the reference structure. The
-   mean of :ref:`NC0 <hvt-s-nc0>` and this copy is the square-corner value.
-   A spread larger than that of :ref:`NT20 <hvt-s-nt20>` and :ref:`NT20b
-   <hvt-s-nt20b>` points to the vertices.
-
-Limits
-   As for :ref:`NC0 <hvt-s-nc0>`: the corner prediction is probably
-   pessimistic. Two copies give a difference, not a distribution.
-
-.. list-table:: NC0b: predicted breakdown voltage by process
-   :name: tab-hvt-sp-nc0b
-   :header-rows: 1
-   :widths: 18 16 16 17 17 16
-
-   * - Process
-     - Straight edge (V)
-     - Corner section (V)
-     - Family band (V)
-     - Agreement range (V)
-     - Predicted ratio
-   * - AL, AD, AnL, AnD
-     - 17.7
-     - –
-     - 17.7 to 17.7
-     - 12.4 to 20.4
-     - 1.00 of :ref:`NW0 <hvt-s-nw0>`
-   * - BL
-     - 76.0
-     - 46.1
-     - 46.1 to 48.0
-     - 39.2 to 60.0
-     - 0.69 of :ref:`NT20 <hvt-s-nt20>`
-   * - BLq
-     - 79.8
-     - 48.0
-     - –
-     - –
-     - –
-   * - BD
-     - 62.9
-     - 46.0
-     - 46.0 to 46.0
-     - 39.1 to 57.5
-     - 0.75 of :ref:`NT20 <hvt-s-nt20>`
-
 .. _hvt-s-nt20b:
 
 NT20b
@@ -865,12 +496,12 @@ NT20b
    * - Well pad, centre x, y
      - 1190, 1945 µm
    * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
    Gives the spread across one die: a second copy of the reference well,
-   1750 µm from the first. :numref:`fig-hvt-s-nt20b` shows the structure and
-   :numref:`tab-hvt-s-nt20b` lists what is drawn.
+   about 1.2 mm from the first. :numref:`fig-hvt-s-nt20b` shows the
+   structure and :numref:`tab-hvt-s-nt20b` lists what is drawn.
 
 How it works
    The drawing is identical to :ref:`NT20 <hvt-s-nt20>`. Any difference
@@ -879,6 +510,7 @@ How it works
 
 Compared with
    * :ref:`NT20 <hvt-s-nt20>`: nothing but the position on the die.
+   * :ref:`NT20d <hvt-s-nt20d>`: nothing but the position on the die.
 
 Measurement
    Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1190, 1945 µm.
@@ -889,12 +521,13 @@ Predicted
    The simulated breakdown voltages are in :numref:`tab-hvt-sp-nt20b`. The
    row of each family's nominal process also gives the family's band, its
    agreement range and the predicted ratio to the reference structure. The
-   difference between the two copies is the smallest difference between any
-   two structures that can be called real.
+   spread of the four copies is the smallest difference between any two
+   structures that can be called real.
 
 Limits
-   Two copies sample two points on the die; :ref:`NT20c <hvt-s-nt20c>` adds
-   a third.
+   It stands in the southern half of the die with :ref:`NT20 <hvt-s-nt20>`
+   and :ref:`NT20c <hvt-s-nt20c>`; only :ref:`NT20d <hvt-s-nt20d>` lies in
+   the northern half.
 
 .. list-table:: NT20b: predicted breakdown voltage by process
    :name: tab-hvt-sp-nt20b
@@ -974,7 +607,7 @@ NT20L
    * - Well pad, centre x, y
      - 1790, 1945 µm
    * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
    Shows whether the Metal5 lead changes the junction it crosses.
@@ -1085,7 +718,7 @@ NT20c
    * - Well pad, centre x, y
      - 290, 2095 µm
    * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
    A third copy of the reference well. The plain well is one half of the
@@ -1096,7 +729,7 @@ Purpose
 How it works
    The drawing is identical to :ref:`NT20 <hvt-s-nt20>`. Whether a plate
    raises the breakdown voltage is read from the plated wells divided by the
-   plain ones. Three plain wells give a mean, and a spread to set against a
+   plain ones. Four plain wells give a mean, and a spread to set against a
    predicted difference that is not much larger than the agreement limit.
 
 Compared with
@@ -1113,11 +746,12 @@ Predicted
    The simulated breakdown voltages are in :numref:`tab-hvt-sp-nt20c`. The
    row of each family's nominal process also gives the family's band, its
    agreement range and the predicted ratio to the reference structure. The
-   mean of the three plain wells is the denominator of the plate ratio.
+   mean of the four plain wells is the denominator of the plate ratio.
 
 Limits
-   Three points on one die still cannot separate a gradient from random
-   variation.
+   It stands in the southern half of the die, as :ref:`NT20 <hvt-s-nt20>`
+   does, so only :ref:`NT20d <hvt-s-nt20d>` separates a gradient along the
+   die from random variation.
 
 .. list-table:: NT20c: predicted breakdown voltage by process
    :name: tab-hvt-sp-nt20c
@@ -1155,22 +789,23 @@ Limits
      - 52.9 to 77.8
      - 1.02 of :ref:`NT20 <hvt-s-nt20>`
 
-.. _hvt-s-nt20v:
+.. _hvt-s-nt10:
 
-NT20V
------
+NT10
+----
 
-.. figure:: hvt-s-NT20V.svg
-   :name: fig-hvt-s-nt20v
-   :alt: Plan view and cross-section of NT20V: an N-well 30 µm across
+.. figure:: hvt-s-NT10.svg
+   :name: fig-hvt-s-nt10
+   :alt: Plan view and cross-section of NT10: an N-well 30 µm across
          with corners cut 4.7 µm along each side, an N+ contact ring inside
-         its edge and a P+ ring 20 µm outside it; in the 6 V area. A Metal5
-         lead joins the well to a pad at 1790, 2095 µm.
+         its edge and a P+ ring 10 µm outside it; nothing drawn in the
+         termination zone. A Metal5 lead joins the well to a pad at 290,
+         2245 µm.
 
-   NT20V in plan view and in cross-section.
+   NT10 in plan view and in cross-section.
 
-.. list-table:: NT20V: drawn parameters and position
-   :name: tab-hvt-s-nt20v
+.. list-table:: NT10: drawn parameters and position
+   :name: tab-hvt-s-nt10
    :header-rows: 1
    :widths: 35 65
 
@@ -1187,53 +822,52 @@ NT20V
    * - N+ contact ring
      - 2 µm wide, 2 µm inside the well edge
    * - P+ ring
-     - 2 µm wide, 20 µm from the well edge
-   * - Area
-     - 6 V: the thick-oxide layer covers the structure
+     - 2 µm wide, 10 µm from the well edge
    * - Fill block
      - Whole structure
    * - Metal5 lead
      - 6 µm wide
    * - Site
-     - Column 6 from the west, row 13 from the south
+     - Column 1 from the west, row 14 from the south
    * - Well pad, centre x, y
-     - 1790, 2095 µm
+     - 290, 2245 µm
    * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
-   Shows whether an N-well in the 6 V area breaks down differently from one
-   in the 3.3 V area. :numref:`fig-hvt-s-nt20v` shows the structure and
-   :numref:`tab-hvt-s-nt20v` lists what is drawn.
+   Puts the P+ ring 10 µm from the well, so that the distance at which the
+   ring stops mattering is found between :ref:`NT5 <hvt-s-nt5>` and
+   :ref:`NT20 <hvt-s-nt20>`. :numref:`fig-hvt-s-nt10` shows the structure
+   and :numref:`tab-hvt-s-nt10` lists what is drawn.
 
 How it works
-   The layer that selects the thick gate oxide covers the whole structure.
-   The foundry's two N-well diode models have the same capacitance and
-   different breakdown voltages, 11 V for the 3.3 V area and 14 V for the 6
-   V area. Equal capacitance suggests the same well, so the difference would
-   lie in what surrounds it.
+   In substrate doped at 3.5 × 10\ :sup:`15` cm\ :sup:`-3` a flat depletion
+   region is about 5 µm wide at 70 V. Along the surface beside a curved edge
+   it reaches further. If it reaches 10 µm before avalanche, the ring limits
+   it; if not, the well holds what :ref:`NT20 <hvt-s-nt20>` holds.
 
 Compared with
-   * :ref:`NT20 <hvt-s-nt20>`: the 6 V area in place of the 3.3 V area.
+   * :ref:`NT5 <hvt-s-nt5>`: the P+ ring is at 10 µm in place of 5 µm.
+   * :ref:`NT20 <hvt-s-nt20>`: the P+ ring is at 10 µm in place of 20 µm.
+   * :ref:`NA0p6T10 <hvt-s-na0p6t10>`: no NAT in place of NAT, with the ring at 10 µm in both.
 
 Measurement
-   Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1790, 2095 µm.
+   Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 290, 2245 µm.
 
 Predicted
-   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nt20v`. The
+   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nt10`. The
    row of each family's nominal process also gives the family's band, its
-   agreement range and the predicted ratio to the reference structure. A
-   difference of about 3 V in the direction of the models confirms that the
-   surroundings of the well differ between the two areas.
+   agreement range and the predicted ratio to the reference structure. Equal
+   to :ref:`NT20 <hvt-s-nt20>`: 10 µm of termination is enough and the ring
+   check of :numref:`tab-hvt-inconclusive` passes for plain wells. Below
+   :ref:`NT20 <hvt-s-nt20>`: the depletion region still reaches 10 µm, and
+   the value at 20 µm may itself be a lower bound.
 
 Limits
-   The layer covers the termination zone as well as the well, so a
-   difference cannot be assigned to one of them. Only this one structure is
-   in the 6 V area and it has no copy, so a difference counts only if it
-   exceeds the spread of the three copies of :ref:`NT20 <hvt-s-nt20>`.
+   As for :ref:`NT2 <hvt-s-nt2>`. No plain well has a ring beyond 20 µm.
 
-.. list-table:: NT20V: predicted breakdown voltage by process
-   :name: tab-hvt-sp-nt20v
+.. list-table:: NT10: predicted breakdown voltage by process
+   :name: tab-hvt-sp-nt10
    :header-rows: 1
    :widths: 18 16 16 17 17 16
 
@@ -1267,3 +901,381 @@ Limits
      - 61.2 to 61.2
      - 52.0 to 76.5
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
+
+.. _hvt-s-nt2:
+
+NT2
+---
+
+.. figure:: hvt-s-NT2.svg
+   :name: fig-hvt-s-nt2
+   :alt: Plan view and cross-section of NT2: an N-well 30 µm across
+         with corners cut 4.7 µm along each side, an N+ contact ring inside
+         its edge and a P+ ring 2 µm outside it; nothing drawn in the
+         termination zone. A Metal5 lead joins the well to a pad at 1190,
+         3145 µm.
+
+   NT2 in plan view and in cross-section.
+
+.. list-table:: NT2: drawn parameters and position
+   :name: tab-hvt-s-nt2
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Parameter
+     - Value
+   * - Well
+     - N-well
+   * - Side of the well
+     - 30 µm
+   * - Corners
+     - Cut of 4.7 µm along each side, for a nominal radius of 8 µm; eight vertices of 135°
+   * - Area and perimeter
+     - 856 µm² and 109.0 µm
+   * - N+ contact ring
+     - 2 µm wide, 2 µm inside the well edge
+   * - P+ ring
+     - 2 µm wide, 2 µm from the well edge
+   * - Fill block
+     - Whole structure
+   * - Metal5 lead
+     - 6 µm wide
+   * - Site
+     - Column 4 from the west, row 20 from the south
+   * - Well pad, centre x, y
+     - 1190, 3145 µm
+   * - Substrate
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
+
+Purpose
+   Puts the P+ ring 2 µm from the well, the second step of the ring-distance
+   series. :numref:`fig-hvt-s-nt2` shows the structure and
+   :numref:`tab-hvt-s-nt2` lists what is drawn.
+
+How it works
+   The depletion region in the substrate meets the P+ ring after widening by
+   2 µm. From then on the voltage falls across a fixed width of lightly
+   doped silicon, as in a punch-through diode, and the field at the well
+   edge rises faster with every further volt.
+
+Compared with
+   * :ref:`NT1 <hvt-s-nt1>`: the P+ ring is at 2 µm in place of 1 µm.
+   * :ref:`NT3 <hvt-s-nt3>`: the P+ ring is at 2 µm in place of 3 µm.
+
+Measurement
+   Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1190, 3145 µm.
+
+Predicted
+   Not yet simulated: the results file has no entry for this structure.
+   Under B the steps :ref:`NT1 <hvt-s-nt1>`, this structure, :ref:`NT3
+   <hvt-s-nt3>` and :ref:`NT5 <hvt-s-nt5>` trace the breakdown voltage
+   against the width the depletion region may use. Under A all equal
+   :ref:`NT20 <hvt-s-nt20>`, because P-well hides the ring.
+
+Limits
+   Under assumption A the P-well reaches the well edge before the P+ ring
+   does and hides the ring's effect.
+
+.. _hvt-s-nt3:
+
+NT3
+---
+
+.. figure:: hvt-s-NT3.svg
+   :name: fig-hvt-s-nt3
+   :alt: Plan view and cross-section of NT3: an N-well 30 µm across
+         with corners cut 4.7 µm along each side, an N+ contact ring inside
+         its edge and a P+ ring 3 µm outside it; nothing drawn in the
+         termination zone. A Metal5 lead joins the well to a pad at 1490,
+         3145 µm.
+
+   NT3 in plan view and in cross-section.
+
+.. list-table:: NT3: drawn parameters and position
+   :name: tab-hvt-s-nt3
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Parameter
+     - Value
+   * - Well
+     - N-well
+   * - Side of the well
+     - 30 µm
+   * - Corners
+     - Cut of 4.7 µm along each side, for a nominal radius of 8 µm; eight vertices of 135°
+   * - Area and perimeter
+     - 856 µm² and 109.0 µm
+   * - N+ contact ring
+     - 2 µm wide, 2 µm inside the well edge
+   * - P+ ring
+     - 2 µm wide, 3 µm from the well edge
+   * - Fill block
+     - Whole structure
+   * - Metal5 lead
+     - 6 µm wide
+   * - Site
+     - Column 5 from the west, row 20 from the south
+   * - Well pad, centre x, y
+     - 1490, 3145 µm
+   * - Substrate
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
+
+Purpose
+   Puts the P+ ring 3 µm from the well, between :ref:`NT2 <hvt-s-nt2>` and
+   :ref:`NT5 <hvt-s-nt5>`. :numref:`fig-hvt-s-nt3` shows the structure and
+   :numref:`tab-hvt-s-nt3` lists what is drawn.
+
+How it works
+   Three micrometres is about the flat depletion width in the substrate at a
+   few tens of volts. The ring therefore stops the region part-way through
+   the sweep, and the breakdown voltage lies between those of the closer and
+   the further rings.
+
+Compared with
+   * :ref:`NT2 <hvt-s-nt2>`: the P+ ring is at 3 µm in place of 2 µm.
+   * :ref:`NT5 <hvt-s-nt5>`: the P+ ring is at 3 µm in place of 5 µm.
+   * :ref:`NW3 <hvt-s-nw3>`: a P+ ring in place of a P-well at the same distance.
+
+Measurement
+   Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1490, 3145 µm.
+
+Predicted
+   Not yet simulated: the results file has no entry for this structure.
+   Against :ref:`NW3 <hvt-s-nw3>`: a P+ ring and a P-well at the same
+   distance that give the same value show that the depletion region stops at
+   either; a lower value here shows that the more heavily doped P+ costs
+   more.
+
+Limits
+   As for :ref:`NT2 <hvt-s-nt2>`.
+
+.. _hvt-s-nt20d:
+
+NT20d
+-----
+
+.. figure:: hvt-s-NT20d.svg
+   :name: fig-hvt-s-nt20d
+   :alt: Plan view and cross-section of NT20d: an N-well 30 µm across
+         with corners cut 4.7 µm along each side, an N+ contact ring inside
+         its edge and a P+ ring 20 µm outside it; nothing drawn in the
+         termination zone. A Metal5 lead joins the well to a pad at 1490,
+         3745 µm.
+
+   NT20d in plan view and in cross-section.
+
+.. list-table:: NT20d: drawn parameters and position
+   :name: tab-hvt-s-nt20d
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Parameter
+     - Value
+   * - Well
+     - N-well
+   * - Side of the well
+     - 30 µm
+   * - Corners
+     - Cut of 4.7 µm along each side, for a nominal radius of 8 µm; eight vertices of 135°
+   * - Area and perimeter
+     - 856 µm² and 109.0 µm
+   * - N+ contact ring
+     - 2 µm wide, 2 µm inside the well edge
+   * - P+ ring
+     - 2 µm wide, 20 µm from the well edge
+   * - Fill block
+     - Whole structure
+   * - Metal5 lead
+     - 6 µm wide
+   * - Site
+     - Column 5 from the west, row 24 from the south
+   * - Well pad, centre x, y
+     - 1490, 3745 µm
+   * - Substrate
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
+
+Purpose
+   The fourth copy of the reference well, in the northern half of the die,
+   about 3 mm from :ref:`NT20 <hvt-s-nt20>`. :numref:`fig-hvt-s-nt20d` shows
+   the structure and :numref:`tab-hvt-s-nt20d` lists what is drawn.
+
+How it works
+   The drawing is identical to :ref:`NT20 <hvt-s-nt20>`. The other three
+   copies stand in the southern half. A gradient along the die, in implant
+   dose or oxide thickness, would move every far copy the same way against
+   its original, and the pairs further apart the most. Random spread
+   scatters the ratios both ways. The report gives the median over the dies
+   of this copy over :ref:`NT20 <hvt-s-nt20>` on the same die, which agrees
+   within 15 %.
+
+Compared with
+   * :ref:`NT20 <hvt-s-nt20>`: nothing but the position on the die.
+   * :ref:`NT20b <hvt-s-nt20b>`: nothing but the position on the die.
+
+Measurement
+   Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1490, 3745 µm.
+   Swept with the same settings as :ref:`NT20 <hvt-s-nt20>` and in the same
+   session.
+
+Predicted
+   Not yet simulated: the results file has no entry for this structure. The
+   group 1 value, against which every other group is read, is the mean of
+   the four copies, so a gradient is averaged over the die and not taken at
+   one end of it.
+
+Limits
+   One copy in the north gives the gradient at one point; the other far
+   pairs show whether it is shared.
+
+.. _hvt-s-nt1b:
+
+NT1b
+----
+
+.. figure:: hvt-s-NT1b.svg
+   :name: fig-hvt-s-nt1b
+   :alt: Plan view and cross-section of NT1b: an N-well 30 µm across
+         with corners cut 4.7 µm along each side, an N+ contact ring inside
+         its edge and a P+ ring 1 µm outside it; nothing drawn in the
+         termination zone. A Metal5 lead joins the well to a pad at 1790,
+         4045 µm.
+
+   NT1b in plan view and in cross-section.
+
+.. list-table:: NT1b: drawn parameters and position
+   :name: tab-hvt-s-nt1b
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Parameter
+     - Value
+   * - Well
+     - N-well
+   * - Side of the well
+     - 30 µm
+   * - Corners
+     - Cut of 4.7 µm along each side, for a nominal radius of 8 µm; eight vertices of 135°
+   * - Area and perimeter
+     - 856 µm² and 109.0 µm
+   * - N+ contact ring
+     - 2 µm wide, 2 µm inside the well edge
+   * - P+ ring
+     - 2 µm wide, 1 µm from the well edge
+   * - Fill block
+     - Whole structure
+   * - Metal5 lead
+     - 6 µm wide
+   * - Site
+     - Column 6 from the west, row 26 from the south
+   * - Well pad, centre x, y
+     - 1790, 4045 µm
+   * - Substrate
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
+
+Purpose
+   A second copy of :ref:`NT1 <hvt-s-nt1>`, near the north of the die, for
+   the spread of a well limited by a close P+ ring. :numref:`fig-hvt-s-nt1b`
+   shows the structure and :numref:`tab-hvt-s-nt1b` lists what is drawn.
+
+How it works
+   The drawing is identical to :ref:`NT1 <hvt-s-nt1>`. The 1 µm between the
+   well and the P+ ring is set by two mask edges, so the breakdown voltage
+   depends on their alignment, which may vary across the die. A gradient
+   along the die, in implant dose or oxide thickness, would move every far
+   copy the same way against its original, and the pairs further apart the
+   most. Random spread scatters the ratios both ways. The report gives the
+   median over the dies of this copy over :ref:`NT1 <hvt-s-nt1>` on the same
+   die, which agrees within 15 %.
+
+Compared with
+   * :ref:`NT1 <hvt-s-nt1>`: nothing but the position on the die.
+
+Measurement
+   Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1790, 4045 µm.
+   Swept with the same settings as :ref:`NT1 <hvt-s-nt1>` and in the same
+   session. The value of NT1 in the decision is the mean of the two.
+
+Predicted
+   Not yet simulated: the results file has no entry for this structure. A
+   ratio to :ref:`NT1 <hvt-s-nt1>` far from 1 that the other far pairs do
+   not share points to the alignment of this gap.
+
+Limits
+   Two copies give a difference, not a distribution.
+
+.. _hvt-s-nt5b:
+
+NT5b
+----
+
+.. figure:: hvt-s-NT5b.svg
+   :name: fig-hvt-s-nt5b
+   :alt: Plan view and cross-section of NT5b: an N-well 30 µm across
+         with corners cut 4.7 µm along each side, an N+ contact ring inside
+         its edge and a P+ ring 5 µm outside it; nothing drawn in the
+         termination zone. A Metal5 lead joins the well to a pad at 290,
+         4195 µm.
+
+   NT5b in plan view and in cross-section.
+
+.. list-table:: NT5b: drawn parameters and position
+   :name: tab-hvt-s-nt5b
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Parameter
+     - Value
+   * - Well
+     - N-well
+   * - Side of the well
+     - 30 µm
+   * - Corners
+     - Cut of 4.7 µm along each side, for a nominal radius of 8 µm; eight vertices of 135°
+   * - Area and perimeter
+     - 856 µm² and 109.0 µm
+   * - N+ contact ring
+     - 2 µm wide, 2 µm inside the well edge
+   * - P+ ring
+     - 2 µm wide, 5 µm from the well edge
+   * - Fill block
+     - Whole structure
+   * - Metal5 lead
+     - 6 µm wide
+   * - Site
+     - Column 1 from the west, row 27 from the south
+   * - Well pad, centre x, y
+     - 290, 4195 µm
+   * - Substrate
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
+
+Purpose
+   A second copy of :ref:`NT5 <hvt-s-nt5>`, near the north of the die.
+   :numref:`fig-hvt-s-nt5b` shows the structure and :numref:`tab-hvt-s-nt5b`
+   lists what is drawn.
+
+How it works
+   The drawing is identical to :ref:`NT5 <hvt-s-nt5>`. Whether the ring at 5
+   µm limits the well depends on the substrate doping, which sets how far
+   the depletion region reaches. A gradient along the die, in implant dose
+   or oxide thickness, would move every far copy the same way against its
+   original, and the pairs further apart the most. Random spread scatters
+   the ratios both ways. The report gives the median over the dies of this
+   copy over :ref:`NT5 <hvt-s-nt5>` on the same die, which agrees within 15
+   %.
+
+Compared with
+   * :ref:`NT5 <hvt-s-nt5>`: nothing but the position on the die.
+
+Measurement
+   Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 290, 4195 µm.
+   Swept with the same settings as :ref:`NT5 <hvt-s-nt5>` and in the same
+   session. The value of NT5 in the decision is the mean of the two.
+
+Predicted
+   Not yet simulated: the results file has no entry for this structure. A
+   copy lower than :ref:`NT5 <hvt-s-nt5>` while the far copy of :ref:`NT20
+   <hvt-s-nt20>` is not points to more heavily doped substrate in the north.
+
+Limits
+   Two copies give a difference, not a distribution.

@@ -5,14 +5,17 @@ Field plates
 
 A field plate is a conductor joined to the well that extends over the oxide
 beyond the well's edge. These structures measure what a plate of each layer
-and length gains.
+and length gains on a plain N-well.
 
-The group has 13 structures: :ref:`NP1 <hvt-s-np1>`, :ref:`NP2 <hvt-s-np2>`,
+The group has 20 structures: :ref:`NP1 <hvt-s-np1>`, :ref:`NP2 <hvt-s-np2>`,
 :ref:`NP4 <hvt-s-np4>`, :ref:`NM1_3 <hvt-s-nm1-3>`, :ref:`NM1_6
 <hvt-s-nm1-6>`, :ref:`NM1_10 <hvt-s-nm1-10>`, :ref:`NM2_6 <hvt-s-nm2-6>`,
-:ref:`NM2_12 <hvt-s-nm2-12>`, :ref:`NPM12 <hvt-s-npm12>`, :ref:`DM1_6
-<hvt-s-dm1-6>`, :ref:`NM1_6b <hvt-s-nm1-6b>`, :ref:`NM1_6L <hvt-s-nm1-6l>`,
-:ref:`NM1_6C0 <hvt-s-nm1-6c0>`.
+:ref:`NM2_12 <hvt-s-nm2-12>`, :ref:`NPM12 <hvt-s-npm12>`, :ref:`NM1_6b
+<hvt-s-nm1-6b>`, :ref:`NM1_6L <hvt-s-nm1-6l>`, :ref:`NM1_6C0
+<hvt-s-nm1-6c0>`, :ref:`NM1_15 <hvt-s-nm1-15>`, :ref:`NM2_3 <hvt-s-nm2-3>`,
+:ref:`NP6 <hvt-s-np6>`, :ref:`NM1_6c <hvt-s-nm1-6c>`, :ref:`NP4b
+<hvt-s-np4b>`, :ref:`NM2_12b <hvt-s-nm2-12b>`, :ref:`NM1_6C0b
+<hvt-s-nm1-6c0b>`, :ref:`NPM12b <hvt-s-npm12b>`.
 
 Mechanism
 ---------
@@ -31,20 +34,22 @@ Under assumption A no plate helps, because the junction to the P-well at the
 surface fails first. Under B each plate raises the breakdown voltage above
 :ref:`NT20 <hvt-s-nt20>` by an amount that depends on layer and length. With
 a deep P layer under the well, every plate stops at the same voltage as the
-plain well, since the bottom of the well fails first.
-:numref:`fig-hvt-g-field-plates` shows the trend that the simulation
-predicts.
+plain well. The mean of :ref:`NM1_6 <hvt-s-nm1-6>`, :ref:`NM1_6b
+<hvt-s-nm1-6b>` and :ref:`NM1_6c <hvt-s-nm1-6c>` over the group 1 value is
+the deep-layer ratio under B. :numref:`fig-hvt-g-field-plates` shows the
+trend that the simulation predicts.
 
 .. figure:: hvt-g-plates.svg
    :name: fig-hvt-g-field-plates
    :alt: Graph of predicted breakdown voltage, the lower of the
          straight-edge and corner values, against plate length from 1 µm to
-         12 µm, with separate curves for polysilicon, Metal1 and Metal2
+         15 µm, with separate curves for polysilicon, Metal1 and Metal2
          plates, one curve per process, with dashed lines at the published
          14 V and at 57 V and an open triangle where a sweep ended without
          breakdown. The structures of the group are NP1, NP2, NP4, NM1_3,
-         NM1_6, NM1_10, NM2_6, NM2_12, NPM12, DM1_6, NM1_6b, NM1_6L,
-         NM1_6C0. The plotted values are those of the tables in the entries.
+         NM1_6, NM1_10, NM2_6, NM2_12, NPM12, NM1_6b, NM1_6L, NM1_6C0,
+         NM1_15, NM2_3, NP6, NM1_6c, NP4b, NM2_12b, NM1_6C0b, NPM12b. The
+         plotted values are those of the tables in the entries.
 
    Trend that the simulation predicts across the group.
 
@@ -53,7 +58,8 @@ Limits of the group
 
 A plate tied to the well cannot be biased separately; the gated diodes do
 that. Oxide breakdown under a polysilicon plate would look like junction
-breakdown on the first sweep and like a short on the second.
+breakdown on the first sweep and like a short on the second. The plates on a
+deep N-well are in the :doc:`deep N-well group <deep-n-well>`.
 
 .. _hvt-s-np1:
 
@@ -99,7 +105,7 @@ NP1
    * - Well pad, centre x, y
      - 1790, 1195 µm
    * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
    The shortest polysilicon plate: 1 µm beyond the well edge.
@@ -213,7 +219,7 @@ NP2
    * - Well pad, centre x, y
      - 290, 1345 µm
    * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
    A polysilicon plate of 2 µm, the middle of the polysilicon series.
@@ -363,10 +369,10 @@ NP4
    * - Well pad, centre x, y
      - 590, 1345 µm
    * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
-   The longest polysilicon plate: 4 µm, most of the depletion width.
+   A polysilicon plate of 4 µm, most of the depletion width.
    :numref:`fig-hvt-s-np4` shows the structure and :numref:`tab-hvt-s-np4`
    lists what is drawn.
 
@@ -381,6 +387,8 @@ Compared with
    * :ref:`NP2 <hvt-s-np2>`: a plate of 4 µm in place of 2 µm.
    * :ref:`NM1_6 <hvt-s-nm1-6>`: polysilicon over 0.32 µm in place of Metal1 over 1.18 µm.
    * :ref:`NGP4 <hvt-s-ngp4>`: the plate joined to the well in place of on its own pad.
+   * :ref:`NP6 <hvt-s-np6>`: a plate of 4 µm in place of 6 µm.
+   * :ref:`NP4b <hvt-s-np4b>`: nothing: a second copy far to the north.
 
 Measurement
    Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 590, 1345 µm. On
@@ -393,8 +401,9 @@ Measurement
 Predicted
    The simulated breakdown voltages are in :numref:`tab-hvt-sp-np4`. The row
    of each family's nominal process also gives the family's band, its
-   agreement range and the predicted ratio to the reference structure. The
-   highest value of the polysilicon series, if the oxide holds.
+   agreement range and the predicted ratio to the reference structure. Above
+   :ref:`NP2 <hvt-s-np2>` and close to :ref:`NP6 <hvt-s-np6>`: the gain of
+   polysilicon has stopped near 4 µm, if the oxide holds.
 
 Limits
    The oxide may fail before the silicon does. A sweep that cannot be
@@ -480,7 +489,7 @@ NM1_3
    * - Well pad, centre x, y
      - 890, 1345 µm
    * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
    The shortest Metal1 plate: 3 µm beyond the well edge.
@@ -495,6 +504,7 @@ How it works
 Compared with
    * :ref:`NT20 <hvt-s-nt20>`: a Metal1 plate of 3 µm in place of none.
    * :ref:`NM1_6 <hvt-s-nm1-6>`: a plate of 3 µm in place of 6 µm.
+   * :ref:`NM2_3 <hvt-s-nm2-3>`: Metal1 in place of Metal2 at the same length.
    * :ref:`NP2 <hvt-s-np2>`: Metal1 in place of polysilicon at a similar length.
 
 Measurement
@@ -589,7 +599,7 @@ NM1_6
    * - Well pad, centre x, y
      - 1190, 1345 µm
    * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
    The Metal1 plate of middle length, 6 µm: the plate that every other
@@ -604,6 +614,9 @@ How it works
 Compared with
    * :ref:`NM1_3 <hvt-s-nm1-3>`: a plate of 6 µm in place of 3 µm.
    * :ref:`NM1_10 <hvt-s-nm1-10>`: a plate of 6 µm in place of 10 µm.
+   * :ref:`NM1_6b <hvt-s-nm1-6b>`: nothing: a second copy.
+   * :ref:`NM1_6c <hvt-s-nm1-6c>`: nothing: a third copy, far to the north.
+   * :ref:`NM1_6V <hvt-s-nm1-6v>`: the 3.3 V area in place of the 6 V area.
    * :ref:`NGM1 <hvt-s-ngm1>`: the plate joined to the well in place of on its own pad.
    * :ref:`NAM1_6 <hvt-s-nam1-6>`: no NAT in place of NAT under the plate.
 
@@ -737,7 +750,7 @@ NM1_10
    * - Well pad, centre x, y
      - 1490, 1345 µm
    * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
    The longest Metal1 plate, 10 µm: shows whether the gain stops once the
@@ -751,6 +764,7 @@ How it works
 
 Compared with
    * :ref:`NM1_6 <hvt-s-nm1-6>`: a plate of 10 µm in place of 6 µm.
+   * :ref:`NM1_15 <hvt-s-nm1-15>`: a plate of 10 µm in place of 15 µm.
 
 Measurement
    Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1490, 1345 µm.
@@ -764,7 +778,8 @@ Predicted
 
 Limits
    The plate's end is 10 µm from the P+ ring, so a loss could come from that
-   distance.
+   distance; :ref:`NM1_15 <hvt-s-nm1-15>` brings the end to 5 µm and shows
+   how fast such a loss grows.
 
 .. list-table:: NM1_10: predicted breakdown voltage by process
    :name: tab-hvt-sp-nm1-10
@@ -846,7 +861,7 @@ NM2_6
    * - Well pad, centre x, y
      - 1790, 1345 µm
    * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
    A Metal2 plate of 6 µm: the same length as :ref:`NM1_6 <hvt-s-nm1-6>`
@@ -860,6 +875,7 @@ How it works
 
 Compared with
    * :ref:`NM1_6 <hvt-s-nm1-6>`: Metal2 in place of Metal1 at the same length.
+   * :ref:`NM2_3 <hvt-s-nm2-3>`: a plate of 6 µm in place of 3 µm.
    * :ref:`NM2_12 <hvt-s-nm2-12>`: a plate of 6 µm in place of 12 µm.
 
 Measurement
@@ -955,7 +971,7 @@ NM2_12
    * - Well pad, centre x, y
      - 290, 1495 µm
    * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
    A Metal2 plate of 12 µm: tests whether length makes up for the thicker
@@ -971,6 +987,8 @@ How it works
 Compared with
    * :ref:`NM2_6 <hvt-s-nm2-6>`: a plate of 12 µm in place of 6 µm.
    * :ref:`NM1_10 <hvt-s-nm1-10>`: Metal2 in place of Metal1 at a similar length.
+   * :ref:`NM2_12b <hvt-s-nm2-12b>`: nothing: a second copy far to the north.
+   * :ref:`NAM2_12 <hvt-s-nam2-12>`: no NAT under the plate in place of NAT.
 
 Measurement
    Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 290, 1495 µm.
@@ -982,7 +1000,8 @@ Predicted
    :ref:`NM2_6 <hvt-s-nm2-6>`: Metal2 wants more length than Metal1.
 
 Limits
-   The plate's end is 8 µm from the P+ ring, the closest of any plate.
+   The plate's end is 8 µm from the P+ ring. Only :ref:`NM1_15
+   <hvt-s-nm1-15>`, whose end is 5 µm from it, comes closer.
 
 .. list-table:: NM2_12: predicted breakdown voltage by process
    :name: tab-hvt-sp-nm2-12
@@ -1069,7 +1088,7 @@ NPM12
    * - Well pad, centre x, y
      - 590, 1495 µm
    * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
    A stepped plate of three layers: polysilicon to 2 µm, Metal1 to 5 µm and
@@ -1085,6 +1104,10 @@ How it works
 Compared with
    * :ref:`NP2 <hvt-s-np2>`: three stepped layers in place of polysilicon alone.
    * :ref:`NM1_6 <hvt-s-nm1-6>`: three stepped layers in place of Metal1 alone.
+   * :ref:`NAM12 <hvt-s-nam12>`: a polysilicon step and no NAT in place of two metal steps over
+     NAT.
+   * :ref:`DPM12 <hvt-s-dpm12>`: an N-well in place of a deep N-well.
+   * :ref:`NPM12b <hvt-s-npm12b>`: nothing: a second copy far to the north.
 
 Measurement
    Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 590, 1495 µm. On
@@ -1101,8 +1124,9 @@ Predicted
    best single plate: it is not.
 
 Limits
-   It is the only stepped plate on an N-well, so the lengths of its steps
-   are not varied.
+   The lengths of its steps are not varied: its copy and the stepped plates
+   on :ref:`NAM12 <hvt-s-nam12>` and :ref:`DPM12 <hvt-s-dpm12>` keep the
+   same metal steps.
 
 .. list-table:: NPM12: predicted breakdown voltage by process
    :name: tab-hvt-sp-npm12
@@ -1139,160 +1163,6 @@ Limits
      - 61.2 to 61.2
      - 52.0 to 76.5
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
-
-.. _hvt-s-dm1-6:
-
-DM1_6
------
-
-.. figure:: hvt-s-DM1_6.svg
-   :name: fig-hvt-s-dm1-6
-   :alt: Plan view and cross-section of DM1_6: a deep N-well 30 µm
-         across with corners cut 4.7 µm along each side, an N+ contact ring
-         inside its edge and a P+ ring 20 µm outside it; Metal1 plate to 6
-         µm. A Metal5 lead joins the well to a pad at 1190, 1795 µm.
-
-   DM1_6 in plan view and in cross-section.
-
-.. list-table:: DM1_6: drawn parameters and position
-   :name: tab-hvt-s-dm1-6
-   :header-rows: 1
-   :widths: 35 65
-
-   * - Parameter
-     - Value
-   * - Well
-     - Deep N-well, with an N-well band under its contact ring
-   * - Side of the well
-     - 30 µm
-   * - Corners
-     - Cut of 4.7 µm along each side, for a nominal radius of 8 µm; eight vertices of 135°
-   * - Area and perimeter
-     - 856 µm² and 109.0 µm
-   * - N+ contact ring
-     - 2 µm wide, 2 µm inside the well edge
-   * - P+ ring
-     - 2 µm wide, 20 µm from the well edge
-   * - Metal1 plate
-     - From the contact ring to 6 µm outside the edge; joined to the well
-   * - Fill block
-     - Whole structure
-   * - Metal5 lead
-     - 6 µm wide
-   * - Site
-     - Column 4 from the west, row 11 from the south
-   * - Well pad, centre x, y
-     - 1190, 1795 µm
-   * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
-
-Purpose
-   A deep N-well with a Metal1 plate of 6 µm: the deep-well counterpart of
-   the plate that gains most among Metal1 plates on an N-well.
-   :numref:`fig-hvt-s-dm1-6` shows the structure and
-   :numref:`tab-hvt-s-dm1-6` lists what is drawn.
-
-How it works
-   If any plate could raise a deep N-well's breakdown, this one should. The
-   comparison with :ref:`NM1_6 <hvt-s-nm1-6>` is the clearest single test of
-   whether the edge or the bottom limits.
-
-Compared with
-   * :ref:`DT20 <hvt-s-dt20>`: a Metal1 plate of 6 µm in place of none.
-   * :ref:`NM1_6 <hvt-s-nm1-6>`: a deep N-well in place of an N-well.
-   * :ref:`DAo1M1_6 <hvt-s-dao1m1-6>`: no NAT in place of NAT over the edge.
-
-Measurement
-   Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1190, 1795 µm.
-
-Predicted
-   The simulated breakdown voltages are in :numref:`tab-hvt-sp-dm1-6`. The
-   row of each family's nominal process also gives the family's band, its
-   agreement range and the predicted ratio to the reference structure. Equal
-   to :ref:`DT20 <hvt-s-dt20>` while :ref:`NM1_6 <hvt-s-nm1-6>` is above
-   :ref:`NT20 <hvt-s-nt20>`: plates work on edges, and this well does not
-   fail at its edge.
-
-Limits
-   None beyond those of the group.
-
-.. list-table:: DM1_6: predicted breakdown voltage by process
-   :name: tab-hvt-sp-dm1-6
-   :header-rows: 1
-   :widths: 18 16 16 17 17 16
-
-   * - Process
-     - Straight edge (V)
-     - Corner section (V)
-     - Family band (V)
-     - Agreement range (V)
-     - Predicted ratio
-   * - AL, AnL
-     - 32.4
-     - 31.3
-     - 30.4 to 31.3
-     - 25.8 to 39.1
-     - 1.04 of :ref:`DT20 <hvt-s-dt20>`
-   * - ALhi
-     - 32.4
-     - 30.4
-     - –
-     - –
-     - –
-   * - AD, AnD
-     - 32.4
-     - 31.3
-     - 31.3 to 31.3
-     - 26.6 to 39.1
-     - 1.00 of :ref:`DT20 <hvt-s-dt20>`
-   * - BL
-     - 32.3
-     - 30.3
-     - 30.3 to 31.3
-     - 25.8 to 39.1
-     - 0.97 of :ref:`DT20 <hvt-s-dt20>`
-   * - BLhi
-     - 32.4
-     - 31.3
-     - –
-     - –
-     - –
-   * - BLlo
-     - 32.2
-     - 31.2
-     - –
-     - –
-     - –
-   * - BLq
-     - 32.3
-     - 31.3
-     - –
-     - –
-     - –
-   * - BLq3
-     - 32.3
-     - 30.8
-     - –
-     - –
-     - –
-   * - BD
-     - 32.4
-     - 31.3
-     - 30.1 to 31.3
-     - 25.6 to 39.1
-     - 1.00 of :ref:`DT20 <hvt-s-dt20>`
-   * - BDhi
-     - 32.4
-     - 30.1
-     - –
-     - –
-     - –
-   * - BDlo
-     - 32.2
-     - 30.2
-     - –
-     - –
-     - –
 
 .. _hvt-s-nm1-6b:
 
@@ -1338,22 +1208,24 @@ NM1_6b
    * - Well pad, centre x, y
      - 590, 2095 µm
    * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
-   A second copy of the Metal1 plate of 6 µm. It is the other half of the
-   ratio that decides the deep-layer question. :numref:`fig-hvt-s-nm1-6b`
-   shows the structure and :numref:`tab-hvt-s-nm1-6b` lists what is drawn.
+   A second copy of the Metal1 plate of 6 µm, one of the three plated wells
+   whose ratio to the plain wells decides the deep-layer question.
+   :numref:`fig-hvt-s-nm1-6b` shows the structure and
+   :numref:`tab-hvt-s-nm1-6b` lists what is drawn.
 
 How it works
    The drawing is identical to :ref:`NM1_6 <hvt-s-nm1-6>`. A plate raises
    the breakdown voltage of an edge and does nothing for a bottom. If a deep
    P layer makes the bottom fail first, the plated wells equal the plain
    ones; if not, they exceed them by an amount close to the agreement limit,
-   so one pair is not enough.
+   so one well is not enough.
 
 Compared with
    * :ref:`NM1_6 <hvt-s-nm1-6>`: nothing but the position on the die.
+   * :ref:`NM1_6c <hvt-s-nm1-6c>`: nothing but the position on the die.
    * :ref:`NT20c <hvt-s-nt20c>`: the plated half of the ratio, in place of the plain half.
 
 Measurement
@@ -1364,12 +1236,15 @@ Measurement
 Predicted
    The simulated breakdown voltages are in :numref:`tab-hvt-sp-nm1-6b`. The
    row of each family's nominal process also gives the family's band, its
-   agreement range and the predicted ratio to the reference structure. The
-   mean of :ref:`NM1_6 <hvt-s-nm1-6>` and this copy, divided by the mean of
-   the three plain wells, is compared with the predicted ratio.
+   agreement range and the predicted ratio to the reference structure. Under
+   B the mean of :ref:`NM1_6 <hvt-s-nm1-6>`, this copy and :ref:`NM1_6c
+   <hvt-s-nm1-6c>`, divided by the group 1 value, the mean of :ref:`NT20
+   <hvt-s-nt20>`, :ref:`NT20b <hvt-s-nt20b>`, :ref:`NT20c <hvt-s-nt20c>` and
+   :ref:`NT20d <hvt-s-nt20d>`, is compared with the predicted ratio.
 
 Limits
-   Two copies give a difference, not a distribution.
+   Three copies on one die give a spread, not a distribution; the dies
+   supply the rest.
 
 .. list-table:: NM1_6b: predicted breakdown voltage by process
    :name: tab-hvt-sp-nm1-6b
@@ -1452,7 +1327,7 @@ NM1_6L
    * - Well pad, centre x, y
      - 890, 2095 µm
    * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
    Shows whether the Metal5 lead changes a well that has a Metal1 plate.
@@ -1564,7 +1439,7 @@ NM1_6C0
    * - Well pad, centre x, y
      - 1190, 2095 µm
    * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
    Shows whether a field plate rescues a square corner. A product's wells
@@ -1581,6 +1456,8 @@ How it works
 Compared with
    * :ref:`NC0 <hvt-s-nc0>`: a Metal1 plate of 6 µm in place of none.
    * :ref:`NM1_6 <hvt-s-nm1-6>`: four 90° vertices in place of eight of 135°.
+   * :ref:`NAM1_6C0 <hvt-s-nam1-6c0>`: no NAT in place of NAT round the square corner.
+   * :ref:`NM1_6C0b <hvt-s-nm1-6c0b>`: nothing: a second copy far to the north.
 
 Measurement
    Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1190, 2095 µm.
@@ -1637,3 +1514,644 @@ Limits
      - 62.9 to 62.9
      - 53.5 to 78.6
      - 1.03 of :ref:`NT20 <hvt-s-nt20>`
+
+.. _hvt-s-nm1-15:
+
+NM1_15
+------
+
+.. figure:: hvt-s-NM1_15.svg
+   :name: fig-hvt-s-nm1-15
+   :alt: Plan view and cross-section of NM1_15: an N-well 30 µm across
+         with corners cut 4.7 µm along each side, an N+ contact ring inside
+         its edge and a P+ ring 20 µm outside it; Metal1 plate to 15 µm. A
+         Metal5 lead joins the well to a pad at 890, 3295 µm.
+
+   NM1_15 in plan view and in cross-section.
+
+.. list-table:: NM1_15: drawn parameters and position
+   :name: tab-hvt-s-nm1-15
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Parameter
+     - Value
+   * - Well
+     - N-well
+   * - Side of the well
+     - 30 µm
+   * - Corners
+     - Cut of 4.7 µm along each side, for a nominal radius of 8 µm; eight vertices of 135°
+   * - Area and perimeter
+     - 856 µm² and 109.0 µm
+   * - N+ contact ring
+     - 2 µm wide, 2 µm inside the well edge
+   * - P+ ring
+     - 2 µm wide, 20 µm from the well edge
+   * - Metal1 plate
+     - From the contact ring to 15 µm outside the edge; joined to the well
+   * - Fill block
+     - Whole structure
+   * - Metal5 lead
+     - 6 µm wide
+   * - Site
+     - Column 3 from the west, row 21 from the south
+   * - Well pad, centre x, y
+     - 890, 3295 µm
+   * - Substrate
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
+
+Purpose
+   The longest Metal1 plate, 15 µm: finds where a plate that reaches towards
+   the P+ ring starts to cost voltage. :numref:`fig-hvt-s-nm1-15` shows the
+   structure and :numref:`tab-hvt-s-nm1-15` lists what is drawn.
+
+How it works
+   The plate ends 5 µm from the P+ ring. Beyond the depletion width it adds
+   nothing, but the voltage that the plate carries to its end must then fall
+   across the 5 µm of substrate left, so the field there rises as it does
+   beside a close ring.
+
+Compared with
+   * :ref:`NM1_10 <hvt-s-nm1-10>`: a plate of 15 µm in place of 10 µm.
+   * :ref:`NT5 <hvt-s-nt5>`: a plate end 5 µm from the P+ ring in place of the well edge.
+   * :ref:`NAM1_15 <hvt-s-nam1-15>`: no NAT under the plate in place of NAT.
+
+Measurement
+   Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 890, 3295 µm.
+
+Predicted
+   Not yet simulated: the results file has no entry for this structure.
+   Equal to :ref:`NM1_10 <hvt-s-nm1-10>`: plate length beyond the depletion
+   width is harmless up to 5 µm from the ring. Below it: the plate's end
+   acts as the well's edge would, and :ref:`NT5 <hvt-s-nt5>` shows the same
+   loss.
+
+Limits
+   Its plate end is the closest to a P+ ring of any plate on the die, so it
+   bounds the effect only for Metal1.
+
+.. _hvt-s-nm2-3:
+
+NM2_3
+-----
+
+.. figure:: hvt-s-NM2_3.svg
+   :name: fig-hvt-s-nm2-3
+   :alt: Plan view and cross-section of NM2_3: an N-well 30 µm across
+         with corners cut 4.7 µm along each side, an N+ contact ring inside
+         its edge and a P+ ring 20 µm outside it; Metal2 plate to 3 µm. A
+         Metal5 lead joins the well to a pad at 1190, 3295 µm.
+
+   NM2_3 in plan view and in cross-section.
+
+.. list-table:: NM2_3: drawn parameters and position
+   :name: tab-hvt-s-nm2-3
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Parameter
+     - Value
+   * - Well
+     - N-well
+   * - Side of the well
+     - 30 µm
+   * - Corners
+     - Cut of 4.7 µm along each side, for a nominal radius of 8 µm; eight vertices of 135°
+   * - Area and perimeter
+     - 856 µm² and 109.0 µm
+   * - N+ contact ring
+     - 2 µm wide, 2 µm inside the well edge
+   * - P+ ring
+     - 2 µm wide, 20 µm from the well edge
+   * - Metal2 plate
+     - From the contact ring to 3 µm outside the edge; joined to the well
+   * - Fill block
+     - Whole structure
+   * - Metal5 lead
+     - 6 µm wide
+   * - Site
+     - Column 4 from the west, row 21 from the south
+   * - Well pad, centre x, y
+     - 1190, 3295 µm
+   * - Substrate
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
+
+Purpose
+   The shortest Metal2 plate, 3 µm: the short end of the Metal2 series,
+   beside :ref:`NM1_3 <hvt-s-nm1-3>` at the same length.
+   :numref:`fig-hvt-s-nm2-3` shows the structure and
+   :numref:`tab-hvt-s-nm2-3` lists what is drawn.
+
+How it works
+   Over 2.33 µm of oxide the plate couples to the surface about half as
+   strongly as Metal1. At 3 µm it reaches only part of the depletion width,
+   so it relieves little of the curved edge.
+
+Compared with
+   * :ref:`NM2_6 <hvt-s-nm2-6>`: a plate of 3 µm in place of 6 µm.
+   * :ref:`NM1_3 <hvt-s-nm1-3>`: Metal2 in place of Metal1 at the same length.
+   * :ref:`NAM2_3 <hvt-s-nam2-3>`: no NAT under the plate in place of NAT.
+
+Measurement
+   Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1190, 3295 µm.
+
+Predicted
+   Not yet simulated: the results file has no entry for this structure.
+   Close to :ref:`NT20 <hvt-s-nt20>`: a short plate over thick oxide does
+   almost nothing, and Metal2 needs its length.
+
+Limits
+   It is the weakest plate on the die, so its gain over :ref:`NT20
+   <hvt-s-nt20>` may be no larger than the spread between the copies of
+   :ref:`NT20 <hvt-s-nt20>`.
+
+.. _hvt-s-np6:
+
+NP6
+---
+
+.. figure:: hvt-s-NP6.svg
+   :name: fig-hvt-s-np6
+   :alt: Plan view and cross-section of NP6: an N-well 30 µm across
+         with corners cut 4.7 µm along each side, an N+ contact ring inside
+         its edge and a P+ ring 20 µm outside it; polysilicon plate to 6 µm.
+         A Metal5 lead joins the well to a pad at 1490, 3295 µm.
+
+   NP6 in plan view and in cross-section.
+
+.. list-table:: NP6: drawn parameters and position
+   :name: tab-hvt-s-np6
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Parameter
+     - Value
+   * - Well
+     - N-well
+   * - Side of the well
+     - 30 µm
+   * - Corners
+     - Cut of 4.7 µm along each side, for a nominal radius of 8 µm; eight vertices of 135°
+   * - Area and perimeter
+     - 856 µm² and 109.0 µm
+   * - N+ contact ring
+     - 2 µm wide, 2 µm inside the well edge
+   * - P+ ring
+     - 2 µm wide, 20 µm from the well edge
+   * - Polysilicon plate
+     - From the contact ring to 6 µm outside the edge; joined to the well
+   * - Fill block
+     - Whole structure
+   * - Metal5 lead
+     - 6 µm wide
+   * - Site
+     - Column 5 from the west, row 21 from the south
+   * - Well pad, centre x, y
+     - 1490, 3295 µm
+   * - Substrate
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
+
+Purpose
+   The longest polysilicon plate, 6 µm: whether polysilicon gains beyond 4
+   µm, and what its oxide holds over a longer edge. :numref:`fig-hvt-s-np6`
+   shows the structure and :numref:`tab-hvt-s-np6` lists what is drawn.
+
+How it works
+   The plate reaches past the unaided depletion width. At its end the
+   silicon is near the substrate's potential while the plate is at the
+   well's, so almost the whole voltage stands across 0.32 µm of oxide, as
+   under :ref:`NP4 <hvt-s-np4>`, along a longer outline.
+
+Compared with
+   * :ref:`NP4 <hvt-s-np4>`: a plate of 6 µm in place of 4 µm.
+   * :ref:`NM1_6 <hvt-s-nm1-6>`: polysilicon over 0.32 µm in place of Metal1 over 1.18 µm at
+     the same length.
+
+Measurement
+   Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1490, 3295 µm.
+   On each die :ref:`P1 <hvt-p1>` on this structure comes after every other
+   breakdown sweep, because the oxide under its polysilicon plate may fail
+   first. A failure that looks like a hard short is recorded apart from
+   avalanche. A second sweep straight after the first shows whether the
+   oxide survived.
+
+Predicted
+   Not yet simulated: the results file has no entry for this structure.
+   Equal to :ref:`NP4 <hvt-s-np4>`: polysilicon gains nothing beyond 4 µm. A
+   short on the second sweep: the oxide failed before the junction did.
+
+Limits
+   The oxide limit and the junction limit are close, so a failure here
+   cannot tell which length would have held more. Polysilicon is not allowed
+   under NAT, so no NAT structure repeats it.
+
+.. _hvt-s-nm1-6c:
+
+NM1_6c
+------
+
+.. figure:: hvt-s-NM1_6c.svg
+   :name: fig-hvt-s-nm1-6c
+   :alt: Plan view and cross-section of NM1_6c: an N-well 30 µm across
+         with corners cut 4.7 µm along each side, an N+ contact ring inside
+         its edge and a P+ ring 20 µm outside it; Metal1 plate to 6 µm. A
+         Metal5 lead joins the well to a pad at 590, 3895 µm.
+
+   NM1_6c in plan view and in cross-section.
+
+.. list-table:: NM1_6c: drawn parameters and position
+   :name: tab-hvt-s-nm1-6c
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Parameter
+     - Value
+   * - Well
+     - N-well
+   * - Side of the well
+     - 30 µm
+   * - Corners
+     - Cut of 4.7 µm along each side, for a nominal radius of 8 µm; eight vertices of 135°
+   * - Area and perimeter
+     - 856 µm² and 109.0 µm
+   * - N+ contact ring
+     - 2 µm wide, 2 µm inside the well edge
+   * - P+ ring
+     - 2 µm wide, 20 µm from the well edge
+   * - Metal1 plate
+     - From the contact ring to 6 µm outside the edge; joined to the well
+   * - Fill block
+     - Whole structure
+   * - Metal5 lead
+     - 6 µm wide
+   * - Site
+     - Column 2 from the west, row 25 from the south
+   * - Well pad, centre x, y
+     - 590, 3895 µm
+   * - Substrate
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
+
+Purpose
+   A third copy of the Metal1 plate of 6 µm, more than 2 mm north of
+   :ref:`NM1_6 <hvt-s-nm1-6>` and :ref:`NM1_6b <hvt-s-nm1-6b>`: the plated
+   half of the deep-layer ratio sampled across the die.
+   :numref:`fig-hvt-s-nm1-6c` shows the structure and
+   :numref:`tab-hvt-s-nm1-6c` lists what is drawn.
+
+How it works
+   The drawing is identical to :ref:`NM1_6 <hvt-s-nm1-6>`. A gradient along
+   the die, such as a dose or oxide thickness that changes from south to
+   north, shows as a copy that holds more, or less, than its original on
+   most dies, in the same direction as the other far pairs. Random spread
+   scatters both ways.
+
+Compared with
+   * :ref:`NM1_6 <hvt-s-nm1-6>`: nothing but the position on the die.
+   * :ref:`NM1_6b <hvt-s-nm1-6b>`: nothing but the position on the die.
+   * :ref:`NT20d <hvt-s-nt20d>`: the plated half of the ratio, in place of the plain half, in
+     the same part of the die.
+
+Measurement
+   Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 590, 3895 µm.
+   Swept with the same settings as :ref:`NM1_6 <hvt-s-nm1-6>` and in the
+   same session.
+
+Predicted
+   Not yet simulated: the results file has no entry for this structure.
+   Under B the mean of :ref:`NM1_6 <hvt-s-nm1-6>`, :ref:`NM1_6b
+   <hvt-s-nm1-6b>` and this copy, over the group 1 value, the mean of
+   :ref:`NT20 <hvt-s-nt20>`, :ref:`NT20b <hvt-s-nt20b>`, :ref:`NT20c
+   <hvt-s-nt20c>` and :ref:`NT20d <hvt-s-nt20d>`, is compared with the
+   predicted ratio. A mean over both ends of the die cancels a gradient to
+   first order. The analysis gives the median over the dies of this copy
+   over its original on the same die, which agrees when it lies within 15 %
+   of 1, the tolerance of a ratio.
+
+Limits
+   Three copies give a spread, not a distribution.
+
+.. _hvt-s-np4b:
+
+NP4b
+----
+
+.. figure:: hvt-s-NP4b.svg
+   :name: fig-hvt-s-np4b
+   :alt: Plan view and cross-section of NP4b: an N-well 30 µm across
+         with corners cut 4.7 µm along each side, an N+ contact ring inside
+         its edge and a P+ ring 20 µm outside it; polysilicon plate to 4 µm.
+         A Metal5 lead joins the well to a pad at 890, 4045 µm.
+
+   NP4b in plan view and in cross-section.
+
+.. list-table:: NP4b: drawn parameters and position
+   :name: tab-hvt-s-np4b
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Parameter
+     - Value
+   * - Well
+     - N-well
+   * - Side of the well
+     - 30 µm
+   * - Corners
+     - Cut of 4.7 µm along each side, for a nominal radius of 8 µm; eight vertices of 135°
+   * - Area and perimeter
+     - 856 µm² and 109.0 µm
+   * - N+ contact ring
+     - 2 µm wide, 2 µm inside the well edge
+   * - P+ ring
+     - 2 µm wide, 20 µm from the well edge
+   * - Polysilicon plate
+     - From the contact ring to 4 µm outside the edge; joined to the well
+   * - Fill block
+     - Whole structure
+   * - Metal5 lead
+     - 6 µm wide
+   * - Site
+     - Column 3 from the west, row 26 from the south
+   * - Well pad, centre x, y
+     - 890, 4045 µm
+   * - Substrate
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
+
+Purpose
+   A second copy of the polysilicon plate :ref:`NP4 <hvt-s-np4>`, far to the
+   north: the spread of a plate over thin oxide. :numref:`fig-hvt-s-np4b`
+   shows the structure and :numref:`tab-hvt-s-np4b` lists what is drawn.
+
+How it works
+   The drawing is identical to :ref:`NP4 <hvt-s-np4>`. A plate over 0.32 µm
+   of oxide depends strongly on that thickness, so it is the plate most
+   likely to show a gradient. A gradient along the die, such as a dose or
+   oxide thickness that changes from south to north, shows as a copy that
+   holds more, or less, than its original on most dies, in the same
+   direction as the other far pairs. Random spread scatters both ways.
+
+Compared with
+   * :ref:`NP4 <hvt-s-np4>`: nothing but the position on the die.
+   * :ref:`NM2_12b <hvt-s-nm2-12b>`: the same check on the thickest-oxide plate.
+
+Measurement
+   Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 890, 4045 µm. On
+   each die :ref:`P1 <hvt-p1>` on this structure comes after every other
+   breakdown sweep, because the oxide under its polysilicon plate may fail
+   first. A failure that looks like a hard short is recorded apart from
+   avalanche. Swept with the same settings as :ref:`NP4 <hvt-s-np4>`, after
+   every other breakdown sweep of the die.
+
+Predicted
+   Not yet simulated: the results file has no entry for this structure. The
+   analysis gives the median over the dies of this copy over its original on
+   the same die, which agrees when it lies within 15 % of 1, the tolerance
+   of a ratio. A difference larger than that of the Metal2 pair points to
+   the thin oxide.
+
+Limits
+   An oxide failure on either copy ends the comparison on that die.
+
+.. _hvt-s-nm2-12b:
+
+NM2_12b
+-------
+
+.. figure:: hvt-s-NM2_12b.svg
+   :name: fig-hvt-s-nm2-12b
+   :alt: Plan view and cross-section of NM2_12b: an N-well 30 µm
+         across with corners cut 4.7 µm along each side, an N+ contact ring
+         inside its edge and a P+ ring 20 µm outside it; Metal2 plate to 12
+         µm. A Metal5 lead joins the well to a pad at 1190, 4045 µm.
+
+   NM2_12b in plan view and in cross-section.
+
+.. list-table:: NM2_12b: drawn parameters and position
+   :name: tab-hvt-s-nm2-12b
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Parameter
+     - Value
+   * - Well
+     - N-well
+   * - Side of the well
+     - 30 µm
+   * - Corners
+     - Cut of 4.7 µm along each side, for a nominal radius of 8 µm; eight vertices of 135°
+   * - Area and perimeter
+     - 856 µm² and 109.0 µm
+   * - N+ contact ring
+     - 2 µm wide, 2 µm inside the well edge
+   * - P+ ring
+     - 2 µm wide, 20 µm from the well edge
+   * - Metal2 plate
+     - From the contact ring to 12 µm outside the edge; joined to the well
+   * - Fill block
+     - Whole structure
+   * - Metal5 lead
+     - 6 µm wide
+   * - Site
+     - Column 4 from the west, row 26 from the south
+   * - Well pad, centre x, y
+     - 1190, 4045 µm
+   * - Substrate
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
+
+Purpose
+   A second copy of the Metal2 plate :ref:`NM2_12 <hvt-s-nm2-12>`, far to
+   the north: the spread of a plate over thick oxide.
+   :numref:`fig-hvt-s-nm2-12b` shows the structure and
+   :numref:`tab-hvt-s-nm2-12b` lists what is drawn.
+
+How it works
+   The drawing is identical to :ref:`NM2_12 <hvt-s-nm2-12>`. A weakly
+   coupled plate depends little on the oxide thickness, so a gradient seen
+   here points to the silicon rather than the dielectric. A gradient along
+   the die, such as a dose or oxide thickness that changes from south to
+   north, shows as a copy that holds more, or less, than its original on
+   most dies, in the same direction as the other far pairs. Random spread
+   scatters both ways.
+
+Compared with
+   * :ref:`NM2_12 <hvt-s-nm2-12>`: nothing but the position on the die.
+   * :ref:`NP4b <hvt-s-np4b>`: the same check on the thinnest-oxide plate.
+
+Measurement
+   Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1190, 4045 µm.
+   Swept with the same settings as :ref:`NM2_12 <hvt-s-nm2-12>` and in the
+   same session.
+
+Predicted
+   Not yet simulated: the results file has no entry for this structure. The
+   analysis gives the median over the dies of this copy over its original on
+   the same die, which agrees when it lies within 15 % of 1, the tolerance
+   of a ratio.
+
+Limits
+   One pair, as for the other copies.
+
+.. _hvt-s-nm1-6c0b:
+
+NM1_6C0b
+--------
+
+.. figure:: hvt-s-NM1_6C0b.svg
+   :name: fig-hvt-s-nm1-6c0b
+   :alt: Plan view and cross-section of NM1_6C0b: an N-well 30 µm
+         across with square corners, an N+ contact ring inside its edge and
+         a P+ ring 20 µm outside it; Metal1 plate to 6 µm. A Metal5 lead
+         joins the well to a pad at 1790, 4195 µm.
+
+   NM1_6C0b in plan view and in cross-section.
+
+.. list-table:: NM1_6C0b: drawn parameters and position
+   :name: tab-hvt-s-nm1-6c0b
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Parameter
+     - Value
+   * - Well
+     - N-well
+   * - Side of the well
+     - 30 µm
+   * - Corners
+     - Square; four vertices of 90°
+   * - Area and perimeter
+     - 900 µm² and 120.0 µm
+   * - N+ contact ring
+     - 2 µm wide, 2 µm inside the well edge
+   * - P+ ring
+     - 2 µm wide, 20 µm from the well edge
+   * - Metal1 plate
+     - From the contact ring to 6 µm outside the edge; joined to the well
+   * - Fill block
+     - Whole structure
+   * - Metal5 lead
+     - 6 µm wide
+   * - Site
+     - Column 6 from the west, row 27 from the south
+   * - Well pad, centre x, y
+     - 1790, 4195 µm
+   * - Substrate
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
+
+Purpose
+   A second copy of :ref:`NM1_6C0 <hvt-s-nm1-6c0>`, the plate on a
+   square-cornered well, far to the north. :numref:`fig-hvt-s-nm1-6c0b`
+   shows the structure and :numref:`tab-hvt-s-nm1-6c0b` lists what is drawn.
+
+How it works
+   The drawing is identical to :ref:`NM1_6C0 <hvt-s-nm1-6c0>`. Its breakdown
+   is set at four 90° vertices under the plate, small volumes whose rounding
+   by the implant may vary more across the die than a straight edge. A
+   gradient along the die, such as a dose or oxide thickness that changes
+   from south to north, shows as a copy that holds more, or less, than its
+   original on most dies, in the same direction as the other far pairs.
+   Random spread scatters both ways.
+
+Compared with
+   * :ref:`NM1_6C0 <hvt-s-nm1-6c0>`: nothing but the position on the die.
+   * :ref:`NC0c <hvt-s-nc0c>`: the same check without the plate.
+
+Measurement
+   Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1790, 4195 µm.
+   Swept with the same settings as :ref:`NM1_6C0 <hvt-s-nm1-6c0>` and in the
+   same session.
+
+Predicted
+   Not yet simulated: the results file has no entry for this structure. The
+   mean of :ref:`NM1_6C0 <hvt-s-nm1-6c0>` and this copy is the value of the
+   rescued vertex. The analysis gives the median over the dies of this copy
+   over its original on the same die, which agrees when it lies within 15 %
+   of 1, the tolerance of a ratio.
+
+Limits
+   Two copies give a difference, not a distribution.
+
+.. _hvt-s-npm12b:
+
+NPM12b
+------
+
+.. figure:: hvt-s-NPM12b.svg
+   :name: fig-hvt-s-npm12b
+   :alt: Plan view and cross-section of NPM12b: an N-well 30 µm across
+         with corners cut 4.7 µm along each side, an N+ contact ring inside
+         its edge and a P+ ring 20 µm outside it; Metal1 plate to 5 µm;
+         Metal2 plate to 9 µm; polysilicon plate to 2 µm. A Metal5 lead
+         joins the well to a pad at 290, 4345 µm.
+
+   NPM12b in plan view and in cross-section.
+
+.. list-table:: NPM12b: drawn parameters and position
+   :name: tab-hvt-s-npm12b
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Parameter
+     - Value
+   * - Well
+     - N-well
+   * - Side of the well
+     - 30 µm
+   * - Corners
+     - Cut of 4.7 µm along each side, for a nominal radius of 8 µm; eight vertices of 135°
+   * - Area and perimeter
+     - 856 µm² and 109.0 µm
+   * - N+ contact ring
+     - 2 µm wide, 2 µm inside the well edge
+   * - P+ ring
+     - 2 µm wide, 20 µm from the well edge
+   * - Metal1 plate
+     - From the contact ring to 5 µm outside the edge; joined to the well
+   * - Metal2 plate
+     - From the contact ring to 9 µm outside the edge; joined to the well
+   * - Polysilicon plate
+     - From the contact ring to 2 µm outside the edge; joined to the well
+   * - Fill block
+     - Whole structure
+   * - Metal5 lead
+     - 6 µm wide
+   * - Site
+     - Column 1 from the west, row 28 from the south
+   * - Well pad, centre x, y
+     - 290, 4345 µm
+   * - Substrate
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
+
+Purpose
+   A second copy of the stepped plate :ref:`NPM12 <hvt-s-npm12>`, far to the
+   north. :numref:`fig-hvt-s-npm12b` shows the structure and
+   :numref:`tab-hvt-s-npm12b` lists what is drawn.
+
+How it works
+   The drawing is identical to :ref:`NPM12 <hvt-s-npm12>`. Three layers end
+   at three distances, so a gradient in any one oxide moves this structure.
+   A gradient along the die, such as a dose or oxide thickness that changes
+   from south to north, shows as a copy that holds more, or less, than its
+   original on most dies, in the same direction as the other far pairs.
+   Random spread scatters both ways.
+
+Compared with
+   * :ref:`NPM12 <hvt-s-npm12>`: nothing but the position on the die.
+   * :ref:`NP4b <hvt-s-np4b>`: the same check on polysilicon alone.
+
+Measurement
+   Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 290, 4345 µm. On
+   each die :ref:`P1 <hvt-p1>` on this structure comes after every other
+   breakdown sweep, because the oxide under its polysilicon plate may fail
+   first. A failure that looks like a hard short is recorded apart from
+   avalanche. Swept with the same settings as :ref:`NPM12 <hvt-s-npm12>`,
+   after every other breakdown sweep of the die.
+
+Predicted
+   Not yet simulated: the results file has no entry for this structure. The
+   analysis gives the median over the dies of this copy over its original on
+   the same die, which agrees when it lies within 15 % of 1, the tolerance
+   of a ratio.
+
+Limits
+   Its polysilicon step carries the oxide risk of :ref:`NP4 <hvt-s-np4>`, so
+   a short on either copy ends the comparison on that die.

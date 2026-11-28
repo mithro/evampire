@@ -230,3 +230,44 @@ NR1_2L,BD,61.2 to 61.2,52.0 to 76.5,NT20,1.00,None
 NT20V,"AL, AD, AnL, AnD",17.7 to 17.7,12.4 to 20.4,NW0,1.00,AL corner not simulated
 NT20V,BL,67.0 to 70.3,56.9 to 87.9,NT20,1.00,None
 NT20V,BD,61.2 to 61.2,52.0 to 76.5,NT20,1.00,None
+NT10,"AL, AD, AnL, AnD",17.7 to 17.7,12.4 to 20.4,NW0,1.00,AL corner not simulated
+NT10,BL,67.0 to 70.3,56.9 to 87.9,NT20,1.00,None
+NT10,BD,61.2 to 61.2,52.0 to 76.5,NT20,1.00,None
+NA2,"AL, AD",17.7 to 17.7,12.4 to 20.4,NW0,1.00,AL corner not simulated
+NA2,AnL,67.0 to 67.0,56.9 to 83.8,NA0p6,1.00,None
+NA2,AnD,61.7 to 61.7,52.4 to 77.1,NA0p6,1.00,None
+NA2,BL,67.0 to 70.3,56.9 to 87.9,NT20,1.00,None
+NA2,BD,61.2 to 61.2,52.0 to 76.5,NT20,1.00,None
+DW1p5,"AL, AnL",30.0 to 30.0,25.5 to 37.5,DT20,1.00,None
+DW1p5,"AD, AnD",31.3 to 31.3,26.6 to 39.1,DT20,1.00,None
+DW1p5,BL,30.7 to 30.7,26.1 to 38.4,DT20,0.98,None
+DW1p5,BD,30.7 to 30.7,26.1 to 38.4,DT20,0.98,None
+DM1_10,"AL, AnL",31.3 to 31.3,26.6 to 39.1,DT20,1.04,None
+DM1_10,"AD, AnD",31.3 to 31.3,26.6 to 39.1,DT20,1.00,None
+DM1_10,BL,30.3 to 31.3,25.8 to 39.1,DT20,0.97,None
+DM1_10,BD,29.6 to 29.6,20.7 to 34.0,DT20,"0.95, across regimes: not a test",None
+DPM12,"AL, AnL",31.0 to 31.0,26.3 to 38.8,DT20,1.03,None
+DPM12,"AD, AnD",31.3 to 31.3,26.6 to 39.1,DT20,1.00,None
+DPM12,BL,31.3 to 31.3,26.6 to 39.1,DT20,1.00,None
+DPM12,BD,31.3 to 31.3,26.6 to 39.1,DT20,1.00,None
+DAo1C0,AL,32.4 to 32.4,27.5 to 40.5,DT20,1.08,None
+DAo1C0,AD,32.4 to 32.4,27.5 to 40.5,DT20,1.04,None
+DAo1C0,BL,32.3 to 32.4,27.5 to 40.5,DT20,1.04,None
+DAo1C0,BD,32.4 to 32.4,27.5 to 40.5,DT20,1.04,None
+DGM1,"AL, AnL",31.3 to 31.3,26.6 to 39.1,DT20,1.04,None
+DGM1,"AD, AnD",31.3 to 31.3,26.6 to 39.1,DT20,1.00,None
+DGM1,BL,30.3 to 31.3,25.8 to 39.1,DT20,0.97,None
+DGM1,BD,31.3 to 31.3,26.6 to 39.1,DT20,1.00,None
+NA4,"AL, AD",17.7 to 17.7,12.4 to 20.4,NW0,1.00,AL corner not simulated
+NA4,AnL,67.0 to 67.0,56.9 to 83.8,NA0p6,1.00,None
+NA4,AnD,61.7 to 61.7,52.4 to 77.1,NA0p6,1.00,None
+NA4,BL,67.0 to 70.3,56.9 to 87.9,NT20,1.00,None
+NA4,BD,61.2 to 61.2,52.0 to 76.5,NT20,1.00,None
+DT5,"AL, AnL",30.0 to 30.0,25.5 to 37.5,DT20,1.00,None
+DT5,"AD, AnD",31.3 to 31.3,26.6 to 39.1,DT20,1.00,None
+DT5,BL,31.3 to 31.3,26.6 to 39.1,DT20,1.00,None
+DT5,BD,31.3 to 31.3,26.6 to 39.1,DT20,1.00,None
+DT10,"AL, AnL",30.0 to 30.0,25.5 to 37.5,DT20,1.00,None
+DT10,"AD, AnD",31.0 to 31.0,26.3 to 38.8,DT20,0.99,None
+DT10,BL,31.3 to 31.3,26.6 to 39.1,DT20,1.00,None
+DT10,BD,31.3 to 31.3,26.6 to 39.1,DT20,1.00,None

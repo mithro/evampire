@@ -1,0 +1,7 @@
+Name,P-well start (µm),NAT start (µm),"Plates, length beyond the edge (µm)","Ring gaps, innermost first (µm)",Variant,"Pad centre x, y (µm)"
+:ref:`NT20V <hvt-s-nt20v>`,–,–,–,–,In the 6 V area,"1790, 2095"
+:ref:`NW0V <hvt-s-nw0v>`,0,–,–,–,In the 6 V area,"1190, 2995"
+:ref:`NM1_6V <hvt-s-nm1-6v>`,–,–,Metal1 6,–,In the 6 V area,"1490, 2995"
+:ref:`NA0p6V <hvt-s-na0p6v>`,–,0.6,–,–,In the 6 V area,"1790, 2995"
+:ref:`NR1_2V <hvt-s-nr1-2v>`,–,–,–,2,In the 6 V area,"290, 3145"
+:ref:`NT20Vb <hvt-s-nt20vb>`,–,–,–,–,In the 6 V area; Second copy of NT20V,"1190, 3895"

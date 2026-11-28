@@ -5,19 +5,15 @@ Floating rings
 
 Floating rings are N-well rings round the well that connect to nothing.
 These structures find the gap at which a ring starts to take voltage, and
-what more rings add. Six of them bring ring 1 out to a pad. Five have one
-ring of the same width at gaps of 2 µm, 3 µm, 5 µm, 8 µm and 12 µm, and the
-sixth has four rings with ring 1 at 1.6 µm. Rings under NAT are in the
-:doc:`NAT group <nat>`.
+what more rings add.
 
-The group has 17 structures: :ref:`NR1S2 <hvt-s-nr1s2>`, :ref:`NR1S3
-<hvt-s-nr1s3>`, :ref:`NR4S <hvt-s-nr4s>`, :ref:`NR1S5 <hvt-s-nr1s5>`,
-:ref:`NR1S8 <hvt-s-nr1s8>`, :ref:`NR1S12 <hvt-s-nr1s12>`, :ref:`NR1_1p4
-<hvt-s-nr1-1p4>`, :ref:`NR1_2 <hvt-s-nr1-2>`, :ref:`NR1_3 <hvt-s-nr1-3>`,
-:ref:`NR3_1p5 <hvt-s-nr3-1p5>`, :ref:`NR3_2 <hvt-s-nr3-2>`, :ref:`NR3W1
-<hvt-s-nr3w1>`, :ref:`NR3W3 <hvt-s-nr3w3>`, :ref:`NR5_1p4 <hvt-s-nr5-1p4>`,
-:ref:`NR5_2 <hvt-s-nr5-2>`, :ref:`NR3M1 <hvt-s-nr3m1>`, :ref:`NR1_2L
-<hvt-s-nr1-2l>`.
+The group has 16 structures: :ref:`NR1_1p4 <hvt-s-nr1-1p4>`, :ref:`NR1_2
+<hvt-s-nr1-2>`, :ref:`NR1_3 <hvt-s-nr1-3>`, :ref:`NR3_1p5 <hvt-s-nr3-1p5>`,
+:ref:`NR3_2 <hvt-s-nr3-2>`, :ref:`NR3W1 <hvt-s-nr3w1>`, :ref:`NR3W3
+<hvt-s-nr3w3>`, :ref:`NR5_1p4 <hvt-s-nr5-1p4>`, :ref:`NR5_2 <hvt-s-nr5-2>`,
+:ref:`NR3M1 <hvt-s-nr3m1>`, :ref:`NR1_2L <hvt-s-nr1-2l>`, :ref:`NR2_2
+<hvt-s-nr2-2>`, :ref:`NR1_5 <hvt-s-nr1-5>`, :ref:`NR3_3 <hvt-s-nr3-3>`,
+:ref:`NR1_2b <hvt-s-nr1-2b>`, :ref:`NR3_2b <hvt-s-nr3-2b>`.
 
 Mechanism
 ---------
@@ -43,782 +39,24 @@ predicts.
    :name: fig-hvt-g-floating-rings
    :alt: Graph of predicted breakdown voltage, the lower of the
          straight-edge and corner values, against the gap from the well to
-         ring 1, from 1.4 µm to 12 µm, with separate curves for one, three
-         and five rings and for one ring at the wide gaps, one curve per
-         process, with dashed lines at the published 14 V and at 57 V and an
-         open triangle where a sweep ended without breakdown. The structures
-         of the group are NR1S2, NR1S3, NR4S, NR1S5, NR1S8, NR1S12, NR1_1p4,
-         NR1_2, NR1_3, NR3_1p5, NR3_2, NR3W1, NR3W3, NR5_1p4, NR5_2, NR3M1,
-         NR1_2L. The plotted values are those of the tables in the entries.
+         ring 1, from 1.4 µm to 5 µm, with separate curves for one, three
+         and five rings, one curve per process, with dashed lines at the
+         published 14 V and at 57 V and an open triangle where a sweep ended
+         without breakdown. The structures of the group are NR1_1p4, NR1_2,
+         NR1_3, NR3_1p5, NR3_2, NR3W1, NR3W3, NR5_1p4, NR5_2, NR3M1, NR1_2L,
+         NR2_2, NR1_5, NR3_3, NR1_2b, NR3_2b. The plotted values are those
+         of the tables in the entries.
 
    Trend that the simulation predicts across the group.
 
 Limits of the group
 -------------------
 
-Rule NW.2b forbids a gap below 1.4 µm. A contacted ring held at 0 V is a
-neighbouring well, and the wide gaps give the spacing two wells need; a
-floating ring at those gaps would never be reached. The simulation ends its
-ionisation path at a ring, and several multi-ring cases have no finished
-simulation, so their predictions are the weakest on the die.
-
-.. _hvt-s-nr1s2:
-
-NR1S2
------
-
-.. figure:: hvt-s-NR1S2.svg
-   :name: fig-hvt-s-nr1s2
-   :alt: Plan view and cross-section of NR1S2: an N-well 30 µm across
-         with corners cut 4.7 µm along each side, an N+ contact ring inside
-         its edge and a P+ ring 20 µm outside it; one floating ring 2 µm
-         wide, gap 2 µm. A Metal5 lead joins the well to a pad at 290, 295
-         µm. A Metal2 lead joins ring 1 to a second pad at 290, 445 µm.
-
-   NR1S2 in plan view and in cross-section.
-
-.. list-table:: NR1S2: drawn parameters and position
-   :name: tab-hvt-s-nr1s2
-   :header-rows: 1
-   :widths: 35 65
-
-   * - Parameter
-     - Value
-   * - Well
-     - N-well
-   * - Side of the well
-     - 30 µm
-   * - Corners
-     - Cut of 4.7 µm along each side, for a nominal radius of 8 µm; eight vertices of 135°
-   * - Area and perimeter
-     - 856 µm² and 109.0 µm
-   * - N+ contact ring
-     - 2 µm wide, 2 µm inside the well edge
-   * - P+ ring
-     - 2 µm wide, 20 µm from the well edge
-   * - Floating ring 1
-     - 2 µm wide, after a gap of 2 µm
-   * - Fill block
-     - Whole structure
-   * - Metal5 lead
-     - 6 µm wide
-   * - Site
-     - Column 1 from the west, row 1 from the south
-   * - Well pad, centre x, y
-     - 290, 295 µm
-   * - Ring 1 pad, centre x, y
-     - 290, 445 µm
-   * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
-
-Purpose
-   Measures the potential of a floating ring directly: :ref:`NR1_2
-   <hvt-s-nr1-2>` with a contact on the ring and a second pad.
-   :numref:`fig-hvt-s-nr1s2` shows the structure and
-   :numref:`tab-hvt-s-nr1s2` lists what is drawn.
-
-How it works
-   A small N+ contact on ring 1 leads on Metal2 to its own pad. A meter that
-   draws no current reads the ring's potential while the well is swept. Held
-   at 0 V instead, the ring is a second well 2 µm from the first, and the
-   current between them is punch-through.
-
-Compared with
-   * :ref:`NR1_2 <hvt-s-nr1-2>`: a contact and lead on the ring in place of none.
-   * :ref:`NR1S3 <hvt-s-nr1s3>`: a gap of 2 µm in place of 3 µm.
-
-Measurement
-   Procedures :ref:`P1 <hvt-p1>`, :ref:`P3 <hvt-p3>` and :ref:`P5 <hvt-p5>`
-   apply. The well pad is at 290, 295 µm and the ring 1 pad at 290, 445 µm.
-   The ring pad needs a meter whose input current is below 100 fA, and
-   seconds of settling at each step. The ring is grounded through its pad
-   before each sweep, and only the sweep upwards is read.
-
-Predicted
-   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nr1s2`. The
-   row of each family's nominal process also gives the family's band, its
-   agreement range and the predicted ratio to the reference structure. The
-   well voltage at which the ring starts to follow, and the step it then
-   keeps, are compared with the predicted curve. The prediction with ring 1
-   held at 0 V, as in :ref:`P5 <hvt-p5>`, is in :numref:`tab-hvt-p5`.
-   :numref:`fig-hvt-sr-nr1s2` plots the predicted rise of ring 1.
-
-Limits
-   The pad, its lead and the meter's cable load the ring with capacitance
-   and leakage that a floating ring does not have.
-
-.. list-table:: NR1S2: predicted breakdown voltage by process
-   :name: tab-hvt-sp-nr1s2
-   :header-rows: 1
-   :widths: 18 16 16 17 17 16
-
-   * - Process
-     - Straight edge (V)
-     - Corner section (V)
-     - Family band (V)
-     - Agreement range (V)
-     - Predicted ratio
-   * - AL, AD, AnL, AnD
-     - 17.7
-     - –
-     - 17.7 to 17.7
-     - 12.4 to 20.4
-     - 1.00 of :ref:`NW0 <hvt-s-nw0>`
-   * - BL
-     - 94.0
-     - 89.8
-     - 89.6 to 89.8
-     - 76.2 to 112.2
-     - 1.34 of :ref:`NT20 <hvt-s-nt20>`
-   * - BLq
-     - 94.8
-     - 89.6
-     - –
-     - –
-     - –
-   * - BD
-     - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
-     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
-
-.. figure:: hvt-s-NR1S2-ring.svg
-   :name: fig-hvt-sr-nr1s2
-   :alt: Graph of the predicted rise of ring 1 of NR1S2 against well
-         voltage, one curve per process that has a result, with a diagonal
-         marking ring voltage equal to well voltage. Each curve leaves zero
-         after a few volts and then rises below the diagonal.
-
-   Predicted rise of ring 1 of NR1S2.
-
-.. _hvt-s-nr1s3:
-
-NR1S3
------
-
-.. figure:: hvt-s-NR1S3.svg
-   :name: fig-hvt-s-nr1s3
-   :alt: Plan view and cross-section of NR1S3: an N-well 30 µm across
-         with corners cut 4.7 µm along each side, an N+ contact ring inside
-         its edge and a P+ ring 20 µm outside it; one floating ring 2 µm
-         wide, gap 3 µm. A Metal5 lead joins the well to a pad at 590, 295
-         µm. A Metal2 lead joins ring 1 to a second pad at 590, 445 µm.
-
-   NR1S3 in plan view and in cross-section.
-
-.. list-table:: NR1S3: drawn parameters and position
-   :name: tab-hvt-s-nr1s3
-   :header-rows: 1
-   :widths: 35 65
-
-   * - Parameter
-     - Value
-   * - Well
-     - N-well
-   * - Side of the well
-     - 30 µm
-   * - Corners
-     - Cut of 4.7 µm along each side, for a nominal radius of 8 µm; eight vertices of 135°
-   * - Area and perimeter
-     - 856 µm² and 109.0 µm
-   * - N+ contact ring
-     - 2 µm wide, 2 µm inside the well edge
-   * - P+ ring
-     - 2 µm wide, 20 µm from the well edge
-   * - Floating ring 1
-     - 2 µm wide, after a gap of 3 µm
-   * - Fill block
-     - Whole structure
-   * - Metal5 lead
-     - 6 µm wide
-   * - Site
-     - Column 2 from the west, row 1 from the south
-   * - Well pad, centre x, y
-     - 590, 295 µm
-   * - Ring 1 pad, centre x, y
-     - 590, 445 µm
-   * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
-
-Purpose
-   Measures the potential of a ring at a gap of 3 µm.
-   :numref:`fig-hvt-s-nr1s3` shows the structure and
-   :numref:`tab-hvt-s-nr1s3` lists what is drawn.
-
-How it works
-   As in :ref:`NR1S2 <hvt-s-nr1s2>`, with the ring further out. The ring
-   should start to follow at a higher well voltage and keep a larger step.
-   With the ring at 0 V, it gives the punch-through voltage of two wells 3
-   µm apart.
-
-Compared with
-   * :ref:`NR1S2 <hvt-s-nr1s2>`: a gap of 3 µm in place of 2 µm.
-   * :ref:`NR1S5 <hvt-s-nr1s5>`: a gap of 3 µm in place of 5 µm.
-   * :ref:`NR1_3 <hvt-s-nr1-3>`: a contact and lead on the ring in place of none.
-   * :ref:`NAR1S3 <hvt-s-nar1s3>`: no NAT over the gap in place of NAT.
-
-Measurement
-   Procedures :ref:`P1 <hvt-p1>`, :ref:`P3 <hvt-p3>` and :ref:`P5 <hvt-p5>`
-   apply. The well pad is at 590, 295 µm and the ring 1 pad at 590, 445 µm.
-   As for :ref:`NR1S2 <hvt-s-nr1s2>`.
-
-Predicted
-   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nr1s3`. The
-   row of each family's nominal process also gives the family's band, its
-   agreement range and the predicted ratio to the reference structure. A
-   later onset and a larger step than :ref:`NR1S2 <hvt-s-nr1s2>`, in the
-   ratio the simulation gives. The prediction with ring 1 held at 0 V, as in
-   :ref:`P5 <hvt-p5>`, is in :numref:`tab-hvt-p5`.
-   :numref:`fig-hvt-sr-nr1s3` plots the predicted rise of ring 1.
-
-Limits
-   As for :ref:`NR1S2 <hvt-s-nr1s2>`.
-
-.. list-table:: NR1S3: predicted breakdown voltage by process
-   :name: tab-hvt-sp-nr1s3
-   :header-rows: 1
-   :widths: 18 16 16 17 17 16
-
-   * - Process
-     - Straight edge (V)
-     - Corner section (V)
-     - Family band (V)
-     - Agreement range (V)
-     - Predicted ratio
-   * - AL, AD, AnL, AnD
-     - 17.7
-     - –
-     - 17.7 to 17.7
-     - 12.4 to 20.4
-     - 1.00 of :ref:`NW0 <hvt-s-nw0>`
-   * - BL
-     - 96.4
-     - 90.3
-     - 90.3 to 91.9
-     - 76.8 to 114.9
-     - 1.35 of :ref:`NT20 <hvt-s-nt20>`
-   * - BLq
-     - 97.7
-     - 91.9
-     - –
-     - –
-     - –
-   * - BD
-     - 62.9
-     - 61.1
-     - 61.1 to 61.1
-     - 51.9 to 76.4
-     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
-
-.. figure:: hvt-s-NR1S3-ring.svg
-   :name: fig-hvt-sr-nr1s3
-   :alt: Graph of the predicted rise of ring 1 of NR1S3 against well
-         voltage, one curve per process that has a result, with a diagonal
-         marking ring voltage equal to well voltage. Each curve leaves zero
-         after a few volts and then rises below the diagonal.
-
-   Predicted rise of ring 1 of NR1S3.
-
-.. _hvt-s-nr4s:
-
-NR4S
-----
-
-.. figure:: hvt-s-NR4S.svg
-   :name: fig-hvt-s-nr4s
-   :alt: Plan view and cross-section of NR4S: an N-well 30 µm across
-         with corners cut 4.7 µm along each side, an N+ contact ring inside
-         its edge and a P+ ring 35 µm outside it; four floating rings 2 µm
-         wide, gaps 1.6, 2, 2.5, 3 µm. A Metal5 lead joins the well to a pad
-         at 890, 295 µm. A Metal2 lead joins ring 1 to a second pad at 890,
-         445 µm.
-
-   NR4S in plan view and in cross-section.
-
-.. list-table:: NR4S: drawn parameters and position
-   :name: tab-hvt-s-nr4s
-   :header-rows: 1
-   :widths: 35 65
-
-   * - Parameter
-     - Value
-   * - Well
-     - N-well
-   * - Side of the well
-     - 30 µm
-   * - Corners
-     - Cut of 4.7 µm along each side, for a nominal radius of 8 µm; eight vertices of 135°
-   * - Area and perimeter
-     - 856 µm² and 109.0 µm
-   * - N+ contact ring
-     - 2 µm wide, 2 µm inside the well edge
-   * - P+ ring
-     - 2 µm wide, 35 µm from the well edge
-   * - Floating ring 1
-     - 2 µm wide, after a gap of 1.6 µm
-   * - Floating ring 2
-     - 2 µm wide, after a gap of 2 µm
-   * - Floating ring 3
-     - 2 µm wide, after a gap of 2.5 µm
-   * - Floating ring 4
-     - 2 µm wide, after a gap of 3 µm
-   * - Fill block
-     - Whole structure
-   * - Metal5 lead
-     - 6 µm wide
-   * - Site
-     - Column 3 from the west, row 1 from the south
-   * - Well pad, centre x, y
-     - 890, 295 µm
-   * - Ring 1 pad, centre x, y
-     - 890, 445 µm
-   * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
-
-Purpose
-   Measures the potential of ring 1 when three more rings stand outside it.
-   :numref:`fig-hvt-s-nr4s` shows the structure and :numref:`tab-hvt-s-nr4s`
-   lists what is drawn.
-
-How it works
-   Four rings at gaps of 1.6 µm, 2 µm, 2.5 µm and 3 µm, with the contact on
-   the innermost. The outer rings take up voltage that ring 1 would
-   otherwise hold at its outer edge, so ring 1 can follow the well to a
-   higher voltage before anything breaks down.
-
-Compared with
-   * :ref:`NR1S2 <hvt-s-nr1s2>`: four rings in place of one.
-   * :ref:`NR3_2 <hvt-s-nr3-2>`: four rings with a contact in place of three without.
-
-Measurement
-   Procedures :ref:`P1 <hvt-p1>`, :ref:`P3 <hvt-p3>` and :ref:`P5 <hvt-p5>`
-   apply. The well pad is at 890, 295 µm and the ring 1 pad at 890, 445 µm.
-   As for :ref:`NR1S2 <hvt-s-nr1s2>`.
-
-Predicted
-   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nr4s`. The
-   row of each family's nominal process also gives the family's band, its
-   agreement range and the predicted ratio to the reference structure. The
-   ring curve runs to a higher well voltage than in :ref:`NR1S2
-   <hvt-s-nr1s2>`. The prediction with ring 1 held at 0 V, as in :ref:`P5
-   <hvt-p5>`, is in :numref:`tab-hvt-p5`. :numref:`fig-hvt-sr-nr4s` plots
-   the predicted rise of ring 1.
-
-Limits
-   Only ring 1 has a pad, so how the voltage divides among the outer rings
-   is not seen.
-
-.. list-table:: NR4S: predicted breakdown voltage by process
-   :name: tab-hvt-sp-nr4s
-   :header-rows: 1
-   :widths: 18 16 16 17 17 16
-
-   * - Process
-     - Straight edge (V)
-     - Corner section (V)
-     - Family band (V)
-     - Agreement range (V)
-     - Predicted ratio
-   * - AL, AD, AnL, AnD
-     - 18.1
-     - –
-     - 18.1 to 18.1
-     - 12.7 to 20.8
-     - 1.02 of :ref:`NW0 <hvt-s-nw0>`
-   * - BL
-     - 109.7
-     - 106.3
-     - 106.3 to 107.4
-     - 90.4 to 134.2
-     - 1.59 of :ref:`NT20 <hvt-s-nt20>`
-   * - BLq
-     - 110.5
-     - 107.4
-     - –
-     - –
-     - –
-   * - BD
-     - 62.9
-     - 61.1
-     - 61.1 to 61.1
-     - 51.9 to 76.4
-     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
-
-.. figure:: hvt-s-NR4S-ring.svg
-   :name: fig-hvt-sr-nr4s
-   :alt: Graph of the predicted rise of ring 1 of NR4S against well
-         voltage, one curve per process that has a result, with a diagonal
-         marking ring voltage equal to well voltage. Each curve leaves zero
-         after a few volts and then rises below the diagonal.
-
-   Predicted rise of ring 1 of NR4S.
-
-.. _hvt-s-nr1s5:
-
-NR1S5
------
-
-.. figure:: hvt-s-NR1S5.svg
-   :name: fig-hvt-s-nr1s5
-   :alt: Plan view and cross-section of NR1S5: an N-well 30 µm across
-         with corners cut 4.7 µm along each side, an N+ contact ring inside
-         its edge and a P+ ring 25 µm outside it; one floating ring 2 µm
-         wide, gap 5 µm. A Metal5 lead joins the well to a pad at 1190, 295
-         µm. A Metal2 lead joins ring 1 to a second pad at 1190, 445 µm.
-
-   NR1S5 in plan view and in cross-section.
-
-.. list-table:: NR1S5: drawn parameters and position
-   :name: tab-hvt-s-nr1s5
-   :header-rows: 1
-   :widths: 35 65
-
-   * - Parameter
-     - Value
-   * - Well
-     - N-well
-   * - Side of the well
-     - 30 µm
-   * - Corners
-     - Cut of 4.7 µm along each side, for a nominal radius of 8 µm; eight vertices of 135°
-   * - Area and perimeter
-     - 856 µm² and 109.0 µm
-   * - N+ contact ring
-     - 2 µm wide, 2 µm inside the well edge
-   * - P+ ring
-     - 2 µm wide, 25 µm from the well edge
-   * - Floating ring 1
-     - 2 µm wide, after a gap of 5 µm
-   * - Fill block
-     - Whole structure
-   * - Metal5 lead
-     - 6 µm wide
-   * - Site
-     - Column 4 from the west, row 1 from the south
-   * - Well pad, centre x, y
-     - 1190, 295 µm
-   * - Ring 1 pad, centre x, y
-     - 1190, 445 µm
-   * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
-
-Purpose
-   Gives the spacing between two wells at different voltages: a contacted
-   ring 5 µm from the well. :numref:`fig-hvt-s-nr1s5` shows the structure
-   and :numref:`tab-hvt-s-nr1s5` lists what is drawn.
-
-How it works
-   With its pad at 0 V the ring is a neighbouring well at the substrate's
-   potential. The well's depletion region crosses the 5 µm of substrate at a
-   voltage that rises roughly with the square of the gap, and current then
-   flows from well to ring.
-
-Compared with
-   * :ref:`NR1S3 <hvt-s-nr1s3>`: a gap of 5 µm in place of 3 µm.
-   * :ref:`NR1S8 <hvt-s-nr1s8>`: a gap of 5 µm in place of 8 µm.
-   * :ref:`NT5 <hvt-s-nt5>`: an N-well ring at 5 µm in place of a P+ ring.
-
-Measurement
-   Procedures :ref:`P1 <hvt-p1>`, :ref:`P3 <hvt-p3>` and :ref:`P5 <hvt-p5>`
-   apply. The well pad is at 1190, 295 µm and the ring 1 pad at 1190, 445
-   µm. :ref:`P5 <hvt-p5>` is the main procedure here: the ring pad is held
-   at 0 V and its current recorded. :ref:`P3 <hvt-p3>` is run as well,
-   because the floating potential costs nothing to record and is simulated.
-
-Predicted
-   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nr1s5`. The
-   row of each family's nominal process also gives the family's band, its
-   agreement range and the predicted ratio to the reference structure. The
-   well voltage at which ring current starts is what two wells 5 µm apart
-   can differ by. The prediction with ring 1 held at 0 V, as in :ref:`P5
-   <hvt-p5>`, is in :numref:`tab-hvt-p5`. :numref:`fig-hvt-sr-nr1s5` plots
-   the predicted rise of ring 1.
-
-Limits
-   Under assumption A the P-well between well and ring fails first, and the
-   structure shows only that. Under An it does too, because the gap has no
-   NAT; :ref:`NAR1S3 <hvt-s-nar1s3>` and :ref:`NAR1S8 <hvt-s-nar1s8>`
-   measure the spacing under NAT.
-
-.. list-table:: NR1S5: predicted breakdown voltage by process
-   :name: tab-hvt-sp-nr1s5
-   :header-rows: 1
-   :widths: 18 16 16 17 17 16
-
-   * - Process
-     - Straight edge (V)
-     - Corner section (V)
-     - Family band (V)
-     - Agreement range (V)
-     - Predicted ratio
-   * - AL, AD, AnL, AnD
-     - 17.7
-     - –
-     - 17.7 to 17.7
-     - 12.4 to 20.4
-     - 1.00 of :ref:`NW0 <hvt-s-nw0>`
-   * - BL
-     - 77.9
-     - 67.1
-     - 67.1 to 71.7
-     - 57.0 to 89.6
-     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
-   * - BLq
-     - 85.1
-     - 71.7
-     - –
-     - –
-     - –
-   * - BD
-     - 62.9
-     - 60.7
-     - 60.7 to 60.7
-     - 51.6 to 75.9
-     - 0.99 of :ref:`NT20 <hvt-s-nt20>`
-
-.. figure:: hvt-s-NR1S5-ring.svg
-   :name: fig-hvt-sr-nr1s5
-   :alt: Graph of the predicted rise of ring 1 of NR1S5 against well
-         voltage, one curve per process that has a result, with a diagonal
-         marking ring voltage equal to well voltage. Each curve leaves zero
-         after a few volts and then rises below the diagonal.
-
-   Predicted rise of ring 1 of NR1S5.
-
-.. _hvt-s-nr1s8:
-
-NR1S8
------
-
-.. figure:: hvt-s-NR1S8.svg
-   :name: fig-hvt-s-nr1s8
-   :alt: Plan view and cross-section of NR1S8: an N-well 30 µm across
-         with corners cut 4.7 µm along each side, an N+ contact ring inside
-         its edge and a P+ ring 28 µm outside it; one floating ring 2 µm
-         wide, gap 8 µm. A Metal5 lead joins the well to a pad at 1490, 295
-         µm. A Metal2 lead joins ring 1 to a second pad at 1490, 445 µm.
-
-   NR1S8 in plan view and in cross-section.
-
-.. list-table:: NR1S8: drawn parameters and position
-   :name: tab-hvt-s-nr1s8
-   :header-rows: 1
-   :widths: 35 65
-
-   * - Parameter
-     - Value
-   * - Well
-     - N-well
-   * - Side of the well
-     - 30 µm
-   * - Corners
-     - Cut of 4.7 µm along each side, for a nominal radius of 8 µm; eight vertices of 135°
-   * - Area and perimeter
-     - 856 µm² and 109.0 µm
-   * - N+ contact ring
-     - 2 µm wide, 2 µm inside the well edge
-   * - P+ ring
-     - 2 µm wide, 28 µm from the well edge
-   * - Floating ring 1
-     - 2 µm wide, after a gap of 8 µm
-   * - Fill block
-     - Whole structure
-   * - Metal5 lead
-     - 6 µm wide
-   * - Site
-     - Column 5 from the west, row 1 from the south
-   * - Well pad, centre x, y
-     - 1490, 295 µm
-   * - Ring 1 pad, centre x, y
-     - 1490, 445 µm
-   * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
-
-Purpose
-   The same measurement at a gap of 8 µm, wider than the depletion region of
-   a plain well at its breakdown voltage. :numref:`fig-hvt-s-nr1s8` shows
-   the structure and :numref:`tab-hvt-s-nr1s8` lists what is drawn.
-
-How it works
-   If the well breaks down before its depletion region has crossed 8 µm, no
-   current reaches the ring, and the substrate current rises instead. The
-   gap is then wide enough for any voltage the well itself can hold.
-
-Compared with
-   * :ref:`NR1S5 <hvt-s-nr1s5>`: a gap of 8 µm in place of 5 µm.
-   * :ref:`NR1S12 <hvt-s-nr1s12>`: a gap of 8 µm in place of 12 µm.
-   * :ref:`NAR1S8 <hvt-s-nar1s8>`: no NAT over the gap in place of NAT.
-
-Measurement
-   Procedures :ref:`P1 <hvt-p1>`, :ref:`P3 <hvt-p3>` and :ref:`P5 <hvt-p5>`
-   apply. The well pad is at 1490, 295 µm and the ring 1 pad at 1490, 445
-   µm. As for :ref:`NR1S5 <hvt-s-nr1s5>`. Which pad the current leaves by,
-   ring or substrate, is the result.
-
-Predicted
-   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nr1s8`. The
-   row of each family's nominal process also gives the family's band, its
-   agreement range and the predicted ratio to the reference structure.
-   Substrate current first: 8 µm isolates two wells up to the breakdown
-   voltage. Ring current first: it does not. The prediction with ring 1 held
-   at 0 V, as in :ref:`P5 <hvt-p5>`, is in :numref:`tab-hvt-p5`.
-
-Limits
-   As for :ref:`NR1S5 <hvt-s-nr1s5>`.
-
-.. list-table:: NR1S8: predicted breakdown voltage by process
-   :name: tab-hvt-sp-nr1s8
-   :header-rows: 1
-   :widths: 18 16 16 17 17 16
-
-   * - Process
-     - Straight edge (V)
-     - Corner section (V)
-     - Family band (V)
-     - Agreement range (V)
-     - Predicted ratio
-   * - AL, AD, AnL, AnD
-     - 17.7
-     - –
-     - 17.7 to 17.7
-     - 12.4 to 20.4
-     - 1.00 of :ref:`NW0 <hvt-s-nw0>`
-   * - BL
-     - 76.0
-     - 67.0
-     - 67.0 to 70.3
-     - 56.9 to 87.9
-     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
-   * - BLq
-     - 79.8
-     - 70.3
-     - –
-     - –
-     - –
-   * - BD
-     - 62.9
-     - 62.2
-     - 62.2 to 62.2
-     - 52.9 to 77.8
-     - 1.02 of :ref:`NT20 <hvt-s-nt20>`
-
-.. _hvt-s-nr1s12:
-
-NR1S12
-------
-
-.. figure:: hvt-s-NR1S12.svg
-   :name: fig-hvt-s-nr1s12
-   :alt: Plan view and cross-section of NR1S12: an N-well 30 µm across
-         with corners cut 4.7 µm along each side, an N+ contact ring inside
-         its edge and a P+ ring 32 µm outside it; one floating ring 2 µm
-         wide, gap 12 µm. A Metal5 lead joins the well to a pad at 1790, 295
-         µm. A Metal2 lead joins ring 1 to a second pad at 1790, 445 µm.
-
-   NR1S12 in plan view and in cross-section.
-
-.. list-table:: NR1S12: drawn parameters and position
-   :name: tab-hvt-s-nr1s12
-   :header-rows: 1
-   :widths: 35 65
-
-   * - Parameter
-     - Value
-   * - Well
-     - N-well
-   * - Side of the well
-     - 30 µm
-   * - Corners
-     - Cut of 4.7 µm along each side, for a nominal radius of 8 µm; eight vertices of 135°
-   * - Area and perimeter
-     - 856 µm² and 109.0 µm
-   * - N+ contact ring
-     - 2 µm wide, 2 µm inside the well edge
-   * - P+ ring
-     - 2 µm wide, 32 µm from the well edge
-   * - Floating ring 1
-     - 2 µm wide, after a gap of 12 µm
-   * - Fill block
-     - Whole structure
-   * - Metal5 lead
-     - 6 µm wide
-   * - Site
-     - Column 6 from the west, row 1 from the south
-   * - Well pad, centre x, y
-     - 1790, 295 µm
-   * - Ring 1 pad, centre x, y
-     - 1790, 445 µm
-   * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
-
-Purpose
-   The widest gap, 12 µm: the spacing expected to be safe at any voltage a
-   well on this die holds. :numref:`fig-hvt-s-nr1s12` shows the structure
-   and :numref:`tab-hvt-s-nr1s12` lists what is drawn.
-
-How it works
-   Twelve micrometres is more than twice the flat depletion width at the
-   plain well's predicted breakdown. The ring should stay unreached, and the
-   well should break down as :ref:`NT20 <hvt-s-nt20>` does.
-
-Compared with
-   * :ref:`NR1S8 <hvt-s-nr1s8>`: a gap of 12 µm in place of 8 µm.
-   * :ref:`NT20 <hvt-s-nt20>`: an N-well ring at 12 µm in place of nothing.
-
-Measurement
-   Procedures :ref:`P1 <hvt-p1>`, :ref:`P3 <hvt-p3>` and :ref:`P5 <hvt-p5>`
-   apply. The well pad is at 1790, 295 µm and the ring 1 pad at 1790, 445
-   µm. As for :ref:`NR1S5 <hvt-s-nr1s5>`.
-
-Predicted
-   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nr1s12`. The
-   row of each family's nominal process also gives the family's band, its
-   agreement range and the predicted ratio to the reference structure. A
-   breakdown voltage equal to :ref:`NT20 <hvt-s-nt20>`, with no ring
-   current: a neighbouring well 12 µm away changes nothing. The prediction
-   with ring 1 held at 0 V, as in :ref:`P5 <hvt-p5>`, is in
-   :numref:`tab-hvt-p5`.
-
-Limits
-   If ring current still flows here, the die has no wider gap to show where
-   it stops.
-
-.. list-table:: NR1S12: predicted breakdown voltage by process
-   :name: tab-hvt-sp-nr1s12
-   :header-rows: 1
-   :widths: 18 16 16 17 17 16
-
-   * - Process
-     - Straight edge (V)
-     - Corner section (V)
-     - Family band (V)
-     - Agreement range (V)
-     - Predicted ratio
-   * - AL, AD, AnL, AnD
-     - 17.7
-     - –
-     - 17.7 to 17.7
-     - 12.4 to 20.4
-     - 1.00 of :ref:`NW0 <hvt-s-nw0>`
-   * - BL
-     - 76.0
-     - 67.0
-     - 67.0 to 70.2
-     - 56.9 to 87.8
-     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
-   * - BLq
-     - 79.9
-     - 70.2
-     - –
-     - –
-     - –
-   * - BD
-     - 62.9
-     - 60.7
-     - 60.7 to 60.7
-     - 51.6 to 75.9
-     - 0.99 of :ref:`NT20 <hvt-s-nt20>`
+Rule NW.2b forbids a gap below 1.4 µm. The simulation ends its ionisation
+path at a ring, and several multi-ring cases have no finished simulation, so
+their predictions are the weakest on the die. Rings under NAT are in the
+:doc:`group of their own <nat-rings>`, and rings with a pad in the
+:doc:`contacted rings <contacted-rings>`.
 
 .. _hvt-s-nr1-1p4:
 
@@ -865,7 +103,7 @@ NR1_1p4
    * - Well pad, centre x, y
      - 890, 1495 µm
    * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
    One ring at the smallest gap the rules allow, 1.4 µm.
@@ -977,7 +215,7 @@ NR1_2
    * - Well pad, centre x, y
      - 1190, 1495 µm
    * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
    One ring at a gap of 2 µm: the reference for the ring series.
@@ -995,6 +233,8 @@ Compared with
    * :ref:`NR1_3 <hvt-s-nr1-3>`: a gap of 2 µm in place of 3 µm.
    * :ref:`NR1S2 <hvt-s-nr1s2>`: no contact on the ring in place of one.
    * :ref:`NAR1_2 <hvt-s-nar1-2>`: no NAT round the ring in place of NAT.
+   * :ref:`NR2_2 <hvt-s-nr2-2>`: one ring in place of two.
+   * :ref:`NR1_2b <hvt-s-nr1-2b>`: nothing: a second copy far to the north.
 
 Measurement
    Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1190, 1495 µm.
@@ -1090,7 +330,7 @@ NR1_3
    * - Well pad, centre x, y
      - 1490, 1495 µm
    * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
    One ring at a gap of 3 µm. :numref:`fig-hvt-s-nr1-3` shows the structure
@@ -1103,6 +343,7 @@ How it works
 
 Compared with
    * :ref:`NR1_2 <hvt-s-nr1-2>`: a gap of 3 µm in place of 2 µm.
+   * :ref:`NR1_5 <hvt-s-nr1-5>`: a gap of 3 µm in place of 5 µm.
    * :ref:`NR1S3 <hvt-s-nr1s3>`: no contact on the ring in place of one.
 
 Measurement
@@ -1112,12 +353,13 @@ Predicted
    The simulated breakdown voltages are in :numref:`tab-hvt-sp-nr1-3`. The
    row of each family's nominal process also gives the family's band, its
    agreement range and the predicted ratio to the reference structure. Above
-   :ref:`NR1_2 <hvt-s-nr1-2>`: the best gap is 3 µm or more. Below: it lies
-   between 2 µm and 3 µm.
+   :ref:`NR1_2 <hvt-s-nr1-2>`: the best gap is 3 µm or more, and :ref:`NR1_5
+   <hvt-s-nr1-5>` shows whether it lies beyond. Below: it lies between 2 µm
+   and 3 µm.
 
 Limits
-   No single-ring structure has a wider gap, so a value still rising has no
-   end point.
+   The single-ring series has no gap between 3 µm and 5 µm, so a best gap
+   there is bracketed, not found.
 
 .. list-table:: NR1_3: predicted breakdown voltage by process
    :name: tab-hvt-sp-nr1-3
@@ -1204,7 +446,7 @@ NR3_1p5
    * - Well pad, centre x, y
      - 1790, 1495 µm
    * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
    Three rings with gaps of 1.5 µm, 2 µm and 2.5 µm.
@@ -1319,7 +561,7 @@ NR3_2
    * - Well pad, centre x, y
      - 290, 1645 µm
    * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
    Three rings with gaps of 2 µm, 2.5 µm and 3 µm: the reference for the
@@ -1337,7 +579,9 @@ Compared with
    * :ref:`NR3W1 <hvt-s-nr3w1>`: rings 2 µm wide in place of 1 µm.
    * :ref:`NR3W3 <hvt-s-nr3w3>`: rings 2 µm wide in place of 3 µm.
    * :ref:`NR3M1 <hvt-s-nr3m1>`: no plate in place of a Metal1 plate.
+   * :ref:`NR3_3 <hvt-s-nr3-3>`: gaps from 2 µm in place of from 3 µm.
    * :ref:`NAR3_2 <hvt-s-nar3-2>`: no NAT round the rings in place of NAT.
+   * :ref:`NR3_2b <hvt-s-nr3-2b>`: nothing: a second copy far to the north.
 
 Measurement
    Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 290, 1645 µm.
@@ -1473,7 +717,7 @@ NR3W1
    * - Well pad, centre x, y
      - 590, 1645 µm
    * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
    Three rings only 1 µm wide: tests whether a ring needs width.
@@ -1588,7 +832,7 @@ NR3W3
    * - Well pad, centre x, y
      - 890, 1645 µm
    * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
    Three rings 3 µm wide: the wide end of the ring-width check.
@@ -1706,7 +950,7 @@ NR5_1p4
    * - Well pad, centre x, y
      - 1190, 1645 µm
    * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
    Five rings from the smallest gap: 1.4 µm, 1.7 µm, 2 µm, 2.4 µm and 2.8
@@ -1825,11 +1069,12 @@ NR5_2
    * - Well pad, centre x, y
      - 1490, 1645 µm
    * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
-   Five rings from a gap of 2 µm: the longest termination on the die, 25 µm
-   of rings and gaps. :numref:`fig-hvt-s-nr5-2` shows the structure and
+   Five rings from a gap of 2 µm: with :ref:`NAR5_2 <hvt-s-nar5-2>`, the
+   longest termination on the die, 25 µm of rings and gaps.
+   :numref:`fig-hvt-s-nr5-2` shows the structure and
    :numref:`tab-hvt-s-nr5-2` lists what is drawn.
 
 How it works
@@ -1851,7 +1096,8 @@ Predicted
    to :ref:`NR3_2 <hvt-s-nr3-2>`: the outer rings are never reached.
 
 Limits
-   Its P+ ring is 40 µm from the well, the furthest on the die.
+   Its P+ ring is 40 µm from the well, as far as on :ref:`NAR5_2
+   <hvt-s-nar5-2>` and further than on any other structure.
 
 .. list-table:: NR5_2: predicted breakdown voltage by process
    :name: tab-hvt-sp-nr5-2
@@ -1940,7 +1186,7 @@ NR3M1
    * - Well pad, centre x, y
      - 1790, 1645 µm
    * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
    Three rings with a Metal1 plate over the first gap: rings and a plate
@@ -2053,7 +1299,7 @@ NR1_2L
    * - Well pad, centre x, y
      - 1490, 2095 µm
    * - Substrate
-     - Any of the seven SUB pads (:numref:`tab-hvt-pads`)
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
    Shows whether the Metal5 lead changes a well that has a floating ring.
@@ -2120,3 +1366,398 @@ Limits
      - 61.2 to 61.2
      - 52.0 to 76.5
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
+
+.. _hvt-s-nr2-2:
+
+NR2_2
+-----
+
+.. figure:: hvt-s-NR2_2.svg
+   :name: fig-hvt-s-nr2-2
+   :alt: Plan view and cross-section of NR2_2: an N-well 30 µm across
+         with corners cut 4.7 µm along each side, an N+ contact ring inside
+         its edge and a P+ ring 25 µm outside it; two floating rings 2 µm
+         wide, gaps 2, 2.5 µm. A Metal5 lead joins the well to a pad at
+         1190, 3445 µm.
+
+   NR2_2 in plan view and in cross-section.
+
+.. list-table:: NR2_2: drawn parameters and position
+   :name: tab-hvt-s-nr2-2
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Parameter
+     - Value
+   * - Well
+     - N-well
+   * - Side of the well
+     - 30 µm
+   * - Corners
+     - Cut of 4.7 µm along each side, for a nominal radius of 8 µm; eight vertices of 135°
+   * - Area and perimeter
+     - 856 µm² and 109.0 µm
+   * - N+ contact ring
+     - 2 µm wide, 2 µm inside the well edge
+   * - P+ ring
+     - 2 µm wide, 25 µm from the well edge
+   * - Floating ring 1
+     - 2 µm wide, after a gap of 2 µm
+   * - Floating ring 2
+     - 2 µm wide, after a gap of 2.5 µm
+   * - Fill block
+     - Whole structure
+   * - Metal5 lead
+     - 6 µm wide
+   * - Site
+     - Column 4 from the west, row 22 from the south
+   * - Well pad, centre x, y
+     - 1190, 3445 µm
+   * - Substrate
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
+
+Purpose
+   Two rings at gaps of 2 µm and 2.5 µm: what the second ring adds to
+   :ref:`NR1_2 <hvt-s-nr1-2>`, between one ring and three.
+   :numref:`fig-hvt-s-nr2-2` shows the structure and
+   :numref:`tab-hvt-s-nr2-2` lists what is drawn.
+
+How it works
+   Ring 1 picks up as in :ref:`NR1_2 <hvt-s-nr1-2>`. Once its own depletion
+   region reaches ring 2, the voltage that ring 1 held at its outer edge is
+   shared with a second step. The P+ ring is 25 µm out, 16.5 µm beyond ring
+   2.
+
+Compared with
+   * :ref:`NR1_2 <hvt-s-nr1-2>`: two rings in place of one.
+   * :ref:`NR3_2 <hvt-s-nr3-2>`: two rings in place of three, with the same first gaps.
+   * :ref:`NAR2_2 <hvt-s-nar2-2>`: no NAT round the rings in place of NAT.
+
+Measurement
+   Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1190, 3445 µm.
+
+Predicted
+   Not yet simulated: the results file has no entry for this structure.
+   Between :ref:`NR1_2 <hvt-s-nr1-2>` and :ref:`NR3_2 <hvt-s-nr3-2>`: each
+   ring takes a share. Equal to :ref:`NR3_2 <hvt-s-nr3-2>`: the third ring
+   is never reached, and two rings suffice.
+
+Limits
+   With only the count changing between :ref:`NR1_2 <hvt-s-nr1-2>`, this
+   structure and :ref:`NR3_2 <hvt-s-nr3-2>`, a gain from a ring cannot be
+   told from one of the longer termination that it brings.
+
+.. _hvt-s-nr1-5:
+
+NR1_5
+-----
+
+.. figure:: hvt-s-NR1_5.svg
+   :name: fig-hvt-s-nr1-5
+   :alt: Plan view and cross-section of NR1_5: an N-well 30 µm across
+         with corners cut 4.7 µm along each side, an N+ contact ring inside
+         its edge and a P+ ring 25 µm outside it; one floating ring 2 µm
+         wide, gap 5 µm. A Metal5 lead joins the well to a pad at 1490, 3445
+         µm.
+
+   NR1_5 in plan view and in cross-section.
+
+.. list-table:: NR1_5: drawn parameters and position
+   :name: tab-hvt-s-nr1-5
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Parameter
+     - Value
+   * - Well
+     - N-well
+   * - Side of the well
+     - 30 µm
+   * - Corners
+     - Cut of 4.7 µm along each side, for a nominal radius of 8 µm; eight vertices of 135°
+   * - Area and perimeter
+     - 856 µm² and 109.0 µm
+   * - N+ contact ring
+     - 2 µm wide, 2 µm inside the well edge
+   * - P+ ring
+     - 2 µm wide, 25 µm from the well edge
+   * - Floating ring 1
+     - 2 µm wide, after a gap of 5 µm
+   * - Fill block
+     - Whole structure
+   * - Metal5 lead
+     - 6 µm wide
+   * - Site
+     - Column 5 from the west, row 22 from the south
+   * - Well pad, centre x, y
+     - 1490, 3445 µm
+   * - Substrate
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
+
+Purpose
+   One floating ring at a gap of 5 µm: the end of the single-ring gap
+   series. :numref:`fig-hvt-s-nr1-5` shows the structure and
+   :numref:`tab-hvt-s-nr1-5` lists what is drawn.
+
+How it works
+   The well's depletion region must cross 5 µm before the ring takes any
+   voltage. The voltage needed rises roughly with the square of the gap, so
+   the well's own edge may break down first and the ring then changes
+   nothing. :ref:`NR1S5 <hvt-s-nr1s5>` measures that onset directly.
+
+Compared with
+   * :ref:`NR1_3 <hvt-s-nr1-3>`: a gap of 5 µm in place of 3 µm.
+   * :ref:`NR1S5 <hvt-s-nr1s5>`: no contact on the ring in place of one.
+   * :ref:`NT20 <hvt-s-nt20>`: one ring at 5 µm in place of none.
+
+Measurement
+   Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1490, 3445 µm.
+
+Predicted
+   Not yet simulated: the results file has no entry for this structure.
+   Equal to :ref:`NT20 <hvt-s-nt20>`: a ring 5 µm out is never reached, and
+   the useful gaps lie below it. Between :ref:`NT20 <hvt-s-nt20>` and
+   :ref:`NR1_3 <hvt-s-nr1-3>`: the best gap lies between 3 µm and 5 µm.
+
+Limits
+   Its P+ ring is 25 µm from the well, further than that of :ref:`NT20
+   <hvt-s-nt20>`.
+
+.. _hvt-s-nr3-3:
+
+NR3_3
+-----
+
+.. figure:: hvt-s-NR3_3.svg
+   :name: fig-hvt-s-nr3-3
+   :alt: Plan view and cross-section of NR3_3: an N-well 30 µm across
+         with corners cut 4.7 µm along each side, an N+ contact ring inside
+         its edge and a P+ ring 32 µm outside it; three floating rings 2 µm
+         wide, gaps 3, 3.5, 4 µm. A Metal5 lead joins the well to a pad at
+         1790, 3445 µm.
+
+   NR3_3 in plan view and in cross-section.
+
+.. list-table:: NR3_3: drawn parameters and position
+   :name: tab-hvt-s-nr3-3
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Parameter
+     - Value
+   * - Well
+     - N-well
+   * - Side of the well
+     - 30 µm
+   * - Corners
+     - Cut of 4.7 µm along each side, for a nominal radius of 8 µm; eight vertices of 135°
+   * - Area and perimeter
+     - 856 µm² and 109.0 µm
+   * - N+ contact ring
+     - 2 µm wide, 2 µm inside the well edge
+   * - P+ ring
+     - 2 µm wide, 32 µm from the well edge
+   * - Floating ring 1
+     - 2 µm wide, after a gap of 3 µm
+   * - Floating ring 2
+     - 2 µm wide, after a gap of 3.5 µm
+   * - Floating ring 3
+     - 2 µm wide, after a gap of 4 µm
+   * - Fill block
+     - Whole structure
+   * - Metal5 lead
+     - 6 µm wide
+   * - Site
+     - Column 6 from the west, row 22 from the south
+   * - Well pad, centre x, y
+     - 1790, 3445 µm
+   * - Substrate
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
+
+Purpose
+   Three rings at gaps of 3 µm, 3.5 µm and 4 µm: the multi-ring series at
+   wider gaps. :numref:`fig-hvt-s-nr3-3` shows the structure and
+   :numref:`tab-hvt-s-nr3-3` lists what is drawn.
+
+How it works
+   Each ring picks up later than in :ref:`NR3_2 <hvt-s-nr3-2>`, so each step
+   between neighbours is larger. The inner edges then hold more of the
+   voltage and the outer edges less. Whether that balance is better depends
+   on the doping, which sets how far a depletion region reaches at each
+   voltage.
+
+Compared with
+   * :ref:`NR3_2 <hvt-s-nr3-2>`: gaps from 3 µm in place of from 2 µm.
+   * :ref:`NR1_3 <hvt-s-nr1-3>`: three rings in place of one, from the same first gap.
+
+Measurement
+   Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1790, 3445 µm.
+
+Predicted
+   Not yet simulated: the results file has no entry for this structure.
+   Above :ref:`NR3_2 <hvt-s-nr3-2>`: wider gaps share the voltage better.
+   Below: the outer rings are reached too late.
+
+Limits
+   Its P+ ring is 32 µm from the well. Under assumption A the P-well in the
+   wider gaps limits it as it limits the other rings.
+
+.. _hvt-s-nr1-2b:
+
+NR1_2b
+------
+
+.. figure:: hvt-s-NR1_2b.svg
+   :name: fig-hvt-s-nr1-2b
+   :alt: Plan view and cross-section of NR1_2b: an N-well 30 µm across
+         with corners cut 4.7 µm along each side, an N+ contact ring inside
+         its edge and a P+ ring 20 µm outside it; one floating ring 2 µm
+         wide, gap 2 µm. A Metal5 lead joins the well to a pad at 290, 4045
+         µm.
+
+   NR1_2b in plan view and in cross-section.
+
+.. list-table:: NR1_2b: drawn parameters and position
+   :name: tab-hvt-s-nr1-2b
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Parameter
+     - Value
+   * - Well
+     - N-well
+   * - Side of the well
+     - 30 µm
+   * - Corners
+     - Cut of 4.7 µm along each side, for a nominal radius of 8 µm; eight vertices of 135°
+   * - Area and perimeter
+     - 856 µm² and 109.0 µm
+   * - N+ contact ring
+     - 2 µm wide, 2 µm inside the well edge
+   * - P+ ring
+     - 2 µm wide, 20 µm from the well edge
+   * - Floating ring 1
+     - 2 µm wide, after a gap of 2 µm
+   * - Fill block
+     - Whole structure
+   * - Metal5 lead
+     - 6 µm wide
+   * - Site
+     - Column 1 from the west, row 26 from the south
+   * - Well pad, centre x, y
+     - 290, 4045 µm
+   * - Substrate
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
+
+Purpose
+   A second copy of the reference ring :ref:`NR1_2 <hvt-s-nr1-2>`, far to
+   its north, for the spread across the die. :numref:`fig-hvt-s-nr1-2b`
+   shows the structure and :numref:`tab-hvt-s-nr1-2b` lists what is drawn.
+
+How it works
+   The drawing is identical to :ref:`NR1_2 <hvt-s-nr1-2>`. A floating ring
+   depends on the printed gap as well as on the doping, so it may vary
+   across the die differently from a plain well. A gradient along the die,
+   in implant dose, oxide thickness or the printed width of a gap, would
+   move every far copy the same way, and further for pairs that stand
+   further apart. Random spread moves the copies either way.
+
+Compared with
+   * :ref:`NR1_2 <hvt-s-nr1-2>`: nothing but the position on the die: 2.7 mm apart.
+   * :ref:`NT20d <hvt-s-nt20d>`: the same check on a plain well.
+
+Measurement
+   Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 290, 4045 µm.
+   Swept with the same settings as :ref:`NR1_2 <hvt-s-nr1-2>` and in the
+   same session.
+
+Predicted
+   Not yet simulated: the results file has no entry for this structure. The
+   analysis reports the median over the dies of this copy over :ref:`NR1_2
+   <hvt-s-nr1-2>` on the same die, which agrees when it lies within 15 % of
+   1.
+
+Limits
+   Two copies give a difference, not a distribution.
+
+.. _hvt-s-nr3-2b:
+
+NR3_2b
+------
+
+.. figure:: hvt-s-NR3_2b.svg
+   :name: fig-hvt-s-nr3-2b
+   :alt: Plan view and cross-section of NR3_2b: an N-well 30 µm across
+         with corners cut 4.7 µm along each side, an N+ contact ring inside
+         its edge and a P+ ring 30 µm outside it; three floating rings 2 µm
+         wide, gaps 2, 2.5, 3 µm. A Metal5 lead joins the well to a pad at
+         1490, 4345 µm.
+
+   NR3_2b in plan view and in cross-section.
+
+.. list-table:: NR3_2b: drawn parameters and position
+   :name: tab-hvt-s-nr3-2b
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Parameter
+     - Value
+   * - Well
+     - N-well
+   * - Side of the well
+     - 30 µm
+   * - Corners
+     - Cut of 4.7 µm along each side, for a nominal radius of 8 µm; eight vertices of 135°
+   * - Area and perimeter
+     - 856 µm² and 109.0 µm
+   * - N+ contact ring
+     - 2 µm wide, 2 µm inside the well edge
+   * - P+ ring
+     - 2 µm wide, 30 µm from the well edge
+   * - Floating ring 1
+     - 2 µm wide, after a gap of 2 µm
+   * - Floating ring 2
+     - 2 µm wide, after a gap of 2.5 µm
+   * - Floating ring 3
+     - 2 µm wide, after a gap of 3 µm
+   * - Fill block
+     - Whole structure
+   * - Metal5 lead
+     - 6 µm wide
+   * - Site
+     - Column 5 from the west, row 28 from the south
+   * - Well pad, centre x, y
+     - 1490, 4345 µm
+   * - Substrate
+     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
+
+Purpose
+   A second copy of :ref:`NR3_2 <hvt-s-nr3-2>`, the reference of the
+   multi-ring structures, far to its north. :numref:`fig-hvt-s-nr3-2b` shows
+   the structure and :numref:`tab-hvt-s-nr3-2b` lists what is drawn.
+
+How it works
+   The drawing is identical to :ref:`NR3_2 <hvt-s-nr3-2>`. Three gaps each
+   print with their own error, so a multi-ring termination may spread more
+   across the die than a single ring. A gradient along the die, in implant
+   dose, oxide thickness or the printed width of a gap, would move every far
+   copy the same way, and further for pairs that stand further apart. Random
+   spread moves the copies either way.
+
+Compared with
+   * :ref:`NR3_2 <hvt-s-nr3-2>`: nothing but the position on the die: 3 mm apart.
+   * :ref:`NR1_2b <hvt-s-nr1-2b>`: the same check on one ring.
+
+Measurement
+   Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1490, 4345 µm.
+   Swept with the same settings as :ref:`NR3_2 <hvt-s-nr3-2>` and in the
+   same session.
+
+Predicted
+   Not yet simulated: the results file has no entry for this structure. The
+   analysis reports the median over the dies of this copy over :ref:`NR3_2
+   <hvt-s-nr3-2>` on the same die, which agrees when it lies within 15 % of
+   1.
+
+Limits
+   Two copies give a difference, not a distribution.
