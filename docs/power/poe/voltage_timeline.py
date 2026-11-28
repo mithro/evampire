@@ -128,8 +128,11 @@ def main(out_path):
             parts.append(f'<line x1="{xa:.1f}" y1="{ty(V_ON) - 4:.1f}" '
                          f'x2="{xa:.1f}" y2="{ty(V_ON) + 4:.1f}" '
                          'stroke="#1f4e79" stroke-width="1.5"/>')
-        # Above the line, where the ramp leaves the first label room.
-        parts.append(text((xa + xb) / 2, ty(V_ON) - 24, label, size=13))
+        # Above the operating band, so no band edge runs behind the text.
+        # The first label is as wide as its segment; it has room on its
+        # left, above the ramp, so it moves there to clear the second.
+        parts.append(text((xa + xb) / 2 - (0 if i else 6),
+                          ty(BANDS[-1][1]) - 19, label, size=13))
 
     # Phase brackets under the time axis.
     det = (seg_spans[1][1], seg_spans[2][2], "detection")
