@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="520" viewBox="0 0 640 520" font-family="sans-serif" font-size="13">
-<rect width="640" height="520" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="612" viewBox="0 0 640 612" font-family="sans-serif" font-size="13">
+<rect width="640" height="612" fill="white"/>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222222"/></marker></defs>
 <text x="20" y="24" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">Order of work on each die</text>
 <rect x="60" y="44" width="520" height="32" rx="5" fill="#eef3f8" stroke="#222222"/>
 <text x="40" y="65" text-anchor="middle" font-size="13" font-weight="bold" fill="#222222">1</text>
 <text x="72" y="65" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">Contact check</text>
-<text x="568" y="65" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">substrate pad to substrate pad; OPEN and OPENb to 150 V</text>
+<text x="568" y="65" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">substrate needles; OPEN and OPENb to 150 V</text>
 <rect x="60" y="90" width="520" height="32" rx="5" fill="#eef3f8" stroke="#222222"/>
 <text x="40" y="111" text-anchor="middle" font-size="13" font-weight="bold" fill="#222222">2</text>
 <text x="72" y="111" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">First pass: P1</text>
@@ -14,41 +14,51 @@
 <rect x="60" y="136" width="520" height="32" rx="5" fill="#eef3f8" stroke="#222222"/>
 <text x="40" y="157" text-anchor="middle" font-size="13" font-weight="bold" fill="#222222">3</text>
 <text x="72" y="157" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">First pass: P2, decision</text>
-<text x="568" y="157" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">CVN, CVNb, CVN2, CVN3; select the process assumption</text>
+<text x="568" y="157" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">CVN, CVNb, CVN2, CVN3; the assumption</text>
 <line x1="320" y1="122" x2="320" y2="135" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow)"/>
 <rect x="60" y="182" width="520" height="32" rx="5" fill="#eef3f8" stroke="#222222"/>
 <text x="40" y="203" text-anchor="middle" font-size="13" font-weight="bold" fill="#222222">4</text>
 <text x="72" y="203" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">P2 on the other large wells</text>
-<text x="568" y="203" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">to 10 V where breakdown allows</text>
+<text x="568" y="203" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">within the bias limit of the die</text>
 <line x1="320" y1="168" x2="320" y2="181" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow)"/>
 <rect x="60" y="228" width="520" height="32" rx="5" fill="#eef3f8" stroke="#222222"/>
 <text x="40" y="249" text-anchor="middle" font-size="13" font-weight="bold" fill="#222222">5</text>
-<text x="72" y="249" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">P1 on every other structure</text>
-<text x="568" y="249" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">except polysilicon plates</text>
+<text x="72" y="249" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">P4, first part</text>
+<text x="568" y="249" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">the 8 gated diodes, before any breakdown</text>
 <line x1="320" y1="214" x2="320" y2="227" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow)"/>
 <rect x="60" y="274" width="520" height="32" rx="5" fill="#eef3f8" stroke="#222222"/>
 <text x="40" y="295" text-anchor="middle" font-size="13" font-weight="bold" fill="#222222">6</text>
-<text x="72" y="295" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">P3 and P5</text>
-<text x="568" y="295" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">contacted rings: potential and punch-through</text>
+<text x="72" y="295" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">P5, then P3, then P1</text>
+<text x="568" y="295" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">the 14 contacted rings</text>
 <line x1="320" y1="260" x2="320" y2="273" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow)"/>
 <rect x="60" y="320" width="520" height="32" rx="5" fill="#eef3f8" stroke="#222222"/>
 <text x="40" y="341" text-anchor="middle" font-size="13" font-weight="bold" fill="#222222">7</text>
-<text x="72" y="341" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">P4</text>
-<text x="568" y="341" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">gated diodes</text>
+<text x="72" y="341" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">P1 on single-pad structures</text>
+<text x="568" y="341" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">except polysilicon plates</text>
 <line x1="320" y1="306" x2="320" y2="319" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow)"/>
 <rect x="60" y="366" width="520" height="32" rx="5" fill="#eef3f8" stroke="#222222"/>
 <text x="40" y="387" text-anchor="middle" font-size="13" font-weight="bold" fill="#222222">8</text>
-<text x="72" y="387" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">P1 at 85 °C</text>
-<text x="568" y="387" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">a subset, to separate the mechanisms</text>
+<text x="72" y="387" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">P1, then P4 second part</text>
+<text x="568" y="387" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">gated diodes with metal plates</text>
 <line x1="320" y1="352" x2="320" y2="365" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow)"/>
 <rect x="60" y="412" width="520" height="32" rx="5" fill="#eef3f8" stroke="#222222"/>
 <text x="40" y="433" text-anchor="middle" font-size="13" font-weight="bold" fill="#222222">9</text>
-<text x="72" y="433" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">P1 on polysilicon plates</text>
-<text x="568" y="433" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">the oxide may fail first</text>
+<text x="72" y="433" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">P1 at 85 °C</text>
+<text x="568" y="433" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">a subset, to separate the mechanisms</text>
 <line x1="320" y1="398" x2="320" y2="411" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow)"/>
 <rect x="60" y="458" width="520" height="32" rx="5" fill="#eef3f8" stroke="#222222"/>
 <text x="40" y="479" text-anchor="middle" font-size="13" font-weight="bold" fill="#222222">10</text>
-<text x="72" y="479" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">Comparison</text>
-<text x="568" y="479" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">each structure against its prediction</text>
+<text x="72" y="479" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">Avalanche light</text>
+<text x="568" y="479" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">on copies: NT20c, NC0b and NC15b</text>
 <line x1="320" y1="444" x2="320" y2="457" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="60" y="504" width="520" height="32" rx="5" fill="#eef3f8" stroke="#222222"/>
+<text x="40" y="525" text-anchor="middle" font-size="13" font-weight="bold" fill="#222222">11</text>
+<text x="72" y="525" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">Polysilicon plates</text>
+<text x="568" y="525" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">P1 last: the oxide may fail first</text>
+<line x1="320" y1="490" x2="320" y2="503" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="60" y="550" width="520" height="32" rx="5" fill="#eef3f8" stroke="#222222"/>
+<text x="40" y="571" text-anchor="middle" font-size="13" font-weight="bold" fill="#222222">12</text>
+<text x="72" y="571" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">Comparison</text>
+<text x="568" y="571" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">each structure against its prediction</text>
+<line x1="320" y1="536" x2="320" y2="549" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow)"/>
 </svg>
