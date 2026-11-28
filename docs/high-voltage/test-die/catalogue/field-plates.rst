@@ -1218,8 +1218,8 @@ NM1_6b
 
 Purpose
    A second copy of the Metal1 plate of 6 µm, one of the three plated wells
-   whose ratio to the plain wells decides the deep-layer question.
-   :numref:`fig-hvt-s-nm1-6b` shows the structure and
+   whose ratio to the plain wells is the first breakdown ratio of the
+   deep-layer question. :numref:`fig-hvt-s-nm1-6b` shows the structure and
    :numref:`tab-hvt-s-nm1-6b` lists what is drawn.
 
 How it works

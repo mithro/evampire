@@ -724,7 +724,7 @@ NT20c
 
 Purpose
    A third copy of the reference well. The plain well is one half of the
-   ratio that decides whether a deep P layer lies under N-wells.
+   breakdown ratio that bears on whether a deep P layer lies under N-wells.
    :numref:`fig-hvt-s-nt20c` shows the structure and
    :numref:`tab-hvt-s-nt20c` lists what is drawn.
 

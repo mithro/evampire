@@ -256,7 +256,7 @@ generated from the layout's own data, so the entries follow the layout.
      - A third copy of the reference well.
    * - :ref:`NM1_6b <hvt-s-nm1-6b>`
      - :doc:`Field plates <catalogue/field-plates>`
-     - A second copy of the Metal1 plate of 6 µm, one of the three plated wells whose ratio to the plain wells decides the deep-layer question.
+     - A second copy of the Metal1 plate of 6 µm, one of the three plated wells whose ratio to the plain wells is the first breakdown ratio of the deep-layer question.
    * - :ref:`NM1_6L <hvt-s-nm1-6l>`
      - :doc:`Field plates <catalogue/field-plates>`
      - Shows whether the Metal5 lead changes a well that has a Metal1 plate.

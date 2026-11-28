@@ -254,8 +254,8 @@ Predicted
    to :ref:`NM1_6 <hvt-s-nm1-6>` under assumption B: NAT changes nothing
    that a plate cares about. Under An the mean of this structure and
    :ref:`NAM1_6b <hvt-s-nam1-6b>`, over the mean of :ref:`NA0p6
-   <hvt-s-na0p6>` and its copies, is the breakdown ratio that tells whether
-   a deep P layer lies under the N-wells.
+   <hvt-s-na0p6>` and its copies, is the breakdown ratio that bears on
+   whether a deep P layer lies under the N-wells.
 
 Limits
    Polysilicon may not lie under NAT, so the thinner-oxide plate that gains
@@ -1167,9 +1167,9 @@ NAM1_6b
 
 Purpose
    A second copy of :ref:`NAM1_6 <hvt-s-nam1-6>`, about 2.7 mm north of it.
-   Under An it is half of the ratio that decides whether a deep P layer lies
-   under N-wells. :numref:`fig-hvt-s-nam1-6b` shows the structure and
-   :numref:`tab-hvt-s-nam1-6b` lists what is drawn.
+   Under An it is half of the breakdown ratio that bears on whether a deep P
+   layer lies under N-wells. :numref:`fig-hvt-s-nam1-6b` shows the structure
+   and :numref:`tab-hvt-s-nam1-6b` lists what is drawn.
 
 How it works
    The drawing is identical to :ref:`NAM1_6 <hvt-s-nam1-6>`. A plate raises
