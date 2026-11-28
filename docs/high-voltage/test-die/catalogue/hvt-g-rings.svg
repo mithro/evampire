@@ -70,5 +70,5 @@
 <circle cx="496.0" cy="126.0" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
 <text x="506" y="130" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">all, AL</text>
 <text x="20" y="372" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">Each point: the lower of the straight-edge and corner values. Open triangle: a lower bound.</text>
-<text x="20" y="388" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">A count of rings with no point has no finished simulation.</text>
+<text x="20" y="388" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">NR2_2, with two rings, and NR4S, with four, are in the tables of their entries.</text>
 </svg>
