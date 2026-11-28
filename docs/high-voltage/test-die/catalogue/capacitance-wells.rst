@@ -237,10 +237,11 @@ Compared with
 
 Measurement
    Procedures :ref:`P1 <hvt-p1>` and :ref:`P2 <hvt-p2>` apply. The well pad
-   is at 362, 4570 µm. :ref:`P1 <hvt-p1>` is run on one die only, to find
-   the breakdown voltage that limits the bias of :ref:`P2 <hvt-p2>` on the
-   others. The bias stays below 80 % of the breakdown voltage that :ref:`P1
-   <hvt-p1>` gives for this well on another die.
+   is at 362, 4570 µm. The small wells of the same die set the bias limit of
+   :ref:`P2 <hvt-p2>`. :ref:`P1 <hvt-p1>` follows :ref:`P2 <hvt-p2>`, on one
+   die only. The bias stays within 80 % of the lowest breakdown voltage that
+   :ref:`P1 <hvt-p1>` gives for :ref:`NW0 <hvt-s-nw0>`, :ref:`NT5
+   <hvt-s-nt5>` and :ref:`NT20 <hvt-s-nt20>` on the same die.
 
 Predicted
    No breakdown voltage is simulated for this structure. The published
@@ -332,10 +333,10 @@ Compared with
 
 Measurement
    Procedures :ref:`P1 <hvt-p1>` and :ref:`P2 <hvt-p2>` apply. The well pad
-   is at 724, 4570 µm. :ref:`P1 <hvt-p1>` is run on one die only, to find
-   the breakdown voltage that limits the bias of :ref:`P2 <hvt-p2>` on the
-   others. The bias stays below 80 % of this well's breakdown voltage, which
-   is expected near 30 V.
+   is at 724, 4570 µm. The small wells of the same die set the bias limit of
+   :ref:`P2 <hvt-p2>`. :ref:`P1 <hvt-p1>` follows :ref:`P2 <hvt-p2>`, on one
+   die only. The bias stays below 80 % of this well's breakdown voltage,
+   which is expected near 30 V.
 
 Predicted
    No breakdown voltage is simulated for this structure. The published
@@ -432,9 +433,9 @@ Compared with
 
 Measurement
    Procedures :ref:`P1 <hvt-p1>` and :ref:`P2 <hvt-p2>` apply. The well pad
-   is at 986, 4570 µm. :ref:`P1 <hvt-p1>` is run on one die only, to find
-   the breakdown voltage that limits the bias of :ref:`P2 <hvt-p2>` on the
-   others. As for :ref:`CVN <hvt-s-cvn>`.
+   is at 986, 4570 µm. The small wells of the same die set the bias limit of
+   :ref:`P2 <hvt-p2>`. :ref:`P1 <hvt-p1>` follows :ref:`P2 <hvt-p2>`, on one
+   die only. As for :ref:`CVN <hvt-s-cvn>`.
 
 Predicted
    No breakdown voltage is simulated for this structure. The published
@@ -530,10 +531,10 @@ Compared with
 
 Measurement
    Procedures :ref:`P1 <hvt-p1>` and :ref:`P2 <hvt-p2>` apply. The well pad
-   is at 1276, 4570 µm. :ref:`P1 <hvt-p1>` is run on one die only, to find
-   the breakdown voltage that limits the bias of :ref:`P2 <hvt-p2>` on the
-   others. The bias follows the well's own breakdown voltage from :ref:`P1
-   <hvt-p1>`, and may need the external bias source of 60 V.
+   is at 1276, 4570 µm. The small wells of the same die set the bias limit
+   of :ref:`P2 <hvt-p2>`. :ref:`P1 <hvt-p1>` follows :ref:`P2 <hvt-p2>`, on
+   one die only. The bias follows the well's own breakdown voltage from
+   :ref:`P1 <hvt-p1>`, and may need the external bias source of 60 V.
 
 Predicted
    No breakdown voltage is simulated for this structure. The published
@@ -627,9 +628,9 @@ Compared with
 
 Measurement
    Procedures :ref:`P1 <hvt-p1>` and :ref:`P2 <hvt-p2>` apply. The well pad
-   is at 1648, 4570 µm. :ref:`P1 <hvt-p1>` is run on one die only, to find
-   the breakdown voltage that limits the bias of :ref:`P2 <hvt-p2>` on the
-   others. As for :ref:`CVNA <hvt-s-cvna>`.
+   is at 1648, 4570 µm. The small wells of the same die set the bias limit
+   of :ref:`P2 <hvt-p2>`. :ref:`P1 <hvt-p1>` follows :ref:`P2 <hvt-p2>`, on
+   one die only. As for :ref:`CVNA <hvt-s-cvna>`.
 
 Predicted
    No breakdown voltage is simulated for this structure. The published
@@ -720,9 +721,9 @@ Compared with
 
 Measurement
    Procedures :ref:`P1 <hvt-p1>` and :ref:`P2 <hvt-p2>` apply. The well pad
-   is at 262, 4870 µm. :ref:`P1 <hvt-p1>` is run on one die only, to find
-   the breakdown voltage that limits the bias of :ref:`P2 <hvt-p2>` on the
-   others. As for :ref:`CVD <hvt-s-cvd>`.
+   is at 262, 4870 µm. The small wells of the same die set the bias limit of
+   :ref:`P2 <hvt-p2>`. :ref:`P1 <hvt-p1>` follows :ref:`P2 <hvt-p2>`, on one
+   die only. As for :ref:`CVD <hvt-s-cvd>`.
 
 Predicted
    No breakdown voltage is simulated for this structure. The published
@@ -812,9 +813,9 @@ Compared with
 
 Measurement
    Procedures :ref:`P1 <hvt-p1>` and :ref:`P2 <hvt-p2>` apply. The well pad
-   is at 500, 4870 µm. :ref:`P1 <hvt-p1>` is run on one die only, to find
-   the breakdown voltage that limits the bias of :ref:`P2 <hvt-p2>` on the
-   others. As for :ref:`CVN <hvt-s-cvn>`. Its capacitance at 10 V is about
+   is at 500, 4870 µm. The small wells of the same die set the bias limit of
+   :ref:`P2 <hvt-p2>`. :ref:`P1 <hvt-p1>` follows :ref:`P2 <hvt-p2>`, on one
+   die only. As for :ref:`CVN <hvt-s-cvn>`. Its capacitance at 10 V is about
    0.4 pF by the published model, so each reading is averaged until its
    scatter is below 2 fF.
 
@@ -910,9 +911,9 @@ Compared with
 
 Measurement
    Procedures :ref:`P1 <hvt-p1>` and :ref:`P2 <hvt-p2>` apply. The well pad
-   is at 766, 4870 µm. :ref:`P1 <hvt-p1>` is run on one die only, to find
-   the breakdown voltage that limits the bias of :ref:`P2 <hvt-p2>` on the
-   others. As for :ref:`CVNA <hvt-s-cvna>`, with readings averaged as for
+   is at 766, 4870 µm. The small wells of the same die set the bias limit of
+   :ref:`P2 <hvt-p2>`. :ref:`P1 <hvt-p1>` follows :ref:`P2 <hvt-p2>`, on one
+   die only. As for :ref:`CVNA <hvt-s-cvna>`, with readings averaged as for
    :ref:`CVN3 <hvt-s-cvn3>`.
 
 Predicted
@@ -1005,9 +1006,9 @@ Compared with
 
 Measurement
    Procedures :ref:`P1 <hvt-p1>` and :ref:`P2 <hvt-p2>` apply. The well pad
-   is at 1128, 4870 µm. :ref:`P1 <hvt-p1>` is run on one die only, to find
-   the breakdown voltage that limits the bias of :ref:`P2 <hvt-p2>` on the
-   others. As for :ref:`CVN <hvt-s-cvn>`, in the same session.
+   is at 1128, 4870 µm. The small wells of the same die set the bias limit
+   of :ref:`P2 <hvt-p2>`. :ref:`P1 <hvt-p1>` follows :ref:`P2 <hvt-p2>`, on
+   one die only. As for :ref:`CVN <hvt-s-cvn>`, in the same session.
 
 Predicted
    No breakdown voltage is simulated for this structure. The published
@@ -1099,10 +1100,10 @@ Compared with
 
 Measurement
    Procedures :ref:`P1 <hvt-p1>` and :ref:`P2 <hvt-p2>` apply. The well pad
-   is at 1390, 4870 µm. :ref:`P1 <hvt-p1>` is run on one die only, to find
-   the breakdown voltage that limits the bias of :ref:`P2 <hvt-p2>` on the
-   others. As for :ref:`CVN <hvt-s-cvn>`, and directly after :ref:`CVN2
-   <hvt-s-cvn2>` on the same die.
+   is at 1390, 4870 µm. The small wells of the same die set the bias limit
+   of :ref:`P2 <hvt-p2>`. :ref:`P1 <hvt-p1>` follows :ref:`P2 <hvt-p2>`, on
+   one die only. As for :ref:`CVN <hvt-s-cvn>`, and directly after
+   :ref:`CVN2 <hvt-s-cvn2>` on the same die.
 
 Predicted
    No breakdown voltage is simulated for this structure. The published
@@ -1192,18 +1193,18 @@ Compared with
 
 Measurement
    Procedures :ref:`P1 <hvt-p1>` and :ref:`P2 <hvt-p2>` apply. The well pad
-   is at 1680, 4870 µm. :ref:`P1 <hvt-p1>` is run on one die only, to find
-   the breakdown voltage that limits the bias of :ref:`P2 <hvt-p2>` on the
-   others. As for :ref:`CVNA <hvt-s-cvna>`, in the same session.
+   is at 1680, 4870 µm. The small wells of the same die set the bias limit
+   of :ref:`P2 <hvt-p2>`. :ref:`P1 <hvt-p1>` follows :ref:`P2 <hvt-p2>`, on
+   one die only. As for :ref:`CVNA <hvt-s-cvna>`, in the same session.
 
 Predicted
    No breakdown voltage is simulated for this structure. The published
    junction model gives its capacitance at zero bias
    (:numref:`tab-hvt-sp-cvnab`). On each die the mean of :ref:`CVNA
    <hvt-s-cvna>` and this copy is the middle point of the fit under NAT. A
-   copy whose breakdown, from :ref:`P1 <hvt-p1>` on another die, lies far
-   from that of :ref:`CVNA <hvt-s-cvna>` shows the NAT edge varying along
-   the die.
+   copy whose breakdown, from :ref:`P1 <hvt-p1>` on the one die that sweeps
+   the large wells, lies far from that of :ref:`CVNA <hvt-s-cvna>` shows the
+   NAT edge varying along the die.
 
 Limits
    The two copies are about 0.5 mm apart, so, as for :ref:`CVNb

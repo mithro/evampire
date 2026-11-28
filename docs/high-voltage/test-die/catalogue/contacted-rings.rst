@@ -777,10 +777,9 @@ Measurement
    Procedures :ref:`P1 <hvt-p1>`, :ref:`P3 <hvt-p3>` and :ref:`P5 <hvt-p5>`
    apply. The well pad is at 1790, 295 µm and the ring 1 pad at 1790, 445
    µm. As for :ref:`NR1S5 <hvt-s-nr1s5>`: :ref:`P5 <hvt-p5>` is the main
-   procedure, and :ref:`P3 <hvt-p3>` records the floating potential. In
-   :ref:`P1 <hvt-p1>` the ring pad is unprobed, so that sweep is the one of
-   a well with a single floating ring at 4 µm, a gap that no floating-ring
-   structure has.
+   procedure, and :ref:`P3 <hvt-p3>` records the floating potential.
+   :ref:`P1 <hvt-p1>` is here the sweep of a well with a single floating
+   ring at 4 µm, a gap that no floating-ring structure has.
 
 Predicted
    Not yet simulated: the results file has no entry for this structure. The
@@ -1444,8 +1443,8 @@ Measurement
    Procedures :ref:`P1 <hvt-p1>`, :ref:`P3 <hvt-p3>` and :ref:`P5 <hvt-p5>`
    apply. The well pad is at 890, 2395 µm and the ring 1 pad at 890, 2545
    µm. As for :ref:`NR1S5 <hvt-s-nr1s5>`: :ref:`P5 <hvt-p5>` is the main
-   procedure. In :ref:`P1 <hvt-p1>` the ring pad is unprobed, so that sweep
-   is the one of a single floating ring at 4 µm under NAT.
+   procedure. :ref:`P1 <hvt-p1>` is here the sweep of a single floating ring
+   at 4 µm under NAT.
 
 Predicted
    Not yet simulated: the results file has no entry for this structure.

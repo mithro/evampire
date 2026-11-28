@@ -365,10 +365,11 @@ Compared with
 
 Measurement
    Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 590, 895 µm. It
-   is the first structure swept on each die, and is swept again at 85 °C. It
-   is one of the three on which the light of the avalanche is always
-   photographed at the current limit. The group 1 value that other groups
-   are compared with is the mean of this structure and its three copies.
+   is the first structure swept on each die, and is swept again at 85 °C.
+   The light of its avalanche is photographed on a copy, :ref:`NT20c
+   <hvt-s-nt20c>` or :ref:`NT20d <hvt-s-nt20d>`, so that this well is not
+   held in avalanche. The group 1 value that other groups are compared with
+   is the mean of this structure and its three copies.
 
 Predicted
    The simulated breakdown voltages are in :numref:`tab-hvt-sp-nt20`. The

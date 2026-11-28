@@ -125,8 +125,9 @@ Compared with
 
 Measurement
    Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1190, 895 µm.
-   Swept again at 85 °C. The light of the avalanche is always photographed
-   at the current limit; the four vertices should light first.
+   Swept again at 85 °C. The light of the avalanche is photographed at the
+   current limit on a copy, :ref:`NC0b <hvt-s-nc0b>` or :ref:`NC0c
+   <hvt-s-nc0c>`; the four vertices should light first.
 
 Predicted
    The simulated breakdown voltages are in :numref:`tab-hvt-sp-nc0`. The row
@@ -283,8 +284,9 @@ Compared with
 
 Measurement
    Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 1490, 895 µm.
-   The light of the avalanche is always photographed at the current limit,
-   to see whether it sits at the eight vertices.
+   The light of the avalanche is photographed at the current limit on the
+   copy :ref:`NC15b <hvt-s-nc15b>`, to see whether it sits at the eight
+   vertices.
 
 Predicted
    The simulated breakdown voltages are in :numref:`tab-hvt-sp-nc15`. The
