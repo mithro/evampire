@@ -1098,9 +1098,10 @@ substrate. At :math:`2 \times 10^{15}` cm\ :sup:`-3`:
 .. math::
 
    f &= 2 / 3.56 = 0.562 \\
-   \sqrt{55.1 / 3.33} + 0.324 \ln 0.562 &= 4.068 - 0.187
-     = 3.881\ \text{µm} \\
-   V &= 3.33 \times 0.562 \times 3.881^2 = 28.2\ \text{V}
+   \sqrt{V_0 / k} &= \sqrt{55.1 / 3.33} = 4.068\ \text{µm} \\
+   S \ln f &= 0.324 \ln 0.562 = -0.187\ \text{µm} \\
+   V &= 3.33 \times 0.562 \times (4.068 - 0.187)^2 \\
+     &= 28.2\ \text{V}
 
 .. figure:: hvt-pt-doping.svg
    :name: fig-hvt-pt-doping
