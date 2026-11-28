@@ -6,8 +6,9 @@ The sets are SYNTHETIC (synth.py). Each puts single structures, or whole
 kinds of structure, away from the prediction of the true process, and
 checks that the deep-layer answer of deeplayer.py rests only on designs
 that the D assumption caps, on the share of them that exceed, and on the
-pattern of L among them, and that an undecided result states what was
-observed.
+pattern of L among them, that an undecided result states what was
+observed, and that the capacitance call never overrules breakdown data
+that point the other way.
 
 SPDX-License-Identifier: Apache-2.0
 """
@@ -20,6 +21,7 @@ import pytest
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 import analyse  # noqa: E402
+import decide  # noqa: E402
 import deeplayer  # noqa: E402
 import pred_data as pd  # noqa: E402
 import synth  # noqa: E402
@@ -231,3 +233,148 @@ def test_undecided_reason_states_what_was_seen(tmp_path):
     edits.update({(n, None): ("volts", 60.0) for n in ("NW6", "NW6b")})
     r = run(tmp_path / "f", "AL", edits=edits)
     assert r.pwell is None and "fourth row" in r.pwell_why
+
+
+# The sets below are those of the review of 29 November 2026
+# (submission.rst): each puts the breakdown data and the capacitance call
+# at odds, or leaves one design to decide.
+CALLS = {None: (None, "no capacitance result"), "L": ("L", "call L"),
+         "D": ("D", "call D")}
+
+
+def build(hyp, capv=None, weak=None, plates=None, rings=None, dead=None,
+          first=False):
+    """Edits for process hyp: every N-well capped at capv volts, the plain
+    edges times weak, the plate or ring structures times a factor, the
+    structures of one kind ("plates", "rings") shorted, or the first pass
+    alone. A structure without a prediction is left out."""
+    edits = {}
+    for n, p in pd.STRUCTS.items():
+        v = synth.nominal(n, hyp)
+        if p["kind"] == "open":
+            continue
+        if v is None or (first and n not in decide.FIRST_P1):
+            edits[(n, None)] = "drop"
+            continue
+        if capv and p["kind"] == "nw":
+            v = min(v, capv)
+        plate, ring = bool(p["plates"]) and not p["rings"], bool(p["rings"])
+        if weak and p["kind"] == "nw" and not plate and not ring and v > 40:
+            v *= weak
+        if plates and plate and v > 40:
+            v *= plates
+        if rings and ring and v > 40:
+            v *= rings
+        edits[(n, None)] = "short" if dead and {"plates": bool(p["plates"]),
+                                                "rings": ring}[dead] \
+            else ("volts", v)
+    return edits
+
+
+def calls(tmp_path, hyp, spread=0.03, seed=1, **kw):
+    """{capacitance call: (answer, reason)} of the deep layer on a set."""
+    synth.make(tmp_path / "m", hyp, spread=spread, seed=seed,
+               edits=build(hyp, **kw))
+    r = analyse.Result(tmp_path / "m")
+    assert r.pwell == hyp[:-1], r.pwell_why
+    return {c: deeplayer.deep(r.data, r.pwell, [], CALLS[c]) for c in CALLS}
+
+
+def test_deeper_blanket_layer_is_not_l(tmp_path):
+    """Cases A, B and W3. A blanket layer deeper than simulated caps
+    every design at 75 V or 85 V. The capacitance reading L does not make
+    that L, and the breakdown alone gives a pointer to D with the voltage
+    found beside the predicted cap."""
+    got = calls(tmp_path / "a", "BL", capv=75)
+    assert got["L"][0] is None and "point to D" in got["L"][1], got["L"]
+    assert "while the capacitance selects L" in got["L"][1]
+    assert got[None][0] is None and got["D"][0] == "D"
+    got = calls(tmp_path / "b", "BL", capv=85, spread=0.08, seed=5)
+    assert got["L"][0] is None and "point to D" in got["L"][1], got["L"]
+    assert got[None][0] is None and got["D"][0] == "D"
+    got = calls(tmp_path / "w", "BL", capv=85)
+    assert "a common limit at 84." in got[None][1], got[None]
+    assert "not at the predicted cap of 61.1 V" in got[None][1], got[None]
+    assert got[None][0] is None and got["L"][0] is None
+    assert got["D"][0] == "D" and "the capacitance confirms it" in got["D"][1]
+    # a cap at the predicted voltage above a weak plain edge is D alone
+    got = calls(tmp_path / "p", "BD", weak=0.8)
+    assert got[None][0] == "D" and "at the 61.1 V predicted" in got[None][1]
+
+
+def test_capacitance_does_not_overrule_d_data(tmp_path):
+    """Cases C and F. Under BD no design exceeds, with the plain edge
+    10 % weak or with every plate structure shorted: a capacitance call
+    of L leaves the answer undecided."""
+    for tag, kw in (("c", {"weak": 0.9}), ("f", {"dead": "plates"})):
+        got = calls(tmp_path / tag, "BD", **kw)
+        assert got["L"][0] is None and "point to D" in got["L"][1], got["L"]
+        assert got["D"][0] == "D", got["D"]
+        assert "0 of" in got["L"][1]
+    assert "no die has both NM1_6" in got["L"][1]
+
+
+@pytest.mark.parametrize("hyp", ["BL", "AnL"])
+def test_capacitance_does_not_overrule_l_data(tmp_path, hyp):
+    """Cases D and G. Under L with ineffective plates the rings still
+    stand 1.3 to 1.6 times the plain well, and with rings 10 % weak every
+    design still exceeds: a capacitance call of D does not make that D,
+    and one of L confirms L."""
+    for tag, kw in (("d", {"plates": 0.8}), ("d9", {"plates": 0.9}),
+                    ("g", {"rings": 0.9})):
+        got = calls(tmp_path / tag, hyp, **kw)
+        assert got["D"][0] is None, (tag, got["D"])
+        assert got["L"][0] == "L", (tag, got["L"])
+        assert "point to L" in got["D"][1] or "breakdown selects L" \
+            in got["D"][1], (tag, got["D"])
+    assert "ring designs stand above the plain well" in got["D"][1]
+
+
+def test_one_plate_alone_does_not_select_d(tmp_path):
+    """W2. Under BL with an ineffective Metal1 plate, the first pass has
+    one capped design at 1: a pointer to D, which a capacitance call of L
+    contradicts. The whole die with every ring dead has no ring design,
+    and gives a pointer as well."""
+    got = calls(tmp_path / "e", "BL", plates=0.8, first=True)
+    assert got[None][0] is None and "point to D" in got[None][1]
+    assert "only 1 capped design was measured, and D needs 6" in got[None][1]
+    assert got["L"][0] is None and "while the capacitance selects L" \
+        in got["L"][1]
+    got = calls(tmp_path / "r", "BL", plates=0.8, dead="rings")
+    assert got[None][0] is None and got["L"][0] is None
+    assert "no ring design is among those measured" in got[None][1]
+
+
+@pytest.mark.parametrize("hyp", ["BD", "AnD"])
+@pytest.mark.parametrize("seed", [1, 2, 3, 4, 5, 6])
+def test_weak_plain_edge_with_spread(tmp_path, hyp, seed):
+    """True D, the plain edge at 0.8, 8 % between dies: D, or a pointer to
+    D when the designs scatter too far for one voltage; never L, also
+    with a capacitance call of L."""
+    got = calls(tmp_path, hyp, weak=0.8, spread=0.08, seed=seed)
+    assert got[None][0] == "D" or "point to D" in got[None][1], got[None]
+    assert got["L"][0] is None and got["D"][0] == "D", got
+
+
+def test_pattern_with_lower_bounds():
+    """Designs without breakdown in the highest third leave a quotient
+    above 1.15 standing, since it is a lower bound; in the lowest third
+    they make it an upper bound, which is no test."""
+    row = deeplayer.Row
+    low = [row(1.2, 1.2, False, False, True)] * 2
+    mid = [row(1.3, 1.35, False, True, True)] * 2
+    top = [row(1.5, 1.6, True, True, True)] * 2
+    assert deeplayer.pattern(low + mid + top)[0] == "L"
+    weak = [row(1.3, 1.6, True, True, True)] * 2
+    assert deeplayer.pattern(low + mid + weak)[0] is None
+    bound = [row(1.2, 1.2, True, False, True)] * 2
+    assert deeplayer.pattern(bound + mid + top)[0] is None
+    # 33 designs within 15 % from the 10th to the 90th percentile
+    flat = [row(1.25 + 0.002 * k, 1.2 + 0.01 * k, False, k > 16, True)
+            for k in range(33)]
+    assert deeplayer.pattern(flat)[0] == "one"
+    flat[0] = row(0.9, 1.2, False, False, False)      # one stray design
+    assert deeplayer.pattern(flat)[0] == "one"
+    wide = [row(1.0 + 0.4 * (k % 2), 1.2 + 0.01 * k, False, k > 16, True)
+            for k in range(33)]
+    assert deeplayer.pattern(wide)[0] == "flat"
