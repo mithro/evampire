@@ -2572,17 +2572,17 @@
    "aux_role": "gate"
   },
   {
-   "name": "NR1S3b",
+   "name": "NR1S6p5",
    "params": {
     "kind": "nw",
     "half": 15.0,
     "corner": 8.0,
     "inset": 2.0,
     "ncomp_w": 2.0,
-    "term": 20.0,
+    "term": 27.0,
     "rings": [
      [
-      3.0,
+      6.5,
       2.0
      ]
     ],
@@ -2648,17 +2648,17 @@
    "aux_role": "ring1"
   },
   {
-   "name": "NAR1S3b",
+   "name": "NAR1S6p5",
    "params": {
     "kind": "nw",
     "half": 15.0,
     "corner": 8.0,
     "inset": 2.0,
     "ncomp_w": 2.0,
-    "term": 20.0,
+    "term": 27.0,
     "rings": [
      [
-      3.0,
+      6.5,
       2.0
      ]
     ],
@@ -2812,11 +2812,11 @@
    ]
   },
   {
-   "name": "NA0p6C4",
+   "name": "NA0p6C2",
    "params": {
     "kind": "nw",
     "half": 15.0,
-    "corner": 4.0,
+    "corner": 2.0,
     "inset": 2.0,
     "ncomp_w": 2.0,
     "term": 20.0,
@@ -2840,11 +2840,11 @@
    ]
   },
   {
-   "name": "NA0p6C15",
+   "name": "NA0p6C4",
    "params": {
     "kind": "nw",
     "half": 15.0,
-    "corner": 15.0,
+    "corner": 4.0,
     "inset": 2.0,
     "ncomp_w": 2.0,
     "term": 20.0,
@@ -2926,7 +2926,7 @@
    ]
   },
   {
-   "name": "NM1_6V",
+   "name": "NT20Vw",
    "params": {
     "kind": "nw",
     "half": 15.0,
@@ -2935,16 +2935,14 @@
     "ncomp_w": 2.0,
     "term": 20.0,
     "rings": [],
-    "plates": {
-     "m1": 6.0
-    },
+    "plates": {},
     "pwell_gap": null,
     "nat_gap": null,
     "sense": false,
     "gate": false,
     "block": true,
     "lead_w": 6.0,
-    "dualgate": true
+    "dualgate": "well"
    },
    "pad": [
     1490.0,
@@ -2984,7 +2982,7 @@
    ]
   },
   {
-   "name": "NR1_2V",
+   "name": "NT20Vt",
    "params": {
     "kind": "nw",
     "half": 15.0,
@@ -2992,12 +2990,7 @@
     "inset": 2.0,
     "ncomp_w": 2.0,
     "term": 20.0,
-    "rings": [
-     [
-      2.0,
-      2.0
-     ]
-    ],
+    "rings": [],
     "plates": {},
     "pwell_gap": null,
     "nat_gap": null,
@@ -3005,7 +2998,7 @@
     "gate": false,
     "block": true,
     "lead_w": 6.0,
-    "dualgate": true
+    "dualgate": "term"
    },
    "pad": [
     290.0,
@@ -3220,7 +3213,7 @@
     "corner": 8.0,
     "inset": 2.0,
     "ncomp_w": 2.0,
-    "term": 20.0,
+    "term": 30.0,
     "rings": [],
     "plates": {
      "m1": 15.0
@@ -3243,7 +3236,7 @@
    ]
   },
   {
-   "name": "NM2_3",
+   "name": "NM2_9",
    "params": {
     "kind": "nw",
     "half": 15.0,
@@ -3253,7 +3246,7 @@
     "term": 20.0,
     "rings": [],
     "plates": {
-     "m2": 3.0
+     "m2": 9.0
     },
     "pwell_gap": null,
     "nat_gap": null,
@@ -3303,7 +3296,7 @@
    ]
   },
   {
-   "name": "NAM1_15",
+   "name": "NM12",
    "params": {
     "kind": "nw",
     "half": 15.0,
@@ -3313,10 +3306,11 @@
     "term": 20.0,
     "rings": [],
     "plates": {
-     "m1": 15.0
+     "m1": 5.0,
+     "m2": 9.0
     },
     "pwell_gap": null,
-    "nat_gap": 0.6,
+    "nat_gap": null,
     "sense": false,
     "gate": false,
     "block": true,
@@ -3333,17 +3327,17 @@
    ]
   },
   {
-   "name": "NAM2_3",
+   "name": "NAM1_15",
    "params": {
     "kind": "nw",
     "half": 15.0,
     "corner": 8.0,
     "inset": 2.0,
     "ncomp_w": 2.0,
-    "term": 20.0,
+    "term": 30.0,
     "rings": [],
     "plates": {
-     "m2": 3.0
+     "m1": 15.0
     },
     "pwell_gap": null,
     "nat_gap": 0.6,
@@ -3359,6 +3353,36 @@
    ],
    "centre": [
     132.0,
+    3445.0
+   ]
+  },
+  {
+   "name": "NAM2_9",
+   "params": {
+    "kind": "nw",
+    "half": 15.0,
+    "corner": 8.0,
+    "inset": 2.0,
+    "ncomp_w": 2.0,
+    "term": 20.0,
+    "rings": [],
+    "plates": {
+     "m2": 9.0
+    },
+    "pwell_gap": null,
+    "nat_gap": 0.6,
+    "sense": false,
+    "gate": false,
+    "block": true,
+    "lead_w": 6.0,
+    "dualgate": false
+   },
+   "pad": [
+    590.0,
+    3445.0
+   ],
+   "centre": [
+    432.0,
     3445.0
    ]
   },
@@ -3384,11 +3408,11 @@
     "dualgate": false
    },
    "pad": [
-    590.0,
+    890.0,
     3445.0
    ],
    "centre": [
-    432.0,
+    732.0,
     3445.0
    ]
   },
@@ -3415,11 +3439,11 @@
     "dualgate": false
    },
    "pad": [
-    890.0,
+    1190.0,
     3445.0
    ],
    "centre": [
-    732.0,
+    1032.0,
     3445.0
    ]
   },
@@ -3439,39 +3463,6 @@
      ],
      [
       2.5,
-      2.0
-     ]
-    ],
-    "plates": {},
-    "pwell_gap": null,
-    "nat_gap": null,
-    "sense": false,
-    "gate": false,
-    "block": true,
-    "lead_w": 6.0,
-    "dualgate": false
-   },
-   "pad": [
-    1190.0,
-    3445.0
-   ],
-   "centre": [
-    1032.0,
-    3445.0
-   ]
-  },
-  {
-   "name": "NR1_5",
-   "params": {
-    "kind": "nw",
-    "half": 15.0,
-    "corner": 8.0,
-    "inset": 2.0,
-    "ncomp_w": 2.0,
-    "term": 25.0,
-    "rings": [
-     [
-      5.0,
       2.0
      ]
     ],
@@ -4818,7 +4809,7 @@
    "name": "CVN3",
    "params": {
     "kind": "nw",
-    "half": 25.0,
+    "half": 38.0,
     "corner": 20.0,
     "inset": 2.0,
     "ncomp_w": 2.0,
@@ -4834,11 +4825,11 @@
     "dualgate": false
    },
    "pad": [
-    474.0,
+    500.0,
     4870.0
    ],
    "centre": [
-    368.0,
+    381.0,
     4870.0
    ]
   },
@@ -4846,7 +4837,7 @@
    "name": "CVNA3",
    "params": {
     "kind": "nw",
-    "half": 25.0,
+    "half": 38.0,
     "corner": 20.0,
     "inset": 2.0,
     "ncomp_w": 2.0,
@@ -4862,11 +4853,11 @@
     "dualgate": false
    },
    "pad": [
-    714.0,
+    766.0,
     4870.0
    ],
    "centre": [
-    594.0,
+    633.0,
     4870.0
    ]
   },
@@ -4890,11 +4881,11 @@
     "dualgate": false
    },
    "pad": [
-    1076.0,
+    1128.0,
     4870.0
    ],
    "centre": [
-    895.0,
+    947.0,
     4870.0
    ]
   },
@@ -4918,11 +4909,11 @@
     "dualgate": true
    },
    "pad": [
-    1338.0,
+    1390.0,
     4870.0
    ],
    "centre": [
-    1207.0,
+    1259.0,
     4870.0
    ]
   },
@@ -4946,11 +4937,11 @@
     "dualgate": false
    },
    "pad": [
-    1628.0,
+    1680.0,
     4870.0
    ],
    "centre": [
-    1483.0,
+    1535.0,
     4870.0
    ]
   }
