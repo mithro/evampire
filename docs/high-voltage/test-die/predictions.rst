@@ -780,7 +780,7 @@ silicon. These limits bound what it can say:
 
 .. csv-table:: Breakdown of one-sided abrupt junctions by the ionisation
                integral of the simulation against the closed form
-               60 V × (N / 10\ :sup:`16` cm\ :sup:`-3`)\ :sup:`-0.75`
+               60 V × (N / 10¹⁶ cm⁻³)\ :sup:`−0.75`
    :name: tab-hvt-mc-onesided
    :file: hvt-tab-mc-onesided.csv
    :header-rows: 1
