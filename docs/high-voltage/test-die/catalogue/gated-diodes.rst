@@ -145,7 +145,10 @@ Predicted
 
 Limits
    The threshold over P-well lies close to the 60 V limit once the well is
-   at 2 V, so the second point may be out of reach.
+   at 2 V, so the second point may be out of reach. The structure has no
+   copy, and its first procedure already puts up to 60 V across the 0.31 µm
+   of oxide, the limit chosen for that oxide. An oxide that conducts there
+   loses the structure on that die before its breakdown sweeps.
 
 .. list-table:: NGP4: predicted breakdown voltage by process
    :name: tab-hvt-sp-ngp4

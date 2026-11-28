@@ -346,7 +346,11 @@ E["NGP4"] = dict(
     r="A threshold of a few volts: bare substrate beside the well. A "
       "threshold near 30 V with the well at 0 V: P-well.",
     l="The threshold over P-well lies close to the 60 V limit once the "
-      "well is at 2 V, so the second point may be out of reach.")
+      "well is at 2 V, so the second point may be out of reach. The "
+      "structure has no copy, and its first procedure already puts up to "
+      "60 V across the 0.31 µm of oxide, the limit chosen for that oxide. "
+      "An oxide that conducts there loses the structure on that die "
+      "before its breakdown sweeps.")
 E["NGM1"] = dict(
     p="A Metal1 plate on its own pad beside a plain N-well: {NM1_6} "
       "with the plate under separate control.",
