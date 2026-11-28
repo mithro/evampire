@@ -183,7 +183,7 @@ E["NR1S3"] = dict(
       "the ring at 0 V, it gives the punch-through voltage of two wells "
       "3 µm apart.",
     c=[("NR1S2", "a gap of 3 µm in place of 2 µm"),
-       ("NR1S5", "a gap of 3 µm in place of 5 µm"),
+       ("NR1S4", "a gap of 3 µm in place of 4 µm"),
        ("NR1_3", "a contact and lead on the ring in place of none"),
        ("NAR1S3", "no NAT over the gap in place of NAT")],
     m="As for {NR1S2}.",
@@ -211,7 +211,7 @@ E["NR1S5"] = dict(
       "substrate's potential. The well's depletion region crosses the "
       "5 µm of substrate at a voltage that rises roughly with the "
       "square of the gap, and current then flows from well to ring.",
-    c=[("NR1S3", "a gap of 5 µm in place of 3 µm"),
+    c=[("NR1S4", "a gap of 5 µm in place of 4 µm"),
        ("NR1S6p5", "a gap of 5 µm in place of 6.5 µm"),
        ("NT5", "an N-well ring at 5 µm in place of a P+ ring"),
        ("NAR1S5", "no NAT over the gap in place of NAT"),
@@ -223,8 +223,8 @@ E["NR1S5"] = dict(
       "5 µm apart can differ by.",
     l="Under assumption A the P-well between well and ring fails first, "
       "and the structure shows only that. Under An it does too, because "
-      "the gap has no NAT. {NAR1S2} to {NAR1S12} repeat the six gaps of "
-      "{NR1S2} to {NR1S12} under NAT.")
+      "the gap has no NAT. {NAR1S2} to {NAR1S8} repeat the six gaps of "
+      "{NR1S2} to {NR1S8} under NAT.")
 E["NR1S8"] = dict(
     p="The same measurement at a gap of 8 µm, wider than the depletion "
       "region of a plain well at its breakdown voltage.",
@@ -233,27 +233,41 @@ E["NR1S8"] = dict(
       "rises instead. The gap is then wide enough for any voltage the "
       "well itself can hold.",
     c=[("NR1S6p5", "a gap of 8 µm in place of 6.5 µm"),
-       ("NR1S12", "a gap of 8 µm in place of 12 µm"),
+       ("NT20", "an N-well ring at 8 µm in place of nothing"),
        ("NAR1S8", "no NAT over the gap in place of NAT")],
     m="As for {NR1S5}. Which pad the current leaves by, ring or "
       "substrate, is the result.",
     r="Substrate current first: 8 µm isolates two wells up to the "
       "breakdown voltage. Ring current first: it does not.",
-    l="As for {NR1S5}.")
-E["NR1S12"] = dict(
-    p="The widest gap, 12 µm: the spacing expected to be safe at any "
-      "voltage a well on this die holds.",
-    w="Twelve micrometres is more than twice the flat depletion width "
-      "at the plain well's predicted breakdown. The ring should stay "
-      "unreached, and the well should break down as {NT20} does.",
-    c=[("NR1S8", "a gap of 12 µm in place of 8 µm"),
-       ("NT20", "an N-well ring at 12 µm in place of nothing"),
-       ("NAR1S12", "no NAT over the gap in place of NAT")],
-    m="As for {NR1S5}.",
-    r="A breakdown voltage equal to {NT20}, with no ring current: a "
-      "neighbouring well 12 µm away changes nothing.",
-    l="If ring current still flows here, the die has no wider gap to "
-      "show where it stops.")
+    l="As for {NR1S5}. It is the widest gap of the series, so if ring "
+      "current still flows here, the die has no wider gap to show where "
+      "it stops.")
+E["NR1S4"] = dict(
+    p="A contacted ring 4 µm from the well: the gap between 3 µm and "
+      "5 µm, where the punch-through voltage rises through most of the "
+      "range below the 57 V working voltage.",
+    w="With its pad at 0 V the ring is a neighbouring well, as in "
+      "{NR1S5}. Between gaps of 3 µm and 5 µm the simulated "
+      "punch-through voltage rises about fourfold, so a spacing rule for "
+      "a voltage in that range rests on the shape of the curve between "
+      "the two. This gap is a measured point on it. The P+ ring is 24 µm "
+      "out, 18 µm beyond the ring.",
+    c=[("NR1S3", "a gap of 4 µm in place of 3 µm"),
+       ("NR1S5", "a gap of 4 µm in place of 5 µm"),
+       ("NR1_3", "a gap of 4 µm in place of 3 µm, and a contact and lead "
+                 "on the ring"),
+       ("NAR1S4", "no NAT over the gap in place of NAT")],
+    m="As for {NR1S5}: {P5} is the main procedure, and {P3} records the "
+      "floating potential. In {P1} the ring pad is unprobed, so that "
+      "sweep is the one of a well with a single floating ring at 4 µm, a "
+      "gap that no floating-ring structure has.",
+    r="The well voltage at which ring current starts places the "
+      "punch-through curve between {NR1S3} and {NR1S5}, and tests the "
+      "equivalent-gap equation of {P3} at a gap it was not fitted to "
+      "alone. The breakdown voltage with the ring floating shows on which "
+      "side of 4 µm the best gap of a single ring lies.",
+    l="As for {NR1S5}. As a floating ring it carries the capacitance and "
+      "leakage of the ring's pad and lead, which {NR1_3} does not have.")
 
 E["NR1_2L"] = dict(
     p="Shows whether the Metal5 lead changes a well that has a floating "
@@ -282,7 +296,7 @@ E["NAR1S3"] = dict(
       "the ring pad at 0 V the ring is a neighbouring well.",
     c=[("NR1S3", "NAT over the gap in place of none"),
        ("NAR1S2", "a gap of 3 µm in place of 2 µm"),
-       ("NAR1S5", "a gap of 3 µm in place of 5 µm"),
+       ("NAR1S4", "a gap of 3 µm in place of 4 µm"),
        ("NAR1_3", "a contact and lead on the ring in place of none")],
     m="As for {NR1S3}.",
     r="Under An the punch-through and the ring's rise follow {NR1S3} "
@@ -299,13 +313,15 @@ E["NAR1S8"] = dict(
       "instead.",
     c=[("NR1S8", "NAT over the gap in place of none"),
        ("NAR1S6p5", "a gap of 8 µm in place of 6.5 µm"),
-       ("NAR1S12", "a gap of 8 µm in place of 12 µm")],
+       ("NA0p6", "an N-well ring at 8 µm in place of nothing")],
     m="As for {NR1S5}. Which pad the current leaves by, ring or "
       "substrate, is the result.",
     r="Substrate current first: 8 µm isolates two wells under NAT up to "
       "the breakdown voltage. Ring current first: it does not.",
     l="As for {NAR1S3}. With {NAR1S6p5} between, a spacing that fails "
-      "at 5 µm and holds at 8 µm is placed to within 1.5 µm.")
+      "at 5 µm and holds at 8 µm is placed to within 1.5 µm. It is the "
+      "widest gap under NAT, so ring current that still flows here "
+      "cannot be placed.")
 
 
 # ---- gated diodes ----------------------------------------------------------

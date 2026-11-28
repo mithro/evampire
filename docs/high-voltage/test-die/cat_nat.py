@@ -142,7 +142,7 @@ E["NAM2_12"] = dict(
     w="Metal2 lies over 2.33 µm of oxide, so it draws the depletion "
       "region out more weakly than Metal1 and leaves a lower field at "
       "its own end. It needs more length for the same effect.",
-    c=[("NAM2_9", "a plate of 12 µm in place of 9 µm"),
+    c=[("NAM2_6", "a plate of 12 µm in place of 6 µm"),
        ("NAM1_10", "Metal2 to 12 µm in place of Metal1 to 10 µm"),
        ("NM2_12", "NAT under the plate in place of none"),
        ("NAM2_12b", "nothing: a second copy, at the north of the die")],
@@ -152,4 +152,4 @@ E["NAM2_12"] = dict(
       "already enough. Above {NAM1_10}: thicker oxide is the better trade "
       "under NAT.",
     l="The plate's end is 8 µm from the P+ ring, so a loss against "
-      "{NAM2_9} could come from that distance and not from the length.")
+      "{NAM2_6} could come from that distance and not from the length.")

@@ -101,30 +101,33 @@ E["NAR1S5"] = dict(
       "square of the gap, and ring current then flows. The P+ ring is "
       "25 µm out.",
     c=[("NR1S5", "NAT over the gap in place of none"),
-       ("NAR1S3", "a gap of 5 µm in place of 3 µm"),
+       ("NAR1S4", "a gap of 5 µm in place of 4 µm"),
        ("NAR1S6p5", "a gap of 5 µm in place of 6.5 µm")],
     m="As for {NR1S5}: {P5} is the main procedure.",
     r="The well voltage at which ring current starts is what two wells "
       "5 µm apart under NAT can differ by.",
     l="As for {NAR1S3}. If NAT does not clear the strips, the structure "
       "repeats {NR1S5} under assumption A.")
-E["NAR1S12"] = dict(
-    p="A contacted ring under NAT 12 µm from the well: the widest gap of "
-      "the series, expected to isolate two wells at any voltage the well "
-      "holds.",
-    w="It is {NR1S12} with NAT over the gap. Twelve micrometres is more "
-      "than twice the flat depletion width at the breakdown of a plain "
-      "well in bare substrate, so the ring should stay unreached and the "
-      "well should break down as {NA0p6} does.",
-    c=[("NR1S12", "NAT over the gap in place of none"),
-       ("NAR1S8", "a gap of 12 µm in place of 8 µm"),
-       ("NA0p6", "an N-well ring at 12 µm in place of nothing")],
-    m="As for {NR1S5}. Which pad the current leaves by, ring or "
-      "substrate, is the result.",
-    r="A breakdown voltage equal to {NA0p6}, with no ring current: a "
-      "neighbouring well 12 µm away under NAT changes nothing.",
-    l="As for {NAR1S3}. If ring current still flows here, the die has no "
-      "wider gap under NAT to show where it stops.")
+E["NAR1S4"] = dict(
+    p="A contacted ring under NAT 4 µm from the well: the gap between "
+      "3 µm and 5 µm of the spacing series where no P-well lies between "
+      "two wells.",
+    w="It is {NR1S4} with NAT over the gap, cut 0.6 µm clear of the well "
+      "and of the ring, so NAT covers 2.8 µm of the 4 µm. If NAT clears "
+      "the P-well, the depletion region crosses the gap in bare "
+      "substrate, and the punch-through voltage lies on the steep part "
+      "of its curve against the gap.",
+    c=[("NR1S4", "NAT over the gap in place of none"),
+       ("NAR1S3", "a gap of 4 µm in place of 3 µm"),
+       ("NAR1S5", "a gap of 4 µm in place of 5 µm")],
+    m="As for {NR1S5}: {P5} is the main procedure. In {P1} the ring pad "
+      "is unprobed, so that sweep is the one of a single floating ring "
+      "at 4 µm under NAT.",
+    r="Under An the punch-through follows {NR1S4} under B, and with "
+      "{NAR1S3} and {NAR1S5} it gives the shape of the curve under NAT. "
+      "Under A, P-well in the strips limits it, as for {NR1S3}.",
+    l="As for {NAR1S3}. If NAT does not clear the strips, the structure "
+      "repeats {NR1S4} under assumption A.")
 E["NR1S6p5"] = dict(
     p="A contacted ring 6.5 µm from the well: the gap between 5 µm and "
       "8 µm, where the spacing to a neighbour at the working voltage is "

@@ -55,13 +55,15 @@ E["NP4"] = dict(
     l="The oxide may fail before the silicon does. A sweep that cannot "
       "be repeated is an oxide failure, not a junction breakdown.")
 E["NM1_3"] = dict(
-    p="The shortest Metal1 plate: 3 µm beyond the well edge.",
+    p="A Metal1 plate of 3 µm beyond the well edge, the second step of "
+      "the Metal1 series.",
     w="Metal1 lies over 1.18 µm of oxide. Its hold on the surface is "
       "about a quarter of polysilicon's, so at 3 µm it widens the "
       "depletion region only a little beyond the curved edge.",
     c=[("NT20", "a Metal1 plate of 3 µm in place of none"),
+       ("NM1_1p5", "a plate of 3 µm in place of 1.5 µm"),
        ("NM1_6", "a plate of 3 µm in place of 6 µm"),
-       ("NM2_6", "Metal1 to 3 µm in place of Metal2 to 6 µm"),
+       ("NM2_3", "Metal1 in place of Metal2 at the same length"),
        ("NP2", "Metal1 in place of polysilicon at a similar length")],
     m="",
     r="Above {NT20}: Metal1 alone is a usable plate.",
@@ -105,7 +107,7 @@ E["NM2_6"] = dict(
       "strongly as Metal1. It depletes the surface less, and leaves a "
       "lower field at its own end and in the oxide.",
     c=[("NM1_6", "Metal2 in place of Metal1 at the same length"),
-       ("NM2_9", "a plate of 6 µm in place of 9 µm"),
+       ("NM2_3", "a plate of 6 µm in place of 3 µm"),
        ("NM2_12", "a plate of 6 µm in place of 12 µm")],
     m="",
     r="Below {NM1_6}: at this length the thinner oxide wins.",

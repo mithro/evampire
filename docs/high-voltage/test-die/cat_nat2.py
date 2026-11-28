@@ -170,23 +170,6 @@ E["NAM1_15"] = dict(
     l="Its P+ ring is further out than that of {NAM1_10}, so the two "
       "differ in two dimensions; the distance from plate end to ring is "
       "the one kept.")
-E["NAM2_9"] = dict(
-    p="A Metal2 plate of 9 µm under NAT, between {NAM2_6} and {NAM2_12}: "
-      "the length of the Metal2 step of {NAM12}.",
-    w="Metal2 lies over 2.33 µm of oxide, about twice that under Metal1, "
-      "so it couples to the surface about half as strongly and needs more "
-      "length. At 9 µm it reaches past the unaided depletion width over "
-      "NAT and spreads the surface potential further.",
-    c=[("NAM2_6", "a plate of 9 µm in place of 6 µm"),
-       ("NAM2_12", "a plate of 9 µm in place of 12 µm"),
-       ("NAM12", "Metal2 alone in place of Metal1 to 5 µm under it"),
-       ("NM2_9", "NAT under the plate in place of none")],
-    m="",
-    r="Between {NAM2_6} and {NAM2_12}: the Metal2 series under NAT rises "
-      "with length. Equal to both, which the simulation predicts here "
-      "and on a plain well: 6 µm of Metal2 is already enough.",
-    l="The Metal2 plate starts over the well's Metal1 contact ring, which "
-      "screens its innermost part from the silicon.")
 E["NAM2_6"] = dict(
     p="A Metal2 plate of 6 µm under NAT: the same length as {NAM1_6} "
       "over twice the oxide.",
@@ -195,13 +178,13 @@ E["NAM2_6"] = dict(
       "silicon under the plate's end. The pair {NAM1_6} and this "
       "structure separates layer from length.",
     c=[("NAM1_6", "Metal2 in place of Metal1 at the same length"),
-       ("NAM2_9", "a plate of 6 µm in place of 9 µm"),
        ("NAM2_12", "a plate of 6 µm in place of 12 µm"),
        ("NM2_6", "NAT under the plate in place of none")],
     m="",
     r="Below {NAM1_6}: at this length Metal1 is the better plate under "
       "NAT, as it is on a plain well against {NM2_6}.",
-    l="As for {NAM2_9}.")
+    l="The Metal2 plate starts over the well's Metal1 contact ring, which "
+      "screens its innermost part from the silicon.")
 E["NAM12"] = dict(
     p="A stepped plate under NAT: Metal1 to 5 µm and Metal2 to 9 µm, "
       "with no polysilicon step.",

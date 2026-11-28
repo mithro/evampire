@@ -271,8 +271,8 @@ GROUPS = {
               "ring takes current once the well's depletion region reaches "
               "it, and that punch-through voltage rises roughly with the "
               "square of the gap ({P5}). The plain series has gaps of "
-              "2 µm, 3 µm, 5 µm, 6.5 µm, 8 µm and 12 µm, and the series under NAT "
-              "repeats them.",
+              "2 µm, 3 µm, 4 µm, 5 µm, 6.5 µm and 8 µm, and the series under "
+              "NAT repeats them.",
         read="Under B the plain series and under An the series under NAT "
              "give the spacing rule. Under A the P-well in the gap fails "
              "before the ring is reached, and every member shows only "

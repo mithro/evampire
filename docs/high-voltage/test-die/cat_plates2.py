@@ -26,22 +26,44 @@ E["NM1_15"] = dict(
     l="Its P+ ring is further out than that of {NM1_10}, so the two "
       "differ in two dimensions; the distance from plate end to ring is "
       "kept, which is the one that matters.")
-E["NM2_9"] = dict(
-    p="A Metal2 plate of 9 µm, between {NM2_6} and {NM2_12}: the length "
-      "of the last step of {NPM12} and {NM12}.",
+E["NM2_3"] = dict(
+    p="The shortest Metal2 plate, 3 µm: the rising part of the Metal2 "
+      "length series, below the lengths from which the simulation "
+      "predicts no further gain.",
     w="Over 2.33 µm of oxide the plate couples to the surface about half "
-      "as strongly as Metal1, so it needs more length for the same "
-      "effect. At 9 µm it reaches past the unaided depletion width and "
-      "spreads the surface potential over a longer distance.",
-    c=[("NM2_6", "a plate of 9 µm in place of 6 µm"),
-       ("NM2_12", "a plate of 9 µm in place of 12 µm"),
-       ("NM12", "Metal2 alone in place of Metal1 to 5 µm under it"),
-       ("NAM2_9", "no NAT under the plate in place of NAT")],
+      "as strongly as Metal1. At 3 µm it ends inside the unaided "
+      "depletion width, so it relieves the curved edge only in part, and "
+      "its end stands over silicon that still holds much of the voltage.",
+    c=[("NM2_6", "a plate of 3 µm in place of 6 µm"),
+       ("NM1_3", "Metal2 in place of Metal1 at the same length"),
+       ("NT20", "a Metal2 plate of 3 µm in place of none")],
     m="",
-    r="Between {NM2_6} and {NM2_12}: the Metal2 series rises with length "
-      "over this range. Equal to {NM2_12}: 9 µm is enough. The "
-      "simulation predicts all three equal.",
-    l="The plate's end is 11 µm from the P+ ring.")
+    r="Below {NM2_6}, which the simulation predicts by a little at the "
+      "straight edge and by more at the corner section: the Metal2 "
+      "series still rises between 3 µm and 6 µm. Equal to it: 3 µm of "
+      "Metal2 is already enough.",
+    l="The plate's end is 17 µm from the P+ ring. Its inner part lies "
+      "above the Metal1 of the contact ring, as for {NM2_6}. No "
+      "structure under NAT repeats this length.")
+E["NM1_1p5"] = dict(
+    p="The shortest Metal1 plate, 1.5 µm: the rising part of the Metal1 "
+      "length series, below {NM1_3}.",
+    w="Metal1 lies over 1.18 µm of oxide, so a plate of 1.5 µm reaches "
+      "little further out than its own height above the silicon. It "
+      "holds only the innermost part of the surface beside the curved "
+      "edge near the well's potential, well inside the unaided depletion "
+      "width.",
+    c=[("NM1_3", "a plate of 1.5 µm in place of 3 µm"),
+       ("NT20", "a Metal1 plate of 1.5 µm in place of none"),
+       ("NP1", "Metal1 over 1.18 µm in place of polysilicon over "
+               "0.32 µm at a similar length")],
+    m="",
+    r="Between {NT20} and {NM1_3}: the gain of a Metal1 plate grows with "
+      "length below 3 µm, and the pair with {NM1_3} gives its slope. "
+      "Equal to {NM1_3}: a Metal1 plate has its full gain within 1.5 µm.",
+    l="The simulation predicts the Metal1 series flat from 3 µm to "
+      "15 µm, so this is its only member on the rising part. No "
+      "structure under NAT repeats this length.")
 E["NM12"] = dict(
     p="A stepped plate of two metals on a plain well: Metal1 to 5 µm and "
       "Metal2 to 9 µm, with no polysilicon and no NAT.",
@@ -51,7 +73,8 @@ E["NM12"] = dict(
       "separates the two differences between those structures.",
     c=[("NPM12", "no polysilicon step in place of polysilicon to 2 µm"),
        ("NAM12", "no NAT in place of NAT under the plates"),
-       ("NM2_9", "Metal1 to 5 µm under the Metal2 in place of none")],
+       ("NM2_6", "Metal1 to 5 µm under a Metal2 plate of 9 µm in place "
+                 "of Metal2 alone to 6 µm")],
     m="",
     r="Equal to {NPM12}: the polysilicon step adds nothing, and the "
       "plate that NAT allows loses nothing. Below it, which the "
@@ -176,7 +199,7 @@ E["NAR2_2"] = dict(
       "middle of the count series {NAR1_2}, this structure, {NAR3_2} and "
       "{NAR5_2}.",
     w="The rings repeat those of {NR2_2}, with the P+ ring 25 µm out. "
-      "NAT lies in five strips round the two rings. Ring 2 picks up from "
+      "NAT lies in three strips round the two rings. Ring 2 picks up from "
       "ring 1 once the depletion region crosses the second gap.",
     c=[("NAR1_2", "two rings in place of one"),
        ("NAR3_2", "two rings in place of three"),
@@ -190,7 +213,7 @@ E["NAR5_2"] = dict(
     p="Five floating rings under NAT, from a gap of 2 µm: the longest "
       "termination under NAT, matching {NR5_2}.",
     w="The gaps widen from 2 µm to 4 µm and the P+ ring is 40 µm out. "
-      "NAT is cut into eleven strips. The outer rings sit at low "
+      "NAT is cut into six strips. The outer rings sit at low "
       "potentials, where a wide gap may be more than the depletion region "
       "crosses before breakdown.",
     c=[("NAR3_2", "five rings in place of three"),
@@ -232,8 +255,8 @@ E["NAR1_2b"] = dict(
 E["NAR3_2b"] = dict(
     p="A second copy of {NAR3_2}, far to the north: the spread of the "
       "multi-ring termination under NAT.",
-    w="The drawing is identical to {NAR3_2}. Seven strips set by the NAT "
-      "mask make it the most alignment-sensitive pair on the die. " + _FAR,
+    w="The drawing is identical to {NAR3_2}. Seven uncovered strips set by "
+      "the NAT mask make it the most alignment-sensitive pair on the die. " + _FAR,
     c=[("NAR3_2", "nothing but the position on the die"),
        ("NR3_2b", "the same check on rings without NAT")],
     m="Swept with the same settings as {NAR3_2} and in the same session.",
