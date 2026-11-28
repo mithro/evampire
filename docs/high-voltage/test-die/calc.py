@@ -96,6 +96,21 @@ def tee(r=1e3, bias=60.0, level=30.0):
               f"{1 / (2 * math.pi * 1e5 * c):.1f} ohm at 100 kHz")
     print(f"  short through {r:g} ohm: {bias / r * 1e3:.0f} mA, time "
           f"constant {r * 1e-6 * 1e3:g} ms")
+    rc, c2 = 100.0, 10e-9       # the clamp resistor behind the 10 nF
+    print(f"  clamp: {bias:g} V / {rc:g} ohm = {bias / rc:.1f} A for "
+          f"{rc * c2 * 1e6:g} us, charge {c2 * bias * 1e6:.1f} uC")
+    for cin in (30e-12, 100e-12):
+        xs = [2 * math.pi * f * rc * cin for f in (1e5, 1e6)]
+        print(f"  clamp with {cin * 1e12:g} pF behind it: wRC = {xs[0]:.4f} "
+              f"at 100 kHz and {xs[1]:.4f} at 1 MHz: D reads low by that, C "
+              f"high by that times D, {xs[1] * 0.1 * 100:.2f} % at D = 0.1")
+    for rin in (1e5, 1e6):
+        n = math.log(0.25 / (1e-3 * level * 1e-3))
+        print(f"  input of {rin / 1e3:g} kohm: {rc:g} ohm lowers the sensed "
+              f"voltage by {100 * rc / (rin + rc):.2f} %; 10 nF settles "
+              f"with {rin * c2 * 1e3:g} ms, and a step of 0.25 V falls to "
+              f"0.1 % of {level:g} mV in {n:.1f} time constants, "
+              f"{n * rin * c2 * 1e3:.0f} ms (1 uF: {n * rin * 1e-6:.1f} s)")
     for cs in (100e-12, 300e-12, 1e-9):
         for f in (1e5, 1e6):
             x = 2 * math.pi * f * r * cs
@@ -162,6 +177,15 @@ def currents():
           f"{10e-12 * 0.5 / 1e-12:.0f} s")
     print(f"  field in 0.32 um of trench oxide at 64 V: "
           f"{64 / 0.32e-4 / 1e6:.1f} MV/cm")
+    import endsweeps
+    for st in ("NGP4", "NGM1", "NGM2"):
+        layer, t = endsweeps.thickness_um(st)
+        print(f"  P6, {endsweeps.PLATE[layer]}: {t:.3f} um of oxide; "
+              f"{endsweeps.OX_TOP:g} V is {endsweeps.OX_TOP / t / 100:.2f} "
+              f"MV/cm, 57 V is {57 / t / 100:.2f} MV/cm; 6 and 10 MV/cm "
+              f"need {6 * t * 100:.0f} V and {10 * t * 100:.0f} V")
+    print(f"  ring left at 1 V: 1 pF x 1 V / 0.4 fA = "
+          f"{1e-12 / 0.4e-15 / 60:.0f} minutes")
 
 
 def agreement_rules():
@@ -303,7 +327,9 @@ def timing():
     # each of two frequencies, 16 readings of 0.2 s (4 on the wells 200 um
     # across) per step of 0.25 V; P3 3 s per step of 0.5 V to 70 V; P4 1 s
     # per step of 0.25 V over 80 V, twice, and four breakdown sweeps; the
-    # avalanche light on three copies, 300 s of exposure and a sweep each;
+    # avalanche light on five copies, 300 s of exposure and a sweep each;
+    # a last P5 sweep on each contacted ring and a P6 sweep of 150 steps
+    # with a check sweep of 10 steps on each gated diode;
     # four changes of range of 100 ms in a breakdown sweep; 30 min to heat
     # the chuck and 30 min to cool it; 10 min of open and short correction
     # and 3 min of contact checks per die; a contacted ring has two P1
@@ -320,13 +346,15 @@ def timing():
         return (cv_step(name) * steps + probe) / 60
 
     t2 = cv_time(None, 41), cv_time(None, 241)
-    light = 3 * (300 + sweep + probe) / 60
+    light = 5 * (300 + sweep + probe) / 60
+    t6 = (160 * 0.1 + 4 * 0.1 + probe) / 60
     t3 = (140 * 3 + 2 * probe) / 60
     t5 = (sweep + probe) / 60
     t4 = (2 * 320 * 1.0 + 4 * sweep + 2 * probe) / 60
     print(f"  per structure, minutes: P1 {t1:.1f} (three sweeps), P2 "
           f"{t2[0]:.1f} to 10 V and {t2[1]:.1f} to 60 V at 16 readings, "
-          f"P3 {t3:.1f}, P4 {t4:.1f}, P5 {t5:.1f}; avalanche light "
+          f"P3 {t3:.1f}, P4 {t4:.1f}, P5 {t5:.1f} per sweep, P6 {t6:.1f}; "
+          f"avalanche light "
           f"{light:.0f} per die")
     hot = 7
     t4hot = (2 * 320 * 1.0 + probe) / 60
@@ -336,7 +364,7 @@ def timing():
            "P2": sum((cv_time(n, 41) + cv_time(n, 241)) / 2 for n in large)
            + 2 * t2[0] + 10,
            "P3": len(sense) * t3, "P4": len(gate) * t4,
-           "P5": len(sense) * t5,
+           "P5": 2 * len(sense) * t5, "P6": len(gate) * t6,
            "85 C": 60 + hot * (sweep + probe) / 60 + len(gate) * t4hot,
            "checks": 3}
     print(f"  at 85 C, minutes: 60 to heat and cool, {hot} breakdown sweeps "
