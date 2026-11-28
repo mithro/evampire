@@ -7,12 +7,11 @@ These wells have NAT from 0.6 µm and a metal field plate joined to the well
 over it. If NAT is what clears an N-well edge, they are the terminations a
 circuit would use.
 
-The group has 11 structures: :ref:`NAM1_3 <hvt-s-nam1-3>`, :ref:`NAM1_6
+The group has 10 structures: :ref:`NAM1_3 <hvt-s-nam1-3>`, :ref:`NAM1_6
 <hvt-s-nam1-6>`, :ref:`NAM1_10 <hvt-s-nam1-10>`, :ref:`NAM2_12
 <hvt-s-nam2-12>`, :ref:`NAM1_6C0 <hvt-s-nam1-6c0>`, :ref:`NAM1_15
-<hvt-s-nam1-15>`, :ref:`NAM2_9 <hvt-s-nam2-9>`, :ref:`NAM2_6
-<hvt-s-nam2-6>`, :ref:`NAM12 <hvt-s-nam12>`, :ref:`NAM1_6b <hvt-s-nam1-6b>`,
-:ref:`NAM2_12b <hvt-s-nam2-12b>`.
+<hvt-s-nam1-15>`, :ref:`NAM2_6 <hvt-s-nam2-6>`, :ref:`NAM12 <hvt-s-nam12>`,
+:ref:`NAM1_6b <hvt-s-nam1-6b>`, :ref:`NAM2_12b <hvt-s-nam2-12b>`.
 
 Mechanism
 ---------
@@ -41,8 +40,8 @@ trend that the simulation predicts.
          curve per process, with dashed lines at the published 14 V and at
          57 V and an open triangle where a sweep ended without breakdown.
          The structures of the group are NAM1_3, NAM1_6, NAM1_10, NAM2_12,
-         NAM1_6C0, NAM1_15, NAM2_9, NAM2_6, NAM12, NAM1_6b, NAM2_12b. The
-         plotted values are those of the tables in the entries.
+         NAM1_6C0, NAM1_15, NAM2_6, NAM12, NAM1_6b, NAM2_12b. The plotted
+         values are those of the tables in the entries.
 
    Trend that the simulation predicts across the group.
 
@@ -532,7 +531,7 @@ How it works
    more length for the same effect.
 
 Compared with
-   * :ref:`NAM2_9 <hvt-s-nam2-9>`: a plate of 12 µm in place of 9 µm.
+   * :ref:`NAM2_6 <hvt-s-nam2-6>`: a plate of 12 µm in place of 6 µm.
    * :ref:`NAM1_10 <hvt-s-nam1-10>`: Metal2 to 12 µm in place of Metal1 to 10 µm.
    * :ref:`NM2_12 <hvt-s-nm2-12>`: NAT under the plate in place of none.
    * :ref:`NAM2_12b <hvt-s-nam2-12b>`: nothing: a second copy, at the north of the die.
@@ -550,8 +549,8 @@ Predicted
    trade under NAT.
 
 Limits
-   The plate's end is 8 µm from the P+ ring, so a loss against :ref:`NAM2_9
-   <hvt-s-nam2-9>` could come from that distance and not from the length.
+   The plate's end is 8 µm from the P+ ring, so a loss against :ref:`NAM2_6
+   <hvt-s-nam2-6>` could come from that distance and not from the length.
 
 .. list-table:: NAM2_12: predicted breakdown voltage by process
    :name: tab-hvt-sp-nam2-12
@@ -858,136 +857,6 @@ Limits
      - 52.0 to 76.5
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
-.. _hvt-s-nam2-9:
-
-NAM2_9
-------
-
-.. figure:: hvt-s-NAM2_9.svg
-   :name: fig-hvt-s-nam2-9
-   :alt: Plan view and cross-section of NAM2_9: an N-well 30 µm across
-         with corners cut 4.7 µm along each side, an N+ contact ring inside
-         its edge and a P+ ring 20 µm outside it; Metal2 plate to 9 µm; NAT
-         from 0.6 µm. A Metal5 lead joins the well to a pad at 590, 3445 µm.
-
-   NAM2_9 in plan view and in cross-section.
-
-.. list-table:: NAM2_9: drawn parameters and position
-   :name: tab-hvt-s-nam2-9
-   :header-rows: 1
-   :widths: 35 65
-
-   * - Parameter
-     - Value
-   * - Well
-     - N-well
-   * - Side of the well
-     - 30 µm
-   * - Corners
-     - Cut of 4.7 µm along each side, for a nominal radius of 8 µm; eight vertices of 135°
-   * - Area and perimeter
-     - 856 µm² and 109.0 µm
-   * - N+ contact ring
-     - 2 µm wide, 2 µm inside the well edge
-   * - P+ ring
-     - 2 µm wide, 20 µm from the well edge
-   * - Metal2 plate
-     - From the contact ring to 9 µm outside the edge; joined to the well
-   * - NAT layer
-     - From 0.6 µm outside the well edge to 0.5 µm short of the P+ ring
-   * - Fill block
-     - Whole structure
-   * - Metal5 lead
-     - 6 µm wide
-   * - Site
-     - Column 2 from the west, row 21 of the floor plan, counted from 0 at the south
-   * - Well pad, centre x, y
-     - 590, 3445 µm
-   * - Substrate
-     - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
-
-Purpose
-   A Metal2 plate of 9 µm under NAT, between :ref:`NAM2_6 <hvt-s-nam2-6>`
-   and :ref:`NAM2_12 <hvt-s-nam2-12>`: the length of the Metal2 step of
-   :ref:`NAM12 <hvt-s-nam12>`. :numref:`fig-hvt-s-nam2-9` shows the
-   structure and :numref:`tab-hvt-s-nam2-9` lists what is drawn.
-
-How it works
-   Metal2 lies over 2.33 µm of oxide, about twice that under Metal1, so it
-   couples to the surface about half as strongly and needs more length. At 9
-   µm it reaches past the unaided depletion width over NAT and spreads the
-   surface potential further.
-
-Compared with
-   * :ref:`NAM2_6 <hvt-s-nam2-6>`: a plate of 9 µm in place of 6 µm.
-   * :ref:`NAM2_12 <hvt-s-nam2-12>`: a plate of 9 µm in place of 12 µm.
-   * :ref:`NAM12 <hvt-s-nam12>`: Metal2 alone in place of Metal1 to 5 µm under it.
-   * :ref:`NM2_9 <hvt-s-nm2-9>`: NAT under the plate in place of none.
-
-Measurement
-   Procedure :ref:`P1 <hvt-p1>` applies. The well pad is at 590, 3445 µm.
-
-Predicted
-   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nam2-9`. The
-   row of each family's nominal process also gives the family's band, its
-   agreement range and the predicted ratio to the reference structure.
-   Between :ref:`NAM2_6 <hvt-s-nam2-6>` and :ref:`NAM2_12 <hvt-s-nam2-12>`:
-   the Metal2 series under NAT rises with length. Equal to both, which the
-   simulation predicts here and on a plain well: 6 µm of Metal2 is already
-   enough.
-
-Limits
-   The Metal2 plate starts over the well's Metal1 contact ring, which
-   screens its innermost part from the silicon.
-
-.. list-table:: NAM2_9: predicted breakdown voltage by process
-   :name: tab-hvt-sp-nam2-9
-   :header-rows: 1
-   :widths: 18 16 16 17 17 16
-
-   * - Process
-     - Straight edge (V)
-     - Corner section (V)
-     - Family band (V)
-     - Agreement range (V)
-     - Predicted ratio
-   * - AL, AD
-     - 17.6
-     - –
-     - 17.6 to 17.6
-     - 12.3 to 20.2
-     - 0.99 of :ref:`NW0 <hvt-s-nw0>`
-   * - AnL
-     - 87.6
-     - 82.3
-     - 82.3 to 82.3
-     - 70.0 to 102.9
-     - 1.23 of :ref:`NA0p6 <hvt-s-na0p6>`
-   * - AnD
-     - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
-     - 0.99 of :ref:`NA0p6 <hvt-s-na0p6>`
-   * - BL
-     - 87.6
-     - 82.3
-     - 82.3 to 82.9
-     - 70.0 to 103.6
-     - 1.23 of :ref:`NT20 <hvt-s-nt20>`
-   * - BLq
-     - 88.3
-     - 82.9
-     - –
-     - –
-     - –
-   * - BD
-     - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
-     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
-
 .. _hvt-s-nam2-6:
 
 NAM2_6
@@ -1049,7 +918,6 @@ How it works
 
 Compared with
    * :ref:`NAM1_6 <hvt-s-nam1-6>`: Metal2 in place of Metal1 at the same length.
-   * :ref:`NAM2_9 <hvt-s-nam2-9>`: a plate of 6 µm in place of 9 µm.
    * :ref:`NAM2_12 <hvt-s-nam2-12>`: a plate of 6 µm in place of 12 µm.
    * :ref:`NM2_6 <hvt-s-nm2-6>`: NAT under the plate in place of none.
 
@@ -1064,7 +932,8 @@ Predicted
    under NAT, as it is on a plain well against :ref:`NM2_6 <hvt-s-nm2-6>`.
 
 Limits
-   As for :ref:`NAM2_9 <hvt-s-nam2-9>`.
+   The Metal2 plate starts over the well's Metal1 contact ring, which
+   screens its innermost part from the silicon.
 
 .. list-table:: NAM2_6: predicted breakdown voltage by process
    :name: tab-hvt-sp-nam2-6

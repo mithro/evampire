@@ -9,9 +9,9 @@ and the gap is the spacing two wells at different voltages need.
 
 The group has 14 structures: :ref:`NR1S2 <hvt-s-nr1s2>`, :ref:`NR1S3
 <hvt-s-nr1s3>`, :ref:`NR4S <hvt-s-nr4s>`, :ref:`NR1S5 <hvt-s-nr1s5>`,
-:ref:`NR1S8 <hvt-s-nr1s8>`, :ref:`NR1S12 <hvt-s-nr1s12>`, :ref:`NAR1S3
+:ref:`NR1S8 <hvt-s-nr1s8>`, :ref:`NR1S4 <hvt-s-nr1s4>`, :ref:`NAR1S3
 <hvt-s-nar1s3>`, :ref:`NAR1S8 <hvt-s-nar1s8>`, :ref:`NAR1S2 <hvt-s-nar1s2>`,
-:ref:`NAR1S5 <hvt-s-nar1s5>`, :ref:`NAR1S12 <hvt-s-nar1s12>`, :ref:`NR1S6p5
+:ref:`NAR1S5 <hvt-s-nar1s5>`, :ref:`NAR1S4 <hvt-s-nar1s4>`, :ref:`NR1S6p5
 <hvt-s-nr1s6p5>`, :ref:`NR1S5b <hvt-s-nr1s5b>`, :ref:`NAR1S6p5
 <hvt-s-nar1s6p5>`.
 
@@ -22,7 +22,7 @@ A meter that draws no current reads the ring's potential while the well is
 swept (:ref:`P3 <hvt-p3>`). Held at 0 V instead, the ring takes current once
 the well's depletion region reaches it, and that punch-through voltage rises
 roughly with the square of the gap (:ref:`P5 <hvt-p5>`). The plain series
-has gaps of 2 µm, 3 µm, 5 µm, 6.5 µm, 8 µm and 12 µm, and the series under
+has gaps of 2 µm, 3 µm, 4 µm, 5 µm, 6.5 µm and 8 µm, and the series under
 NAT repeats them.
 
 Expected results
@@ -40,12 +40,12 @@ predicts.
    :name: fig-hvt-g-contacted-rings
    :alt: Graph of predicted breakdown voltage, the lower of the
          straight-edge and corner values, against the gap from the well to
-         the contacted ring 1, from 2 µm to 12 µm with a step at 6.5 µm,
+         the contacted ring 1, from 2 µm to 8 µm with a step at 6.5 µm,
          plain and under NAT, with ring 1 floating, one curve per process,
          with dashed lines at the published 14 V and at 57 V and an open
          triangle where a sweep ended without breakdown. The structures of
-         the group are NR1S2, NR1S3, NR4S, NR1S5, NR1S8, NR1S12, NAR1S3,
-         NAR1S8, NAR1S2, NAR1S5, NAR1S12, NR1S6p5, NR1S5b, NAR1S6p5. The
+         the group are NR1S2, NR1S3, NR4S, NR1S5, NR1S8, NR1S4, NAR1S3,
+         NAR1S8, NAR1S2, NAR1S5, NAR1S4, NR1S6p5, NR1S5b, NAR1S6p5. The
          plotted values are those of the tables in the entries.
 
    Trend that the simulation predicts across the group.
@@ -250,7 +250,7 @@ How it works
 
 Compared with
    * :ref:`NR1S2 <hvt-s-nr1s2>`: a gap of 3 µm in place of 2 µm.
-   * :ref:`NR1S5 <hvt-s-nr1s5>`: a gap of 3 µm in place of 5 µm.
+   * :ref:`NR1S4 <hvt-s-nr1s4>`: a gap of 3 µm in place of 4 µm.
    * :ref:`NR1_3 <hvt-s-nr1-3>`: a contact and lead on the ring in place of none.
    * :ref:`NAR1S3 <hvt-s-nar1s3>`: no NAT over the gap in place of NAT.
 
@@ -511,7 +511,7 @@ How it works
    flows from well to ring.
 
 Compared with
-   * :ref:`NR1S3 <hvt-s-nr1s3>`: a gap of 5 µm in place of 3 µm.
+   * :ref:`NR1S4 <hvt-s-nr1s4>`: a gap of 5 µm in place of 4 µm.
    * :ref:`NR1S6p5 <hvt-s-nr1s6p5>`: a gap of 5 µm in place of 6.5 µm.
    * :ref:`NT5 <hvt-s-nt5>`: an N-well ring at 5 µm in place of a P+ ring.
    * :ref:`NAR1S5 <hvt-s-nar1s5>`: no NAT over the gap in place of NAT.
@@ -536,9 +536,9 @@ Predicted
 Limits
    Under assumption A the P-well between well and ring fails first, and the
    structure shows only that. Under An it does too, because the gap has no
-   NAT. :ref:`NAR1S2 <hvt-s-nar1s2>` to :ref:`NAR1S12 <hvt-s-nar1s12>`
-   repeat the six gaps of :ref:`NR1S2 <hvt-s-nr1s2>` to :ref:`NR1S12
-   <hvt-s-nr1s12>` under NAT.
+   NAT. :ref:`NAR1S2 <hvt-s-nar1s2>` to :ref:`NAR1S8 <hvt-s-nar1s8>` repeat
+   the six gaps of :ref:`NR1S2 <hvt-s-nr1s2>` to :ref:`NR1S8 <hvt-s-nr1s8>`
+   under NAT.
 
 .. list-table:: NR1S5: predicted breakdown voltage by process
    :name: tab-hvt-sp-nr1s5
@@ -646,7 +646,7 @@ How it works
 
 Compared with
    * :ref:`NR1S6p5 <hvt-s-nr1s6p5>`: a gap of 8 µm in place of 6.5 µm.
-   * :ref:`NR1S12 <hvt-s-nr1s12>`: a gap of 8 µm in place of 12 µm.
+   * :ref:`NT20 <hvt-s-nt20>`: an N-well ring at 8 µm in place of nothing.
    * :ref:`NAR1S8 <hvt-s-nar1s8>`: no NAT over the gap in place of NAT.
 
 Measurement
@@ -664,7 +664,9 @@ Predicted
    at 0 V, as in :ref:`P5 <hvt-p5>`, is in :numref:`tab-hvt-p5`.
 
 Limits
-   As for :ref:`NR1S5 <hvt-s-nr1s5>`.
+   As for :ref:`NR1S5 <hvt-s-nr1s5>`. It is the widest gap of the series, so
+   if ring current still flows here, the die has no wider gap to show where
+   it stops.
 
 .. list-table:: NR1S8: predicted breakdown voltage by process
    :name: tab-hvt-sp-nr1s8
@@ -702,23 +704,23 @@ Limits
      - 52.9 to 77.8
      - 1.02 of :ref:`NT20 <hvt-s-nt20>`
 
-.. _hvt-s-nr1s12:
+.. _hvt-s-nr1s4:
 
-NR1S12
-------
+NR1S4
+-----
 
-.. figure:: hvt-s-NR1S12.svg
-   :name: fig-hvt-s-nr1s12
-   :alt: Plan view and cross-section of NR1S12: an N-well 30 µm across
+.. figure:: hvt-s-NR1S4.svg
+   :name: fig-hvt-s-nr1s4
+   :alt: Plan view and cross-section of NR1S4: an N-well 30 µm across
          with corners cut 4.7 µm along each side, an N+ contact ring inside
-         its edge and a P+ ring 32 µm outside it; one floating ring 2 µm
-         wide, gap 12 µm. A Metal5 lead joins the well to a pad at 1790, 295
+         its edge and a P+ ring 24 µm outside it; one floating ring 2 µm
+         wide, gap 4 µm. A Metal5 lead joins the well to a pad at 1790, 295
          µm. A Metal2 lead joins ring 1 to a second pad at 1790, 445 µm.
 
-   NR1S12 in plan view and in cross-section.
+   NR1S4 in plan view and in cross-section.
 
-.. list-table:: NR1S12: drawn parameters and position
-   :name: tab-hvt-s-nr1s12
+.. list-table:: NR1S4: drawn parameters and position
+   :name: tab-hvt-s-nr1s4
    :header-rows: 1
    :widths: 35 65
 
@@ -735,9 +737,9 @@ NR1S12
    * - N+ contact ring
      - 2 µm wide, 2 µm inside the well edge
    * - P+ ring
-     - 2 µm wide, 32 µm from the well edge
+     - 2 µm wide, 24 µm from the well edge
    * - Floating ring 1
-     - 2 µm wide, after a gap of 12 µm
+     - 2 µm wide, after a gap of 4 µm
    * - Fill block
      - Whole structure
    * - Metal5 lead
@@ -752,73 +754,48 @@ NR1S12
      - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
-   The widest gap, 12 µm: the spacing expected to be safe at any voltage a
-   well on this die holds. :numref:`fig-hvt-s-nr1s12` shows the structure
-   and :numref:`tab-hvt-s-nr1s12` lists what is drawn.
+   A contacted ring 4 µm from the well: the gap between 3 µm and 5 µm, where
+   the punch-through voltage rises through most of the range below the 57 V
+   working voltage. :numref:`fig-hvt-s-nr1s4` shows the structure and
+   :numref:`tab-hvt-s-nr1s4` lists what is drawn.
 
 How it works
-   Twelve micrometres is more than twice the flat depletion width at the
-   plain well's predicted breakdown. The ring should stay unreached, and the
-   well should break down as :ref:`NT20 <hvt-s-nt20>` does.
+   With its pad at 0 V the ring is a neighbouring well, as in :ref:`NR1S5
+   <hvt-s-nr1s5>`. Between gaps of 3 µm and 5 µm the simulated punch-through
+   voltage rises about fourfold, so a spacing rule for a voltage in that
+   range rests on the shape of the curve between the two. This gap is a
+   measured point on it. The P+ ring is 24 µm out, 18 µm beyond the ring.
 
 Compared with
-   * :ref:`NR1S8 <hvt-s-nr1s8>`: a gap of 12 µm in place of 8 µm.
-   * :ref:`NT20 <hvt-s-nt20>`: an N-well ring at 12 µm in place of nothing.
-   * :ref:`NAR1S12 <hvt-s-nar1s12>`: no NAT over the gap in place of NAT.
+   * :ref:`NR1S3 <hvt-s-nr1s3>`: a gap of 4 µm in place of 3 µm.
+   * :ref:`NR1S5 <hvt-s-nr1s5>`: a gap of 4 µm in place of 5 µm.
+   * :ref:`NR1_3 <hvt-s-nr1-3>`: a gap of 4 µm in place of 3 µm, and a contact and lead on the
+     ring.
+   * :ref:`NAR1S4 <hvt-s-nar1s4>`: no NAT over the gap in place of NAT.
 
 Measurement
    Procedures :ref:`P1 <hvt-p1>`, :ref:`P3 <hvt-p3>` and :ref:`P5 <hvt-p5>`
    apply. The well pad is at 1790, 295 µm and the ring 1 pad at 1790, 445
-   µm. As for :ref:`NR1S5 <hvt-s-nr1s5>`.
+   µm. As for :ref:`NR1S5 <hvt-s-nr1s5>`: :ref:`P5 <hvt-p5>` is the main
+   procedure, and :ref:`P3 <hvt-p3>` records the floating potential. In
+   :ref:`P1 <hvt-p1>` the ring pad is unprobed, so that sweep is the one of
+   a well with a single floating ring at 4 µm, a gap that no floating-ring
+   structure has.
 
 Predicted
-   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nr1s12`. The
-   row of each family's nominal process also gives the family's band, its
-   agreement range and the predicted ratio to the reference structure. A
-   breakdown voltage equal to :ref:`NT20 <hvt-s-nt20>`, with no ring
-   current: a neighbouring well 12 µm away changes nothing. The prediction
+   Not yet simulated: the results file has no entry for this structure. The
+   well voltage at which ring current starts places the punch-through curve
+   between :ref:`NR1S3 <hvt-s-nr1s3>` and :ref:`NR1S5 <hvt-s-nr1s5>`, and
+   tests the equivalent-gap equation of :ref:`P3 <hvt-p3>` at a gap it was
+   not fitted to alone. The breakdown voltage with the ring floating shows
+   on which side of 4 µm the best gap of a single ring lies. The prediction
    with ring 1 held at 0 V, as in :ref:`P5 <hvt-p5>`, is in
-   :numref:`tab-hvt-p5`.
+   :numref:`tab-hvt-p5`, where it is not yet simulated.
 
 Limits
-   If ring current still flows here, the die has no wider gap to show where
-   it stops.
-
-.. list-table:: NR1S12: predicted breakdown voltage by process
-   :name: tab-hvt-sp-nr1s12
-   :header-rows: 1
-   :widths: 18 16 16 17 17 16
-
-   * - Process
-     - Straight edge (V)
-     - Corner section (V)
-     - Family band (V)
-     - Agreement range (V)
-     - Predicted ratio
-   * - AL, AD, AnL, AnD
-     - 17.7
-     - –
-     - 17.7 to 17.7
-     - 12.4 to 20.4
-     - 1.00 of :ref:`NW0 <hvt-s-nw0>`
-   * - BL
-     - 76.0
-     - 67.0
-     - 67.0 to 70.2
-     - 56.9 to 87.8
-     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
-   * - BLq
-     - 79.9
-     - 70.2
-     - –
-     - –
-     - –
-   * - BD
-     - 62.9
-     - 60.7
-     - 60.7 to 60.7
-     - 51.6 to 75.9
-     - 0.99 of :ref:`NT20 <hvt-s-nt20>`
+   As for :ref:`NR1S5 <hvt-s-nr1s5>`. As a floating ring it carries the
+   capacitance and leakage of the ring's pad and lead, which :ref:`NR1_3
+   <hvt-s-nr1-3>` does not have.
 
 .. _hvt-s-nar1s3:
 
@@ -886,7 +863,7 @@ How it works
 Compared with
    * :ref:`NR1S3 <hvt-s-nr1s3>`: NAT over the gap in place of none.
    * :ref:`NAR1S2 <hvt-s-nar1s2>`: a gap of 3 µm in place of 2 µm.
-   * :ref:`NAR1S5 <hvt-s-nar1s5>`: a gap of 3 µm in place of 5 µm.
+   * :ref:`NAR1S4 <hvt-s-nar1s4>`: a gap of 3 µm in place of 4 µm.
    * :ref:`NAR1_3 <hvt-s-nar1-3>`: a contact and lead on the ring in place of none.
 
 Measurement
@@ -1032,7 +1009,7 @@ How it works
 Compared with
    * :ref:`NR1S8 <hvt-s-nr1s8>`: NAT over the gap in place of none.
    * :ref:`NAR1S6p5 <hvt-s-nar1s6p5>`: a gap of 8 µm in place of 6.5 µm.
-   * :ref:`NAR1S12 <hvt-s-nar1s12>`: a gap of 8 µm in place of 12 µm.
+   * :ref:`NA0p6 <hvt-s-na0p6>`: an N-well ring at 8 µm in place of nothing.
 
 Measurement
    Procedures :ref:`P1 <hvt-p1>`, :ref:`P3 <hvt-p3>` and :ref:`P5 <hvt-p5>`
@@ -1051,7 +1028,8 @@ Predicted
 Limits
    As for :ref:`NAR1S3 <hvt-s-nar1s3>`. With :ref:`NAR1S6p5
    <hvt-s-nar1s6p5>` between, a spacing that fails at 5 µm and holds at 8 µm
-   is placed to within 1.5 µm.
+   is placed to within 1.5 µm. It is the widest gap under NAT, so ring
+   current that still flows here cannot be placed.
 
 .. list-table:: NAR1S8: predicted breakdown voltage by process
    :name: tab-hvt-sp-nar1s8
@@ -1313,7 +1291,7 @@ How it works
 
 Compared with
    * :ref:`NR1S5 <hvt-s-nr1s5>`: NAT over the gap in place of none.
-   * :ref:`NAR1S3 <hvt-s-nar1s3>`: a gap of 5 µm in place of 3 µm.
+   * :ref:`NAR1S4 <hvt-s-nar1s4>`: a gap of 5 µm in place of 4 µm.
    * :ref:`NAR1S6p5 <hvt-s-nar1s6p5>`: a gap of 5 µm in place of 6.5 µm.
 
 Measurement
@@ -1392,24 +1370,24 @@ Limits
 
    Predicted rise of ring 1 of NAR1S5.
 
-.. _hvt-s-nar1s12:
+.. _hvt-s-nar1s4:
 
-NAR1S12
--------
+NAR1S4
+------
 
-.. figure:: hvt-s-NAR1S12.svg
-   :name: fig-hvt-s-nar1s12
-   :alt: Plan view and cross-section of NAR1S12: an N-well 30 µm
-         across with corners cut 4.7 µm along each side, an N+ contact ring
-         inside its edge and a P+ ring 32 µm outside it; one floating ring 2
-         µm wide, gap 12 µm; NAT from 0.6 µm. A Metal5 lead joins the well
-         to a pad at 890, 2395 µm. A Metal2 lead joins ring 1 to a second
-         pad at 890, 2545 µm.
+.. figure:: hvt-s-NAR1S4.svg
+   :name: fig-hvt-s-nar1s4
+   :alt: Plan view and cross-section of NAR1S4: an N-well 30 µm across
+         with corners cut 4.7 µm along each side, an N+ contact ring inside
+         its edge and a P+ ring 24 µm outside it; one floating ring 2 µm
+         wide, gap 4 µm; NAT from 0.6 µm. A Metal5 lead joins the well to a
+         pad at 890, 2395 µm. A Metal2 lead joins ring 1 to a second pad at
+         890, 2545 µm.
 
-   NAR1S12 in plan view and in cross-section.
+   NAR1S4 in plan view and in cross-section.
 
-.. list-table:: NAR1S12: drawn parameters and position
-   :name: tab-hvt-s-nar1s12
+.. list-table:: NAR1S4: drawn parameters and position
+   :name: tab-hvt-s-nar1s4
    :header-rows: 1
    :widths: 35 65
 
@@ -1426,9 +1404,9 @@ NAR1S12
    * - N+ contact ring
      - 2 µm wide, 2 µm inside the well edge
    * - P+ ring
-     - 2 µm wide, 32 µm from the well edge
+     - 2 µm wide, 24 µm from the well edge
    * - Floating ring 1
-     - 2 µm wide, after a gap of 12 µm
+     - 2 µm wide, after a gap of 4 µm
    * - NAT layer
      - From 0.6 µm outside the well edge to 0.5 µm short of the P+ ring, cut into strips that keep 0.6 µm clear of each ring
    * - Fill block
@@ -1445,88 +1423,42 @@ NAR1S12
      - Any of the eight SUB pads (:numref:`tab-hvt-pads`)
 
 Purpose
-   A contacted ring under NAT 12 µm from the well: the widest gap of the
-   series, expected to isolate two wells at any voltage the well holds.
-   :numref:`fig-hvt-s-nar1s12` shows the structure and
-   :numref:`tab-hvt-s-nar1s12` lists what is drawn.
+   A contacted ring under NAT 4 µm from the well: the gap between 3 µm and 5
+   µm of the spacing series where no P-well lies between two wells.
+   :numref:`fig-hvt-s-nar1s4` shows the structure and
+   :numref:`tab-hvt-s-nar1s4` lists what is drawn.
 
 How it works
-   It is :ref:`NR1S12 <hvt-s-nr1s12>` with NAT over the gap. Twelve
-   micrometres is more than twice the flat depletion width at the breakdown
-   of a plain well in bare substrate, so the ring should stay unreached and
-   the well should break down as :ref:`NA0p6 <hvt-s-na0p6>` does.
+   It is :ref:`NR1S4 <hvt-s-nr1s4>` with NAT over the gap, cut 0.6 µm clear
+   of the well and of the ring, so NAT covers 2.8 µm of the 4 µm. If NAT
+   clears the P-well, the depletion region crosses the gap in bare
+   substrate, and the punch-through voltage lies on the steep part of its
+   curve against the gap.
 
 Compared with
-   * :ref:`NR1S12 <hvt-s-nr1s12>`: NAT over the gap in place of none.
-   * :ref:`NAR1S8 <hvt-s-nar1s8>`: a gap of 12 µm in place of 8 µm.
-   * :ref:`NA0p6 <hvt-s-na0p6>`: an N-well ring at 12 µm in place of nothing.
+   * :ref:`NR1S4 <hvt-s-nr1s4>`: NAT over the gap in place of none.
+   * :ref:`NAR1S3 <hvt-s-nar1s3>`: a gap of 4 µm in place of 3 µm.
+   * :ref:`NAR1S5 <hvt-s-nar1s5>`: a gap of 4 µm in place of 5 µm.
 
 Measurement
    Procedures :ref:`P1 <hvt-p1>`, :ref:`P3 <hvt-p3>` and :ref:`P5 <hvt-p5>`
    apply. The well pad is at 890, 2395 µm and the ring 1 pad at 890, 2545
-   µm. As for :ref:`NR1S5 <hvt-s-nr1s5>`. Which pad the current leaves by,
-   ring or substrate, is the result.
+   µm. As for :ref:`NR1S5 <hvt-s-nr1s5>`: :ref:`P5 <hvt-p5>` is the main
+   procedure. In :ref:`P1 <hvt-p1>` the ring pad is unprobed, so that sweep
+   is the one of a single floating ring at 4 µm under NAT.
 
 Predicted
-   The simulated breakdown voltages are in :numref:`tab-hvt-sp-nar1s12`. The
-   row of each family's nominal process also gives the family's band, its
-   agreement range and the predicted ratio to the reference structure. A
-   breakdown voltage equal to :ref:`NA0p6 <hvt-s-na0p6>`, with no ring
-   current: a neighbouring well 12 µm away under NAT changes nothing. The
-   prediction with ring 1 held at 0 V, as in :ref:`P5 <hvt-p5>`, is in
-   :numref:`tab-hvt-p5`.
+   Not yet simulated: the results file has no entry for this structure.
+   Under An the punch-through follows :ref:`NR1S4 <hvt-s-nr1s4>` under B,
+   and with :ref:`NAR1S3 <hvt-s-nar1s3>` and :ref:`NAR1S5 <hvt-s-nar1s5>` it
+   gives the shape of the curve under NAT. Under A, P-well in the strips
+   limits it, as for :ref:`NR1S3 <hvt-s-nr1s3>`. The prediction with ring 1
+   held at 0 V, as in :ref:`P5 <hvt-p5>`, is in :numref:`tab-hvt-p5`, where
+   it is not yet simulated.
 
 Limits
-   As for :ref:`NAR1S3 <hvt-s-nar1s3>`. If ring current still flows here,
-   the die has no wider gap under NAT to show where it stops.
-
-.. list-table:: NAR1S12: predicted breakdown voltage by process
-   :name: tab-hvt-sp-nar1s12
-   :header-rows: 1
-   :widths: 18 16 16 17 17 16
-
-   * - Process
-     - Straight edge (V)
-     - Corner section (V)
-     - Family band (V)
-     - Agreement range (V)
-     - Predicted ratio
-   * - AL, AD
-     - 17.7
-     - –
-     - 17.7 to 17.7
-     - 12.4 to 20.4
-     - 1.00 of :ref:`NW0 <hvt-s-nw0>`
-   * - AnL
-     - 76.0
-     - 67.0
-     - 67.0 to 67.0
-     - 56.9 to 83.8
-     - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
-   * - AnD
-     - 62.9
-     - 62.2
-     - 62.2 to 62.2
-     - 52.9 to 77.8
-     - 1.01 of :ref:`NA0p6 <hvt-s-na0p6>`
-   * - BL
-     - 76.0
-     - 67.0
-     - 67.0 to 70.2
-     - 56.9 to 87.8
-     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
-   * - BLq
-     - 79.9
-     - 70.2
-     - –
-     - –
-     - –
-   * - BD
-     - 62.9
-     - 60.7
-     - 60.7 to 60.7
-     - 51.6 to 75.9
-     - 0.99 of :ref:`NT20 <hvt-s-nt20>`
+   As for :ref:`NAR1S3 <hvt-s-nar1s3>`. If NAT does not clear the strips,
+   the structure repeats :ref:`NR1S4 <hvt-s-nr1s4>` under assumption A.
 
 .. _hvt-s-nr1s6p5:
 

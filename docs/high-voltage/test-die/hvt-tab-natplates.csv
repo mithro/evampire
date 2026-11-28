@@ -5,7 +5,6 @@ Name,NAT start (µm),Metal1 plate (µm),Metal2 plate (µm),Corner radius (µm),V
 :ref:`NAM2_12 <hvt-s-nam2-12>`,0.6,–,12,8,–,"1490, 1195"
 :ref:`NAM1_6C0 <hvt-s-nam1-6c0>`,0.6,6,–,0,–,"890, 2995"
 :ref:`NAM1_15 <hvt-s-nam1-15>`,0.6,15,–,8,–,"290, 3445"
-:ref:`NAM2_9 <hvt-s-nam2-9>`,0.6,–,9,8,–,"590, 3445"
 :ref:`NAM2_6 <hvt-s-nam2-6>`,0.6,–,6,8,–,"890, 3445"
 :ref:`NAM12 <hvt-s-nam12>`,0.6,5,9,8,–,"1190, 3445"
 :ref:`NAM1_6b <hvt-s-nam1-6b>`,0.6,6,–,8,Second copy of NAM1_6,"1790, 3895"

@@ -503,8 +503,8 @@ Purpose
 
 How it works
    The rings repeat those of :ref:`NR2_2 <hvt-s-nr2-2>`, with the P+ ring 25
-   µm out. NAT lies in five strips round the two rings. Ring 2 picks up from
-   ring 1 once the depletion region crosses the second gap.
+   µm out. NAT lies in three strips round the two rings. Ring 2 picks up
+   from ring 1 once the depletion region crosses the second gap.
 
 Compared with
    * :ref:`NAR1_2 <hvt-s-nar1-2>`: two rings in place of one.
@@ -639,8 +639,8 @@ Purpose
 
 How it works
    The gaps widen from 2 µm to 4 µm and the P+ ring is 40 µm out. NAT is cut
-   into eleven strips. The outer rings sit at low potentials, where a wide
-   gap may be more than the depletion region crosses before breakdown.
+   into six strips. The outer rings sit at low potentials, where a wide gap
+   may be more than the depletion region crosses before breakdown.
 
 Compared with
    * :ref:`NAR3_2 <hvt-s-nar3-2>`: five rings in place of three.
@@ -1038,12 +1038,12 @@ Purpose
    :numref:`tab-hvt-s-nar3-2b` lists what is drawn.
 
 How it works
-   The drawing is identical to :ref:`NAR3_2 <hvt-s-nar3-2>`. Seven strips
-   set by the NAT mask make it the most alignment-sensitive pair on the die.
-   A gradient along the die, such as a dose or oxide thickness that changes
-   from south to north, shows as a copy that holds more, or less, than its
-   original on most dies, in the same direction as the other far pairs.
-   Random spread scatters both ways.
+   The drawing is identical to :ref:`NAR3_2 <hvt-s-nar3-2>`. Seven uncovered
+   strips set by the NAT mask make it the most alignment-sensitive pair on
+   the die. A gradient along the die, such as a dose or oxide thickness that
+   changes from south to north, shows as a copy that holds more, or less,
+   than its original on most dies, in the same direction as the other far
+   pairs. Random spread scatters both ways.
 
 Compared with
    * :ref:`NAR3_2 <hvt-s-nar3-2>`: nothing but the position on the die.

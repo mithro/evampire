@@ -83,9 +83,9 @@ generated from the layout's own data, so the entries follow the layout.
    * - :ref:`NR1S8 <hvt-s-nr1s8>`
      - :doc:`Contacted rings <catalogue/contacted-rings>`
      - The same measurement at a gap of 8 µm, wider than the depletion region of a plain well at its breakdown voltage.
-   * - :ref:`NR1S12 <hvt-s-nr1s12>`
+   * - :ref:`NR1S4 <hvt-s-nr1s4>`
      - :doc:`Contacted rings <catalogue/contacted-rings>`
-     - The widest gap, 12 µm
+     - A contacted ring 4 µm from the well
    * - :ref:`NGP4 <hvt-s-ngp4>`
      - :doc:`Gated diodes <catalogue/gated-diodes>`
      - A polysilicon plate on its own pad
@@ -169,7 +169,7 @@ generated from the layout's own data, so the entries follow the layout.
      - A polysilicon plate of 4 µm, most of the depletion width.
    * - :ref:`NM1_3 <hvt-s-nm1-3>`
      - :doc:`Field plates <catalogue/field-plates>`
-     - The shortest Metal1 plate
+     - A Metal1 plate of 3 µm beyond the well edge, the second step of the Metal1 series.
    * - :ref:`NM1_6 <hvt-s-nm1-6>`
      - :doc:`Field plates <catalogue/field-plates>`
      - The Metal1 plate of middle length, 6 µm
@@ -293,9 +293,9 @@ generated from the layout's own data, so the entries follow the layout.
    * - :ref:`NAR1S5 <hvt-s-nar1s5>`
      - :doc:`Contacted rings <catalogue/contacted-rings>`
      - A contacted ring under NAT 5 µm from the well
-   * - :ref:`NAR1S12 <hvt-s-nar1s12>`
+   * - :ref:`NAR1S4 <hvt-s-nar1s4>`
      - :doc:`Contacted rings <catalogue/contacted-rings>`
-     - A contacted ring under NAT 12 µm from the well
+     - A contacted ring under NAT 4 µm from the well
    * - :ref:`NGM2 <hvt-s-ngm2>`
      - :doc:`Gated diodes <catalogue/gated-diodes>`
      - A Metal2 plate on its own pad beside a plain N-well
@@ -371,9 +371,9 @@ generated from the layout's own data, so the entries follow the layout.
    * - :ref:`NM1_15 <hvt-s-nm1-15>`
      - :doc:`Field plates <catalogue/field-plates>`
      - The longest Metal1 plate, 15 µm
-   * - :ref:`NM2_9 <hvt-s-nm2-9>`
+   * - :ref:`NM2_3 <hvt-s-nm2-3>`
      - :doc:`Field plates <catalogue/field-plates>`
-     - A Metal2 plate of 9 µm, between :ref:`NM2_6 <hvt-s-nm2-6>` and :ref:`NM2_12 <hvt-s-nm2-12>`
+     - The shortest Metal2 plate, 3 µm
    * - :ref:`NP6 <hvt-s-np6>`
      - :doc:`Field plates <catalogue/field-plates>`
      - The longest polysilicon plate, 6 µm
@@ -383,9 +383,9 @@ generated from the layout's own data, so the entries follow the layout.
    * - :ref:`NAM1_15 <hvt-s-nam1-15>`
      - :doc:`Plates under NAT <catalogue/nat-plates>`
      - The longest Metal1 plate under NAT, 15 µm
-   * - :ref:`NAM2_9 <hvt-s-nam2-9>`
-     - :doc:`Plates under NAT <catalogue/nat-plates>`
-     - A Metal2 plate of 9 µm under NAT, between :ref:`NAM2_6 <hvt-s-nam2-6>` and :ref:`NAM2_12 <hvt-s-nam2-12>`
+   * - :ref:`NM1_1p5 <hvt-s-nm1-1p5>`
+     - :doc:`Field plates <catalogue/field-plates>`
+     - The shortest Metal1 plate, 1.5 µm
    * - :ref:`NAM2_6 <hvt-s-nam2-6>`
      - :doc:`Plates under NAT <catalogue/nat-plates>`
      - A Metal2 plate of 6 µm under NAT
