@@ -6,8 +6,8 @@
 <text x="107.6" y="331" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">3</text>
 <line x1="193.8" y1="44" x2="193.8" y2="314" stroke="#dddddd" stroke-width="1"/>
 <text x="193.8" y="331" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">6</text>
-<line x1="280.0" y1="44" x2="280.0" y2="314" stroke="#dddddd" stroke-width="1"/>
-<text x="280.0" y="331" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">9</text>
+<line x1="308.7" y1="44" x2="308.7" y2="314" stroke="#dddddd" stroke-width="1"/>
+<text x="308.7" y="331" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">10</text>
 <line x1="366.2" y1="44" x2="366.2" y2="314" stroke="#dddddd" stroke-width="1"/>
 <text x="366.2" y="331" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">12</text>
 <line x1="452.4" y1="44" x2="452.4" y2="314" stroke="#dddddd" stroke-width="1"/>
@@ -37,27 +37,24 @@
 <circle cx="452.4" cy="83.7" r="3.6" fill="#2e8b57" stroke="#222222" stroke-width="0.6"/>
 <circle cx="496.0" cy="54.0" r="3.6" fill="#2e8b57" stroke="#222222" stroke-width="0.6"/>
 <text x="506" y="58" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">Metal1, AnL</text>
-<polyline points="193.8,92.3 280.0,91.8 366.2,91.8" stroke="#16a085" stroke-width="1.6" fill="none"/>
+<polyline points="193.8,92.3 366.2,91.8" stroke="#16a085" stroke-width="1.6" fill="none"/>
 <circle cx="193.8" cy="92.3" r="3.6" fill="#16a085" stroke="#222222" stroke-width="0.6"/>
-<circle cx="280.0" cy="91.8" r="3.6" fill="#16a085" stroke="#222222" stroke-width="0.6"/>
 <circle cx="366.2" cy="91.8" r="3.6" fill="#16a085" stroke="#222222" stroke-width="0.6"/>
 <circle cx="496.0" cy="72.0" r="3.6" fill="#16a085" stroke="#222222" stroke-width="0.6"/>
 <text x="506" y="76" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">Metal2, AnL</text>
-<polyline points="107.6,89.4 193.8,85.0 193.8,92.3 280.0,91.8 308.7,84.0 366.2,91.8 452.4,83.7" stroke="#2e86de" stroke-width="1.6" fill="none"/>
+<polyline points="107.6,89.4 193.8,85.0 193.8,92.3 308.7,84.0 366.2,91.8 452.4,83.7" stroke="#2e86de" stroke-width="1.6" fill="none"/>
 <circle cx="107.6" cy="89.4" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
 <circle cx="193.8" cy="85.0" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
 <circle cx="193.8" cy="92.3" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
-<circle cx="280.0" cy="91.8" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
 <circle cx="308.7" cy="84.0" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
 <circle cx="366.2" cy="91.8" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
 <circle cx="452.4" cy="83.7" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
 <circle cx="496.0" cy="90.0" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
 <text x="506" y="94" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">all, BL</text>
-<polyline points="107.6,266.8 193.8,266.8 193.8,266.5 280.0,266.5 308.7,266.8 366.2,266.5 452.4,266.8" stroke="#c0392b" stroke-width="1.6" fill="none"/>
+<polyline points="107.6,266.8 193.8,266.8 193.8,266.5 308.7,266.8 366.2,266.5 452.4,266.8" stroke="#c0392b" stroke-width="1.6" fill="none"/>
 <circle cx="107.6" cy="266.8" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="193.8" cy="266.8" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="193.8" cy="266.5" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
-<circle cx="280.0" cy="266.5" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="308.7" cy="266.8" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="366.2" cy="266.5" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="452.4" cy="266.8" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
