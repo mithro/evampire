@@ -401,7 +401,9 @@ Each cell holds the straight-edge and the corner value. A value written
 breakdown, at its limit or because the solver stopped converging, so the
 structure holds at least that much in the simulation. "Failed" marks a run
 that gave no result, and a dash a case that was not simulated. Structures
-that are absent from a table have no result yet. The failed cases under AL
+that are absent from a table have no result yet: their catalogue entries
+say "not yet simulated", and the comparison of :ref:`hv-test-method`
+reports their measured values without a verdict. The failed cases under AL
 are three-ring structures, where the solver gives up at 0 V with P-well
 between the rings; their counterparts that did run all give the value of
 the plain well under AL.
@@ -414,7 +416,8 @@ the plain well under AL.
 
 .. figure:: hvt-pred-bv.svg
    :name: fig-hvt-pred-bv
-   :alt: Chart with one row per plain, drawn P-well and NAT structure and
+   :alt: Chart with one row per plain, corner, drawn P-well, NAT and 6 V
+         structure that has a result, and
          a horizontal axis of predicted breakdown voltage. Each family of
          processes has a colour. A filled circle marks the straight-edge
          value and an open square the corner value of the nominal
@@ -423,19 +426,18 @@ the plain well under AL.
          mark the published 14 V and the 57 V of an Ethernet cable. The
          values are those of the prediction tables.
 
-   Predicted breakdown voltage of the plain, drawn P-well and NAT
-   structures.
+   Predicted breakdown voltage of the plain, corner, drawn P-well, NAT and
+   6 V structures.
 
 .. figure:: hvt-pred-bv2.svg
    :name: fig-hvt-pred-bv2
-   :alt: The same chart for the field-plate, floating-ring and gated-diode
-         structures: one row per structure, a filled circle for the
+   :alt: The same chart for the plates, rings and gated diodes, plain and
+         under NAT: one row per structure that has a result, a filled circle for the
          straight edge and an open square for the corner of each nominal
          process, a bar for the band of each family, and an open triangle
          where a sweep ended without breakdown.
 
-   Predicted breakdown voltage of the field-plate, floating-ring and
-   gated-diode structures.
+   Predicted breakdown voltage of the plates, rings and gated diodes.
 
 .. figure:: hvt-pred-bv3.svg
    :name: fig-hvt-pred-bv3
@@ -492,9 +494,9 @@ Copies and lead controls have no simulation of their own. A copy is the
 same drawing, and a two-dimensional section cannot contain the Metal5
 lead, so each takes the section and the values of its original.
 
-For the structures with a pad on ring 1, the simulation also records how
-far the potential of the ring rises at each well voltage, on the
-straight-edge section (:numref:`fig-hvt-pred-ring`). The measured curve
+For the contacted rings, the structures with a pad on ring 1, the
+simulation also records how far the potential of the ring rises at each
+well voltage, on the straight-edge section (:numref:`fig-hvt-pred-ring`). The measured curve
 of procedure P3 is compared with it.
 
 A second set of runs holds ring 1 at 0 V through a contact, as procedure
