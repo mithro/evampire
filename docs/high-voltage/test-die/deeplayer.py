@@ -17,18 +17,21 @@ pattern()  whether the designs that hold most under L exceed those that
            hold least, as L predicts, or all stop at one voltage, as a cap
            makes them. An excess over the D prediction alone cannot tell L
            from D with a plain well whose edge is weaker than predicted.
-breakdown()  an answer, or a pointer. L needs L_SHARE of the measured
-           designs above their D prediction by more than pred_data.RATIO
-           and the pattern of L. D needs N_MIN designs, a ring design
-           among them, at the voltage of the predicted cap, and either
-           at most D_SHARE above with the plate ratio of the first row at
-           1, or all at one voltage. Anything less that leans one way is
-           a pointer.
-deep()     joins the capacitance call of cv.py and the avalanche light of
-           light.py: either confirms a pointer, a contradiction is
-           undecided, and the capacitance stands alone only when the
-           breakdown ratios show nothing. D from the breakdown voltages
-           alone says that L with terminations that add nothing fits too.
+breakdown()  what the breakdown voltages point to, never an answer. The
+           clearest L has L_SHARE of the measured designs above their D
+           prediction by more than pred_data.RATIO and the pattern of L.
+           The clearest D has N_MIN designs, a ring design among them, at
+           the voltage of the predicted cap, and either at most D_SHARE
+           above with the plate ratio of the first row at 1, or all at one
+           voltage. Anything less that leans one way points there too,
+           and the reason says what falls short.
+deep()     joins the three kinds of evidence: the breakdown voltages, the
+           capacitance call of cv.py and the avalanche light of light.py.
+           Under An and B an answer needs two kinds that agree and none
+           that contradicts. One kind alone is reported as what it points
+           to, with what is missing. L with terminations that add nothing
+           and D near the predicted cap have the same breakdown voltages.
+           Under A the capacitance is the only kind, and its call stands.
 
 decide.py and analyse.py call this module. Standard library only.
 
@@ -198,9 +201,11 @@ def first_row(data, pw, ev):
 
 
 def breakdown(data, pw, ev):
-    """(L, D or None, reason, pointer): the answer of the breakdown rows of
-    tab-hvt-deep, and the answer the structures point to when they do not
-    decide. The pointer is None only when they show nothing either way."""
+    """(clear, reason, lean) from the breakdown rows of tab-hvt-deep:
+    clear is L or D when the designs show the clearest pattern of it, and
+    lean is L or D when they show less and still lean one way. Both are
+    None only when the designs show nothing either way. deep() treats the
+    two alike: neither decides without a second kind of evidence."""
     m, plate_d, plate_why, first = first_row(data, pw, ev)
     high, rows, volts, caps = [], [], [], []
     for orig, (members, refs, rd, rl) in sorted(voters(pw).items()):
@@ -317,18 +322,14 @@ def beside(data, pw, ev):
                   "range of their D prediction: " + ", ".join(above))
 
 
-ALONE = ("; or L with terminations that add nothing; the capacitance or "
-         "the avalanche light confirms")
-
-
 def deep(data, pw, ev, cap=(None, "no capacitance result"),
          light=(None, "no photograph recorded")):
-    """(L, D or None, reason) from tab-hvt-deep: the breakdown ratios where
-    some N-well edge is clear of P-well, with the capacitance call of
+    """(L, D or None, reason) from tab-hvt-deep: the breakdown voltages
+    where some N-well edge is clear of P-well, the capacitance call of
     cv.py (cap = (call, reason)) and the avalanche light of light.py
-    (light = (call, reason)). Either confirms a pointer, and either
-    contradicts. The capacitance stands alone when the breakdown ratios
-    show nothing either way; the light never does."""
+    (light = (call, reason)). Under An and B, L or D needs two of the
+    three that agree and none that contradicts. Under A the capacitance
+    is the only kind, and its call stands alone."""
     if pw is None:
         return None, "the P-well question is undecided"
     bd, why, lean = (None, "under A every N-well breaks down at its "
@@ -338,33 +339,39 @@ def deep(data, pw, ev, cap=(None, "no capacitance result"),
               f"{cap[1]}")
     ev.append(f"Deep layer from the avalanche light: {light[0] or 'none'}: "
               f"{light[1]}")
-    seen = [(c, f"{what} selects {c}", r) for what, (c, r) in
+    seen = [(c, what, r) for what, (c, r) in
             (("the capacitance", cap), ("the avalanche light", light)) if c]
+    said = " and ".join(f"{what} selects {c}" for c, what, _ in seen)
+    by = " and ".join(what for _, what, _ in seen)
+    because = "; ".join(r for _, _, r in seen)
+    if pw == "A":
+        if cap[0]:
+            return cap[0], (f"{why}, so the answer rests on one kind of "
+                            f"evidence: the capacitance selects {cap[0]}: "
+                            f"{cap[1]}")
+        return None, f"{why}; capacitance: {cap[1]}" + (
+            f"; {said}, which does not decide alone" if seen else "")
+    point = bd or lean
+    to = f"the breakdown voltages point to {point} ({why})"
     if len({c for c, _, _ in seen}) == 2:
         return None, (f"the capacitance selects {cap[0]} ({cap[1]}), while "
-                      f"the avalanche light selects {light[0]} ({light[1]})")
+                      f"the avalanche light selects {light[0]} ({light[1]})"
+                      + (f"; {to}" if point else ""))
     conf = seen[0][0] if seen else None
-    said = " and ".join(t for _, t, _ in seen)
-    by = " and ".join(t.split(" selects")[0] for _, t, _ in seen)
-    because = "; ".join(r for _, _, r in seen)
-    if bd and conf and bd != conf:
-        return None, f"breakdown selects {bd} ({why}) and {said}"
-    if bd:
-        return bd, why + (f"; {by} agree{'s' if len(seen) == 1 else ''}"
-                          if conf else ALONE if bd == "D" else "")
-    if lean and conf and lean != conf:
-        return None, (f"the breakdown ratios point to {lean} ({why}), "
-                      f"while {said}: {because}")
-    if lean and conf:
-        return conf, (f"the breakdown ratios point to {lean} without "
-                      f"deciding ({why}), and {by} confirm"
+    if point and conf and point != conf:
+        return None, f"{to}, while {said}: {because}"
+    if point and conf:
+        return conf, (f"{to}, and {by} confirm"
                       f"{'s' if len(seen) == 1 else ''} it: {because}")
-    if cap[0]:
-        return cap[0], (f"the breakdown ratios show nothing either way "
-                        f"({why}); the capacitance selects {cap[0]}: "
-                        f"{cap[1]}")
-    alone = f"; {said}, which does not decide alone" if conf else ""
-    if lean:
-        return None, (f"the breakdown ratios point to {lean} without "
-                      f"deciding ({why}); capacitance: {cap[1]}" + alone)
-    return None, f"{why}; capacitance: {cap[1]}" + alone
+    if point:
+        return None, (f"{to}, and neither the capacitance ({cap[1]}) nor "
+                      f"the avalanche light ({light[1]}) confirms it")
+    nothing = f"the breakdown voltages show nothing either way ({why})"
+    if len(seen) == 2:
+        return conf, (f"the capacitance and the avalanche light select "
+                      f"{conf} ({because}); {nothing}")
+    if seen:
+        return None, (f"{said} ({because}), which does not decide alone: "
+                      f"{nothing}")
+    return None, (f"{why}; capacitance: {cap[1]}; avalanche light: "
+                  f"{light[1]}")

@@ -7,8 +7,9 @@ kinds of structure, away from the prediction of the true process, and
 checks that the deep-layer answer of deeplayer.py rests only on designs
 that the D assumption caps, on the share of them that exceed, and on the
 pattern of L among them, that an undecided result states what was
-observed, and that the capacitance call never overrules breakdown data
-that point the other way.
+observed, that the breakdown voltages alone only point to an answer, and
+that the capacitance call never overrules breakdown data that point the
+other way.
 
 SPDX-License-Identifier: Apache-2.0
 """
@@ -30,6 +31,12 @@ import synth  # noqa: E402
 def run(tmp_path, hyp, **kw):
     synth.make(tmp_path / "m", hyp, **kw)
     return analyse.Result(tmp_path / "m")
+
+
+def points(r, to):
+    """The breakdown voltages point to `to`, and nothing confirms it."""
+    return r.deep is None and f"point to {to}" in r.deep_why \
+        and r.deep_why.endswith("confirms it")
 
 
 def test_voters_are_capped_structures_only():
@@ -66,7 +73,7 @@ def test_uncapped_structures_do_not_select_l(tmp_path, edits):
     """True process BD: structures whose D prediction lies below the cap
     measure above it, which the corner sections make likely."""
     r = run(tmp_path, "BD", edits=edits)
-    assert (r.pwell, r.deep) == ("B", "D"), (r.pwell_why, r.deep_why)
+    assert r.pwell == "B" and points(r, "D"), (r.pwell_why, r.deep_why)
 
 
 def high(names, x):
@@ -77,13 +84,13 @@ def high(names, x):
 
 def test_few_capped_designs_do_not_select_l(tmp_path):
     """Under BD, up to a tenth of the capped designs high are outliers
-    and D stands; more than a tenth and fewer than two thirds decide
-    nothing."""
+    and the pointer to D stands; more than a tenth and fewer than two
+    thirds point nowhere."""
     r = run(tmp_path, "BD", edits=high(["NM2_12"], 1.3))
-    assert r.deep == "D" and "outliers: NM2_12" in r.deep_why
+    assert points(r, "D") and "outliers: NM2_12" in r.deep_why
     assert "1 of 33 measured capped designs exceed" in r.deep_why
     r = run(tmp_path / "q", "BD", edits=high(["NM2_12", "NR1_2"], 1.25))
-    assert r.deep == "D" and "2 of 33" in r.deep_why
+    assert points(r, "D") and "2 of 33" in r.deep_why
     assert "NM2_12" in r.deep_why and "NR1_2" in r.deep_why
     # every Metal1 plate 20 % high: a kind of structure, not the layer
     m1 = [n for n, p in pd.STRUCTS.items() if "m1" in p["plates"]]
@@ -119,9 +126,10 @@ def weak_edge(hyp, pw, x):
                                    ("AnD", 0.8)])
 def test_weak_plain_edge_under_d(tmp_path, hyp, x):
     """True D with a plain edge weaker than predicted: every capped design
-    exceeds the plain well, but all stop at one voltage, which is D."""
+    exceeds the plain well, but all stop at one voltage, which points to
+    D."""
     r = run(tmp_path, hyp, edits=weak_edge(hyp, hyp[:-1], x))
-    assert (r.pwell, r.deep) == (hyp[:-1], "D"), (r.pwell_why, r.deep_why)
+    assert r.pwell == hyp[:-1] and points(r, "D"), (r.pwell_why, r.deep_why)
     assert "all stop at one voltage" in r.deep_why
     assert "weaker than its prediction" in r.deep_why
 
@@ -129,10 +137,10 @@ def test_weak_plain_edge_under_d(tmp_path, hyp, x):
 def test_weak_plain_edge_with_capacitance(tmp_path):
     r = run(tmp_path, "BD", edits=weak_edge("BD", "B", 0.8), extra=True,
             dies=2)
-    assert r.deep == "D" and "the capacitance agrees" in r.deep_why
-    # the same weak edge under L: the pattern of L holds, so L stands
+    assert r.deep == "D" and "the capacitance confirms it" in r.deep_why
+    # the same weak edge under L: the pattern of L holds, and points to L
     r = run(tmp_path / "l", "BL", edits=weak_edge("BL", "B", 0.85))
-    assert (r.pwell, r.deep) == ("B", "L"), (r.pwell_why, r.deep_why)
+    assert r.pwell == "B" and points(r, "L"), (r.pwell_why, r.deep_why)
     assert "as L predicts" in r.deep_why
 
 
@@ -164,9 +172,9 @@ def test_one_kind_alone_is_a_pointer(tmp_path):
 
 @pytest.mark.parametrize("seed", [1, 2, 4])
 def test_noisy_dies_under_d(tmp_path, seed):
-    """BD with a spread of 12 % between dies decides D."""
+    """BD with a spread of 12 % between dies points to D."""
     r = run(tmp_path, "BD", spread=0.12, seed=seed)
-    assert (r.pwell, r.deep) == ("B", "D"), (r.pwell_why, r.deep_why)
+    assert r.pwell == "B" and points(r, "D"), (r.pwell_why, r.deep_why)
 
 
 def test_flat_nat_does_not_select_l(tmp_path):
@@ -184,14 +192,14 @@ def test_flat_nat_does_not_select_l(tmp_path):
 
 
 def test_correct_answers_still_hold(tmp_path):
-    """BL at three quarters with the spread of the dies is B and L; so is
-    BL with every plate shorted, through the rings."""
+    """BL at three quarters with the spread of the dies is B and points
+    to L; so does BL with every plate shorted, through the rings."""
     r = run(tmp_path, "BL", factor=0.75)
-    assert (r.pwell, r.deep) == ("B", "L"), (r.pwell_why, r.deep_why)
+    assert r.pwell == "B" and points(r, "L"), (r.pwell_why, r.deep_why)
     assert "33 of 33" in r.deep_why and "as L predicts" in r.deep_why
     plates = {(n, None): "short" for n, p in pd.STRUCTS.items() if p["plates"]}
     r = run(tmp_path / "s", "BL", edits=plates)
-    assert (r.pwell, r.deep) == ("B", "L"), (r.pwell_why, r.deep_why)
+    assert r.pwell == "B" and points(r, "L"), (r.pwell_why, r.deep_why)
 
 
 def test_pointer_and_capacitance(tmp_path):
@@ -216,7 +224,9 @@ def test_pointer_and_capacitance(tmp_path):
     got = deeplayer.deep(One(), "B", [], ("D", "s above the threshold"))
     assert got[0] is None and "while the capacitance selects D" in got[1]
     got = deeplayer.deep(One(), "B", [])
-    assert got[0] is None
+    assert got[0] is None and "point to L" in got[1]
+    assert "neither the capacitance (no capacitance result) nor the " \
+        "avalanche light (no photograph recorded) confirms it" in got[1]
 
 
 def test_undecided_reason_states_what_was_seen(tmp_path):
@@ -300,9 +310,12 @@ def test_deeper_blanket_layer_is_not_l(tmp_path):
     assert "not at the predicted cap of 61.1 V" in got[None][1], got[None]
     assert got[None][0] is None and got["L"][0] is None
     assert got["D"][0] == "D" and "the capacitance confirms it" in got["D"][1]
-    # a cap at the predicted voltage above a weak plain edge is D alone
+    # a cap at the predicted voltage above a weak plain edge points to D,
+    # and is D once the capacitance agrees
     got = calls(tmp_path / "p", "BD", weak=0.8)
-    assert got[None][0] == "D" and "at the 61.1 V predicted" in got[None][1]
+    assert got[None][0] is None and "point to D" in got[None][1], got[None]
+    assert "at the 61.1 V predicted" in got[None][1]
+    assert got["D"][0] == "D" and got["L"][0] is None
 
 
 def test_capacitance_does_not_overrule_d_data(tmp_path):
@@ -328,8 +341,7 @@ def test_capacitance_does_not_overrule_l_data(tmp_path, hyp):
         got = calls(tmp_path / tag, hyp, **kw)
         assert got["D"][0] is None, (tag, got["D"])
         assert got["L"][0] == "L", (tag, got["L"])
-        assert "point to L" in got["D"][1] or "breakdown selects L" \
-            in got["D"][1], (tag, got["D"])
+        assert "point to L" in got["D"][1], (tag, got["D"])
     assert "ring designs stand above the plain well" in got["D"][1]
 
 
@@ -351,11 +363,12 @@ def test_one_plate_alone_does_not_select_d(tmp_path):
 @pytest.mark.parametrize("hyp", ["BD", "AnD"])
 @pytest.mark.parametrize("seed", [1, 2, 3, 4, 5, 6])
 def test_weak_plain_edge_with_spread(tmp_path, hyp, seed):
-    """True D, the plain edge at 0.8, 8 % between dies: D, or a pointer to
-    D when the designs scatter too far for one voltage; never L, also
-    with a capacitance call of L."""
+    """True D, the plain edge at 0.8, 8 % between dies: the breakdown
+    voltages point to D, also when the designs scatter too far for one
+    voltage; D with a capacitance call of D, and never L, also with a
+    call of L."""
     got = calls(tmp_path, hyp, weak=0.8, spread=0.08, seed=seed)
-    assert got[None][0] == "D" or "point to D" in got[None][1], got[None]
+    assert got[None][0] is None and "point to D" in got[None][1], got[None]
     assert got["L"][0] is None and got["D"][0] == "D", got
 
 

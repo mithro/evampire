@@ -5,10 +5,10 @@ avalanche light that tells it.
 
 The sets are SYNTHETIC (synth.py). Under L, terminations that add nothing
 leave every capped design at the plain well's voltage, as a cap does. The
-tests check that such a set is D only at the voltage of the predicted
-cap, that D from the breakdown voltages alone says so in its reason, and
-that the optional column `light` of a P1 record confirms or contradicts
-the answer as the capacitance call does.
+tests check that such a set only points to D, at the voltage of the
+predicted cap as away from it, and that the optional column `light` of a
+P1 record confirms or contradicts the pointer as the capacitance call
+does.
 
 SPDX-License-Identifier: Apache-2.0
 """
@@ -58,30 +58,33 @@ def result(tmp_path, pw, scale, seen=None, on="NR3_2b"):
 @pytest.mark.parametrize("pw", ["B", "An"])
 def test_terminations_that_add_nothing(tmp_path, pw):
     """At 1.2 times the prediction everything stands near 84 V, not at the
-    61 V of the cap: a pointer to D. At 0.8 times it stands near 56 V,
-    which is the cap within 15 %: D, with the reason saying what else
-    fits."""
+    61 V of the cap. At 0.8 times it stands near 56 V, which is the cap
+    within 15 %. Both point to D, and neither is D without a second kind
+    of evidence."""
     r = result(tmp_path / "hi", pw, 1.2)
     assert r.pwell == pw and r.deep is None, r.deep_why
     assert "point to D" in r.deep_why and "the plate ratio is 1" \
         in r.deep_why, r.deep_why
     assert "not at the predicted cap of 61.1 V" in r.deep_why
     r = result(tmp_path / "lo", pw, 0.8)
-    assert r.deep == "D" and r.deep_why.endswith(deeplayer.ALONE), r.deep_why
-    assert "or L with terminations that add nothing" in r.deep_why
+    assert r.deep is None and "point to D" in r.deep_why, r.deep_why
+    assert "the plate adds nothing" in r.deep_why
+    assert "neither the capacitance (no P2 records of the large wells) " \
+        "nor the avalanche light (no photograph recorded) confirms it" \
+        in r.deep_why
+    assert r.families == [pw + "L", pw + "D"]
 
 
 def test_light_confirms_and_contradicts(tmp_path):
-    """Light at the edge of a capped design contradicts D from the
-    breakdown voltages; light across the bottom confirms it, and confirms
-    a pointer to D."""
+    """Light at the edge of a capped design contradicts breakdown
+    voltages that point to D; light across the bottom confirms them, at
+    the predicted cap and away from it."""
     r = result(tmp_path / "e", "B", 0.8, "edge")
     assert r.light[0] == "L" and r.deep is None, r.deep_why
-    assert "breakdown selects D" in r.deep_why
+    assert "point to D" in r.deep_why
     assert "the avalanche light selects L" in r.deep_why
     r = result(tmp_path / "b", "B", 0.8, "bottom")
-    assert r.deep == "D" and "the avalanche light agrees" in r.deep_why
-    assert deeplayer.ALONE not in r.deep_why
+    assert r.deep == "D" and "the avalanche light confirms it" in r.deep_why
     r = result(tmp_path / "p", "B", 1.2, "bottom")
     assert r.deep == "D" and "the avalanche light confirms it" in r.deep_why
     r = result(tmp_path / "q", "B", 1.2, "edge")
@@ -89,8 +92,8 @@ def test_light_confirms_and_contradicts(tmp_path):
 
 
 def test_light_beside_the_capacitance(tmp_path):
-    """The two confirmations must agree with each other; together they
-    confirm; the light alone never decides."""
+    """The capacitance and the light must agree with each other; together
+    they confirm; under A the light does not decide."""
     r = result(tmp_path, "B", 1.2, "bottom")
     got = deeplayer.deep(r.data, "B", [], ("L", "synthetic"), r.light)
     assert got[0] is None and "while the avalanche light selects D" in got[1]
@@ -99,6 +102,35 @@ def test_light_beside_the_capacitance(tmp_path):
         "confirm it" in got[1], got
     got = deeplayer.deep(r.data, "A", [], NONE, ("D", "synthetic"))
     assert got[0] is None and "does not decide alone" in got[1], got
+
+
+def test_two_kinds_of_evidence():
+    """With breakdown voltages that show nothing, the capacitance alone
+    or the light alone does not decide under B, and the two together do.
+    Under A the capacitance is the only kind, and the reason says so."""
+    class Nothing:
+        notes = []
+        s = {}
+
+        def ratio(self, names, refs, pw=None):
+            return None, 0, False
+
+        def value(self, names, sub=False):
+            return None
+
+    cap, seen = ("L", "call L"), ("L", "light at the edge")
+    got = deeplayer.deep(Nothing(), "B", [], cap)
+    assert got[0] is None and "does not decide alone" in got[1], got
+    got = deeplayer.deep(Nothing(), "B", [], light=seen)
+    assert got[0] is None and "does not decide alone" in got[1], got
+    got = deeplayer.deep(Nothing(), "B", [], cap, seen)
+    assert got[0] == "L" and "the capacitance and the avalanche light " \
+        "select L" in got[1], got
+    got = deeplayer.deep(Nothing(), "B", [], cap, ("D", "light below"))
+    assert got[0] is None and "while the avalanche light selects D" in got[1]
+    got = deeplayer.deep(Nothing(), "A", [], cap)
+    assert got[0] == "L" and "rests on one kind of evidence" in got[1], got
+    assert deeplayer.deep(Nothing(), "A", [])[0] is None
 
 
 def test_light_call():

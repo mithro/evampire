@@ -83,7 +83,7 @@ def test_capacitance_profile():
 
 def test_capacitance_neither(tmp_path):
     """A ratio that fits neither simulated curve is called neither, and
-    the deep layer then rests on the breakdown ratios alone."""
+    the breakdown voltages then point to the layer without deciding."""
     lo, thr, hi = rules.layer_window(10)
     assert (round(lo, 3), round(thr, 3), round(hi, 3)) == (0.777, 0.925, 1.073)
     assert [rules.layer_call(x, 10) for x in (0.70, 0.83, 0.95, 1.2)] == [
@@ -103,6 +103,8 @@ def test_capacitance_neither(tmp_path):
     r = analyse.Result(tmp_path / "m")
     assert r.cap["call"] is None and "neither" in r.cap["why"], r.cap["why"]
     assert all(row["call"] == "neither" for row in r.cap["pairs"])
-    assert (r.pwell, r.deep) == ("B", "L"), r.deep_why
+    assert r.pwell == "B" and r.deep is None, r.deep_why
+    assert "point to L" in r.deep_why and "neither the capacitance" \
+        in r.deep_why
 
 

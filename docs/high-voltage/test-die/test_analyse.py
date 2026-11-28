@@ -37,15 +37,19 @@ def test_decision_and_agreement(tmp_path, hyp):
     truth, r = run(tmp_path, hyp)
     assert not r.errors and not r.unusable
     assert r.pwell == hyp[:-1], r.pwell_why
-    # under A no breakdown voltage answers the deep-layer question
-    assert r.deep == (None if hyp[:-1] == "A" else hyp[-1]), r.deep_why
+    # no capacitance and no photograph: the breakdown voltages point to
+    # the layer without deciding, and under A they say nothing
+    assert r.deep is None and r.families == [hyp[:-1] + "L", hyp[:-1] + "D"]
+    assert (f"point to {hyp[-1]}" in r.deep_why) == (hyp[:-1] != "A"), \
+        r.deep_why
     for (st, die), bv in truth.items():
         b = r.first[(st, die)]
         if bv is None:
             assert b.kind == "none"
         else:
             assert b.kind == "bv" and abs(b.bv - bv) <= synth.STEP, (st, die)
-    rows = [row for row in r.rows if row["range"] and not row["bound"]]
+    rows = [row for row in r.rows if row["range"] and not row["bound"]
+            and row["family"] == hyp]       # the rows of the true family
     assert len(rows) > 50
     for row in rows:
         assert row["absolute"] == "in range", row
@@ -76,7 +80,7 @@ def test_edge_cases(tmp_path):
     edits = {("NT5", 2): "short", ("NR4S", None): "none",
              ("NT20", None): "drop"}
     _, r = run(tmp_path, "BL", edits=edits)
-    assert (r.pwell, r.deep) == ("B", "L")
+    assert r.pwell == "B" and "point to L" in r.deep_why
     nt5 = r.summ["NT5"]
     assert nt5.shorts == ["SYN2"] and nt5.n == 4
     assert any(i.startswith("NT5: short") for i in r.issues)
@@ -96,7 +100,7 @@ def test_edge_cases(tmp_path):
 
 def test_single_die(tmp_path):
     _, r = run(tmp_path, "BD", dies=1)
-    assert (r.pwell, r.deep) == ("B", "D")
+    assert r.pwell == "B" and "point to D" in r.deep_why
     assert all(row["n"] == 1 for row in r.rows)
     assert any("at least 5" in i for i in r.issues)
 
@@ -248,9 +252,9 @@ def test_outlier_die(tmp_path):
     r = analyse.Result(tmp_path / "m")
     assert r.outliers == ["SYN6"] and abs(r.factors["SYN6"][0] - 0.5) < 0.03
     assert any(i.startswith("SYN6: its structures lie at 0.5") for i in r.issues)
-    assert (r.pwell, r.deep) == ("B", "L")
+    assert r.pwell == "B" and "point to L" in r.deep_why
     assert r.without.dies == ["SYN1", "SYN2", "SYN3", "SYN4", "SYN5"]
-    assert (r.without.pwell, r.without.deep) == ("B", "L")
+    assert r.without.pwell == "B" and "point to L" in r.without.deep_why
     text = analyse.report(r)
     row = f"| SYN6 | {r.factors['SYN6'][0]:.2f} |"
     assert row in text and "Without SYN6: surface P-well **B**" in text
@@ -271,11 +275,11 @@ def test_reference_stand_ins(tmp_path):
     assert not p1rules.same_prediction("NT20", "NT1")
     lost = {(n, None): "short" for n in p1rules.G1}
     _, r = run(tmp_path / "b", "BL", edits=lost)
-    assert (r.pwell, r.deep) == ("B", "L"), (r.pwell_why, r.deep_why)
+    assert r.pwell == "B" and "point to L" in r.deep_why, r.deep_why
     assert any("NT20L, NT20V, NT20Vb stand in" in i for i in r.issues)
     rows = [x for x in r.rows if x["ratio"] not in ("reference", "not simulated",
                                                    "no predicted ratio")
-            and not x["ratio"].startswith("across")]
+            and not x["ratio"].startswith("across") and x["family"] == "BL"]
     assert len(rows) > 40 and all("disagrees" not in x["ratio"] for x in rows)
     assert all(x["ref"].endswith("stand in)") for x in rows if
                x["ref"].startswith("NT20"))
