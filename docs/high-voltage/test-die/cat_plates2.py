@@ -38,8 +38,8 @@ E["NM2_3"] = dict(
        ("NM1_3", "Metal2 in place of Metal1 at the same length"),
        ("NT20", "a Metal2 plate of 3 µm in place of none")],
     m="",
-    r="Below {NM2_6}, which the simulation predicts by a little at the "
-      "straight edge and by more at the corner section: the Metal2 "
+    r="Below {NM2_6}, which the simulation predicts by 0.8 V at the "
+      "straight edge and 3.2 V at the corner section under BL: the Metal2 "
       "series still rises between 3 µm and 6 µm. Equal to it: 3 µm of "
       "Metal2 is already enough.",
     l="The plate's end is 17 µm from the P+ ring. Its inner part lies "
@@ -58,12 +58,14 @@ E["NM1_1p5"] = dict(
        ("NP1", "Metal1 over 1.18 µm in place of polysilicon over "
                "0.32 µm at a similar length")],
     m="",
-    r="Between {NT20} and {NM1_3}: the gain of a Metal1 plate grows with "
-      "length below 3 µm, and the pair with {NM1_3} gives its slope. "
-      "Equal to {NM1_3}: a Metal1 plate has its full gain within 1.5 µm.",
-    l="The simulation predicts the Metal1 series flat from 3 µm to "
-      "15 µm, so this is its only member on the rising part. No "
-      "structure under NAT repeats this length.")
+    r="Below {NM1_3} by about 2 V, which the simulation predicts, 86.6 V "
+      "against 88.5 V at the edge under BL: a Metal1 plate has nearly "
+      "its full gain within 1.5 µm. Half-way between {NT20} and {NM1_3}: "
+      "the gain grows with length below 3 µm.",
+    l="From 3 µm to 15 µm the simulated Metal1 series rises by about "
+      "2 V more, so the whole series is nearly flat, and the 2 V to "
+      "{NM1_3} is far inside the 15 % tolerance of a ratio. No structure "
+      "under NAT repeats this length.")
 E["NM12"] = dict(
     p="A stepped plate of two metals on a plain well: Metal1 to 5 µm and "
       "Metal2 to 9 µm, with no polysilicon and no NAT.",

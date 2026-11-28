@@ -260,11 +260,12 @@ E["NR1S4"] = dict(
     m="As for {NR1S5}: {P5} is the main procedure, and {P3} records the "
       "floating potential. {P1} is here the sweep of a well with a single "
       "floating ring at 4 µm, a gap that no floating-ring structure has.",
-    r="The well voltage at which ring current starts places the "
-      "punch-through curve between {NR1S3} and {NR1S5}, and tests the "
-      "equivalent-gap equation of {P3} at a gap it was not fitted to "
-      "alone. The breakdown voltage with the ring floating shows on which "
-      "side of 4 µm the best gap of a single ring lies.",
+    r="The simulation predicts ring current from 29.5 V under BL, "
+      "between the 13.2 V of {NR1S3} and the 55.1 V of {NR1S5}: a "
+      "neighbour 4 µm away is safe to about half the working voltage. "
+      "With the ring floating it predicts 89.6 V at the edge and 74.7 V "
+      "at the corner section, below {NR1S3}, so the best gap of a single "
+      "ring lies under 4 µm.",
     l="As for {NR1S5}. As a floating ring it carries the capacitance and "
       "leakage of the ring's pad and lead, which {NR1_3} does not have.")
 

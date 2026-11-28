@@ -122,9 +122,11 @@ E["NAR1S4"] = dict(
        ("NAR1S5", "a gap of 4 µm in place of 5 µm")],
     m="As for {NR1S5}: {P5} is the main procedure. {P1} is here the "
       "sweep of a single floating ring at 4 µm under NAT.",
-    r="Under An the punch-through follows {NR1S4} under B, and with "
-      "{NAR1S3} and {NAR1S5} it gives the shape of the curve under NAT. "
-      "Under A, P-well in the strips limits it, as for {NR1S3}.",
+    r="Under An the simulation predicts the values of {NR1S4} under B: "
+      "ring current from 29.5 V, and 89.6 V at the edge with the ring "
+      "floating. With {NAR1S3} and {NAR1S5} it gives the shape of the "
+      "curve under NAT. Under A, P-well in the strips limits it, as for "
+      "{NR1S3}.",
     l="As for {NAR1S3}. If NAT does not clear the strips, the structure "
       "repeats {NR1S4} under assumption A.")
 E["NR1S6p5"] = dict(
