@@ -23,6 +23,7 @@ import physics as ph
 import pred_data as pd
 import procs
 import rules
+import tdkit
 
 STEP, TOP, LIMIT = 0.5, 150.0, 1e-5   # the settings of P1
 SLOPE = 0.15           # V per e-fold of the avalanche current
@@ -155,7 +156,7 @@ def extras(out, die, st, hyp, factor, bv, sweeps, dope=1.0):
         write(out, die, st, "P5", 1, p5_rows(
             None if pt is None else rules.pt_scaled(pt, dope, k) * factor,
             None if b5 is None else b5 * factor))
-    if p["half"] >= 50 or st == "OPEN":
+    if tdkit.large(st) or p["kind"] == "open":
         write(out, die, st, "P2", 1, cv_rows(st, pd.parse(hyp)[2], dope))
     if p["gate"]:
         gated(out, die, st, hyp, factor, bv)

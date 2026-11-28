@@ -1,8 +1,8 @@
 """Draw the result figures of the predictions page.
 
-hvt-pred-bv.svg     predicted breakdown of the plain, drawn P-well and
-                    NAT structures (groups 1 to 3).
-hvt-pred-bv2.svg    the same for field plates, rings and gated diodes.
+hvt-pred-bv.svg     predicted breakdown of the plain, corner, drawn
+                    P-well, NAT and 6 V structures.
+hvt-pred-bv2.svg    the same for plates, rings and gated diodes.
 hvt-pred-bv3.svg    the same for the deep N-well structures.
 hvt-pred-ring.svg   predicted rise of ring 1 against well voltage, for
                     the structures with a pad on ring 1.
@@ -101,13 +101,15 @@ def chart(title, keys):
 
 
 def pred_bv():
-    return chart("Predicted breakdown: plain, drawn P-well and NAT "
-                 "structures", ("surround", "pwell", "nat"))
+    return chart("Predicted breakdown: plain, corner, drawn P-well, NAT "
+                 "and 6 V structures", ("surround", "corners", "pwell",
+                                        "nat", "dualgate"))
 
 
 def pred_bv2():
-    return chart("Predicted breakdown: field plates, floating rings and "
-                 "gated diodes", ("plates", "rings", "gated"))
+    return chart("Predicted breakdown: plates, rings and gated diodes",
+                 ("plates", "natplates", "rings", "natrings", "contact",
+                  "gated"))
 
 
 def pred_bv3():
@@ -236,7 +238,7 @@ def p5():
     if not seen:
         b.append(text(ax.x0 + ax.w / 2, ax.y0 + ax.h / 2,
                       "not yet simulated", size=13))
-    b.append(text(20, h - 28, "Dashed: NAR1S3 and NAR1S8, the contacted "
+    b.append(text(20, h - 28, "Dashed: NAR1S2 to NAR1S12, the contacted "
                   "rings under NAT.", anchor="start", size=11))
     b.append(text(20, h - 12, "Open triangle: the ring current did not "
                   "reach 1 nA by the end of the sweep.", anchor="start",

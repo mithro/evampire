@@ -37,7 +37,8 @@ def summary(p):
     out = []
     for gap, width in p["rings"][:1]:
         gaps = ", ".join(num(g) for g, _ in p["rings"])
-        count = {1: "one", 3: "three", 4: "four", 5: "five"}[len(p["rings"])]
+        count = {1: "one", 2: "two", 3: "three", 4: "four",
+                 5: "five"}[len(p["rings"])]
         out.append(f"{count} floating ring"
                    f"{'s' if len(p['rings']) > 1 else ''} {num(width)} µm "
                    f"wide, gap{'s' if len(p['rings']) > 1 else ''} {gaps} µm")
@@ -150,7 +151,8 @@ def section_panel(p, y0):
     if p["gate"]:
         length = max(p["plates"].values())
         xr = sec.x(length / 2)
-        top = 36 if "m1" in p["plates"] else 7
+        top = (36 if "m1" in p["plates"] else 60 if "m2" in p["plates"]
+               else 7)
         b.append(rect(xr - 1.5, y0 - 66, 3, 66 - top, M2, stroke="none"))
         b.append(text(xr + 6, y0 - 68, "to the plate pad", anchor="start",
                       size=11))

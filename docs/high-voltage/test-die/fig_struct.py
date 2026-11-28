@@ -3,7 +3,8 @@
 hvt-site.svg      one site in plan view, to scale: structure, lead, pad
                   and substrate bus.
 hvt-section.svg   the reference structure NT20 in cross-section.
-hvt-<group>.svg   what varies in each group of structures.
+hvt-<group>.svg   what varies in each group of structures, and
+                  hvt-corners.svg the corner and size series.
 
 Every dimension comes from silicon/hvtest/structures.json and the site
 constants of the layout generator's chip.py, repeated in SITE. figures.py
@@ -144,24 +145,43 @@ def panels(title, rows, height=250, top=118, legend=()):
 
 
 def surround():
-    w, h = 640, 600
+    w, h = 640, 300
     p = STRUCTS["NT5"]
-    b = [ARROW, text(20, 24, "Distance to the P+ ring (T) and corner radius "
-                     "(C)", anchor="start", weight="bold")]
+    b = [ARROW, text(20, 24, "Distance from the well edge to the P+ ring "
+                     "(T)", anchor="start", weight="bold")]
     sec = Section(p, 30, 150, 580, right=12.0)
     b.append(text(30, 56, "NT5 in cross-section: the P+ ring 5 µm from "
                   "the well edge", anchor="start"))
     b += sec.silicon() + sec.metal(False)
-    b += sec.dim(0, p["term"], "T = 1, 5 or 20 µm")
-    b.append(text(30, 318, "NC0, NT20 and NC15 in plan view, to one scale: "
-                  "corner radius 0, 8 and 15 µm", anchor="start"))
-    for k, name in enumerate(("NC0", "NT20", "NC15")):
+    b += sec.dim(0, p["term"], "T = 1, 2, 3, 5, 10 or 20 µm")
+    return svg(w, h, b)
+
+
+def corners():
+    """The corner series and the size series in plan, to one scale."""
+    w, h = 640, 560
+    s = 1.6
+    b = [ARROW, text(20, 24, "Corner radius (C) and size of the well, in "
+                     "plan view to one scale", anchor="start",
+                     weight="bold")]
+    b.append(text(20, 52, "Corner series: well 30 µm across", anchor="start",
+                  size=13))
+    for k, name in enumerate(("NC0", "NC2", "NC4", "NT20", "NC15")):
         q = STRUCTS[name]
-        cx = 120 + k * 200
-        b += plan(q, cx, 450, 2.4)
-        b.append(text(cx, 450 + 4, name, size=13, weight="bold"))
-        b.append(text(cx, 578, f"C = {num(q['corner'])} µm", size=12))
-    b.append(text(w - 8, 340, "N+ ring inside the well, P+ ring outside",
+        cx = 72 + k * 124
+        b += plan(q, cx, 135, s)
+        b.append(text(cx, 216, name, size=12, weight="bold"))
+        b.append(text(cx, 232, f"C = {num(q['corner'])} µm", size=12))
+    b.append(text(20, 270, "Size series: corner radius 8 µm", anchor="start",
+                  size=13))
+    for name, cx in (("NH10", 90), ("NT20", 240), ("NH35", 450)):
+        q = STRUCTS[name]
+        r = (q["half"] + q["term"] + q["ncomp_w"]) * s
+        b += plan(q, cx, 390, s)
+        b.append(text(cx, 390 + r + 16, name, size=12, weight="bold"))
+        b.append(text(cx, 390 + r + 32, f"{num(2 * q['half'])} µm across",
+                      size=12))
+    b.append(text(w - 8, 270, "N+ ring inside the well, P+ ring outside",
                   anchor="end", size=12, fill=GREY))
     return svg(w, h, b)
 
@@ -180,18 +200,67 @@ def pwell():
 def nat():
     return panels(
         "The NAT layer, which marks silicon that receives no P-well",
-        [("NAR3_2", "NAT from 0.6 µm, cut 0.6 µm clear of three rings",
-          [], [(0, 2, "gap 2")], False),
-         ("NAM1_6", "NAT from 0.6 µm, under a Metal1 field plate 6 µm long",
-          [], [(0, 6, "plate, 6 µm")], False)],
-        height=225, top=78)
+        [("NA0p6", "NAT from 0.6 µm, the nearest that rule NAT.3 allows",
+          [], [(0, 0.6, "0.6")], False),
+         ("NA4", "NAT from 4 µm: a wider strip of silicon without NAT",
+          [], [(0, 4, "A = 4")], False)],
+        height=215, top=70)
+
+
+def natplates():
+    return panels(
+        "Metal plates over the NAT layer; no polysilicon may lie under NAT",
+        [("NAM1_6", "NAT from 0.6 µm under a Metal1 plate 6 µm long", [],
+          [(0, 6, "M1 = 6")], False),
+         ("NAM12", "stepped: Metal1 to 5 µm and Metal2 to 9 µm over NAT",
+          [], [(0, 9, "5 and 9 µm")], False)],
+        height=230, top=96, legend=((METAL, "metal"),))
+
+
+def natrings():
+    p = STRUCTS["NAR3_2"]
+    g = [r[0] for r in p["rings"]]
+    return panels(
+        "Floating rings under NAT, which is cut 0.6 µm clear of every ring",
+        [("NAR1_2", "one ring 2 µm from the well, NAT in strips", [],
+          [(0, 2, "gap 2")], False),
+         ("NAR3_2", f"three rings, gaps {num(g[0])}, {num(g[1])} and "
+          f"{num(g[2])} µm, NAT in strips", [], [(0, g[0], "gap 1")],
+          False)],
+        height=215, top=70, legend=((NWELL, "N-well"), (PPLUS, "P+ ring")))
+
+
+def contact():
+    return panels(
+        "A contacted ring: ring 1 brought out to a second pad",
+        [("NR1S5", "ring 1 at 5 µm, its contact on a Metal2 lead", [],
+          [(0, 5, "gap 5")], False),
+         ("NAR1S5", "the same gap with NAT in strips", [],
+          [(0, 5, "gap 5")], False)],
+        height=215, top=70, legend=((NWELL, "N-well"), (PPLUS, "P+ ring")))
+
+
+def dualgate():
+    w, h = 640, 330
+    p = STRUCTS["NW0V"]
+    sec = Section(p, 30, 170, 580)
+    far = p["term"] + p["ncomp_w"] + 1.0
+    b = [ARROW, text(20, 24, "NW0V: the drawn P-well against the well, in "
+                     "the 6 V area", anchor="start", weight="bold")]
+    b.append(rect(30, 52, 580, 14, "#d8d8d8", stroke=INK, dash="5 3"))
+    b.append(text(320, 63, "Dualgate layer (6 V area) over the whole "
+                  "structure", size=12))
+    b += sec.silicon([(0, far, "drawn P-well")]) + sec.metal(False)
+    b.append(text(30, h - 12, "The same layer covers NT20V, NT20Vb, NM1_6V, "
+                  "NA0p6V and NR1_2V.", anchor="start", size=12))
+    return svg(w, h, b)
 
 
 def dnw():
     return panels(
         "A deep N-well in place of the N-well",
         [("DT20", "P+ ring 20 µm from the edge of the deep N-well", [],
-          [(0, 20, "T = 2.6 or 20 µm")], False),
+          [(0, 20, "T = 2.6, 5, 10 or 20 µm")], False),
          ("DAo1", "the NAT layer overlaps the edge of the deep N-well by "
           "1 µm", [], [(-1, 0, "1")], False)],
         height=215, top=70)
@@ -243,31 +312,48 @@ def gated():
 
 
 def large():
-    """The large wells and the open reference, in plan to one scale."""
-    w, h = 640, 290
-    s = 0.5
+    """The large wells and the open reference, in plan to one scale, in
+    the two bands of the die."""
+    w, h = 640, 560
+    s = 0.42
     b = [ARROW, text(20, 24, "Large wells and the open reference, to one "
                      "scale", anchor="start", weight="bold")]
-    for name, cx, note in (("CVN", 75, "CVD: deep N-well"),
-                           ("CVN2", 185, "no NAT"),
-                           ("CVNA", 285, "NAT from 0.6 µm"),
-                           ("CVNA2", 430, "NAT from 0.6 µm")):
-        p = STRUCTS[name]
-        b += plan(p, cx, 140, s)
-        b.append(text(cx, 144, name, size=12, weight="bold"))
-        b.append(text(cx, 236, f"{num(2 * p['half'])} µm across", size=12))
-        b.append(text(cx, 254, note, size=12))
-    ox = 525
-    b.append(rect(ox, 140 - 1.5, 30, 3, METAL))
-    b.append(rect(ox + 30, 140 - 25, 50, 50, METAL))
-    b.append(text(ox + 55, 144, "pad", size=12))
-    b.append(text(ox + 45, 236, "OPEN: lead and", size=12))
-    b.append(text(ox + 45, 254, "pad, no well", size=12))
+    bands = (("Band 2, north", 150, (("CVD2", "deep N-well"),
+                                     ("CVN3", "no NAT"),
+                                     ("CVNA3", "NAT"), ("CVNb", "copy"),
+                                     ("CVNV", "6 V area"),
+                                     ("CVNAb", "NAT, copy"))),
+             ("Band 1, south", 410, (("CVN", "no NAT"),
+                                     ("CVD", "deep N-well"),
+                                     ("CVN2", "no NAT"), ("CVNA", "NAT"),
+                                     ("CVNA2", "NAT"))))
+    for title, cy, wells in bands:
+        b.append(text(20, cy - 70, title, anchor="start", size=13))
+        x = 24
+        for name, note in wells:
+            p = STRUCTS[name]
+            r = (p["half"] + p["term"] + p["ncomp_w"]) * s
+            cx = x + r
+            b += plan(p, cx, cy, s)
+            b.append(text(cx, cy + 66, name, size=11, weight="bold"))
+            b.append(text(cx, cy + 82, f"{num(2 * p['half'])} µm", size=11))
+            b.append(text(cx, cy + 98, note, size=11))
+            x = cx + max(r, 26) + 14
+    ox, oy = 470, 410
+    b.append(rect(ox, oy - 1.5, 30, 3, METAL))
+    b.append(rect(ox + 30, oy - 21, 42, 42, METAL))
+    b.append(text(ox + 51, oy + 4, "pad", size=11))
+    b.append(text(ox + 40, oy + 66, "OPEN, OPENb", size=11, weight="bold"))
+    b.append(text(ox + 40, oy + 82, "lead and pad,", size=11))
+    b.append(text(ox + 40, oy + 98, "no well", size=11))
     return svg(w, h, b)
 
 
 FIGURES = {"hvt-site.svg": site, "hvt-section.svg": section,
            "hvt-surround.svg": surround, "hvt-pwell.svg": pwell,
-           "hvt-nat.svg": nat, "hvt-dnw.svg": dnw, "hvt-plates.svg": plates,
+           "hvt-corners.svg": corners, "hvt-nat.svg": nat,
+           "hvt-natplates.svg": natplates, "hvt-natrings.svg": natrings,
+           "hvt-contact.svg": contact, "hvt-dualgate.svg": dualgate,
+           "hvt-dnw.svg": dnw, "hvt-plates.svg": plates,
            "hvt-rings.svg": rings, "hvt-gated.svg": gated,
            "hvt-large.svg": large}

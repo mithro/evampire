@@ -2,11 +2,15 @@
 
 catalogue.py joins these modules; its docstring describes the fields:
 what the group is for, its shared mechanism (works), how its results
-read together (read) and its shared limits.
+read together (read) and its shared limits. The copies far from their
+originals (suffix b, c or d in rows 14 to 27) belong to the group of their
+original.
 
 SPDX-License-Identifier: Apache-2.0
 """
 
+_LEAD = ("The Metal5 lead crosses the termination zone of every member, and "
+         "only the members with a wide lead vary it. ")
 GROUPS = {
     "surround": dict(
         file="plain", title="Plain N-wells",
@@ -18,26 +22,49 @@ GROUPS = {
               "voltage, and the field at the well's edge rises with it "
               "until avalanche starts. Anything that stops the depletion "
               "region early forces the same voltage across less silicon, "
-              "so the field reaches its limit sooner.",
+              "so the field reaches its limit sooner. The P+ ring at 1 µm, "
+              "2 µm, 3 µm, 5 µm, 10 µm and 20 µm is such a stop.",
         read="If the foundry generates P-well against the well, every "
              "member breaks down near the published 14 V, whatever its "
-             "ring distance or corner. If only substrate lies beside the "
-             "well, the values are much higher and fall only when the P+ "
-             "ring comes within reach. If a deep P layer lies under the "
-             "well, the values with a distant ring all stop at the "
-             "breakdown of the well's flat bottom.",
-        limits="Every corner on the die is a 45° cut, because the design "
-               "rules allow no other angle on a well. The corner sections "
-               "err in two directions. A cut corner is simulated as an arc "
-               "of the nominal radius, and its 135° vertices are not "
-               "modelled, so its prediction is optimistic there. A square "
-               "corner is simulated as a cylinder of 1 µm radius, a thin "
-               "post far smaller than the depletion region, so its "
-               "prediction is probably pessimistic. The "
-               "Metal5 lead crosses the termination zone of every member, "
-               "and only {NT20L} varies it. The copies and the lead "
-               "control have the simulated section of {NT20}, because a "
-               "two-dimensional section cannot contain the lead."),
+             "ring distance. If only substrate lies beside the well, the "
+             "values are much higher and fall only when the P+ ring comes "
+             "within reach, which the series locates between two of its "
+             "steps. If a deep P layer lies under the well, the values "
+             "with a distant ring all stop at the breakdown of the well's "
+             "flat bottom. The four copies of {NT20}, two of them in the "
+             "northern half of the die, give the group 1 value as their "
+             "mean.",
+        limits=_LEAD + "The copies and the lead control have the simulated "
+               "section of {NT20}, because a two-dimensional section cannot "
+               "contain the lead or the position on the die."),
+    "corners": dict(
+        file="corners", title="Corners and well size",
+        what="The corner series cuts the corners of the plain well by "
+             "different lengths, and the size series changes the length of "
+             "its straight edges. Together they show where along the "
+             "outline a well breaks down.",
+        works="At a vertex the depletion region wraps round a point, so "
+              "the field is higher there than along a straight edge at the "
+              "same voltage. The design rules allow only 45° edges on a "
+              "well, so a corner is a 45° cut whose length the nominal "
+              "radius sets, or no cut at all. A larger well keeps the same "
+              "eight vertices and lengthens only its straight edges.",
+        read="The radii 0 µm, 2 µm, 4 µm, 8 µm ({NT20}) and 15 µm are read "
+             "against the simulated corner sections of "
+             ":numref:`tab-hvt-mc-radius`. A breakdown that rises with the "
+             "cut and then stops shows where the vertices stop limiting. "
+             "In the size series {NH10}, {NT20} and {NH35}, a breakdown "
+             "voltage that does not move with size is set by the edge "
+             "section, or by the vertices equally in all three; leakage "
+             "should scale with perimeter and area.",
+        limits="Every corner on the die is a 45° cut. A cut corner is "
+               "simulated as an arc of the nominal radius, and its 135° "
+               "vertices are not modelled, so its prediction is optimistic. "
+               "A square corner is simulated as a cylinder of 1 µm radius, "
+               "a thin post far smaller than the depletion region, so its "
+               "prediction is probably pessimistic. The simulation has one "
+               "section for every size of well, so {NH10} and {NH35} share "
+               "the prediction of {NT20}."),
     "pwell": dict(
         file="p-well", title="Drawn P-well",
         what="A drawn P-well stands in for the P-well that the foundry may "
@@ -49,52 +76,116 @@ GROUPS = {
               "region to about that distance, and the field at the edge "
               "rises to its limit at a lower voltage.",
         read="If the foundry already generates P-well against every "
-             "N-well, the drawn one changes nothing and all four equal "
+             "N-well, the drawn one changes nothing and every member equals "
              "{NT20}. If it does not, the breakdown voltage rises with the "
-             "distance and reaches the {NT20} value where the P-well stops "
-             "mattering.",
+             "distance, 0 µm to 10 µm, and reaches the {NT20} value where "
+             "the P-well stops mattering.",
         limits="Under assumption A the group shows nothing beyond {NT20}, "
-               "and {NW0} with its copy {NW0b} becomes the reference that "
-               "every N-well is divided by. "
-               "The doping of the drawn P-well is not published, so the "
-               "distance at which it stops mattering is known only from "
-               "the simulation's assumed profile."),
+               "and {NW0} with its copies {NW0b} and {NW0c} becomes the "
+               "reference that every N-well is divided by. The doping of "
+               "the drawn P-well is not published, so the distance at "
+               "which it stops mattering is known only from the "
+               "simulation's assumed profile."),
     "nat": dict(
         file="nat", title="NAT layer",
         what="The NAT layer marks where a native transistor keeps the bare "
              "substrate as its channel. These structures test whether it "
-             "also keeps a generated P-well away from an N-well edge, and "
-             "measure floating and contacted rings under it.",
+             "also keeps a generated P-well away from an N-well edge.",
         works="The design manual says the P-well implant is blocked under "
               "NAT. If that holds with no transistor present, the silicon "
               "under NAT is bare substrate, and the well's depletion "
               "region can spread through it as under assumption B. Rule "
               "NAT.3 keeps NAT at least 0.5 µm from an N-well, so a strip "
               "of unprotected silicon always remains beside the edge. "
-              "Rings are N-well too, so round {NAR1_2}, {NAR3_2}, {NAR1S3} "
-              "and {NAR1S8} the layer is cut into strips that keep 0.6 µm "
-              "from the well and from each side of every ring. If NAT is "
-              "what clears an edge, the ordinary ring structures are still "
-              "limited by P-well, and these four are the only ones that "
-              "measure rings and the spacing to a neighbouring well "
-              "there.",
+              "{NA1}, {NA2} and {NA4} widen that strip.",
         read="If NAT blocks the P-well and the strip stays empty, the "
              "members equal their counterparts without NAT under "
              "assumption B. If P-well fills the strip, or NAT blocks "
-             "nothing, they equal {NT20} under assumption A, rings "
-             "included, because P-well in the strips limits them as it "
-             "limits the plain well. Under An and under B the rings under "
-             "NAT behave as rings in bare substrate.",
-        limits="No member has NAT touching the N-well or a ring, because "
-               "the rules forbid it, and every strip left beside them is "
-               "0.6 µm wide; no member has a wider strip. The group cannot "
-               "tell a filled strip from a NAT layer that blocks nothing. "
-               "No polysilicon may lie under NAT."),
+             "nothing, they equal {NT20} under assumption A. A member that "
+             "falls as its strip widens shows the width at which the "
+             "generated P-well appears. The mean of {NA0p6}, {NA0p6b} and "
+             "{NA0p6c} is the group 3 value of the decision.",
+        limits="No member has NAT touching the N-well, because the rules "
+               "forbid it. Under A no simulated process tells a filled "
+               "strip from a NAT layer that blocks nothing, and the group "
+               "cannot either. No polysilicon may lie under NAT."),
+    "natplates": dict(
+        file="nat-plates", title="Plates under NAT",
+        what="These wells have NAT from 0.6 µm and a metal field plate "
+             "joined to the well over it. If NAT is what clears an N-well "
+             "edge, they are the terminations a circuit would use.",
+        works="Over bare substrate a plate at the well's voltage widens "
+              "the depletion region under itself and moves the field peak "
+              "from the well's curved edge to the plate's end. Rules NAT.9 "
+              "and NAT.12 forbid polysilicon under NAT, so every plate here "
+              "is Metal1, over 1.18 µm of oxide, or Metal2, over 2.33 µm, "
+              "and the stepped plate {NAM12} has no polysilicon step.",
+        read="Under An each plate raises the breakdown voltage above "
+             "{NA0p6} as the same plate without NAT does under B. Under A "
+             "the strip beside the well holds P-well and no plate helps. "
+             "The mean of {NAM1_6} and {NAM1_6b} over the group 3 value is "
+             "the deep-layer ratio under An.",
+        limits="The plates cover the 0.6 µm strip, whose doping may differ "
+               "from that under NAT. A plate's length and the distance from "
+               "its end to the P+ ring change together."),
+    "dnw": dict(
+        file="deep-n-well", title="Deep N-wells",
+        what="The deep N-well structures are a reference group. They "
+             "repeat the edge variations of the other groups on a well "
+             "that is expected to break down at its bottom: the ring "
+             "distance, a drawn P-well, the square corner, plates, and NAT "
+             "over the edge.",
+        works="The published capacitance and breakdown of the deep N-well "
+              "fit only if a heavily doped P layer lies just under it. The "
+              "depletion region under the flat bottom is then held to a "
+              "fraction of a micrometre, and the bottom reaches the "
+              "critical field near 30 V. That is below what any edge of "
+              "the well would hold, so nothing drawn at the edge changes "
+              "the result.",
+        read="If the picture is right, every member breaks down near "
+             "30 V, the published model value, whatever its ring "
+             "distance, corner, P-well, NAT or plate. A member that holds "
+             "much more than the plain {DT20} shows that the edge limits "
+             "after all, and the deep-layer picture is wrong for it. The "
+             "mean of {DT20}, {DT20b} and {DT20c} is the reference of the "
+             "group.",
+        limits="The group is partly circular. The deep N-well profile was "
+               "fitted to the published 30.48 V model parameter with the "
+               "same ionisation integral, so the value predicted for {DT20} "
+               "is a fit and not a prediction. The simulated deep N-well "
+               "is a buried layer with almost no donors at the surface, so "
+               "its indifference to the edge is partly built into the "
+               "model. If the real well is N-type up to the surface, the "
+               "members with a close ring, a P-well or NAT would differ. If "
+               "the bottom does limit, the deep N-well is not a way to hold "
+               "57 V."),
+    "dualgate": dict(
+        file="six-volt", title="6 V area",
+        what="These structures lie under the Dualgate layer, which marks "
+             "the area of the thick-oxide 6 V transistors. They repeat the "
+             "plain well, the drawn P-well, a plate, NAT and a ring of the "
+             "3.3 V area, where every other structure lies.",
+        works="The foundry's two N-well diode models have the same "
+              "capacitance and different breakdown voltages, 11 V in the "
+              "3.3 V area and 14 V in the 6 V area. Equal capacitance "
+              "suggests the same well, so a difference would lie in what "
+              "surrounds it: a P-well, or a surface implant, that differs "
+              "between the two areas.",
+        read="Each member is compared with its twin in the 3.3 V area. "
+             "The mean of {NT20V} and {NT20Vb} against the group 1 value "
+             "says whether the area matters at all. {NW0V} against {NW0} "
+             "says whether it changes the N-well to P-well junction that "
+             "under A sets every N-well. The large well {CVNV} checks the "
+             "equal capacitance.",
+        limits="The layer covers the termination zone as well as the well, "
+               "so a difference cannot be assigned to either. The members "
+               "are simulated with the sections of their twins."),
     "plates": dict(
         file="field-plates", title="Field plates",
         what="A field plate is a conductor joined to the well that extends "
              "over the oxide beyond the well's edge. These structures "
-             "measure what a plate of each layer and length gains.",
+             "measure what a plate of each layer and length gains on a "
+             "plain N-well.",
         works="The plate is at the well's voltage, so it pushes holes away "
               "from the silicon surface beneath it and widens the "
               "depletion region there. The field at the well's curved edge "
@@ -108,20 +199,18 @@ GROUPS = {
              "raises the breakdown voltage above {NT20} by an amount that "
              "depends on layer and length. With a deep P layer under the "
              "well, every plate stops at the same voltage as the plain "
-             "well, since the bottom of the well fails first.",
+             "well. The mean of {NM1_6}, {NM1_6b} and {NM1_6c} over the "
+             "group 1 value is the deep-layer ratio under B.",
         limits="A plate tied to the well cannot be biased separately; the "
                "gated diodes do that. Oxide breakdown under a polysilicon "
                "plate would look like junction breakdown on the first "
-               "sweep and like a short on the second."),
+               "sweep and like a short on the second. The plates on a deep "
+               "N-well are in the :doc:`deep N-well group <deep-n-well>`."),
     "rings": dict(
         file="floating-rings", title="Floating rings",
         what="Floating rings are N-well rings round the well that connect "
              "to nothing. These structures find the gap at which a ring "
-             "starts to take voltage, and what more rings add. Six of "
-             "them bring ring 1 out to a pad. Five have one ring of the "
-             "same width at gaps of 2 µm, 3 µm, 5 µm, 8 µm and 12 µm, and "
-             "the sixth has four rings with ring 1 at 1.6 µm. Rings under "
-             "NAT are in the :doc:`NAT group <nat>`.",
+             "starts to take voltage, and what more rings add.",
         works="The well's depletion region spreads outwards until it "
               "reaches ring 1. From then on the ring's potential rises "
               "with the well's, a fixed step below it. The well's own edge "
@@ -130,17 +219,56 @@ GROUPS = {
               "ring repeats the process.",
         read="Under assumption A the P-well between well and ring fails "
              "before the ring acts, and every member equals {NT20}. Under "
-             "An the same holds, since no member has NAT. Under "
-             "B a ring raises the breakdown voltage by an amount set by "
-             "the gap, and more rings raise it further. With a deep P "
-             "layer under the well, all stop at the plain well's value.",
-        limits="Rule NW.2b forbids a gap below 1.4 µm. A contacted ring "
-               "held at 0 V is a neighbouring well, and the wide gaps give "
-               "the spacing two wells need; a floating ring at those gaps "
-               "would never be reached. The simulation ends "
+             "An the same holds, since no member has NAT. Under B a ring "
+             "raises the breakdown voltage by an amount set by the gap, "
+             "and more rings raise it further. With a deep P layer under "
+             "the well, all stop at the plain well's value.",
+        limits="Rule NW.2b forbids a gap below 1.4 µm. The simulation ends "
                "its ionisation path at a ring, and several multi-ring "
                "cases have no finished simulation, so their predictions "
-               "are the weakest on the die."),
+               "are the weakest on the die. Rings under NAT are in the "
+               ":doc:`group of their own <nat-rings>`, and rings with a pad "
+               "in the :doc:`contacted rings <contacted-rings>`."),
+    "natrings": dict(
+        file="nat-rings", title="Floating rings under NAT",
+        what="These structures repeat the floating rings with NAT over the "
+             "gaps and the zone beyond the last ring. If NAT is what clears "
+             "an N-well edge, the ordinary rings are still limited by "
+             "P-well, and these are the rings that matter.",
+        works="Rings are N-well too, so rules NAT.3 and NAT.10 cut the NAT "
+              "layer into strips that keep 0.6 µm from the well and from "
+              "each side of every ring. If NAT clears the P-well and the "
+              "strips stay empty, each ring picks up from the one inside "
+              "it in bare substrate, as under assumption B.",
+        read="Under An the members equal the rings without NAT under B. "
+             "Under A, P-well in the strips limits them as it limits the "
+             "plain well, and every member equals {NT20}.",
+        limits="Every uncovered strip is 0.6 µm wide, and a structure with "
+               "more rings has more of them; the structures cannot tell "
+               "which strip failed. The multi-ring simulations take hours "
+               "each and may not finish."),
+    "contact": dict(
+        file="contacted-rings", title="Contacted rings",
+        what="A contacted ring has an N+ contact on ring 1 and a second "
+             "pad. Floating, it gives the ring's potential directly; held "
+             "at 0 V, it is a neighbouring well, and the gap is the "
+             "spacing two wells at different voltages need.",
+        works="A meter that draws no current reads the ring's potential "
+              "while the well is swept ({P3}). Held at 0 V instead, the "
+              "ring takes current once the well's depletion region reaches "
+              "it, and that punch-through voltage rises roughly with the "
+              "square of the gap ({P5}). The plain series has gaps of "
+              "2 µm, 3 µm, 5 µm, 8 µm and 12 µm, and the series under NAT "
+              "repeats them.",
+        read="Under B the plain series and under An the series under NAT "
+             "give the spacing rule. Under A the P-well in the gap fails "
+             "before the ring is reached, and every member shows only "
+             "that. The copies show whether the gap prints alike across "
+             "the die.",
+        limits="The pad, its lead and the meter's cable load the ring with "
+               "capacitance and leakage that a floating ring does not "
+               "have. The predictions with ring 1 at 0 V are in "
+               ":numref:`tab-hvt-p5`."),
     "gated": dict(
         file="gated-diodes", title="Gated diodes",
         what="A gated diode has a plate over the well edge that is not "
@@ -152,65 +280,42 @@ GROUPS = {
               "plate first depletes that surface, then inverts it. The "
               "plate voltages at which the well current steps up and falls "
               "back give the flat-band voltage and the field threshold, "
-              "and from them the oxide charge and the surface doping.",
+              "and from them the oxide charge and the surface doping. "
+              "Plates of polysilicon, Metal1 and Metal2 put three oxide "
+              "thicknesses over the same surface.",
         read="A surface of bare substrate inverts at a few tens of volts "
              "under Metal1. A surface of P-well does not invert within the "
              "plate's range, because its threshold is several times "
              "higher. The threshold therefore shows what silicon lies "
-             "beside the well, without breaking the junction down.",
-        limits="The plate starts 0.5 µm inside the well edge. Its Metal1 "
-               "is 1.2 µm from the Metal1 of the well's via stack and "
-               "1.5 µm from the well's Metal1 ring, so the voltage between "
-               "plate and well stays within 80 V, which is 0.67 MV/cm "
-               "across the narrower gap. On the polysilicon plate it stays "
-               "within 60 V, 1.92 MV/cm across the 0.312 µm of oxide that "
-               "the extraction capacitance gives. The current step of the first part "
-               "may be only tens of femtoamperes. Over P-well the first "
-               "part gives the flat-band voltage only."),
-    "dnw": dict(
-        file="deep-n-well", title="Deep N-wells",
-        what="The deep N-well structures are a reference group. They "
-             "repeat the edge variations of the other groups on a well "
-             "that is expected to break down at its bottom: the ring "
-             "distance, the square corner, a Metal1 plate, NAT over the "
-             "edge, and NAT with a plate.",
-        works="The published capacitance and breakdown of the deep N-well "
-              "fit only if a heavily doped P layer lies just under it. The "
-              "depletion region under the flat bottom is then held to a "
-              "fraction of a micrometre, and the bottom reaches the "
-              "critical field near 30 V. That is below what any edge of "
-              "the well would hold, so nothing drawn at the edge changes "
-              "the result.",
-        read="If the picture is right, every member breaks down near "
-             "30 V, the published model value, whatever its ring "
-             "distance, corner, P-well, NAT or plate. A member that holds "
-             "much more than the plain {DT20} shows that the edge limits "
-             "after all, and the deep-layer picture is wrong for it.",
-        limits="The group is partly circular. The deep N-well profile was "
-               "fitted to the published 30.48 V model parameter with the "
-               "same ionisation integral, so the value predicted for {DT20} "
-               "is a fit and not a prediction. The group tests only that the result is "
-               "insensitive to what is drawn at the edge. "
-               "The simulated deep N-well is a buried layer with almost no "
-               "donors at the surface, so its indifference to the edge is "
-               "partly built into the model. If the real well is N-type "
-               "up to the surface, the published value could be set at "
-               "the edge, and the members with a close ring, a P-well or "
-               "NAT would then differ. If the bottom does limit, the deep "
-               "N-well is not a way to hold 57 V."),
+             "beside the well, without breaking the junction down. "
+             "{DGM1} shows whether the breakdown of a deep N-well moves "
+             "with the plate at all.",
+        limits="The plate starts 0.5 µm inside the well edge. Its metal is "
+               "1.2 µm from the well's own metal in the same layer, so the "
+               "voltage between plate and well stays within 80 V, which is "
+               "0.67 MV/cm across that gap. On the polysilicon plate it "
+               "stays within 60 V, 1.92 MV/cm across the 0.312 µm of oxide "
+               "that the extraction capacitance gives. The current step of "
+               "the first part may be only tens of femtoamperes. Over "
+               "P-well the first part gives the flat-band voltage only."),
     "large": dict(
-        file="capacitance-wells", title="Capacitance wells and open reference",
-        what="Five wells are large enough for their capacitance to be "
-             "measured: an N-well and an N-well under NAT, each at two "
-             "sizes, and one deep N-well. One more structure has a pad "
-             "and a lead with no well. Together they give the doping under the wells and the "
-             "part of every reading that the pad contributes.",
+        file="capacitance-wells", title="Capacitance wells and open "
+        "references",
+        what="Eleven wells are large enough for their capacitance to be "
+             "measured: N-wells at three sizes, N-wells under NAT at three "
+             "sizes, deep N-wells at two, an N-well in the 6 V area, and "
+             "copies of two of them. Two more structures have a pad and a "
+             "lead with no well. Together they give the doping under the "
+             "wells and the part of every reading that the pad "
+             "contributes.",
         works="The capacitance of a reverse-biased junction is that of a "
               "slab of silicon as thick as the depletion region. As the "
               "voltage rises the region widens and the capacitance falls. "
               "How fast it falls at each voltage gives the doping at the "
               "edge of the region, so a sweep reads the doping profile "
-              "downwards from the junction.",
+              "downwards from the junction. Wells of three sizes separate "
+              "the flat bottom from the edge by a fit that also has a "
+              "residual.",
         read="A capacitance that keeps falling means lightly doped "
              "silicon continues below the well. A capacitance that stops "
              "falling means the depletion region has met a heavily doped "
@@ -219,5 +324,7 @@ GROUPS = {
         limits="The sweep cannot go beyond the breakdown voltage of the "
                "well's own edge. Every large well receives dummy fill "
                "inside the well. Series resistance in the well and the "
-               "substrate distorts the reading at high frequency."),
+               "substrate distorts the reading at high frequency. The "
+               "smallest wells, 50 µm across, have the least capacitance, "
+               "so the meter's resolution weighs most on them."),
 }

@@ -30,8 +30,8 @@ from tdkit import num
 STRUCTS, MAN = tdkit.load()
 SITES = {s["name"]: s for s in MAN["sites"]}
 ORDER = [s["name"] for s in MAN["sites"]]
-PAGES = ["surround", "pwell", "nat", "plates", "rings", "gated", "dnw",
-         "large"]
+PAGES = ["surround", "corners", "pwell", "nat", "dnw", "dualgate", "plates",
+         "natplates", "rings", "natrings", "contact", "gated", "large"]
 PROCS = {"P1": "Breakdown sweep", "P2": "Capacitance against voltage",
          "P3": "Floating-ring potential", "P4": "Gated diode",
          "P5": "Punch-through to a contacted ring"}
@@ -39,6 +39,7 @@ WELL = {"nw": "N-well", "dnw": "Deep N-well, with an N-well band under its "
         "contact ring", "open": "None"}
 # published zero-bias models: area F/m2 and edge F/m, by kind of well
 CMODEL = {"nw": (1.4914e-4, 5.8719e-10), "dnw": (2.2998e-4, 7.2369e-10)}
+COUNT = {6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
 
 
 def slug(name):
@@ -94,12 +95,17 @@ def table(title, name, head, rows, widths):
     return "\n".join(out) + "\n"
 
 
+# pad y of the bands of large wells, lowest first
+BANDS = sorted({s["pad"][1] for s in MAN["sites"] if tdkit.large(s["name"])})
+
+
 def position(site):
     x, y = site["pad"]
-    if y > 2200:
+    if tdkit.large(site["name"]):
         k = sorted(s["pad"][0] for s in MAN["sites"]
-                   if s["pad"][1] > 2200).index(x) + 1
-        return f"North band, position {k} from the west"
+                   if s["pad"][1] == y).index(x) + 1
+        return (f"Large-well band {BANDS.index(y) + 1} of {len(BANDS)} "
+                f"(numbered from the south), position {k} from the west")
     return (f"Column {int((x - 290) / 300) + 1} from the west, row "
             f"{int((y - 295) / 150) + 1} from the south")
 
@@ -158,16 +164,14 @@ def param_rows(name):
         rows.append([f"{role} pad, centre x, y",
                      f"{site['aux_pad'][0]:.0f}, {site['aux_pad'][1]:.0f} "
                      f"µm"])
-    rows.append(["Substrate", "Any of the seven SUB pads "
-                 "(:numref:`tab-hvt-pads`)"])
+    rows.append(["Substrate", f"Any of the {COUNT[len(MAN['sub_pads'])]} "
+                 "SUB pads (:numref:`tab-hvt-pads`)"])
     return rows
 
 
 def procedures(name):
     p = STRUCTS[name]
-    if p["kind"] == "open":
-        return ["P1", "P2"]
-    if p["half"] >= 50:
+    if p["kind"] == "open" or tdkit.large(name):
         return ["P1", "P2"]
     if p["sense"]:
         return ["P1", "P3", "P5"]
@@ -198,7 +202,7 @@ def measurement(name):
               "breakdown sweep, because the oxide under its polysilicon "
               "plate may fail first. A failure that looks like a hard "
               "short is recorded apart from avalanche. ")
-    if p["half"] >= 50 and p["kind"] != "open":
+    if tdkit.large(name):
         s += ("{P1} is run on one die only, to find the breakdown voltage "
               "that limits the bias of {P2} on the others. ")
     return s + cat.E[name]["m"]
@@ -209,7 +213,7 @@ def predicted(name):
     p = STRUCTS[name]
     e = cat.E[name]
     lab = f"tab-hvt-sp-{slug(name)}"
-    if p["kind"] == "open" or p["half"] >= 50:
+    if p["kind"] == "open" or tdkit.large(name):
         text = "No breakdown voltage is simulated for this structure. "
         if p["kind"] in CMODEL:
             ca, cp = CMODEL[p["kind"]]

@@ -87,16 +87,31 @@ def fams(pts, wanted=("AL", "AnL", "AnD", "BL", "BD")):
 
 
 def surround():
-    pts = [(1, "NT1"), (5, "NT5"), (20, "NT20")]
+    pts = [(1, "NT1"), (2, "NT2"), (3, "NT3"), (5, "NT5"), (10, "NT10"),
+           (20, "NT20")]
     return trend("Plain N-wells: breakdown against the distance to the P+ "
                  "ring", "distance from the well edge to the P+ ring (µm)",
                  [(x, str(x)) for x, _ in pts], fams(pts, ("AL", "BL", "BD")),
-                 "The corner-cut series NC0, NT20, NC15 is in the tables of "
-                 "the entries.")
+                 "A structure with no point is not yet simulated.")
+
+
+def corners():
+    plain = [(0, "NC0"), (2, "NC2"), (4, "NC4"), (8, "NT20"), (15, "NC15")]
+    nat = [(0, "NA0p6C0"), (4, "NA0p6C4"), (8, "NA0p6"), (15, "NA0p6C15")]
+    curves = [(f"plain, {f}", f, plain) for f in ("AL", "BL", "BD")
+              if f in pd.PRED["processes"]]
+    curves += [(f"under NAT, {f}", f, nat, "#2e8b57") for f in ("AnL",)
+               if f in pd.PRED["processes"]]
+    return trend("Corners: breakdown against the corner radius",
+                 "nominal corner radius (µm); 0 is a square corner",
+                 [(x, str(x)) for x in (0, 2, 4, 8, 15)], curves,
+                 "NH10 and NH35 have the section of NT20: one prediction "
+                 "for every size.")
 
 
 def pwell():
-    pts = [(0, "NW0"), (1.5, "NW1p5"), (3, "NW3"), (6, "NW6")]
+    pts = [(0, "NW0"), (1.5, "NW1p5"), (2, "NW2"), (3, "NW3"), (6, "NW6"),
+           (10, "NW10")]
     return trend("Drawn P-well: breakdown against where the P-well starts",
                  "distance from the well edge to the drawn P-well (µm)",
                  [(x, f"{x:g}") for x, _ in pts],
@@ -104,19 +119,34 @@ def pwell():
 
 
 def nat():
-    names = ["NA0p6", "NA0p6T10", "NA0p6C0", "NAR1_2", "NAR3_2", "NAR1S3",
-             "NAR1S8"]
-    pts = list(enumerate(names))
-    return trend("NAT beside an N-well: plain, with rings and with a "
-                 "contacted ring", "structure", [(k, n) for k, n in pts],
-                 fams(pts), "The Metal1 plates under NAT are in the tables "
+    pts = [(0.6, "NA0p6"), (1, "NA1"), (2, "NA2"), (4, "NA4")]
+    return trend("NAT beside an N-well: breakdown against where NAT starts",
+                 "distance from the well edge to the NAT layer (µm)",
+                 [(x, f"{x:g}") for x, _ in pts], fams(pts),
+                 "The ring-distance and corner members are in the tables "
                  "of the entries.")
 
 
+def dualgate():
+    names = ["NT20V", "NW0V", "NM1_6V", "NA0p6V", "NR1_2V"]
+    twins = ["NT20", "NW0", "NM1_6", "NA0p6", "NR1_2"]
+    pts = list(enumerate(names))
+    curves = []
+    for f in ("AL", "BL"):
+        if f in pd.PRED["processes"]:
+            curves.append((f"6 V area, {f}", f, pts))
+            curves.append((f"3.3 V area, {f}", f, list(enumerate(twins)),
+                           GREY))
+    return trend("6 V area: each structure against its twin in the 3.3 V "
+                 "area", "structure", [(k, n) for k, n in pts], curves)
+
+
 def plates():
-    sets = [("polysilicon", [(1, "NP1"), (2, "NP2"), (4, "NP4")]),
-            ("Metal1", [(3, "NM1_3"), (6, "NM1_6"), (10, "NM1_10")]),
-            ("Metal2", [(6, "NM2_6"), (12, "NM2_12")])]
+    sets = [("polysilicon", [(1, "NP1"), (2, "NP2"), (4, "NP4"),
+                             (6, "NP6")]),
+            ("Metal1", [(3, "NM1_3"), (6, "NM1_6"), (10, "NM1_10"),
+                        (15, "NM1_15")]),
+            ("Metal2", [(3, "NM2_3"), (6, "NM2_6"), (12, "NM2_12")])]
     cols = ("#8e44ad", COLOUR["BL"], "#16a085")
     curves = [(f"{lab}, BL", "BL", pts, col)
               for (lab, pts), col in zip(sets, cols)]
@@ -125,29 +155,66 @@ def plates():
                for proc in ("BD", "AL") if proc in pd.PRED["processes"]]
     return trend("Field plates: breakdown against plate length",
                  "length of the plate beyond the well edge (µm)",
-                 [(x, str(x)) for x in (1, 2, 3, 4, 6, 10, 12)], curves)
+                 [(x, str(x)) for x in (1, 2, 3, 4, 6, 10, 12, 15)], curves)
+
+
+def natplates():
+    sets = [("Metal1", [(3, "NAM1_3"), (6, "NAM1_6"), (10, "NAM1_10"),
+                        (15, "NAM1_15")]),
+            ("Metal2", [(3, "NAM2_3"), (6, "NAM2_6"), (12, "NAM2_12")])]
+    curves = [(f"{lab}, {f}", f, pts, col)
+              for (lab, pts), col in zip(sets, (COLOUR["AnL"], "#16a085"))
+              for f in ("AnL",) if f in pd.PRED["processes"]]
+    curves += [(f"all, {f}", f, sorted(q for _, pts in sets for q in pts))
+               for f in ("BL", "AL") if f in pd.PRED["processes"]]
+    return trend("Plates under NAT: breakdown against plate length",
+                 "length of the plate beyond the well edge (µm)",
+                 [(x, str(x)) for x in (3, 6, 10, 12, 15)], curves,
+                 "The stepped plate NAM12 is in the table of its entry.")
 
 
 def rings():
-    one = [(1.4, "NR1_1p4"), (2, "NR1_2"), (3, "NR1_3")]
-    three = [(1.5, "NR3_1p5"), (2, "NR3_2")]
+    one = [(1.4, "NR1_1p4"), (2, "NR1_2"), (3, "NR1_3"), (5, "NR1_5")]
+    three = [(1.5, "NR3_1p5"), (2, "NR3_2"), (3, "NR3_3")]
     five = [(1.4, "NR5_1p4"), (2, "NR5_2")]
-    wide = [(5, "NR1S5"), (8, "NR1S8"), (12, "NR1S12")]
     cols = (COLOUR["BL"], "#16a085", "#8e44ad")
     curves = [(f"{lab}, BL", "BL", pts, col) for (lab, pts), col in zip(
-        (("one ring", one), ("three rings", three), ("five rings", five),
-         ("one ring, wide gap", wide)), cols + ("#d35400",))]
-    curves += [(f"all, {proc}", proc, sorted(one + three + five + wide))
+        (("one ring", one), ("three rings", three), ("five rings", five)),
+        cols)]
+    curves += [(f"all, {proc}", proc, sorted(one + three + five))
                for proc in ("BD", "AL") if proc in pd.PRED["processes"]]
     return trend("Floating rings: breakdown against the first gap",
                  "gap from the well edge to ring 1 (µm)",
-                 [(x, f"{x:g}") for x in (1.4, 3, 5, 8, 12)], curves,
+                 [(x, f"{x:g}") for x in (1.4, 2, 3, 5)], curves,
                  "A count of rings with no point has no finished "
                  "simulation.")
 
 
+def natrings():
+    pts = [(1, "NAR1_2"), (2, "NAR2_2"), (3, "NAR3_2"), (5, "NAR5_2")]
+    return trend("Floating rings under NAT: breakdown against the number "
+                 "of rings", "number of rings, first gap 2 µm",
+                 [(x, str(x)) for x, _ in pts], fams(pts),
+                 "NAR1_3 and NAR3M1 are in the tables of their entries.")
+
+
+def contact():
+    plain = [(2, "NR1S2"), (3, "NR1S3"), (5, "NR1S5"), (8, "NR1S8"),
+             (12, "NR1S12")]
+    nat = [(2, "NAR1S2"), (3, "NAR1S3"), (5, "NAR1S5"), (8, "NAR1S8"),
+           (12, "NAR1S12")]
+    curves = [(f"plain, {f}", f, plain) for f in ("AL", "BL")
+              if f in pd.PRED["processes"]]
+    curves += [(f"under NAT, {f}", f, nat, "#2e8b57") for f in ("AnL",)
+               if f in pd.PRED["processes"]]
+    return trend("Contacted rings, floating: breakdown against the gap",
+                 "gap from the well edge to ring 1 (µm)",
+                 [(x, str(x)) for x, _ in plain], curves,
+                 "With ring 1 at 0 V the prediction is in tab-hvt-p5.")
+
+
 def gated():
-    names = ["NGP4", "NGM1", "NAGM1"]
+    names = ["NGP4", "NGM1", "NGM2", "NAGM1", "NAGM2", "DGM1"]
     pts = list(enumerate(names))
     curves = []
     for base, dark in (("BL", "#7f8c8d"), ("BD", "#34495e"),
@@ -161,7 +228,7 @@ def gated():
 
 
 def dnw():
-    pts = [(2.6, "DT2p6"), (20, "DT20")]
+    pts = [(2.6, "DT2p6"), (5, "DT5"), (10, "DT10"), (20, "DT20")]
     return trend("Deep N-wells: breakdown against the distance to the P+ "
                  "ring", "distance from the well edge to the P+ ring (µm)",
                  [(x, f"{x:g}") for x, _ in pts],
@@ -206,26 +273,36 @@ _END = (", one curve per process, with dashed lines at the published 14 V "
         "breakdown")
 ALT = {
     "surround": _BV + "the distance from the well edge to the P+ ring, "
-                "1 µm, 5 µm and 20 µm" + _END,
+                "from 1 µm to 20 µm" + _END,
+    "corners": _BV + "the nominal corner radius, 0, 2, 4, 8 and 15 µm, "
+               "for plain wells and for wells under NAT" + _END,
     "pwell": _BV + "the distance at which the drawn P-well starts, from "
-             "0 µm to 6 µm" + _END,
-    "nat": _BV + "seven structures under NAT: NA0p6, NA0p6T10, NA0p6C0, "
-           "NAR1_2, NAR3_2, NAR1S3 and NAR1S8" + _END,
-    "plates": _BV + "plate length from 1 µm to 12 µm, with separate curves "
+             "0 µm to 10 µm" + _END,
+    "nat": _BV + "the distance at which the NAT layer starts, 0.6 µm, "
+           "1 µm, 2 µm and 4 µm" + _END,
+    "dualgate": _BV + "five structures in the 6 V area beside their twins "
+                "in the 3.3 V area" + _END,
+    "plates": _BV + "plate length from 1 µm to 15 µm, with separate curves "
               "for polysilicon, Metal1 and Metal2 plates" + _END,
-    "rings": _BV + "the gap from the well to ring 1, from 1.4 µm to 12 µm, "
-             "with separate curves for one, three and five rings and for "
-             "one ring at the wide gaps" + _END,
-    "gated": _BV + "the three gated diodes, with the plate joined to the "
+    "natplates": _BV + "plate length from 3 µm to 15 µm under NAT, with "
+                 "separate curves for Metal1 and Metal2" + _END,
+    "rings": _BV + "the gap from the well to ring 1, from 1.4 µm to 5 µm, "
+             "with separate curves for one, three and five rings" + _END,
+    "natrings": _BV + "the number of floating rings under NAT, one to "
+                "five" + _END,
+    "contact": _BV + "the gap from the well to the contacted ring 1, from "
+               "2 µm to 12 µm, plain and under NAT, with ring 1 "
+               "floating" + _END,
+    "gated": _BV + "the six gated diodes, with the plate joined to the "
              "well and with the plate at 0 V" + _END,
     "dnw": _BV + "the distance from the edge of the deep N-well to the P+ "
-           "ring, 2.6 µm and 20 µm" + _END,
-    "large": "the capacitance of the 200 µm and the 100 µm N-well against "
-             "reverse voltage from 0 V to 10 V, computed from the "
-             "published junction model, falling from 6.4 pF to 2.5 pF and "
-             "from 1.7 pF to 0.7 pF",
+           "ring, from 2.6 µm to 20 µm" + _END,
+    "large": "the capacitance of the N-wells 200 µm, 100 µm and 50 µm "
+             "across against reverse voltage from 0 V to 10 V, computed "
+             "from the published junction model",
 }
 
-FIGURES = {"surround": surround, "pwell": pwell, "nat": nat,
-           "plates": plates, "rings": rings, "gated": gated, "dnw": dnw,
-           "large": large}
+FIGURES = {"surround": surround, "corners": corners, "pwell": pwell,
+           "nat": nat, "dualgate": dualgate, "plates": plates,
+           "natplates": natplates, "rings": rings, "natrings": natrings,
+           "contact": contact, "gated": gated, "dnw": dnw, "large": large}
