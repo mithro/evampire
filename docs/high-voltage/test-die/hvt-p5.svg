@@ -16,71 +16,79 @@
 <text x="471.1" y="331" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">8</text>
 <line x1="80" y1="314.0" x2="520" y2="314.0" stroke="#dddddd" stroke-width="1"/>
 <text x="74" y="318.0" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">0</text>
-<line x1="80" y1="246.5" x2="520" y2="246.5" stroke="#dddddd" stroke-width="1"/>
-<text x="74" y="250.5" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">20</text>
-<line x1="80" y1="179.0" x2="520" y2="179.0" stroke="#dddddd" stroke-width="1"/>
-<text x="74" y="183.0" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">40</text>
-<line x1="80" y1="111.5" x2="520" y2="111.5" stroke="#dddddd" stroke-width="1"/>
-<text x="74" y="115.5" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">60</text>
+<line x1="80" y1="260.0" x2="520" y2="260.0" stroke="#dddddd" stroke-width="1"/>
+<text x="74" y="264.0" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">20</text>
+<line x1="80" y1="206.0" x2="520" y2="206.0" stroke="#dddddd" stroke-width="1"/>
+<text x="74" y="210.0" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">40</text>
+<line x1="80" y1="152.0" x2="520" y2="152.0" stroke="#dddddd" stroke-width="1"/>
+<text x="74" y="156.0" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">60</text>
+<line x1="80" y1="98.0" x2="520" y2="98.0" stroke="#dddddd" stroke-width="1"/>
+<text x="74" y="102.0" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">80</text>
 <line x1="80" y1="44.0" x2="520" y2="44.0" stroke="#dddddd" stroke-width="1"/>
-<text x="74" y="48.0" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">80</text>
+<text x="74" y="48.0" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">100</text>
 <text x="300.0" y="352" text-anchor="middle" font-size="13" font-weight="normal" fill="#222222">gap from the well edge to ring 1 (µm)</text>
 <text x="30" y="179.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#222222" transform="rotate(-90 30 179.0)">well voltage at 1 nA of ring current (V)</text>
-<path d="M173.8,243.8 L181.8,247.8 L173.8,251.8 Z" fill="white" stroke="#c0392b" stroke-width="1.3"/>
-<path d="M222.7,243.8 L230.7,247.8 L222.7,251.8 Z" fill="white" stroke="#c0392b" stroke-width="1.3"/>
-<path d="M271.6,243.8 L279.6,247.8 L271.6,251.8 Z" fill="white" stroke="#c0392b" stroke-width="1.3"/>
-<path d="M320.4,243.8 L328.4,247.8 L320.4,251.8 Z" fill="white" stroke="#c0392b" stroke-width="1.3"/>
-<path d="M320.4,243.8 L328.4,247.8 L320.4,251.8 Z" fill="white" stroke="#c0392b" stroke-width="1.3"/>
-<path d="M393.8,243.8 L401.8,247.8 L393.8,251.8 Z" fill="white" stroke="#c0392b" stroke-width="1.3"/>
-<path d="M467.1,243.8 L475.1,247.8 L467.1,251.8 Z" fill="white" stroke="#c0392b" stroke-width="1.3"/>
-<circle cx="536.0" cy="54.0" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
-<text x="546" y="58" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">AL</text>
-<polyline points="177.8,301.2 226.7,269.4 275.6,214.4 324.4,128.0 324.4,128.0" stroke="#2e86de" stroke-width="1.6" fill="none"/>
-<circle cx="177.8" cy="301.2" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
-<circle cx="226.7" cy="269.4" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
-<circle cx="275.6" cy="214.4" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
-<circle cx="324.4" cy="128.0" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
-<circle cx="324.4" cy="128.0" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
-<path d="M393.8,41.4 L401.8,45.4 L393.8,49.4 Z" fill="white" stroke="#2e86de" stroke-width="1.3"/>
-<path d="M467.1,41.4 L475.1,45.4 L467.1,49.4 Z" fill="white" stroke="#2e86de" stroke-width="1.3"/>
-<circle cx="536.0" cy="72.0" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
-<text x="546" y="76" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">BL</text>
-<polyline points="177.8,301.2 226.7,269.1 275.6,212.4 324.4,116.2 324.4,116.2" stroke="#1b3a6b" stroke-width="1.6" fill="none"/>
-<circle cx="177.8" cy="301.2" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
-<circle cx="226.7" cy="269.1" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
-<circle cx="275.6" cy="212.4" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
-<circle cx="324.4" cy="116.2" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
-<circle cx="324.4" cy="116.2" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
-<path d="M393.8,88.6 L401.8,92.6 L393.8,96.6 Z" fill="white" stroke="#1b3a6b" stroke-width="1.3"/>
-<path d="M467.1,88.6 L475.1,92.6 L467.1,96.6 Z" fill="white" stroke="#1b3a6b" stroke-width="1.3"/>
-<circle cx="536.0" cy="90.0" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
-<text x="546" y="94" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">BD</text>
-<path d="M173.8,243.8 L181.8,247.8 L173.8,251.8 Z" fill="white" stroke="#c0392b" stroke-width="1.3"/>
-<path d="M222.7,243.8 L230.7,247.8 L222.7,251.8 Z" fill="white" stroke="#c0392b" stroke-width="1.3"/>
-<path d="M271.6,243.8 L279.6,247.8 L271.6,251.8 Z" fill="white" stroke="#c0392b" stroke-width="1.3"/>
-<path d="M320.4,243.8 L328.4,247.8 L320.4,251.8 Z" fill="white" stroke="#c0392b" stroke-width="1.3"/>
-<path d="M393.8,243.8 L401.8,247.8 L393.8,251.8 Z" fill="white" stroke="#c0392b" stroke-width="1.3"/>
-<path d="M467.1,243.8 L475.1,247.8 L467.1,251.8 Z" fill="white" stroke="#c0392b" stroke-width="1.3"/>
-<circle cx="536.0" cy="108.0" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
-<text x="546" y="112" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">AL, under NAT</text>
-<polyline points="177.8,301.2 226.7,269.4 275.6,214.4 324.4,128.0" stroke="#2e86de" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
-<circle cx="177.8" cy="301.2" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
-<circle cx="226.7" cy="269.4" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
-<circle cx="275.6" cy="214.4" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
-<circle cx="324.4" cy="128.0" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
-<path d="M393.8,41.4 L401.8,45.4 L393.8,49.4 Z" fill="white" stroke="#2e86de" stroke-width="1.3"/>
-<path d="M467.1,41.4 L475.1,45.4 L467.1,49.4 Z" fill="white" stroke="#2e86de" stroke-width="1.3"/>
-<circle cx="536.0" cy="126.0" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
-<text x="546" y="130" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">BL, under NAT</text>
-<polyline points="177.8,301.2 226.7,269.1 275.6,212.4 324.4,116.2" stroke="#1b3a6b" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
-<circle cx="177.8" cy="301.2" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
-<circle cx="226.7" cy="269.1" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
-<circle cx="275.6" cy="212.4" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
-<circle cx="324.4" cy="116.2" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
-<path d="M393.8,88.6 L401.8,92.6 L393.8,96.6 Z" fill="white" stroke="#1b3a6b" stroke-width="1.3"/>
-<path d="M467.1,88.6 L475.1,92.6 L467.1,96.6 Z" fill="white" stroke="#1b3a6b" stroke-width="1.3"/>
-<circle cx="536.0" cy="144.0" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
-<text x="546" y="148" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">BD, under NAT</text>
+<path d="M173.8,257.1 L181.8,261.1 L173.8,265.1 Z" fill="white" stroke="#c0392b" stroke-width="1.3"/>
+<path d="M222.7,257.1 L230.7,261.1 L222.7,265.1 Z" fill="white" stroke="#c0392b" stroke-width="1.3"/>
+<path d="M271.6,257.1 L279.6,261.1 L271.6,265.1 Z" fill="white" stroke="#c0392b" stroke-width="1.3"/>
+<path d="M320.4,257.1 L328.4,261.1 L320.4,265.1 Z" fill="white" stroke="#c0392b" stroke-width="1.3"/>
+<path d="M320.4,257.1 L328.4,261.1 L320.4,265.1 Z" fill="white" stroke="#c0392b" stroke-width="1.3"/>
+<path d="M393.8,257.1 L401.8,261.1 L393.8,265.1 Z" fill="white" stroke="#c0392b" stroke-width="1.3"/>
+<path d="M467.1,257.1 L475.1,261.1 L467.1,265.1 Z" fill="white" stroke="#c0392b" stroke-width="1.3"/>
+<line x1="528" y1="54" x2="552" y2="54" stroke="#c0392b" stroke-width="1.6"/>
+<circle cx="540.0" cy="54.0" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
+<text x="558" y="58" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">AL</text>
+<polyline points="177.8,303.7 226.7,278.4 275.6,234.4 324.4,165.2 324.4,165.2" stroke="#2e86de" stroke-width="1.6" fill="none"/>
+<circle cx="177.8" cy="303.7" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<circle cx="226.7" cy="278.4" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<circle cx="275.6" cy="234.4" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<circle cx="324.4" cy="165.2" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<circle cx="324.4" cy="165.2" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<path d="M393.8,95.1 L401.8,99.1 L393.8,103.1 Z" fill="white" stroke="#2e86de" stroke-width="1.3"/>
+<path d="M467.1,95.1 L475.1,99.1 L467.1,103.1 Z" fill="white" stroke="#2e86de" stroke-width="1.3"/>
+<line x1="528" y1="72" x2="552" y2="72" stroke="#2e86de" stroke-width="1.6"/>
+<circle cx="540.0" cy="72.0" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<text x="558" y="76" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">BL</text>
+<polyline points="177.8,303.7 226.7,278.1 275.6,232.7 324.4,155.8 324.4,155.8" stroke="#1b3a6b" stroke-width="1.6" fill="none"/>
+<circle cx="177.8" cy="303.7" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
+<circle cx="226.7" cy="278.1" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
+<circle cx="275.6" cy="232.7" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
+<circle cx="324.4" cy="155.8" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
+<circle cx="324.4" cy="155.8" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
+<path d="M393.8,132.9 L401.8,136.9 L393.8,140.9 Z" fill="white" stroke="#1b3a6b" stroke-width="1.3"/>
+<path d="M467.1,132.9 L475.1,136.9 L467.1,140.9 Z" fill="white" stroke="#1b3a6b" stroke-width="1.3"/>
+<line x1="528" y1="90" x2="552" y2="90" stroke="#1b3a6b" stroke-width="1.6"/>
+<circle cx="540.0" cy="90.0" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
+<text x="558" y="94" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">BD</text>
+<path d="M173.8,257.1 L181.8,261.1 L173.8,265.1 Z" fill="white" stroke="#c0392b" stroke-width="1.3"/>
+<path d="M222.7,257.1 L230.7,261.1 L222.7,265.1 Z" fill="white" stroke="#c0392b" stroke-width="1.3"/>
+<path d="M271.6,257.1 L279.6,261.1 L271.6,265.1 Z" fill="white" stroke="#c0392b" stroke-width="1.3"/>
+<path d="M320.4,257.1 L328.4,261.1 L320.4,265.1 Z" fill="white" stroke="#c0392b" stroke-width="1.3"/>
+<path d="M393.8,257.1 L401.8,261.1 L393.8,265.1 Z" fill="white" stroke="#c0392b" stroke-width="1.3"/>
+<path d="M467.1,257.1 L475.1,261.1 L467.1,265.1 Z" fill="white" stroke="#c0392b" stroke-width="1.3"/>
+<line x1="528" y1="108" x2="552" y2="108" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="540.0" cy="108.0" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
+<text x="558" y="112" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">AL, under NAT</text>
+<polyline points="177.8,303.7 226.7,278.4 275.6,234.4 324.4,165.2" stroke="#2e86de" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+<circle cx="177.8" cy="303.7" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<circle cx="226.7" cy="278.4" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<circle cx="275.6" cy="234.4" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<circle cx="324.4" cy="165.2" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<path d="M393.8,95.1 L401.8,99.1 L393.8,103.1 Z" fill="white" stroke="#2e86de" stroke-width="1.3"/>
+<path d="M467.1,95.1 L475.1,99.1 L467.1,103.1 Z" fill="white" stroke="#2e86de" stroke-width="1.3"/>
+<line x1="528" y1="126" x2="552" y2="126" stroke="#2e86de" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="540.0" cy="126.0" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<text x="558" y="130" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">BL, under NAT</text>
+<polyline points="177.8,303.7 226.7,278.1 275.6,232.7 324.4,155.8" stroke="#1b3a6b" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+<circle cx="177.8" cy="303.7" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
+<circle cx="226.7" cy="278.1" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
+<circle cx="275.6" cy="232.7" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
+<circle cx="324.4" cy="155.8" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
+<path d="M393.8,132.9 L401.8,136.9 L393.8,140.9 Z" fill="white" stroke="#1b3a6b" stroke-width="1.3"/>
+<path d="M467.1,132.9 L475.1,136.9 L467.1,140.9 Z" fill="white" stroke="#1b3a6b" stroke-width="1.3"/>
+<line x1="528" y1="144" x2="552" y2="144" stroke="#1b3a6b" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="540.0" cy="144.0" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
+<text x="558" y="148" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">BD, under NAT</text>
 <text x="20" y="372" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">Dashed: NAR1S2 to NAR1S8, the contacted rings under NAT.</text>
 <text x="20" y="388" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">Open triangle: the ring current did not reach 1 nA by the end of the sweep.</text>
 </svg>
