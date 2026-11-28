@@ -1,11 +1,11 @@
 Item,Result
 Date,2026-11-29
 Precheck image,"ghcr.io/wafer-space/gf180mcu-precheck@sha256:f6c0cb88efce8769ec87de5a2035ada731fd8fffb1b3e5e1968078f6dd191c2f (1.7.3, PDK open_pdks d658698)"
-Sha256 hvtest.oas,f936ffe97b3b8dc34dd1431c2ceb85820e450066ffc0d95506b77c2a650177f7
+Sha256 hvtest.oas,f0ddb078d836017ab18ca5eef397f92f671701cacb0c06953290acfa286e61a7
 Connections (check_nets.py),"157 sites checked, 0 problem(s)"
 "Density, COMP",28.7 %
-"Density, Poly2",16.6 %
-"Density, Metal1",35.2 %
+"Density, Poly2",16.7 %
+"Density, Metal1",35.3 %
 "Density, Metal2",32.1 %
 "Density, Metal3",33.4 %
 "Density, Metal4",33.7 %
@@ -16,4 +16,3 @@ KLayout antenna errors,Clear
 Magic DRC errors,Clear
 KLayout DRC errors,Clear
 Precheck exit,0
-Precheck rerun on the committed hvtest.oas itself,exit 0 (2026-11-29)
