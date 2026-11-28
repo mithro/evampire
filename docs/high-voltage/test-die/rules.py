@@ -43,6 +43,38 @@ CAP_RESID = CAP_TOL / 2
 SUB_FROM = 1.0         # V: profile windows centred below this are left out
 WINDOW = 1.0           # V: width of the least-squares window of 1/C^2
 
+# P2. The bias of a large well stays below this fraction of the lowest
+# breakdown that P1 gave, on the same die, for the small wells with its kind
+# of edge, those with a P+ ring as close as its own (6 um, or 11 um) included.
+P2_FRACTION = 0.8
+P2_BIAS_MAX = 60.0     # V: the bias source of method.rst
+P2_PLAIN = (pd.REF_MEMBERS["NW0"] + pd.REF_MEMBERS["NT20"]
+            + ("NT5", "NT5b"))
+P2_LIMIT_BY = (
+    (lambda p: p["kind"] == "dnw", pd.REF_MEMBERS["DT20"] + ("DT5",)),
+    (lambda p: p["nat_gap"] is not None,
+     pd.REF_MEMBERS["NA0p6"] + ("NA0p6T10",)),
+    (lambda p: bool(p["dualgate"]), P2_PLAIN + ("NT20V", "NT20Vb")),
+    (lambda p: True, P2_PLAIN))
+
+
+def p2_bias_limit(name, first):
+    """(bias limit in V of large well `name` on one die, the structure
+    that sets it), or (None, None) if none of its small wells was swept.
+    first(structure) is its reduced first P1 sweep on that die, or None. No
+    breakdown counts at the voltage reached; a short is left out."""
+    names = next(ns for test, ns in P2_LIMIT_BY if test(pd.STRUCTS[name]))
+    vals = []
+    for n in names:
+        b = first(n)
+        if b is not None and b.kind in ("bv", "none"):
+            vals.append((b.bv if b.kind == "bv" else b.limit, n))
+    if not vals:
+        return None, None
+    v, by = min(vals)
+    return min(P2_FRACTION * v, P2_BIAS_MAX), by
+
+
 # P3 and P5. The gap has two N-well edges, each with a lateral spread of
 # 0.29 um (tab-hvt-profiles) that no anchor fixes. Both edges come from
 # one implant and anneal, so an error in that spread moves both alike and

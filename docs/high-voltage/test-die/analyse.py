@@ -36,6 +36,7 @@ import measure  # noqa: E402
 import p1rules  # noqa: E402
 import pred_data as pd  # noqa: E402
 import procs  # noqa: E402
+import rules  # noqa: E402
 
 
 class Result:
@@ -48,13 +49,16 @@ class Result:
         for w in sweeps:
             if w.die in self.left_out:
                 continue
-            if w.structure not in pd.STRUCTS:
+            name = measure.canonical(w.structure, pd.STRUCTS)
+            if name is None:
                 self.unusable.append(f"{w.path}: no structure "
                                      f"{w.structure} on the die")
             else:
+                w.structure = name      # the die prints names in capitals
                 known.append(w)
         self.sweeps = known
-        self.summ, self.first, self.third, self.hot = decide.summaries(known)
+        (self.summ, self.first, self.third, self.hot,
+         self.before) = decide.summaries(known)
         self.data = decide.Data(self.summ)
         self.dies = sorted({w.die for w in known})
         self.evidence = []
@@ -107,18 +111,36 @@ class Result:
                 out.append(f"{n} on {d}: walk-out, {b1.bv:.1f} V on the first "
                            f"sweep and {b3.bv:.1f} V on the third.")
         for (n, d), bh in sorted(self.hot.items()):
-            b1 = self.first.get((n, d))
+            b1 = self.before.get((n, d))    # the last sweep at 25 °C
             if b1 and b1.kind == bh.kind == "bv" and bh.bv <= b1.bv:
                 out.append(f"{n} on {d}: the knee does not move up at 85 °C "
-                           f"({b1.bv:.1f} V to {bh.bv:.1f} V): not avalanche.")
+                           f"({b1.bv:.1f} V on the last sweep at 25 °C to "
+                           f"{bh.bv:.1f} V): not avalanche.")
         out += self.open_check()
         out += self.balance_check()
+        out += self.bias_check()
+        return out
+
+    def bias_check(self):
+        """P2: the bias stays within rules.p2_bias_limit of the same die."""
+        out = []
+        for w in self.sweeps:
+            if w.procedure != "P2" or pd.STRUCTS[w.structure]["kind"] == "open":
+                continue
+            lim, by = rules.p2_bias_limit(
+                w.structure, lambda n, d=w.die: self.first.get((n, d)))
+            top = max(w.col("v_well_v"))
+            if lim is not None and top > lim + 1e-6:
+                out.append(f"{w.structure} on {w.die}: P2 bias to {top:.2f} V"
+                           f", beyond the limit of {lim:.1f} V on that die "
+                           f"({100 * rules.P2_FRACTION:g} % of {by}, at most "
+                           f"{rules.P2_BIAS_MAX:g} V).")
         return out
 
     def balance_check(self):
         """P1 and P5: the substrate (and ring) current returns the well
         current within measure.BALANCE once it is above 100 nA."""
-        out, missing = [], set()
+        out, missing, inferred = [], set(), set()
         for w in self.sweeps:
             if w.procedure not in ("P1", "P5") or not w.room \
                     or w.direction != "up":
@@ -126,14 +148,18 @@ class Result:
             d = measure.balance(w)
             if d is None:
                 if all(r["i_sub_a"] is None for r in w.rows):
-                    missing.add(w.die)
+                    (inferred if w.procedure == "P5" else missing).add(w.die)
             elif d > measure.BALANCE:
                 out.append(f"{w.structure} on {w.die}, {w.procedure} sweep "
                            f"{w.sweep}: the returned current differs from "
                            f"the well current by up to {100 * d:.0f} %: "
                            "current leaves by another path.")
-        out += [f"Substrate current not recorded on {d}: balance not "
+        out += [f"Substrate current not recorded in P1 on {d}: balance not "
                 "checked there." for d in sorted(missing)]
+        out += [f"Substrate current not recorded in P5 on {d}: it is taken "
+                "as the well current less the ring current, so the balance "
+                "is not checked there, and a leak by another path would "
+                "count as avalanche." for d in sorted(inferred)]
         return out
 
     def open_check(self):

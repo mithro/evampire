@@ -4,7 +4,9 @@ The records are the CSV files of method.rst, section "Sample size and
 records" (table tab-hvt-record): one file per sweep, one row per bias
 point, named DIE.STRUCTURE.PROCEDURE.SWEEP.csv. The columns of a file must
 agree with its name. Currents are taken as magnitudes, so the sign
-convention of the instrument does not matter.
+convention of the instrument does not matter. A structure name is taken in
+any letter case, because the die prints every name in capitals (NA0P6 for
+NA0p6): canonical() maps it to the name of structures.json.
 
 Reductions, each as method.rst states it:
 
@@ -14,8 +16,12 @@ breakdown()   P1, and the second part of P4: the well voltage at which the
 ring_onset()  P3: the well voltage at which the ring reaches 1 V, and the
               step held by the gap at the highest well voltage.
 punch()       P5: the well voltage at which the ring current reaches 1 nA.
+              Without a recorded substrate current (two measuring
+              channels) the substrate current is the well current less the
+              ring current.
 balance()     P1 and P5: how far the current returned by the substrate (and
-              the ring) differs from the well current, above 100 nA.
+              the ring) differs from the well current, above 100 nA; None
+              when the substrate current was not recorded.
 gated_levels() P4, first part: the flat-band voltage and field threshold.
 
 analyse.py calls this module. Standard library only.
@@ -38,7 +44,7 @@ NEEDS = {"P1": ("v_well_v", "i_well_a"),
          "P2": ("v_well_v", "c_f", "d", "freq_hz"),
          "P3": ("v_well_v", "i_well_a", "v_aux_v"),
          "P4": ("v_well_v", "i_well_a", "v_aux_v", "i_aux_a"),
-         "P5": ("v_well_v", "i_well_a", "i_sub_a", "i_aux_a")}
+         "P5": ("v_well_v", "i_well_a", "i_aux_a")}
 NAME = re.compile(r"^([A-Za-z0-9-]+)\.([A-Za-z0-9_]+)\.(P[1-5])\.([0-9]+)"
                   r"\.csv$")
 
@@ -120,7 +126,9 @@ def read(path):
         here = (raw["die"], raw["structure"], raw["procedure"], raw["sweep"],
                 raw["direction"], raw["temperature_c"])
         for key in ("die", "structure", "procedure", "sweep"):
-            if raw[key] != want[key]:
+            same = raw[key].upper() == want[key].upper() \
+                if key == "structure" else raw[key] == want[key]
+            if not same:
                 raise RecordError(f"{path}: row {line}: {key} is "
                                   f"{raw[key]!r}, the file name says "
                                   f"{want[key]!r}")
@@ -144,6 +152,16 @@ def read(path):
         raise RecordError(f"{path}: no rows")
     return Sweep(path, want["die"], want["structure"], want["procedure"],
                  int(want["sweep"]), ident[4], rows[0]["temperature_c"], rows)
+
+
+def canonical(name, known):
+    """The member of `known` that `name` spells in any letter case, or
+    None. The die prints names in capitals, and no two names on it differ
+    in case alone."""
+    if name in known:
+        return name
+    hits = [n for n in known if n.upper() == name.upper()]
+    return hits[0] if len(hits) == 1 else None
 
 
 def read_dir(top):
@@ -221,7 +239,10 @@ def punch(sw):
     avalanche."""
     v = sw.col("v_well_v")
     pt = crossing(v, sw.amps("i_aux_a"), P5_LEVEL)
-    ring, sub = sw.amps("i_aux_a")[-1], sw.amps("i_sub_a")[-1]
+    last = sw.rows[-1]
+    ring = abs(last["i_aux_a"])
+    sub = abs(last["i_sub_a"]) if last["i_sub_a"] is not None \
+        else max(abs(last["i_well_a"]) - ring, 0.0)
     return pt, max(v), "punch-through" if ring >= sub else "avalanche"
 
 
