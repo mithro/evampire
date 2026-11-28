@@ -3,9 +3,10 @@
 Measurement method
 ==================
 
-Five procedures measure the test die: a breakdown sweep on every
-structure, capacitance against voltage on the large wells, and three
-procedures on the structures that have a second pad. Their results select
+Six procedures measure the test die: a breakdown sweep on every
+structure, capacitance against voltage on the large wells, three
+procedures on the structures that have a second pad, and a last sweep of
+the oxide under each separate plate. Their results select
 one of the assumptions about the process, and are then compared with the
 simulated values (:ref:`hv-test-predictions`). The structures and their pad
 positions are listed on :ref:`hv-test-structures`.
@@ -104,6 +105,11 @@ and lose the checks the last column names.
        low terminal. The substrate current is then the well current less
        the ring current. The balance is not checked, and a leak by
        another path counts as avalanche
+   * - P6
+     - Three: plate, well and substrate
+     - One, on the plate. The well needle, the substrate needle and the
+       chuck return to its low terminal, at 0 V
+     - –
 
 A record made without the substrate channel leaves its substrate current
 empty (:numref:`tab-hvt-record`). A value computed from the other two
@@ -122,7 +128,7 @@ whatever the die did.
        (:numref:`tab-hvt-channels`)
      - One channel to 150 V. Current resolution of 1 pA or finer for P1
        and P5, and of 1 fA or finer for the first part of P4
-     - P1, P3, P4, P5
+     - P1, P3, P4, P5, P6
    * - :term:`Electrometer`, or a third channel forcing 0 A
      - Input current below 100 fA, voltage range to 150 V, guarded input
      - P3
@@ -148,10 +154,10 @@ current or capacitance that the procedure reads.
    * - Procedure
      - Setting
      - Value
-   * - P1, P5 and the second part of P4
+   * - P1, P5, P6 and the second part of P4
      - Integration time
      - One power-line cycle, 20 ms at 50 Hz, after the 100 ms of settling
-   * - P1, P5 and the second part of P4
+   * - P1, P5, P6 and the second part of P4
      - Current range
      - Automatic, from a lowest range of 1 nA up to the range of the
        10 µA limit, with a further 100 ms after each change of range
@@ -309,6 +315,20 @@ fraction of a second, so the hold puts several hundred times more charge
 through the junction than the three sweeps do. One more sweep after the
 last exposure records how far the hold moved the breakdown voltage.
 
+The light also shows whether a deep layer caps a well
+(:numref:`tab-hvt-deep`). A deep N-well breaks down at its flat bottom
+under every assumption, so DT20c gives the picture of that case: light
+spread across the whole well. The same picture on an N-well shows a cap by
+a layer under the well. Light along the edge or at the corner vertices
+shows that the edge limits the structure.
+
+The step is therefore required on two more copies: DT20c, and one ring
+structure that a deep layer would cap. That is NR3_2b, or NAR3_2b when
+the first pass selects An. A ring structure is used because a plate would
+hide the edge under its metal. The record of the sweep after the last
+exposure carries what was seen in an optional column ``light``: ``bottom``,
+``edge`` or ``none seen`` (:numref:`tab-hvt-record`).
+
 The second temperature separates the mechanisms. The avalanche breakdown
 voltage rises with temperature, because hotter carriers lose more energy
 to the lattice between collisions [HV-SZE-NG]_. A current
@@ -427,11 +447,13 @@ terminal stays at 0 V and returns the direct current.
          needle. The bias channel joins through 100 kΩ between that
          capacitor and that resistor. The meter's high potential lead
          joins the substrate needle directly through 10 nF, on the needle
-         side of the 1 kΩ resistor. The back of the die and the chuck
-         hang on the substrate needle's node, with a capacitance to the
-         enclosure. The junction of the large well lies between the
-         substrate pads and the well pad, which goes to the meter's low
-         terminal at 0 V.
+         side of the 1 kΩ resistor, and 100 Ω follows that
+         capacitor on the meter side. A diode pair to 0 V clamps the high
+         potential input, and another the low terminal. The back of the
+         die and the chuck hang on the substrate needle's node, with a
+         capacitance to the enclosure. The junction of the large well
+         lies between the substrate pads and the well pad, which goes to
+         the meter's low terminal at 0 V.
    :align: center
 
 The tee keeps the four-terminal-pair arrangement of the meter. The
@@ -468,23 +490,71 @@ would bypass the resistor through the back of the die.
        needle
      - 10 nF film, 100 V
      - 159 Ω at 100 kHz, 0.2 % of an input resistance of 100 kΩ. With an
-       input of 1 MΩ it settles in 10 ms; 1 µF there would take 1 s
+       input of 1 MΩ its time constant is 10 ms. A bias step of 0.25 V
+       falls to 0.1 % of the 30 mV signal in nine time constants, 90 ms,
+       inside the 1 s of settling; 1 µF there would need 9 s
+   * - Clamp resistor in the high potential lead, at the meter end,
+       between the 10 nF and the input
+     - 100 Ω
+     - Limits the discharge of the 10 nF into the clamp to 0.6 A, for
+       1 µs. Fitted with the diodes only
+   * - Clamp diodes: one anti-parallel pair from the high potential input
+       to the outer conductor of its lead, one from the low current
+       terminal to the outer conductor of its lead
+     - Small-signal silicon diodes that withstand 1 A for 1 µs and 60 mA
+       for 1 ms
+     - Hold each input within about 1 V of 0 V while a shorted junction
+       discharges the capacitors. Fitted where the meter's own ratings do
+       not cover the bias
    * - Limits of the channel
      - 10 µA; the bias limit of the die
      - As in P1
 
 The charged capacitors hold :math:`\tfrac{1}{2} C V^2` at 60 V: 1.8 mJ
 in the 1 µF and 18 µJ in the 10 nF, which the current limit of the
-channel does not bound. Through the series resistor a short draws at most
-60 V / 1 kΩ = 60 mA from the 1 µF, for a time constant of 1 ms, and the
-resistor takes the energy. The 10 nF has no resistor, since one there
-would lie in the sensed path, so its 18 µJ, a hundredth of the whole,
-reaches a short directly.
+channel does not bound. A junction that shorts takes the substrate needle
+from −60 V to about 0 V at once, and both capacitors pass that step on to
+the meter. The bias stays at 80 % of breakdown, so a short is not
+expected; the protection is there for a structure that is already
+damaged.
 
-The bias stays at 80 % of breakdown, so a short is not expected; the
-resistor is there for a structure that is already damaged. The meter's
-manual states what its low terminal withstands. If that is less than
-60 mA or 18 µJ, the maker's fixture is required.
+Through the series resistor the 1 µF drives at most 60 V / 1 kΩ = 60 mA,
+for a time constant of 1 ms, and the resistor takes the energy. That
+current leaves the meter's high current terminal and returns into its low
+terminal. The 10 nF has no resistor on its needle side, since one there
+would lie in the sensed path. It therefore puts the whole step of 60 V on
+the meter's high potential input. One of three arrangements protects the
+meter.
+
+#. The meter's own ratings cover the bias. Its manual gives the maximum
+   voltage at the high current and high potential terminals, which must
+   exceed the bias used, and a low terminal that withstands 60 mA.
+   Nothing is added.
+#. A clamp is fitted on the meter side of the 10 nF: the clamp resistor
+   and the two diode pairs of :numref:`tab-hvt-tee`.
+#. The maker's fixture is used.
+
+With the clamp a short drives 60 V / 100 Ω = 0.6 A through the diodes for
+a time constant of 100 Ω × 10 nF = 1 µs. That is a charge of 0.6 µC, and
+the input stays within about 1 V of 0 V. The charge returns through the pair
+on the low terminal, which also carries the 60 mA of the 1 µF. That
+terminal is held at 0 V by the meter, so its pair sees no signal.
+
+The clamp changes the reading a little. The 100 Ω and the capacitance
+behind it, that of the input and the diodes, shift the phase of the
+sensed voltage by :math:`\omega R C`. With 30 pF that is 0.002 at
+100 kHz and 0.019 at 1 MHz. The meter reads the dissipation factor low by
+that amount, and the capacitance high by that amount times the
+dissipation factor, 0.19 % at most.
+
+Against an input resistance of 100 kΩ, the 100 Ω also lowers the sensed
+voltage by 0.1 %, so the capacitance reads 0.1 % high; with 1 MΩ it is
+0.01 % (:download:`calc.py <calc.py>`, section 2). Each is far inside
+the 2.5 % that the layer test allows a reading. With the clamp fitted,
+the limit on the dissipation factor at 1 MHz is 0.08 in place of 0.1. The
+clamp sits at the meter end of the lead, so that the capacitance of the
+lead lies ahead of the 100 Ω. At the 30 mV of the signal the diodes pass
+nanoamperes.
 
 The substrate node carries more than the junction. The back of the die
 and the chuck have a capacitance to the grounded enclosure, some hundreds
@@ -900,6 +970,23 @@ than the same steps of a P1 sweep, whose last step alone passes 10 µA for
 P3 thus puts no more charge through the junction than a sweep of P1, and
 the walk-out of these structures is compared like that of the others.
 
+Few instruments have such a sweep built in, so it is programmed step by
+step:
+
+#. Ground the ring: force 0 V on the ring pad for 1 s and change to
+   forcing 0 A, or apply and release the zero check of the electrometer.
+#. Set the current limit of the well channel to 10 µA and the well to
+   0 V.
+#. Wait 100 ms and read the well current.
+#. If the well current is below 100 nA, wait a further 3 s. Then read the
+   ring voltage over ten power-line cycles.
+#. If it is 100 nA or more, read the ring voltage at once.
+#. Record the row: the well voltage, the well current, the substrate
+   current and the ring voltage.
+#. If the well current is 1 µA or more, or the well is at 150 V, return
+   the well to 0 V and end.
+#. Raise the well by 0.5 V and continue at step 3.
+
 That sweep is the first breakdown sweep of the structure. P5 before it
 stays below avalanche (`Punch-through to a contacted ring (P5)`_), and
 the electrometer leaves the ring floating to within its input current of
@@ -934,10 +1021,14 @@ below 100 fA.
 The ring and its cable are a capacitance that this small current must
 charge. A cable of 10 pF charged through 0.5 V by 1 pA takes 5 s, so each
 step needs seconds, and a guarded cable cuts the capacitance that counts.
-Only the sweep upwards is used. On the way down nothing pulls the ring
-back but its leakage and the meter: 0.4 fA into about 1 pF moves the ring
-by a volt in about 40 minutes. A ring that lags on the way down is
-therefore expected and is not a fault.
+Only the sweep upwards is used. On the way down the ring discharges into
+the well through the same gap, once the well has fallen far enough below
+it, so the ring follows at another offset. When the well reaches 0 V the
+ring is left above it, at a voltage the gap still holds. From there only
+its leakage and the meter pull it back: 0.4 fA into about 1 pF moves the
+ring by a volt in about 40 minutes
+(:download:`calc.py <calc.py>`, section 4). The ring is grounded before
+each sweep for that reason.
 
 The punch-through voltage is the well voltage at which the ring reaches
 1 V. The step is the well voltage minus the ring voltage at the last
@@ -1389,10 +1480,23 @@ The current limit of the well alone would not do: at gaps of 6.5 µm and
 
 The voltage limit follows the rule of P2. A copy without breakdown counts
 at the voltage its sweep reached, so with none below 150 V the limit is
-135 V. A shorted copy is left out. If every copy is shorted or unswept,
-the first row of stand-ins of :numref:`tab-hvt-stand-ins` that was swept
-on the die sets the limit: NT10 or NT5 for NT20, and NA0p6T10 for NA0p6.
+135 V. A shorted copy is left out. If every copy is shorted or lost, the
+first row of stand-ins of :numref:`tab-hvt-stand-ins` that was swept on
+the die sets the limit: NT10 or NT5 for NT20, and NA0p6T10 for NA0p6.
 With none of those, the die gives no limit, and P5 is not run on it.
+
+The sweep is programmed step by step, like that of P3:
+
+#. Take the voltage limit of the structure on that die from the table the
+   script prints (`Order of work`_).
+#. Force 0 V on the ring pad and on the substrate channel. Set the
+   current limit of the well channel to 10 µA and the well to 0 V.
+#. Wait 100 ms and read the well, ring and substrate currents. Record the
+   row.
+#. If the ring current is 100 nA or more, or the substrate current is
+   100 nA or more, or the well has reached the voltage limit, return the
+   well to 0 V and end.
+#. Raise the well by 0.5 V and continue at step 3.
 
 A sweep that ends on the substrate current with less current in the ring
 has entered avalanche. The report lists it as inconclusive for the sweep
@@ -1401,10 +1505,11 @@ structure (:numref:`tab-hvt-inconclusive`).
 
 The 90 % is closer to breakdown than the 80 % of P2, because the sweep
 also ends on the substrate current, at a tenth of the level that defines
-breakdown. A punch-through voltage above the limit is not read: under BD
-that is the 58.6 V of the gap of 5 µm, against a limit near 55 V
-(:numref:`tab-hvt-p5`). The report then gives "none" up to the end of the
-sweep. Where the current goes names the
+breakdown. A punch-through voltage above the limit is not read in this
+sweep: under BD that is the 58.6 V of the gap of 5 µm, against a limit
+near 55 V (:numref:`tab-hvt-p5`). The report then gives "none" up to the
+end of the sweep, and the last sweep of the procedure reads it. Where the
+current goes names the
 mechanism: punch-through current leaves by the ring pad, and avalanche
 current leaves by the substrate pads. A sweep that ends at its voltage
 limit with neither is recorded as neither. The ring current against well
@@ -1435,6 +1540,151 @@ number. P3 responds to femtoamperes and this procedure to 1 nA, six
 decades more, so the two differ by more than a volt. P3 gives the voltage
 at which the ring starts to move, and P5 the voltage at which a
 neighbouring well would draw a current that matters.
+
+A last sweep of P5 follows the three breakdown sweeps of the structure
+(:numref:`tab-hvt-order`). Ring 1 is again held at 0 V. The program is
+the same without the two stops at 100 nA and without the voltage limit:
+the sweep ends when the well current reaches the limit of 10 µA, or at
+150 V. It is the record of P5 with index 2, and reads two values that
+the first sweep cannot.
+
+The first is a punch-through voltage above the limit of the first sweep.
+It is compared as in the first sweep.
+
+The second is the breakdown voltage with the ring at 0 V, the second
+value of each cell of :numref:`tab-hvt-p5`. It is the well voltage at
+which the substrate current reaches 1 µA, since avalanche current leaves
+by the substrate. The median over the dies is compared with the simulated
+value in the agreement range of a breakdown voltage
+(`Comparison with predictions`_).
+
+That breakdown is reached only where avalanche comes before the ring
+takes the current limit. At the gaps of 6.5 µm and 8 µm no punch-through
+precedes it, and the prediction is 75.2 V under BL and 62.6 V under BD.
+At the narrower gaps the ring current rises to 10 µA within a few volts
+of the punch-through voltage. In the simulation behind
+:numref:`tab-hvt-p5` it does so at 5.2 V for the gap of 2 µm and at
+63.7 V for the gap of 5 µm, under BL. The sweep ends there, and the
+report gives "not reached" with that voltage.
+
+A higher current limit was discarded. The same simulation gives the gap
+of 2 µm a ring current of 0.4 A before it reaches its breakdown voltage
+of 63.9 V. At 60 V that is 24 W in a structure some 60 µm across, so
+the limit stays at 10 µA. The breakdown
+voltages with the ring at 0 V of the gaps of 2 µm to 4 µm therefore stay
+unmeasured, and that of 5 µm is measured only if its punch-through
+current stays low.
+
+.. _hvt-p6:
+
+Oxide under a plate (P6)
+------------------------
+
+The oxide under the plate of a gated diode holds the whole plate voltage
+when the silicon below it is at 0 V. The procedure sweeps the plate until
+that oxide conducts, on the eight gated diodes
+(:numref:`fig-hvt-conn-p6`, :numref:`tab-hvt-p6`). It gives the field
+that the trench oxide and the dielectrics under Metal1 and Metal2 hold,
+which the routes that isolate by oxide need (:ref:`hv-dielectric`). It
+destroys the structure, so it is the last sweep on a die.
+
+.. figure:: hvt-conn-p6.svg
+   :name: fig-hvt-conn-p6
+   :alt: Connection diagram on a cross-section of structure NGM1, an
+         N-well with a separate Metal1 plate over its edge. The well pad
+         is joined to the substrate needle at 0 V. Channel A of the
+         source-measure unit sweeps the plate pad from 0 V to 150 V in
+         1 V steps, stops at a plate current of 100 nA and has a limit of
+         1 µA. The substrate pads and the chuck are at 0 V on the low
+         terminal.
+
+   Connections for the oxide sweep.
+
+.. list-table:: Settings of the oxide sweep
+   :name: tab-hvt-p6
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Setting
+     - Value
+   * - Well pad, substrate pads and chuck
+     - Joined, at 0 V, on the low terminal of the plate channel
+   * - Plate pad
+     - 0 V to +150 V in steps of 1 V, with 100 ms of settling at each
+       step
+   * - End of the sweep
+     - The first step whose plate current reaches 100 nA, or 150 V. The
+       current limit of the channel is 1 µA
+   * - Check sweep
+     - 0 V to 10 V afterwards. Current above 100 nA there is a hard
+       short, and less is a breakdown that healed
+   * - Recorded
+     - Plate voltage and plate current at each step, as procedure P6
+       (:numref:`tab-hvt-record`), with the check sweep as index 2; the
+       time per step in the session file
+
+The well is joined to the substrate so that the silicon under the plate
+stays near 0 V. A positive plate inverts a lightly doped surface within
+about 10 V (`Gated diode (P4)`_), and the inversion layer is joined to
+the well, at 0 V. Over P-well the surface depletes by a volt at most
+before it inverts. The
+oxide therefore holds the plate voltage, and the field is that voltage
+over the oxide thickness.
+
+The thickness is the equivalent oxide thickness of the plate's
+capacitance: 0.312 µm under polysilicon, 1.18 µm under Metal1 and 2.30 µm
+under Metal2 (:numref:`fig-hv-metal-stack`). The 150 V of the channel is
+then 4.81 MV/cm under polysilicon:
+
+.. math::
+
+   E = \frac{V}{t}
+     = \frac{150\ \text{V}}{0.312 \times 10^{-4}\ \text{cm}}
+     = 4.81\ \text{MV/cm}
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 60 20
+
+   * - Symbol
+     - Meaning
+     - Unit
+   * - :math:`E`
+     - Field in the oxide under the plate
+     - V/cm
+   * - :math:`V`
+     - Plate voltage, with the silicon at 0 V
+     - V
+   * - :math:`t`
+     - Equivalent oxide thickness under the plate
+     - cm
+
+Under Metal1 the same 150 V is 1.27 MV/cm, and under Metal2 0.65 MV/cm
+(:download:`calc.py <calc.py>`, section 4). Thin thermal oxide breaks
+down at 9 MV/cm to 11 MV/cm and a thick buried oxide near 6 MV/cm
+(:ref:`hv-dielectric`). Neither is the trench oxide or a deposited
+dielectric of this process, and no strength is published for those, so
+the measurement supplies the number.
+
+At 6 MV/cm the oxide under polysilicon would conduct at 187 V, above the
+150 V of the channel, and that under Metal1 at 707 V. A plate that has
+not conducted by 150 V is therefore the likely result under metal. It is
+recorded as a lower bound: the oxide holds more than 150 V, which is 2.6
+times the working voltage of 57 V. A source that reaches a higher voltage
+extends the sweep, within what the pads and probes hold
+(`Open questions`_).
+
+The plate has other neighbours at 0 V than the silicon. A metal plate
+lies 1.2 µm from the metal of the well's via stack (`Gated diode (P4)`_),
+where 150 V is 1.25 MV/cm across the dielectric between them. The plate
+current does not say which path conducted. The result is the weakest of
+them, which is the value a design with the same spacings needs.
+
+The voltage at which an oxide conducts depends on how long the field is
+applied, so the step time is part of the result. No simulation gives the
+value. The report lists, for each plate, the median plate voltage at
+100 nA over the dies and the field, or the voltage reached as a lower
+bound.
 
 Order of work
 -------------
@@ -1489,6 +1739,14 @@ each die, with the structure that set each (`Analysis script`_):
 The report holds the same table, with the voltage that each sweep
 reached, and names any of these wells that was not swept on the die.
 
+A limit is printed only when every well it rests on has been swept. Until
+then its row reads "wait" with the names of the wells still to sweep, and
+gives no number. After step 2 that is the case for CVNV, CVD and CVD2,
+whose wells are swept in step 4. A limit from part of the wells could lie
+above the breakdown voltage of the others. A well that cannot be swept on
+a die is declared with ``--lost DIE.STRUCTURE``, and the limit then rests
+on the remaining wells.
+
 The 22 structures with two pads are kept out of the general breakdown
 sweeps. Avalanche can charge the oxide and the surface that their other
 procedures read, so each gets those procedures first. On the eight gated
@@ -1499,15 +1757,19 @@ P5 comes first. It ends below avalanche, and its ring current shows from
 which well voltage the reading of P3 is valid. The sweep of P3 follows,
 to 1 µA, and is the first breakdown sweep of the structure.
 Two sweeps of P1 then complete the three, with the ring pad unprobed. The
+last sweep of P5, to the current limit, ends the work on the structure.
+The
 femtoampere reading of P3 is thus taken on a structure that has not been
 in avalanche, and the first sweep that the comparison uses is the first
 one made. The gated diodes with metal plates get P1 and the second part
 of P4 after that.
 
 The avalanche light is photographed on the copies after the sweeps at
-85 °C (`Breakdown sweep (P1)`_). The polysilicon plates come last of all,
-because their oxide may fail first. NGP4 is among them: its first part of
-P4 is made with the other gated diodes, and its P1 and second part here.
+85 °C (`Breakdown sweep (P1)`_). The polysilicon plates follow, because
+their oxide may fail first. NGP4 is among them: its first part of P4 is
+made with the other gated diodes, and its P1 and second part here. The
+oxide sweep of the eight gated diodes is the last measurement on a die,
+since it destroys them (`Oxide under a plate (P6)`_).
 
 .. list-table:: Order of work on each die
    :name: tab-hvt-order
@@ -1518,8 +1780,9 @@ P4 is made with the other gated diodes, and its P1 and second part here.
      - Procedure
      - Structures
    * - 1
-     - Contact check, with one substrate needle on NT1; P1 to 150 V
-     - Substrate needles; OPEN and OPENb
+     - Contact check, with the well needle on NT1 and one substrate
+       needle on a substrate pad; then P1 to 150 V
+     - NT1 and the substrate pads; OPEN and OPENb
    * - 2
      - First pass: P1
      - The 29 structures of :numref:`tab-hvt-first-pass`
@@ -1534,7 +1797,8 @@ P4 is made with the other gated diodes, and its P1 and second part here.
      - P4, first part
      - The eight gated diodes
    * - 6
-     - P5 to its limit; P3, the first breakdown sweep; P1 twice
+     - P5 to its limit; P3, the first breakdown sweep; P1 twice; P5 to
+       the current limit
      - The 14 structures with a pad on ring 1
    * - 7
      - P1
@@ -1549,31 +1813,36 @@ P4 is made with the other gated diodes, and its P1 and second part here.
        diodes
    * - 10
      - Avalanche light, at 25 °C
-     - NT20c or NT20d, NC0b or NC0c, and NC15b
+     - NT20c or NT20d, NC0b or NC0c, NC15b, DT20c, and NR3_2b or NAR3_2b
    * - 11
      - P1; on NGP4 also P4, second part
      - NP1, NP2, NP4, NP4b, NP6, NPM12, NPM12b, DPM12 and NGP4
    * - 12
+     - P6
+     - The eight gated diodes
+   * - 13
      - Comparison
      - Each structure against its prediction
 
 .. figure:: hvt-order.svg
    :name: fig-hvt-order
-   :alt: Flow of twelve steps on each die. 1, contact check of the
-         substrate needles, and OPEN and OPENb swept to 150 V. 2, the
-         first pass: P1 on the 29 structures of the decision. 3, P2 on
-         CVN, CVNb, CVN2 and CVN3, and the decision tables select the
-         process assumption. 4, P1 on DT20 with its copies, DT5, NT20V
-         and NT20Vb, then P2 on the other large wells. 5, the first part
-         of P4 on the eight gated diodes. 6, on the 14 contacted rings,
-         P5 to its limit, P3 as the first breakdown sweep, and P1 twice.
-         7, P1 on the other single-pad structures except the polysilicon
+   :alt: Flow of thirteen steps on each die. 1, contact check with the
+         well needle on NT1, and OPEN and OPENb swept to 150 V. 2, the
+         first pass: P1 on the 29 structures of the decision. 3, the
+         limits from the script, P2 on CVN, CVNb, CVN2 and CVN3, and the
+         decision tables select the process assumption. 4, P1 on DT20
+         with its copies, DT5, NT20V and NT20Vb, the limits from the
+         script, then P2 on the other large wells. 5, the first part of
+         P4 on the eight gated diodes. 6, on the 14 contacted rings, P5
+         to its limit, P3 as the first breakdown sweep, P1 twice and P5
+         to 10 µA. 7, P1 on the other single-pad structures except the polysilicon
          plates, and on the large wells on one die. 8, P1 and the second
          part of P4 on the gated diodes with metal plates. 9, at 85 °C,
          P1 on a subset and the first part of P4 again. 10, the
-         avalanche light on three copies. 11, the structures with
-         polysilicon plates. 12, comparison of each structure with its
-         prediction.
+         avalanche light on five copies. 11, the structures with
+         polysilicon plates. 12, the oxide sweep P6 on the eight gated
+         diodes, which destroys them. 13, comparison of each structure
+         with its prediction.
 
    Order of work on each die.
 
@@ -1602,7 +1871,9 @@ a factor of 3.44
 mean of that factor and the 1.15 of "the same", so it lies as far, in
 ratio, from either.
 
-One absolute limit stays. A common value for every N-well selects A or An
+One absolute limit stays for the surface P-well, and the deep layer has
+another, the predicted cap (:numref:`tab-hvt-deep-rule`). A common value
+for every N-well selects A or An
 only if it is below 30 V, the border below which a heavy surface limits
 (`Comparison with predictions`_), and B needs the plain wells at 30 V or
 more. A value on the wrong side of 30 V is not a scale error of the model
@@ -1784,14 +2055,16 @@ answer only when the capacitance call agrees with it.
      - L
    * - A tenth or less exceed, and the ratio of the first row is 1 within
        15 % and outside the range of its L prediction; six designs or
-       more, a ring design among them
+       more, a ring design among them, at a voltage that is the same as
+       the predicted cap
      - D
    * - More than a tenth exceed, and all stop at one voltage that is the
        same as the predicted cap; a ring design among them
      - D, with the plain well's edge weaker than its prediction
    * - A tenth or less exceed, but the first row is missing, a lower bound
        or not at 1, or fewer than six designs are measured, or no ring
-       design is among them
+       design is among them, or the designs do not stand at the predicted
+       cap
      - Pointer to D
    * - More than a tenth exceed, and all stop at one voltage that is not
        the predicted cap, or with no ring design among them
@@ -1814,6 +2087,23 @@ ring design among them. A plate that does not act, for instance over an
 oxide thicker than the simulated one, reads 1 under L as well. One plate
 at 1, as in the first pass, is therefore a pointer to D and no more, and
 so are plates at 1 on a die whose rings are all lost.
+
+The designs must also stand at the predicted cap, in this row as in the
+next. Plates and rings that add nothing stand at the plain well's
+voltage under L too. With every structure at 84 V against a predicted cap
+of 61.1 V, the ratios are those of D and the voltage is not, and the
+result is a pointer to D. The cap is an absolute voltage. A model that
+reads more than 15 % high or low for every structure therefore turns
+this answer into a pointer, which the capacitance or the avalanche light
+confirms.
+
+Near the predicted cap the breakdown voltages cannot tell D from L with
+terminations that add nothing. Plates and rings within 5 % of a plain
+well at 56 V fit both. So do plates and rings that all stop at one
+voltage 1.2 to 1.3 times the plain well, between 64 V and 69 V. Every D
+that rests on the breakdown voltages alone therefore says so in its
+reason: "or L with terminations that add nothing; the capacitance or the
+avalanche light confirms".
 
 The predicted cap is the median of the D predictions of the measured
 designs, 61.1 V under BD (:numref:`tab-hvt-pred-band`). The voltage found
@@ -1844,6 +2134,18 @@ Under A it is the only answer. Under An and B it confirms an answer or a
 pointer of the breakdown voltages. If it contradicts either, the deep
 layer is undecided, and the reason states both. It stands alone only when
 the breakdown voltages give nothing.
+
+The avalanche light joins them on the same footing
+(`Breakdown sweep (P1)`_). Light across the well bottom, on a capped
+design or on a plain well, selects D. Light at the edge or at the corner
+vertices of a capped design selects L: the edge limits that design, and
+no cap does. At the edge of a plain well alone it decides nothing, since
+a weak plain edge shows it under D as well.
+
+The light confirms an answer or a pointer of the breakdown voltages. If
+it contradicts them, or the capacitance call, the deep layer is
+undecided. Beside breakdown voltages that give nothing it does not
+decide, and under A it shows only where the surface limits a well.
 
 .. list-table:: Measurements that show a deep P layer under the N-wells
    :name: tab-hvt-deep
@@ -1879,6 +2181,10 @@ the breakdown voltages give nothing.
        below the L value
      - At or above it, up to 0.05 above the D value; outside both,
        neither
+   * - Avalanche light on a capped ring design, NR3_2b or NAR3_2b, with
+       DT20c as the picture of light across a well bottom
+     - At the edge or the corner vertices: the edge limits the design
+     - Across the well bottom, as on DT20c: the deep layer caps the well
    * - Profile of the wells under NAT beyond 10 V
      - Reported only: no simulated capacitance
      - Reported only: no simulated capacitance
@@ -2107,7 +2413,9 @@ ring 1 from its record of P3, when that record reaches 1 µA. It lists
 the voltage limit of P2 on every large well and of P5 on every contacted
 ring, with the structure that set it and the voltage the sweep reached.
 ``--limits`` prints that table alone, from the breakdown sweeps made so
-far (`Order of work`_). The report opens with the decision of
+far (`Order of work`_). The script reads the avalanche light from the
+column ``light`` of the P1 records. It reduces the last sweep of P5 and
+the oxide sweep P6 after the other procedures. The report opens with the decision of
 :numref:`tab-hvt-decision` and
 :numref:`tab-hvt-deep`, or the reason it is undecided, and the values
 behind it, the absolute windows among them. One row per structure then
@@ -2116,7 +2424,8 @@ measured and predicted ratios with their verdict, and the agreement range
 with the absolute verdict. The factor of each die and the result without
 any outlier follow, then each copy against its original, then P2 to P5,
 each with the verdict of its rule, and "no prediction" for every quantity
-the simulation does not give. A structure without a simulated value under
+the simulation does not give. The last sweep of P5 and the oxide sweep
+follow them. A structure without a simulated value under
 the family is reported with its measured values and no verdict. The report
 ends with the inconclusive items of
 :numref:`tab-hvt-inconclusive` that the records show, the current balance
@@ -2138,14 +2447,17 @@ spread of 3 % between dies. A structure without a value under the family
 takes that of the structure whose section it shares: a copy its
 original's, NH10 and NH35 that of NT20, and NAR5_2 that of NR5_2. A large
 well takes the value of the smallest well of its kind, CVN3 or CVNA3, and
-a deep N-well that of DT5. The large wells have their breakdown sweep on
+a deep N-well that of DT5. In the oxide sweep of the example the
+polysilicon plate conducts at 140 V and the metal plates hold 150 V;
+neither is a prediction. The large wells have their breakdown sweep on
 the first die only, as in :numref:`tab-hvt-order`, and the sweep of P3
 ends at 1 µA. The area capacitance is the published model
 times the simulated ratio of :numref:`tab-hvt-mc-cap` under the family's
 deep layer, linear between its biases.
 
-``test_analyse.py``, ``test_capacitance.py``, ``test_decide.py`` and
-``test_records.py`` run the script on such sets under five families,
+``test_analyse.py``, ``test_capacitance.py``, ``test_decide.py``,
+``test_light.py``, ``test_endsweeps.py`` and ``test_records.py`` run the
+script on such sets under five families,
 also with every prediction scaled by 0.7 and by 1.5. They check that the
 script recovers each family, the doping of the simulated curve within
 1 %, the punch-through voltages within one step and a flagged current
@@ -2174,6 +2486,17 @@ plate lost, stays undecided beside a capacitance call of L. BL with every
 plate 10 % or 20 % weak, or every ring 10 % weak, stays undecided beside a
 call of D. One
 ineffective plate in the first pass under BL gives a pointer to D, not D.
+
+Under BL and AnL with every plate and ring held within 5 % of its plain
+well, a set at 84 V gives a pointer to D. A set at 56 V gives D, with
+the reason naming the other reading. Light at the edge of NR3_2b then
+leaves it undecided, and light across the bottom confirms it.
+
+Further sets check the last sweep of P5: under BD it reads the
+punch-through voltage of the gap of 5 µm, which the first sweep cannot,
+and the breakdown voltage at 8 µm. Under BL the gap of 2 µm ends on the
+ring current, and its breakdown is reported as not reached. They check
+the oxide sweep, and a limit that waits for NT20V and NT20Vb.
 The last sets hold names in capitals,
 a hot sweep after walk-out, P5 without a substrate current and a
 capacitance sweep beyond its bias limit:
@@ -2210,6 +2533,12 @@ structures, and some not at all (:numref:`tab-hvt-tell`).
        exceed with the pattern among them, and the capacitance wells. Plain wells alone cannot: their predictions under L, under
        L with heavier substrate and under D lie within a few volts
        (:numref:`tab-hvt-pred-b`)
+   * - Deep P layer under N-wells (D), or none with terminations that
+       add nothing, when every plate and ring stops near the predicted
+       cap
+     - Not by breakdown voltages
+     - The capacitance wells, or the avalanche light on NR3_2b or
+       NAR3_2b against the picture of DT20c (:numref:`tab-hvt-deep`)
    * - Whether a plate rescues a 90° vertex
      - Yes
      - NM1_6C0 against NC0 and against NM1_6, with the photographs of the
@@ -2254,6 +2583,22 @@ says nothing about terminations: every N-well structure breaks down at the
 same low voltage. That is a valid result. It would show that no junction
 of an N-well to the substrate reaches 57 V in this process as it stands.
 
+Each outcome of the decision leads to a design step
+(:numref:`tab-hvt-outcomes`). Under L with a clear edge, a termination and
+a spacing rule come directly from the measured structures. Under D, and
+under A, no junction termination holds the working voltage with margin,
+and the next step is a route that isolates by oxide or outside the die
+(:ref:`hv-routes`). The oxide sweep supplies the field that those routes
+rest on (`Oxide under a plate (P6)`_). The voltages of the table are the
+nominal predictions.
+
+.. csv-table:: Process outcomes, what the measurements show, and the
+               design step that follows
+   :name: tab-hvt-outcomes
+   :file: hvt-tab-outcomes.csv
+   :header-rows: 1
+   :widths: 10 30 30 30
+
 Sample size and records
 -----------------------
 
@@ -2261,16 +2606,18 @@ At least five dies are measured, taken from different positions along the
 reel on which the bare dies arrive [HV-WS-SITE]_. Dies from one position
 may be neighbours on the wafer, and would understate the spread.
 
-The whole die takes about 17 hours of probing: 6.4 hours of P1 with the
+The whole die takes about 17 hours of probing: 6.6 hours of P1 with the
 avalanche light, 3.0 of P2 with its corrections, 2.1 of P3, 2.0 of P4,
-0.4 of P5 and 2.7 at 85 °C (:download:`calc.py <calc.py>`, section 6).
-Five dies take about 83 hours. The first pass takes 1.7 hours per die,
-8.6 hours for five.
+0.7 of P5, 0.2 of P6 and 2.7 at 85 °C
+(:download:`calc.py <calc.py>`, section 6). Five dies take about 87
+hours. The first pass takes 1.7 hours per die, 8.6 hours for five.
 
 The figures assume 60 s to place the probes, full sweeps of 300 steps of
 100 ms with four changes of range, the averaging of
 :numref:`tab-hvt-instrument` in P2, 3 s per step in P3 and 1 s per step
-in P4. They also assume 30 minutes to heat the chuck and 30 to cool it,
+in P4. They assume five structures photographed, two sweeps of P5 on
+each contacted ring, and 150 steps of 100 ms in P6. They also assume 30
+minutes to heat the chuck and 30 to cool it,
 10 minutes of open and short correction per die, and P1 on the large
 wells on one die of the five. They are estimates, not measurements.
 
@@ -2286,7 +2633,8 @@ column, and refuses only a name that is not on the die. A separate file per
 session records the instruments, their settings, the probe positions and
 the position of each die on the reel.
 
-Every file has all the columns, with a header row. Values are in the
+Every file has all the columns but the optional last one, with a header
+row. Values are in the
 units the names give. A cell that does not apply is left empty. A current
 is positive when it flows from the instrument into the pad. The
 comparison uses magnitudes, so an instrument with the opposite convention
@@ -2305,7 +2653,7 @@ gives the same result.
      - Name of the structure, as in :numref:`tab-hvt-index` or as on the
        die, in any letter case
    * - ``procedure``
-     - P1 to P5
+     - P1 to P6
    * - ``sweep``
      - Index of the sweep of that procedure on that structure and die,
        from 1, in the order made at every temperature
@@ -2324,12 +2672,18 @@ gives the same result.
      - Capacitance, dissipation factor and frequency, for P2
    * - ``time_s``
      - Time since the start of the sweep
+   * - ``light``
+     - Optional, in a P1 record made after a photograph of the avalanche
+       light: ``bottom``, ``edge`` or ``none seen``
 
 A procedure needs some cells in every row: P1 the well voltage and
 current; P2 the bias, capacitance, dissipation factor and frequency; P3
 also the ring voltage; P4 also the plate voltage and current; P5 the
-well and ring currents. P5 also holds the substrate current where a
-channel measures it. The first sweep at 25 °C is the lowest index whose
+well and ring currents. P6 needs the well voltage, 0 V, and the plate
+voltage and current. P5 also holds the substrate current where a channel
+measures it. The record of P5 with index 1 is the sweep to its limit, and
+the one with index 2 the last sweep, to the current limit. The first
+sweep at 25 °C is the lowest index whose
 temperature lies between 20 °C and 30 °C, and the third is the third such
 sweep. A sweep between 80 °C and 90 °C counts as one at 85 °C, and the
 last sweep at 25 °C is the highest such index below it. On a structure
@@ -2344,7 +2698,18 @@ The well probe carries up to 150 V and is bare metal. The current limit of
 instrument can supply far more. The source-measure unit's interlock is
 wired to the cover of the probe station, so that the output is off
 whenever the cover is open. Probes are moved only with the output off and
-the well pad at 0 V.
+the well pad at 0 V. The plate probe of P6 carries the same 150 V.
+
+In P2 the substrate needle, the substrate pads, the back of the die and
+the chuck carry the bias, down to −60 V. The chuck is a large bare
+surface, and the capacitors of a bias tee stay charged when the output is
+switched off: up to 60 V and 1.8 mJ. The interlock covers the bias
+channel as well. The cover is opened only after the bias has returned to
+0 V and the channel reads less than 1 nA
+(`Capacitance against voltage (P2)`_). If the interlock trips during a
+sweep, the output is switched on again at 0 V with the cover closed, so
+that the capacitors discharge through the feed resistor before anything
+is touched.
 
 Inconclusive results
 --------------------
@@ -2400,8 +2765,8 @@ check for each (:numref:`tab-hvt-inconclusive`).
      - Probes, the second pad and the chuck connection checked, and the
        sweep repeated
    * - Avalanche before the sweep of P3
-     - A P5 sweep ends on the substrate current, with less current in the
-       ring
+     - The first P5 sweep ends on the substrate current, with less
+       current in the ring
      - Listed in the report. The sweep of P3 is then not the first
        avalanche of the structure, and its breakdown voltage is read as a
        second sweep
@@ -2457,4 +2822,12 @@ Open questions
   the pad's neighbours at a pitch of 150 µm? No voltage rating is
   published for the passivation or the pad.
 * Is 150 V enough? If a structure does not break down by 150 V, only a
-  lower bound is recorded.
+  lower bound is recorded. The oxide sweep reaches 4.81 MV/cm under
+  polysilicon but only 1.27 MV/cm under Metal1 and 0.65 MV/cm under
+  Metal2 (`Oxide under a plate (P6)`_).
+* Can the camera tell light across the bottom of a well from light along
+  its edge, on a well 40 µm across? DT20c gives the picture to compare
+  with, but none has been taken.
+* What voltage and surge do the terminals of the capacitance meter at
+  hand withstand? The manual decides between its own protection, the
+  clamp and the maker's fixture (`Capacitance against voltage (P2)`_).
