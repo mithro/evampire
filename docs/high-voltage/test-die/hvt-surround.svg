@@ -13,7 +13,7 @@
 <rect x="396.3" y="150" width="61.1" height="10" rx="0" fill="#7fa7d6" stroke="#222222"/>
 <text x="152.1" y="172" text-anchor="middle" font-size="11" font-weight="normal" fill="#222222">N+</text>
 <text x="426.8" y="172" text-anchor="middle" font-size="11" font-weight="normal" fill="#222222">P+</text>
-<text x="604" y="238" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">P substrate</text>
+<text x="390.3" y="238" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">P substrate</text>
 <rect x="150.1" y="122" width="4" height="28" rx="0" fill="#9aa5b1" stroke="none"/>
 <rect x="121.6" y="114" width="61.1" height="8" rx="0" fill="#9aa5b1" stroke="#222222"/>
 <rect x="424.8" y="122" width="4" height="28" rx="0" fill="#9aa5b1" stroke="none"/>
