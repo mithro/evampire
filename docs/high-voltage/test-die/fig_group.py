@@ -145,9 +145,9 @@ def dualgate():
 def plates():
     sets = [("polysilicon", [(1, "NP1"), (2, "NP2"), (4, "NP4"),
                              (6, "NP6")]),
-            ("Metal1", [(3, "NM1_3"), (6, "NM1_6"), (10, "NM1_10"),
-                        (15, "NM1_15")]),
-            ("Metal2", [(6, "NM2_6"), (9, "NM2_9"), (12, "NM2_12")])]
+            ("Metal1", [(1.5, "NM1_1p5"), (3, "NM1_3"), (6, "NM1_6"),
+                        (10, "NM1_10"), (15, "NM1_15")]),
+            ("Metal2", [(3, "NM2_3"), (6, "NM2_6"), (12, "NM2_12")])]
     cols = ("#8e44ad", COLOUR["BL"], "#16a085")
     curves = [(f"{lab}, BL", "BL", pts, col)
               for (lab, pts), col in zip(sets, cols)]
@@ -156,13 +156,15 @@ def plates():
                for proc in ("BD", "AL") if proc in pd.PRED["processes"]]
     return trend("Field plates: breakdown against plate length",
                  "length of the plate beyond the well edge (µm)",
-                 [(x, str(x)) for x in (1, 2, 3, 4, 6, 9, 12, 15)], curves)
+                 [(x, str(x)) for x in (1, 2, 3, 4, 6, 10, 12, 15)], curves,
+                 "NM1_1p5 lies at 1.5 µm, between the marks at 1 µm and "
+                 "2 µm.")
 
 
 def natplates():
     sets = [("Metal1", [(3, "NAM1_3"), (6, "NAM1_6"), (10, "NAM1_10"),
                         (15, "NAM1_15")]),
-            ("Metal2", [(6, "NAM2_6"), (9, "NAM2_9"), (12, "NAM2_12")])]
+            ("Metal2", [(6, "NAM2_6"), (12, "NAM2_12")])]
     curves = [(f"{lab}, {f}", f, pts, col)
               for (lab, pts), col in zip(sets, (COLOUR["AnL"], "#16a085"))
               for f in ("AnL",) if f in pd.PRED["processes"]]
@@ -170,7 +172,7 @@ def natplates():
                for f in ("BL", "AL") if f in pd.PRED["processes"]]
     return trend("Plates under NAT: breakdown against plate length",
                  "length of the plate beyond the well edge (µm)",
-                 [(x, str(x)) for x in (3, 6, 9, 12, 15)], curves,
+                 [(x, str(x)) for x in (3, 6, 10, 12, 15)], curves,
                  "The stepped plate NAM12 is in the table of its entry.")
 
 
@@ -200,10 +202,10 @@ def natrings():
 
 
 def contact():
-    plain = [(2, "NR1S2"), (3, "NR1S3"), (5, "NR1S5"), (6.5, "NR1S6p5"),
-             (8, "NR1S8"), (12, "NR1S12")]
-    nat = [(2, "NAR1S2"), (3, "NAR1S3"), (5, "NAR1S5"), (6.5, "NAR1S6p5"),
-           (8, "NAR1S8"), (12, "NAR1S12")]
+    plain = [(2, "NR1S2"), (3, "NR1S3"), (4, "NR1S4"), (5, "NR1S5"),
+             (6.5, "NR1S6p5"), (8, "NR1S8")]
+    nat = [(2, "NAR1S2"), (3, "NAR1S3"), (4, "NAR1S4"), (5, "NAR1S5"),
+           (6.5, "NAR1S6p5"), (8, "NAR1S8")]
     curves = [(f"plain, {f}", f, plain) for f in ("AL", "BL")
               if f in pd.PRED["processes"]]
     curves += [(f"under NAT, {f}", f, nat, "#2e8b57") for f in ("AnL",)
@@ -294,8 +296,8 @@ ALT = {
     "natrings": _BV + "the number of floating rings under NAT, one to "
                 "five" + _END,
     "contact": _BV + "the gap from the well to the contacted ring 1, from "
-               "2 µm to 12 µm with a step at 6.5 µm, plain and under NAT, with ring 1 "
-               "floating" + _END,
+               "2 µm to 8 µm with a step at 6.5 µm, plain and under NAT, "
+               "with ring 1 floating" + _END,
     "gated": _BV + "six of the eight gated diodes, the two copies left "
              "out, with the plate joined to the well and with the plate at "
              "0 V" + _END,

@@ -238,7 +238,7 @@ def p5():
     if not seen:
         b.append(text(ax.x0 + ax.w / 2, ax.y0 + ax.h / 2,
                       "not yet simulated", size=13))
-    b.append(text(20, h - 28, "Dashed: NAR1S2 to NAR1S12, the contacted "
+    b.append(text(20, h - 28, "Dashed: NAR1S2 to NAR1S8, the contacted "
                   "rings under NAT.", anchor="start", size=11))
     b.append(text(20, h - 12, "Open triangle: the ring current did not "
                   "reach 1 nA by the end of the sweep.", anchor="start",

@@ -37,7 +37,7 @@ import tables
 # Structures that the pages name on purpose although they are no longer on
 # the die: the record of what the reviews removed.
 REMOVED = {"DT35", "DC15", "DW3", "DW6", "DM1_3", "NT35", "NA0p6T35",
-           "DAo1T35"}
+           "DAo1T35", "NR1S12", "NAR1S12", "NM2_9", "NAM2_9"}
 NAME = re.compile(r"\b(?:[ND][A-Za-z]{1,3}\d[A-Za-z0-9_]*|CV[NDA]+\d?[bV]?"
                   r"|OPENb?)\b")
 PAGES = ("structures.rst", "method.rst", "predictions.rst", "submission.rst",
