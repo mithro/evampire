@@ -467,26 +467,30 @@ edge, its copy, the square corner and the Metal1 plate.
 6 V area
 --------
 
-Group 6 lies under the layer that marks the area of the 6 V transistors,
-which covers each structure whole (:numref:`fig-hvt-dualgate`,
-:numref:`tab-hvt-dualgate`). The two N-well diode models of the PDK have
+Group 6 lies under the layer that marks the area of the 6 V transistors
+(:numref:`fig-hvt-dualgate`, :numref:`tab-hvt-dualgate`). The two N-well diode models of the PDK have
 the same capacitance and different breakdown voltages, 11 V in the 3.3 V
 model and 14 V in the 6 V model [HV-GF180-MODELS]_. Equal capacitance
 suggests the same well, so a difference would lie in what surrounds it.
 
-NT20V and its copy NT20Vb are the plain well, NW0V the well against a
-drawn P-well, and NM1_6V, NA0p6V and NR1_2V a plate, NAT and a ring, each
-against its twin in the 3.3 V area. The large well CVNV checks the equal
-capacitance (group 13).
+NT20V and its copy NT20Vb are the plain well with the layer over the
+whole structure. NT20Vw has it over the well and its edge only, to 0.5 µm
+beyond the edge, and NT20Vt over the termination only, outside that line.
+With NT20, which has none, the four locate where the 6 V area changes the
+junction. NW0V, the well against a drawn P-well, and NA0p6V, the well
+under NAT, are each compared with their twin in the 3.3 V area. The large
+well CVNV checks the equal capacitance (group 13).
 
 .. figure:: hvt-dualgate.svg
    :name: fig-hvt-dualgate
-   :alt: Cross-section of structure NW0V: an N-well with its N+ ring, a
-         drawn P-well from the well edge past the P+ ring, and above the
-         whole structure a dashed band marking the layer of the 6 V area.
+   :alt: Three cross-sections of the plain well, an N-well with its N+
+         ring and a P+ ring 20 µm out. A dashed band marks the layer of the
+         6 V area: over the whole structure in NT20V, over the well and
+         0.5 µm beyond its edge in NT20Vw, and over the rest, from 0.5 µm
+         beyond the edge outwards, in NT20Vt.
 
-   The 6 V area: the layer that selects the thick gate oxide covers the
-   whole structure.
+   The 6 V area over the whole structure, over the well only, and over
+   the termination only.
 
 .. csv-table:: Group 6, structures in the 6 V area
    :name: tab-hvt-dualgate
@@ -536,7 +540,9 @@ terminations that matter. Rules NAT.9 and NAT.12 forbid polysilicon under
 NAT [HV-GF180-DRM]_ (Section 10.5), so no member has a polysilicon plate,
 and the stepped plate NAM12 has Metal1 to 5 µm and Metal2 to 9 µm only.
 NAM1_6 has a copy, NAM1_6b, because under assumption An the two decide
-the deep-layer question.
+the deep-layer question. NAM12 against NM12 shows what NAT changes under
+the same stepped plate, and NAM1_15, like NM1_15, has its P+ ring 30 µm
+out.
 
 .. figure:: hvt-natplates.svg
    :name: fig-hvt-natplates
@@ -612,9 +618,9 @@ its potential can be measured directly (:numref:`fig-hvt-contact`,
 :numref:`tab-hvt-contact`). Held at 0 V through its pad, a contacted ring
 is a neighbouring well, and the gap is the spacing that a well at the
 working voltage needs from a well at another voltage. The plain series
-has a single ring at 2 µm, 3 µm, 5 µm, 8 µm and 12 µm, and NR4S has four
-rings. The series under NAT repeats the five gaps. NR1S3, NR1S5 and NAR1S3
-have one copy each, at the other end of the die.
+has a single ring at 2 µm, 3 µm, 5 µm, 6.5 µm, 8 µm and 12 µm, and NR4S
+has four rings. The series under NAT repeats the six gaps. NR1S5 has one
+copy, at the other end of the die.
 
 .. figure:: hvt-contact.svg
    :name: fig-hvt-contact
@@ -664,7 +670,7 @@ Large wells and open references
 
 Group 13 has eleven wells large enough for their capacitance to be
 measured (:numref:`fig-hvt-large`, :numref:`tab-hvt-large`). A plain
-N-well comes at sides of 200 µm, 100 µm and 50 µm: CVN with its copy CVNb,
+N-well comes at sides of 200 µm, 100 µm and 76 µm: CVN with its copy CVNb,
 CVN2 and CVN3. Three sizes separate the capacitance of the flat bottom
 from that of the edge, with a residual that checks the separation
 (:ref:`hv-test-method`). Their P+ ring is 6 µm from the well edge, to keep
@@ -673,11 +679,16 @@ the sizes differ in size alone. CVD and CVD2 are deep N-wells of 200 µm
 and 100 µm, which separate the two parts for the deep N-well as well.
 
 CVNA2, CVNA with its copy CVNAb, and CVNA3 are N-wells of 200 µm, 100 µm
-and 50 µm with NAT round them from 0.6 µm. If NAT clears the P-well from
+and 76 µm with NAT round them from 0.6 µm. If NAT clears the P-well from
 their edges, they break down later than the plain wells, and their
 capacitance can be followed to a higher voltage and so to a greater
 depth. That depth is where a deep P layer under the N-well would show.
-Their fill is blocked over the termination zone only. CVNV is an N-well of
+Their fill is blocked over the termination zone only. Their P+ ring is
+20 µm out, except on CVNA2, where 11 µm is the most that keeps the fill
+block over its termination under the 15000 µm² that rule DE.3 allows; the
+fit under NAT therefore mixes two edges. CVNb and CVNAb stand in the
+second band, under 1 mm from their originals, so they measure
+repeatability and not a gradient. CVNV is an N-well of
 100 µm in the 6 V area. The PDK models give it the capacitance of CVN2,
 which it is compared with.
 
@@ -689,7 +700,7 @@ other reading includes.
 .. figure:: hvt-large.svg
    :name: fig-hvt-large
    :alt: Plan views to one scale, in two bands. The northern band holds
-         CVD2, a deep N-well 100 µm across; CVN3 and CVNA3, wells 50 µm
+         CVD2, a deep N-well 100 µm across; CVN3 and CVNA3, wells 76 µm
          across without and with NAT; CVNb, 200 µm across; CVNV, 100 µm
          across in the 6 V area; and CVNAb, 100 µm across with NAT. The
          southern band holds CVN and CVD, 200 µm across; CVN2, 100 µm;

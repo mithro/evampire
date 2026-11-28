@@ -237,7 +237,7 @@ southern sites and OPENb among the northern ones, 1.8 mm apart. A Metal5 pad of 
 directly over the substrate would have about 58 fF. Dummy Metal4 fill lies
 under every pad, which raises that value by an amount the layout does not
 fix. OPEN carries the same fill, so the subtraction removes it. The three
-N-wells are expected to have 0.43 pF, 1.7 pF and 6.4 pF
+N-wells are expected to have 0.98 pF, 1.7 pF and 6.4 pF
 (:download:`calc.py <calc.py>`, section 2).
 
 A well's capacitance has a part from its flat bottom, in proportion to its
@@ -279,7 +279,7 @@ separation:
      - None
 
 The N-wells without NAT are one set: CVN with its copy CVNb, CVN2 and
-CVN3, 200 µm, 100 µm and 50 µm across. The wells under NAT are another:
+CVN3, 200 µm, 100 µm and 76 µm across. The wells under NAT are another:
 CVNA2, CVNA with its copy CVNAb, and CVNA3. With two sizes the equations
 are solved exactly and leave no residual, which is the case of the deep
 N-wells CVD and CVD2.
@@ -287,10 +287,10 @@ N-wells CVD and CVD2.
 As a worked example, the published N-well model has
 :math:`1.4914 \times 10^{-4}` F/m² and :math:`5.8719 \times 10^{-10}` F/m
 at zero bias [HV-GF180-MODELS]_. Those values predict 6.378 pF for CVN,
-1.669 pF for CVN2 and 0.433 pF for CVN3, and the fit of the three gives
+1.669 pF for CVN2 and 0.983 pF for CVN3, and the fit of the three gives
 back the model with no residual. If CVN3 alone reads 5 % high, the fit
-gives :math:`1.446 \times 10^{-4}` F/m², 3 % low, and
-:math:`7.59 \times 10^{-10}` F/m, with a largest residual of only 1.2 %
+gives :math:`1.432 \times 10^{-4}` F/m², 4 % low, and
+:math:`8.33 \times 10^{-10}` F/m, with a largest residual of only 2.0 %
 (:download:`calc.py <calc.py>`, section 2). A fit with two free parts
 absorbs most of an error on one size.
 
@@ -298,10 +298,12 @@ The residual therefore detects a gross error, not a small one. A set
 whose largest residual exceeds 2.5 % gives no layer call, and the report
 names the call it would have given. The 2.5 % is the error of a reading
 that the layer test below allows. The edge supplies 7 % of the capacitance
-of CVN, 13 % of CVN2 and 23 % of CVN3, so the separation matters most on
-the smallest well. CVN3 has only 0.43 pF, and the meter's resolution of
-10 fF is 2.3 % of it, so its readings are averaged over several
-measurements.
+of CVN, 13 % of CVN2 and 17 % of CVN3, so the separation matters most on
+the smallest well. CVN3 has 0.98 pF at 0 V and about 0.4 pF at 10 V, so
+the meter's resolution of 10 fF is 1 % to 2.5 % of it, and its readings
+are averaged over several measurements. CVNA2 has its P+ ring at 11 µm
+and the other wells under NAT at 20 µm, so the fit under NAT mixes two
+edges, and its residual includes that difference.
 
 The doping follows from how the area capacitance changes with bias. For a
 junction far more heavily doped on one side, each bias gives the doping at
@@ -532,8 +534,8 @@ reaches it, and then follows the well at a fixed step below it
 (:ref:`hv-grading`). The well voltage at which the ring starts to follow is
 the :term:`punch-through` voltage of the gap. The procedure applies to
 the 14 structures with a pad on ring 1 (:numref:`fig-hvt-conn-p3`), six
-of them under NAT. On the rings at 5 µm, 8 µm and 12 µm, plain and under
-NAT, the ring is reached late or not at all, so P5 is their main
+of them under NAT. On the rings at 5 µm, 6.5 µm, 8 µm and 12 µm, plain
+and under NAT, the ring is reached late or not at all, so P5 is their main
 procedure. Their floating potential is recorded all the same.
 
 .. figure:: hvt-conn-p3.svg
@@ -1014,12 +1016,12 @@ simulated range of dopings when P2 gives none.
 
 The result is the spacing rule for wells at different voltages. Rule NW.2b
 allows 1.4 µm, for circuits at 6 V or less (:numref:`tab-hvt-rules`). The
-rings at 1.6 µm, 2 µm and 3 µm are reached at low voltages. NR1S5, NR1S8
-and NR1S12, with a ring at 5 µm, 8 µm and 12 µm, show what spacing a well
-at the working voltage needs from a neighbour at another voltage. Their
-gaps have no NAT, so under assumption An they are limited by P-well as
-under A. NAR1S2, NAR1S3, NAR1S5, NAR1S8 and NAR1S12 repeat the five gaps
-under NAT, and give the spacing where NAT is what clears the edge.
+rings at 1.6 µm, 2 µm and 3 µm are reached at low voltages. NR1S5,
+NR1S6p5, NR1S8 and NR1S12, with a ring at 5 µm, 6.5 µm, 8 µm and 12 µm,
+show what spacing a well at the working voltage needs from a neighbour at
+another voltage. Their gaps have no NAT, so under assumption An they are
+limited by P-well as under A. NAR1S2 to NAR1S12 repeat the six gaps under
+NAT, and give the spacing where NAT is what clears the edge.
 
 The onset in P3 and the punch-through voltage here are not the same
 number. P3 responds to femtoamperes and this procedure to 1 nA, six
@@ -1169,10 +1171,13 @@ with a distant ring are much higher, a P+ region close to the well can
 explain the published value. The simulation gives NT1 a value far above
 14 V under B, so a value near 14 V there would disagree with the model as
 well. The mean of NT20V and NT20Vb against the group 1 value shows whether
-the 6 V area differs, and the rest of group 6 shows in which surrounding.
-NT20L against NT20 shows how far the lead moves a result. NW2 and NW10
-refine the P-well series, and NA1, NA2 and NA4 show at what width the
-strip beside NAT fills with P-well.
+the 6 V area differs. NT20Vw, with the layer over the well only, and
+NT20Vt, with it over the termination only, show which of the two carries
+a difference, and NW0V and NA0p6V which surrounding. NT20L against NT20
+shows how far the lead moves a result. NW2 and NW10 refine the P-well
+series. NA1, NA2 and NA4 show at what width the strip beside NAT fills
+with P-well; no simulated process gives them a prediction of their own,
+so they are measurements only.
 
 The second question is answered by breakdown voltages only if some N-well
 edge is clear of P-well, under An or B (:numref:`tab-hvt-deep`). Under A
@@ -1396,7 +1401,7 @@ below breakdown is compared by area and perimeter, without a prediction.
 Copies across the die
 ~~~~~~~~~~~~~~~~~~~~~
 
-The die is 5 mm tall, and 41 structures are copies of another, 33 of
+The die is 5 mm tall, and 39 structures are copies of another, 31 of
 them 1.7 mm to 3.3 mm from their originals. A gradient of the
 process along the die, such as a dose or an oxide thickness that changes
 across the wafer, would move every far copy the same way against its
@@ -1544,10 +1549,10 @@ structures, and some not at all (:numref:`tab-hvt-tell`).
        its prediction both fit the known direction of the corner sections
    * - A plain well in the 6 V area against one in the 3.3 V area
      - By more than the spread
-     - The mean of NT20V and NT20Vb against the four copies of NT20; NW0V,
-       NM1_6V, NA0p6V and NR1_2V for the surrounding that differs, and
-       CVNV for the capacitance. The layer covers well and termination
-       together, so the die cannot tell which of the two differs
+     - The mean of NT20V and NT20Vb against the four copies of NT20;
+       NT20Vw and NT20Vt for whether the well or its termination differs,
+       within the 0.5 µm strip their common edge leaves; NW0V and NA0p6V
+       for the surrounding; and CVNV for the capacitance
    * - A gradient along the die, or random spread
      - Yes, beyond 15 % between a pair
      - The copies against their originals, by distance
@@ -1714,8 +1719,8 @@ Open questions
 * Does the deep P layer, if it exists, lie where the capacitance test
   expects it? No simulated capacitance extends beyond 10 V, so the deeper
   profile of the wells under NAT has no prediction to meet.
-* Can the meter resolve CVN3 and CVNA3? At 0.43 pF and less, 10 fF is
-  more than 2 % of the reading, and the residual test allows 2.5 %.
+* Can the meter resolve CVN3 and CVNA3? At about 0.4 pF at 10 V, 10 fF is
+  2.5 % of the reading, the whole of what the residual test allows.
 * How far does the D curve move with the depth of the deep P layer? The
   ceilings of :numref:`tab-hvt-cap-sens` show that depth to be uncertain,
   but the capacitance record holds one depth only, so the D side of the
