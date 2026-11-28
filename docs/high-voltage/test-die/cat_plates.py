@@ -34,7 +34,7 @@ E["NP2"] = dict(
       "range.",
     l="As for {NP1}.")
 E["NP4"] = dict(
-    p="The longest polysilicon plate: 4 µm, most of the depletion width.",
+    p="A polysilicon plate of 4 µm, most of the depletion width.",
     w="The plate depletes nearly the whole width that the region would "
       "reach unaided. At its end, the silicon is near the substrate's "
       "potential while the plate is at the well's, so almost the full "
@@ -44,10 +44,13 @@ E["NP4"] = dict(
        ("NM1_6", "polysilicon over 0.32 µm in place of Metal1 over "
                  "1.18 µm"),
        ("NGP4", "the plate joined to the well in place of on its own "
-                "pad")],
+                "pad"),
+       ("NP6", "a plate of 4 µm in place of 6 µm"),
+       ("NP4b", "nothing: a second copy far to the north")],
     m="A second sweep straight after the first shows whether the oxide "
       "survived.",
-    r="The highest value of the polysilicon series, if the oxide holds.",
+    r="Above {NP2} and close to {NP6}: the gain of polysilicon has "
+      "stopped near 4 µm, if the oxide holds.",
     l="The oxide may fail before the silicon does. A sweep that cannot "
       "be repeated is an oxide failure, not a junction breakdown.")
 E["NM1_3"] = dict(
@@ -57,6 +60,7 @@ E["NM1_3"] = dict(
       "depletion region only a little beyond the curved edge.",
     c=[("NT20", "a Metal1 plate of 3 µm in place of none"),
        ("NM1_6", "a plate of 3 µm in place of 6 µm"),
+       ("NM2_3", "Metal1 in place of Metal2 at the same length"),
        ("NP2", "Metal1 in place of polysilicon at a similar length")],
     m="",
     r="Above {NT20}: Metal1 alone is a usable plate.",
@@ -70,6 +74,9 @@ E["NM1_6"] = dict(
       "edge to under the plate's end.",
     c=[("NM1_3", "a plate of 6 µm in place of 3 µm"),
        ("NM1_10", "a plate of 6 µm in place of 10 µm"),
+       ("NM1_6b", "nothing: a second copy"),
+       ("NM1_6c", "nothing: a third copy, far to the north"),
+       ("NM1_6V", "the 3.3 V area in place of the 6 V area"),
        ("NGM1", "the plate joined to the well in place of on its own "
                 "pad"),
        ("NAM1_6", "no NAT in place of NAT under the plate")],
@@ -83,12 +90,14 @@ E["NM1_10"] = dict(
     w="The surface under the first 5 µm to 6 µm is already depleted by "
       "the junction. Beyond that the plate adds depleted surface that "
       "holds little voltage, and brings its end nearer the P+ ring.",
-    c=[("NM1_6", "a plate of 10 µm in place of 6 µm")],
+    c=[("NM1_6", "a plate of 10 µm in place of 6 µm"),
+       ("NM1_15", "a plate of 10 µm in place of 15 µm")],
     m="",
     r="Equal to {NM1_6}: the gain has stopped, and area spent on a "
       "longer plate is wasted.",
     l="The plate's end is 10 µm from the P+ ring, so a loss could come "
-      "from that distance.")
+      "from that distance; {NM1_15} brings the end to 5 µm and shows "
+      "how fast such a loss grows.")
 E["NM2_6"] = dict(
     p="A Metal2 plate of 6 µm: the same length as {NM1_6} over twice the "
       "oxide.",
@@ -96,6 +105,7 @@ E["NM2_6"] = dict(
       "strongly as Metal1. It depletes the surface less, and leaves a "
       "lower field at its own end and in the oxide.",
     c=[("NM1_6", "Metal2 in place of Metal1 at the same length"),
+       ("NM2_3", "a plate of 6 µm in place of 3 µm"),
        ("NM2_12", "a plate of 6 µm in place of 12 µm")],
     m="",
     r="Below {NM1_6}: at this length the thinner oxide wins.",
@@ -110,11 +120,13 @@ E["NM2_12"] = dict(
       "under the plate has room to fall more gradually before the "
       "plate's end.",
     c=[("NM2_6", "a plate of 12 µm in place of 6 µm"),
-       ("NM1_10", "Metal2 in place of Metal1 at a similar length")],
+       ("NM1_10", "Metal2 in place of Metal1 at a similar length"),
+       ("NM2_12b", "nothing: a second copy far to the north"),
+       ("NAM2_12", "no NAT under the plate in place of NAT")],
     m="",
     r="Above {NM2_6}: Metal2 wants more length than Metal1.",
-    l="The plate's end is 8 µm from the P+ ring, the closest of any "
-      "plate.")
+    l="The plate's end is 8 µm from the P+ ring. Only {NM1_15}, whose "
+      "end is 5 µm from it, comes closer.")
 E["NPM12"] = dict(
     p="A stepped plate of three layers: polysilicon to 2 µm, Metal1 to "
       "5 µm and Metal2 to 9 µm.",
@@ -123,27 +135,35 @@ E["NPM12"] = dict(
       "single plate end carries the whole field peak, and the oxide "
       "under the polysilicon sees only the first part of the voltage.",
     c=[("NP2", "three stepped layers in place of polysilicon alone"),
-       ("NM1_6", "three stepped layers in place of Metal1 alone")],
+       ("NM1_6", "three stepped layers in place of Metal1 alone"),
+       ("NAM12", "a polysilicon step and no NAT in place of two metal "
+                 "steps over NAT"),
+       ("DPM12", "an N-well in place of a deep N-well"),
+       ("NPM12b", "nothing: a second copy far to the north")],
     m="",
     r="Above every single-layer plate: stepping is worth its "
       "complexity. Equal to the best single plate: it is not.",
-    l="It is the only stepped plate on an N-well, so the lengths of its "
-      "steps are not varied.")
+    l="The lengths of its steps are not varied: its copy and the stepped "
+      "plates on {NAM12} and {DPM12} keep the same metal steps.")
 E["NM1_6b"] = dict(
-    p="A second copy of the Metal1 plate of 6 µm. It is the other half "
-      "of the ratio that decides the deep-layer question.",
+    p="A second copy of the Metal1 plate of 6 µm, one of the three "
+      "plated wells whose ratio to the plain wells decides the "
+      "deep-layer question.",
     w="The drawing is identical to {NM1_6}. A plate raises the breakdown "
       "voltage of an edge and does nothing for a bottom. If a deep P "
       "layer makes the bottom fail first, the plated wells equal the "
       "plain ones; if not, they exceed them by an amount close to the "
-      "agreement limit, so one pair is not enough.",
+      "agreement limit, so one well is not enough.",
     c=[("NM1_6", "nothing but the position on the die"),
+       ("NM1_6c", "nothing but the position on the die"),
        ("NT20c", "the plated half of the ratio, in place of the plain "
                  "half")],
     m="Swept with the same settings as {NM1_6} and in the same session.",
-    r="The mean of {NM1_6} and this copy, divided by the mean of the "
-      "three plain wells, is compared with the predicted ratio.",
-    l="Two copies give a difference, not a distribution.")
+    r="Under B the mean of {NM1_6}, this copy and {NM1_6c}, divided by "
+      "the group 1 value, the mean of {NT20}, {NT20b}, {NT20c} and "
+      "{NT20d}, is compared with the predicted ratio.",
+    l="Three copies on one die give a spread, not a distribution; the "
+      "dies supply the rest.")
 E["NM1_6L"] = dict(
     p="Shows whether the Metal5 lead changes a well that has a Metal1 "
       "plate.",
@@ -169,7 +189,9 @@ E["NM1_6C0"] = dict(
       "once, which relieves exactly the crowding that makes a vertex "
       "weak.",
     c=[("NC0", "a Metal1 plate of 6 µm in place of none"),
-       ("NM1_6", "four 90° vertices in place of eight of 135°")],
+       ("NM1_6", "four 90° vertices in place of eight of 135°"),
+       ("NAM1_6C0", "no NAT in place of NAT round the square corner"),
+       ("NM1_6C0b", "nothing: a second copy far to the north")],
     m="The light of the avalanche, photographed at the current limit, "
       "shows whether the vertices still fail first.",
     r="The simulation puts it between the two: the plate lifts the "

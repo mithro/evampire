@@ -16,12 +16,14 @@ E["NAR1_2"] = dict(
       "lies between it and the well.",
     w="The ring is 2 µm wide at a gap of 2 µm. NAT is cut into strips "
       "that keep 0.6 µm from the well and from each side of the ring, as "
-      "rule NAT.3 requires. If NAT clears the P-well and the strips stay "
+      "rules NAT.3 and NAT.10 require. If NAT clears the P-well and the strips stay "
       "empty, the ring sits in bare substrate and acts as in {NR1_2} "
       "under assumption B.",
     c=[("NR1_2", "NAT round the ring in place of none"),
        ("NA0p6", "one floating ring in place of none"),
-       ("NAR3_2", "one ring in place of three")],
+       ("NAR1_3", "a gap of 2 µm in place of 3 µm"),
+       ("NAR2_2", "one ring in place of two"),
+       ("NAR1_2b", "nothing: a second copy far to the north")],
     m="",
     r="Above {NA0p6} by the predicted ratio: a ring works under NAT, "
       "and the die's route to the working voltage can use rings. Equal to "
@@ -37,10 +39,14 @@ E["NAR3_2"] = dict(
       "keep 0.6 µm from every ring. With the strips empty, each ring "
       "picks up from the one inside it in bare substrate.",
     c=[("NR3_2", "NAT round the rings in place of none"),
-       ("NAR1_2", "three rings in place of one")],
+       ("NAR2_2", "three rings in place of two"),
+       ("NAR5_2", "three rings in place of five"),
+       ("NAR3M1", "no plate in place of a Metal1 plate over the first "
+                  "gap"),
+       ("NAR3_2b", "nothing: a second copy far to the north")],
     m="",
-    r="Above {NAR1_2}: rings 2 and 3 take a share under NAT as they do "
-      "in bare substrate.",
+    r="Above {NAR2_2}: ring 3 takes a share under NAT as it does in "
+      "bare substrate.",
     l="Seven uncovered strips lie beside the rings and the well. The "
       "multi-ring simulations take hours each, so this prediction may "
       "come late or not converge.")
