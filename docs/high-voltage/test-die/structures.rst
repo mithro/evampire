@@ -297,8 +297,8 @@ distance changes nothing. NT1, with the ring 1 µm away, tests another
 explanation of the published 14 V: a P+ region close to the well.
 
 NT20 has three copies elsewhere on the die, NT20b, NT20c and NT20d, and
-NT1 and NT5 one each. The die is 5 mm tall, so the copies in its northern
-half stand 2 mm to 3.3 mm from their originals. A gradient of the process
+NT1 and NT5 one each. The die is 5 mm tall, and the copies in its northern
+half stand 1.7 mm to 3.3 mm from their originals. A gradient of the process
 along the die moves every such copy the same way against its original,
 and by more for the pairs further apart; random spread scatters them both
 ways. NT20L has a Metal5 lead 30 µm wide in place of 6 µm where it crosses

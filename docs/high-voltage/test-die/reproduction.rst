@@ -96,6 +96,21 @@ The script also stops if a page names a structure that is not on the die,
 or if ``manifest.json`` and ``structures.json`` list different
 structures.
 
+The three views of the die from above are rendered from a layout that
+``chip.py`` writes, by ``probe_view.py``: the whole die, and the
+south-west and north-west corners. The shapes of every build are the
+same, and so is each image, byte for byte, so a pass is again a
+``git status`` that shows no change:
+
+.. code-block:: sh
+
+   P=silicon/hvtest/probe_view.py D=docs/high-voltage/test-die
+   uv run --with klayout python $P WORKDIR/raw.gds $D/hvt-die-view.png 1400
+   uv run --with klayout python $P WORKDIR/raw.gds \
+       $D/hvt-die-view-detail.png 1500 40 40 700 520
+   uv run --with klayout python $P WORKDIR/raw.gds \
+       $D/hvt-die-view-north.png 1500 40 4440 780 4960
+
 Simulations and records
 -----------------------
 

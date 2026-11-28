@@ -3,11 +3,85 @@
 Die and submission
 ==================
 
-The test die occupies the smallest slot of wafer.space run 3, 1936 µm by
-2531 µm, in the gf180mcuD variant of the process with five metal layers.
-It carries bare pads only: no protection against electrostatic discharge,
-no pad ring, and no pads at the positions that chip-on-board assembly
-needs.
+The test die occupies the half slot 0p5x1 of wafer.space run 3, 1936 µm
+by 5122 µm, in the gf180mcuD variant of the process with five metal
+layers. It carries bare pads only: no protection against electrostatic
+discharge, no pad ring, and no pads at the positions that chip-on-board
+assembly needs.
+
+Slot
+----
+
+wafer.space sells four slots on a run [HV-WS-SLOTS]_
+(:numref:`tab-hvt-slots`). The die uses the half slot 0p5x1, at USD 5000
+against USD 3000 for the quarter slot. The quarter slot has room for 78
+standard sites and one band of large wells, which is rows 0 to 12 and the
+first band of the present die. The half slot doubles the height, and the
+extra 90 sites and the second band hold the structures that answer the
+questions the quarter slot leaves open (:numref:`tab-hvt-half-slot`).
+
+.. list-table:: Slots of a wafer.space run
+   :name: tab-hvt-slots
+   :header-rows: 1
+   :widths: 20 30 20 30
+
+   * - Slot
+     - Die (µm)
+     - Price (USD)
+     - On this die
+   * - 0p5x0p5
+     - 1936 × 2531
+     - 3000
+     - Rows 0 to 12 and the first band only
+   * - 0p5x1
+     - 1936 × 5122
+     - 5000
+     - The die as built
+   * - 1x0p5
+     - 3932 × 2531
+     - 5000
+     - The same area in the other orientation; the die uses 0p5x1
+   * - 1x1
+     - 3932 × 5122
+     - 8000
+     - Not used
+
+.. list-table:: What the half slot holds beyond the quarter slot
+   :name: tab-hvt-half-slot
+   :header-rows: 1
+   :widths: 40 60
+
+   * - Structures
+     - Question they answer
+   * - Copies of the references and of the structures the decisions rest
+       on, 1.7 mm to 3.3 mm from their originals
+     - The spread across a die 5 mm tall, and whether a gradient lies
+       along it (:ref:`hv-test-method`)
+   * - NT2, NT3, NT10; NW2, NW10; NA0p6T5; DT5, DT10
+     - Where along the ring-distance and P-well series the breakdown stops
+       changing, found between steps instead of bracketed
+   * - NC2, NC4, NA0p6C4, NA0p6C15, NAM1_6C0, DAo1C0; NH10, NH35
+     - How the breakdown follows the corner cut, and whether it follows
+       the length of the straight edges
+   * - NA1, NA2, NA4; NA0p6L
+     - The width at which the strip beside NAT fills with P-well; the lead
+       over a well under NAT
+   * - NAM1_15, NAM2_3, NAM2_6, NAM12; NAR1_3, NAR2_2, NAR5_2, NAR3M1
+     - Plates and rings where NAT clears the edge, as complete as the
+       series without NAT
+   * - NAR1S2, NAR1S5, NAR1S12
+     - The spacing between two wells under NAT, at every gap of the series
+       without NAT
+   * - NGM2, NAGM2, DGM1
+     - The oxide charge apart from the doping, by a second oxide
+       thickness; the surface under NAT and beside a deep N-well
+   * - NT20Vb, NW0V, NM1_6V, NA0p6V, NR1_2V; CVNV
+     - What differs in the 6 V area, and whether its capacitance does
+   * - NM1_15, NM2_3, NP6; NR2_2, NR1_5, NR3_3; DW1p5, DM1_10, DPM12
+     - The lengths, counts and gaps between the steps of the first set
+   * - CVN3, CVNA3, CVD2, CVNb, CVNAb, OPENb
+     - Area and edge capacitance from three sizes with a residual, the
+       same split for the deep N-well, and a second open reference
 
 Build steps
 -----------
@@ -31,9 +105,9 @@ container, which holds the layout tool and the process files
          structures, pads and buses, and manifest.json. 2, check_nets.py
          confirms that every pad reaches its own well, ring or plate. 3,
          the seal-ring script of the process files adds the ring at the
-         die size of 1936 µm by 2531 µm. 4, the fill script adds dummy
+         die size of 1936 µm by 5122 µm. 4, the fill script adds dummy
          fill, with Metal4 fill allowed under Metal5. 5, the wafer.space
-         precheck runs its checks for slot 0p5x0p5. 6, hvtest.oas is the
+         precheck runs its checks for slot 0p5x1. 6, hvtest.oas is the
          file to submit, with top cell hvtest.
 
    Steps from the layout generator to the submitted file.
@@ -47,9 +121,9 @@ P+ rings and substrate pads are one net. No two pads share a net.
 The seal ring comes from the script in the process files. The fill script
 of the same files adds the dummy shapes that the density rules need,
 outside the fill blocks of the structures (:numref:`tab-hvt-rules`). Dummy
-Metal4 is allowed under Metal5 for this die. The pads are Metal5 and cover
-about 15 % of the die, and with no Metal4 beneath them the Metal4 density
-falls below the 30 % minimum.
+Metal4 is allowed under Metal5 for this die. The 187 pads are Metal5 and
+cover 1.87 mm², about 19 % of the die, and with no Metal4 beneath them
+the Metal4 density falls below the 30 % minimum.
 
 Checks
 ------
@@ -67,8 +141,8 @@ file. The table is drawn from the record of that run,
    :header-rows: 1
    :widths: 45 55
 
-The Magic step of the precheck also reports 29,168 warnings about
-duplicate instances of fill cells. They are benign: they do not block the
+The Magic step of the precheck also reports warnings about duplicate
+instances of fill cells. They are benign: they do not block the
 precheck, and the Magic DRC check in :numref:`tab-hvt-precheck` is clear.
 
 Passing these checks means the foundry can make the die. It says nothing
@@ -90,10 +164,14 @@ positions, which this die does not have.
 Independent reviews
 -------------------
 
-Four reviews by readers who had not worked on the die were made before
-submission: one of the layout, one of the physics, a final one of the
+Four reviews by readers who had not worked on the die examined it in its
+quarter-slot form, which is rows 0 to 12 and the first band of the
+present die: one of the layout, one of the physics, a final one of the
 layout and the method together, and a fourth, fresh review with no prior
-involvement. Each changed the die (:numref:`tab-hvt-reviews`).
+involvement. Each changed the die (:numref:`tab-hvt-reviews`). Some
+structures those reviews removed for lack of room are on the half slot
+again. A review of the half-slot die as a whole is pending, and its
+findings are not yet known.
 
 .. list-table:: Findings of the reviews and what changed
    :name: tab-hvt-reviews
@@ -370,8 +448,9 @@ were held down by the missing ring and spacing structures under NAT and
 the single copies of NW0 and NC0, which are now on the die.
 
 The reviews left four things open. No simulation represents a vertex in
-three dimensions. The effect of the Metal5 lead is bounded by three
-structures, for a plain well, a plate and a ring, and not simulated. The precheck container is one release of the process
+three dimensions. The effect of the Metal5 lead is bounded by four
+structures, for a plain well, a plate, a ring and a well under NAT, and
+not simulated. The precheck container is one release of the process
 files behind the one the wafer.space platform runs. No silicon has been
 measured, so every prediction rests on public numbers alone.
 
@@ -380,5 +459,6 @@ Open questions
 
 * Does the wafer.space platform, with its newer process files, pass the
   same file? The local precheck is one release behind.
+* What does the review of the half-slot die find?
 * Does the Metal4 fill under a pad change what the pad holds at 150 V? The
   fill floats, 0.9 µm below the pad.

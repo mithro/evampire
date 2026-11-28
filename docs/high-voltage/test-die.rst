@@ -3,9 +3,10 @@
 Test die
 ========
 
-A gf180mcu test die measures how a well can be terminated to hold up to
-57 V above the substrate, by breaking down wells with different edges and
-comparing the results with device simulation.
+A gf180mcu test die of 146 standard structures and 11 large wells, on
+the half slot of a wafer.space run, measures how a well can be terminated
+to hold up to 57 V above the substrate. It breaks down wells with
+different edges and compares the results with device simulation.
 
 :doc:`test-die/structures`
    The questions the die answers, the anatomy of a structure, each group

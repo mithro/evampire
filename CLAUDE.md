@@ -192,7 +192,8 @@ comes from the gf180mcu PDK and is not in this repository.
 ## Test die (`silicon/hvtest/`)
 
 The one piece of layout in the repository: a full-custom gf180mcuD test die of
-high-voltage junction structures for a wafer.space shuttle, described on
+high-voltage junction structures on the half slot 0p5x1 (1936 µm by 5122 µm) of
+a wafer.space shuttle, described on
 `docs/high-voltage/test-die.rst` and its pages. It needs Docker and the
 `ghcr.io/wafer-space/gf180mcu-precheck` image.
 
@@ -200,7 +201,7 @@ high-voltage junction structures for a wafer.space shuttle, described on
 uv run --with klayout python silicon/hvtest/chip.py OUT.gds MANIFEST.json   # the layout
 uv run python silicon/hvtest/drc.py OUT.gds WORKDIR                         # KLayout DRC only
 uv run python silicon/hvtest/flow.py OUT.gds MANIFEST.json WORKDIR          # nets, seal ring, fill, precheck
-uv run --with klayout python silicon/hvtest/probe_view.py OUT.gds OUT.png 1400   # the die-view figures (see its docstring)
+uv run --with klayout python silicon/hvtest/probe_view.py OUT.gds OUT.png 1400   # the three die-view figures (reproduction.rst)
 uv run --with klayout python silicon/hvtest/export.py silicon/hvtest/structures.json
 ```
 
@@ -225,7 +226,10 @@ uv run --with klayout python silicon/hvtest/export.py silicon/hvtest/structures.
   doping, equivalent gap, ring step, gated band) from `rules.py`, whose
   numbers `calc.py` section 5 prints; change a rule there and in
   `method.rst`, never in `decide.py` or `procs.py` alone. Its self-test
-  is `uv run --with pytest pytest docs/high-voltage/test-die/test_analyse.py`.
+  (`test_analyse.py` and `test_capacitance.py`) is
+  `uv run --with pytest pytest docs/high-voltage/test-die`. A structure not
+  yet simulated has no row in `predictions.json`; the pages say "not yet
+  simulated" for it and the analysis reports it without a verdict.
 - `docs/high-voltage/test-die/reproduction.rst` lists the command and the
   pass condition of every rebuild (layout, tables, simulation records,
   predictions, comparison). Update it when one of those commands changes.

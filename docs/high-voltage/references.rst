@@ -62,6 +62,10 @@ gf180mcu process data
    <https://wafer.space/technology>`__: bare dies delivered on tape and
    reel, and pad rings left to the designer.
 
+.. [HV-WS-SLOTS] wafer.space, `Shuttle runs <https://wafer.space/>`__: the
+   slot sizes of a run and their prices, USD 3000 for 0p5x0p5, USD 5000
+   for 0p5x1 and 1x0p5, and USD 8000 for 1x1.
+
 .. [HV-WS-PRECHECK] wafer.space, `gf180mcu-precheck
    <https://github.com/wafer-space/gf180mcu-precheck>`__, the checks a
    submitted layout must pass, with the die size of each slot.
