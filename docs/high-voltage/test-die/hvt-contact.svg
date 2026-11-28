@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="492" viewBox="0 0 640 492" font-family="sans-serif" font-size="13">
+<rect width="640" height="492" fill="white"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222222"/></marker></defs>
+<text x="20" y="24" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">A contacted ring: ring 1 brought out to a second pad</text>
+<text x="30" y="56" text-anchor="start" font-size="13" font-weight="normal" fill="#222222">NR1S5: ring 1 at 5 µm, its contact on a Metal2 lead</text>
+<rect x="30" y="110" width="580" height="96" rx="0" fill="#dbe8f5" stroke="#222222"/>
+<path d="M30.0,110 L30.0,152 L130.7,152 Q139.7,152 139.7,143 L139.7,110 Z" fill="#fbd9b5" stroke="#222222"/>
+<text x="36" y="144" text-anchor="start" font-size="12" font-weight="normal" fill="#222222">N-well</text>
+<path d="M218.1,110 L218.1,146 Q218.1,152 223.1,152 L244.5,152 Q249.5,152 249.5,146 L249.5,110 Z" fill="#fbd9b5" stroke="#222222"/>
+<text x="233.8" y="166" text-anchor="middle" font-size="11" font-weight="normal" fill="#222222">1</text>
+<rect x="30.0" y="110" width="47.0" height="7" rx="0" fill="#cfcfcf" stroke="none"/>
+<rect x="108.4" y="110" width="423.2" height="7" rx="0" fill="#cfcfcf" stroke="none"/>
+<rect x="563.0" y="110" width="47.0" height="7" rx="0" fill="#cfcfcf" stroke="none"/>
+<rect x="77.0" y="110" width="31.4" height="10" rx="0" fill="#f5b46e" stroke="#222222"/>
+<rect x="531.6" y="110" width="31.4" height="10" rx="0" fill="#7fa7d6" stroke="#222222"/>
+<text x="92.7" y="132" text-anchor="middle" font-size="11" font-weight="normal" fill="#222222">N+</text>
+<text x="547.3" y="132" text-anchor="middle" font-size="11" font-weight="normal" fill="#222222">P+</text>
+<text x="604" y="198" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">P substrate</text>
+<rect x="90.7" y="82" width="4" height="28" rx="0" fill="#9aa5b1" stroke="none"/>
+<rect x="77.0" y="74" width="31.4" height="8" rx="0" fill="#9aa5b1" stroke="#222222"/>
+<rect x="545.3" y="82" width="4" height="28" rx="0" fill="#9aa5b1" stroke="none"/>
+<rect x="531.6" y="74" width="31.4" height="8" rx="0" fill="#9aa5b1" stroke="#222222"/>
+<text x="547.3" y="68" text-anchor="middle" font-size="12" font-weight="bold" fill="#222222">0 V</text>
+<rect x="231.8" y="76" width="4" height="34" rx="0" fill="#6f7d8c" stroke="none"/>
+<text x="241.8" y="88" text-anchor="start" font-size="12" font-weight="normal" fill="#222222">Metal2 lead to the second pad</text>
+<line x1="139.7" y1="110" x2="139.7" y2="222" stroke="#666666" stroke-width="1" stroke-dasharray="2 3"/>
+<line x1="218.1" y1="110" x2="218.1" y2="222" stroke="#666666" stroke-width="1" stroke-dasharray="2 3"/>
+<line x1="140.7" y1="222" x2="217.1" y2="222" stroke="#222222" stroke-width="1.2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text x="178.9" y="236" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">gap 5</text>
+<text x="30" y="271" text-anchor="start" font-size="13" font-weight="normal" fill="#222222">NAR1S5: the same gap with NAT in strips</text>
+<rect x="30" y="325" width="580" height="96" rx="0" fill="#dbe8f5" stroke="#222222"/>
+<path d="M30.0,325 L30.0,367 L130.7,367 Q139.7,367 139.7,358 L139.7,325 Z" fill="#fbd9b5" stroke="#222222"/>
+<text x="36" y="359" text-anchor="start" font-size="12" font-weight="normal" fill="#222222">N-well</text>
+<path d="M218.1,325 L218.1,361 Q218.1,367 223.1,367 L244.5,367 Q249.5,367 249.5,361 L249.5,325 Z" fill="#fbd9b5" stroke="#222222"/>
+<text x="233.8" y="381" text-anchor="middle" font-size="11" font-weight="normal" fill="#222222">1</text>
+<rect x="30.0" y="325" width="47.0" height="7" rx="0" fill="#cfcfcf" stroke="none"/>
+<rect x="108.4" y="325" width="423.2" height="7" rx="0" fill="#cfcfcf" stroke="none"/>
+<rect x="563.0" y="325" width="47.0" height="7" rx="0" fill="#cfcfcf" stroke="none"/>
+<rect x="77.0" y="325" width="31.4" height="10" rx="0" fill="#f5b46e" stroke="#222222"/>
+<rect x="531.6" y="325" width="31.4" height="10" rx="0" fill="#7fa7d6" stroke="#222222"/>
+<text x="92.7" y="347" text-anchor="middle" font-size="11" font-weight="normal" fill="#222222">N+</text>
+<text x="547.3" y="347" text-anchor="middle" font-size="11" font-weight="normal" fill="#222222">P+</text>
+<text x="604" y="413" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">P substrate</text>
+<rect x="149.1" y="321" width="59.6" height="50" rx="0" fill="none" stroke="#2e8b57" stroke-dasharray="5 3"/>
+<rect x="258.9" y="321" width="264.9" height="50" rx="0" fill="none" stroke="#2e8b57" stroke-dasharray="5 3"/>
+<text x="391.3" y="389" text-anchor="middle" font-size="11" font-weight="normal" fill="#2e8b57">NAT layer</text>
+<rect x="90.7" y="297" width="4" height="28" rx="0" fill="#9aa5b1" stroke="none"/>
+<rect x="77.0" y="289" width="31.4" height="8" rx="0" fill="#9aa5b1" stroke="#222222"/>
+<rect x="545.3" y="297" width="4" height="28" rx="0" fill="#9aa5b1" stroke="none"/>
+<rect x="531.6" y="289" width="31.4" height="8" rx="0" fill="#9aa5b1" stroke="#222222"/>
+<text x="547.3" y="283" text-anchor="middle" font-size="12" font-weight="bold" fill="#222222">0 V</text>
+<rect x="231.8" y="291" width="4" height="34" rx="0" fill="#6f7d8c" stroke="none"/>
+<text x="241.8" y="303" text-anchor="start" font-size="12" font-weight="normal" fill="#222222">Metal2 lead to the second pad</text>
+<line x1="139.7" y1="325" x2="139.7" y2="437" stroke="#666666" stroke-width="1" stroke-dasharray="2 3"/>
+<line x1="218.1" y1="325" x2="218.1" y2="437" stroke="#666666" stroke-width="1" stroke-dasharray="2 3"/>
+<line x1="140.7" y1="437" x2="217.1" y2="437" stroke="#222222" stroke-width="1.2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text x="178.9" y="451" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">gap 5</text>
+<rect x="30" y="472" width="16" height="12" rx="0" fill="#fbd9b5" stroke="#222222"/>
+<text x="52" y="483" text-anchor="start" font-size="12" font-weight="normal" fill="#222222">N-well</text>
+<rect x="112" y="472" width="16" height="12" rx="0" fill="#7fa7d6" stroke="#222222"/>
+<text x="134" y="483" text-anchor="start" font-size="12" font-weight="normal" fill="#222222">P+ ring</text>
+</svg>
