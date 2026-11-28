@@ -626,8 +626,8 @@ one at a narrow gap. The simulated values follow
 
 The fit is a least-squares line of :math:`\sqrt{V}` against the gap,
 under B, where every gap is bare substrate. Under BL it gives
-:math:`k = 3.33` V/µm² and :math:`g_0 = 0.91` µm for the ring onsets of
-P3, and :math:`k = 3.34` V/µm² and :math:`g_0 = 0.97` µm for the values
+:math:`k = 3.46` V/µm² and :math:`g_0 = 0.93` µm for the ring onsets of
+P3, and :math:`k = 3.37` V/µm² and :math:`g_0 = 0.97` µm for the values
 of P5 (:download:`calc.py <calc.py>`, section 5). NAT gives the same values
 under An, and under A only gaps of 1.6 µm or less punch through before
 breakdown, so each family uses the fit of B with its own deep layer.
@@ -649,11 +649,11 @@ NR1S2 under BL predicts 3.8 V:
 
 .. math::
 
-   \sqrt{3.8 / 3.34} &= 1.067\ \text{µm} \\
-   V_\text{low} &= 3.34 \times (1.067 - 0.6)^2 = 0.7\ \text{V} \\
-   V_\text{high} &= 3.34 \times (1.067 + 0.6)^2 = 9.3\ \text{V}
+   \sqrt{3.8 / 3.37} &= 1.062\ \text{µm} \\
+   V_\text{low} &= 3.37 \times (1.062 - 0.6)^2 = 0.7\ \text{V} \\
+   V_\text{high} &= 3.37 \times (1.062 + 0.6)^2 = 9.3\ \text{V}
 
-The same 0.6 µm is 0 V to 5.2 V at 1.6 µm, but 40.0 V to 72.6 V at 5 µm,
+The same 0.6 µm is 0 V to 5.2 V at 1.6 µm, but 40.0 V to 72.7 V at 5 µm,
 27 % below and 32 % above (:download:`calc.py <calc.py>`, section 5). A
 rule in volts would therefore be too strict at the narrow gaps or too
 loose at the wide ones.
@@ -662,6 +662,12 @@ no punch-through before breakdown, the prediction is a lower bound: a die
 with none agrees, and one with an onset agrees if the onset lies above the
 lower end. A die with none whose sweep ended inside the range is
 inconclusive.
+
+A predicted onset can lie above the breakdown voltage of the same
+structure. For NR1S5 under BD the onset is 63.5 V, and the structure
+breaks down at 60.7 V (:numref:`tab-hvt-pred-b`). The sweep of P3
+ends at the breakdown voltage, so that onset cannot be observed. The report
+then gives "inconclusive", with the voltage at which the sweep ended.
 
 .. csv-table:: Predicted punch-through voltages of P3 and P5 and their
                agreement ranges
@@ -722,7 +728,7 @@ Moving the effective gap by a fixed amount per e-fold of doping fits both
      - Coefficient of the fit of `Floating-ring potential (P3)`_
      - V/µm\ :sup:`2`
    * - :math:`S`
-     - Change of the effective gap per e-fold of doping, 0.328 µm, by
+     - Change of the effective gap per e-fold of doping, 0.322 µm, by
        least squares to NR3_2
      - µm
 
@@ -735,9 +741,9 @@ substrate. At :math:`2 \times 10^{15}` cm\ :sup:`-3`:
 .. math::
 
    f &= 2 / 3.56 = 0.562 \\
-   \sqrt{55.1 / 3.34} + 0.328 \ln 0.562 &= 4.062 - 0.189
-     = 3.873\ \text{µm} \\
-   V &= 3.34 \times 0.562 \times 3.873^2 = 28.1\ \text{V}
+   \sqrt{55.1 / 3.37} + 0.322 \ln 0.562 &= 4.044 - 0.186
+     = 3.858\ \text{µm} \\
+   V &= 3.37 \times 0.562 \times 3.858^2 = 28.2\ \text{V}
 
 .. figure:: hvt-pt-doping.svg
    :name: fig-hvt-pt-doping
@@ -746,7 +752,7 @@ substrate. At :math:`2 \times 10^{15}` cm\ :sup:`-3`:
          at 1.55 V, 4.00 V and 6.88 V. A dashed straight line through the
          nominal point, proportion alone, passes above the low point and
          below the high one. A solid curve with the effective gap moving
-         0.328 µm per e-fold passes through all three.
+         0.322 µm per e-fold passes through all three.
 
    Ring onset of NR3_2 against substrate doping: proportion alone and with
    the moving edge.
@@ -1100,9 +1106,10 @@ values are "the same" when they differ by less than 15 % of the lower one
 or 3 V, whichever is larger. One value is "much higher" than another when
 it is at least twice as large.
 
-The factor of 2 follows from the predictions. In every family a well
-limited by a heavy surface breaks down at 17.8 V or less, and one limited
-by the light substrate at 61.2 V or more, a factor of 3.44
+The factor of 2 follows from the predictions. In every family the
+reference wells of the decision break down at 17.8 V or less where a heavy
+surface limits them, and at 61.2 V or more where the light substrate does,
+a factor of 3.44
 (:download:`calc.py <calc.py>`, section 5). Two is about the geometric
 mean of that factor and the 1.15 of "the same", so it lies as far, in
 ratio, from either.
@@ -1176,8 +1183,10 @@ NT20Vt, with it over the termination only, show which of the two carries
 a difference, and NW0V and NA0p6V which surrounding. NT20L against NT20
 shows how far the lead moves a result. NW2 and NW10 refine the P-well
 series. NA1, NA2 and NA4 show at what width the strip beside NAT fills
-with P-well; no simulated process gives them a prediction of their own,
-so they are measurements only.
+with P-well. No simulated process fills a wide strip and leaves a narrow
+one empty, so their prediction equals that of NA0p6 under every process. A
+ratio to NA0p6 that disagrees is therefore the result, and the three
+widths locate where the strip fills.
 
 The second question is answered by breakdown voltages only if some N-well
 edge is clear of P-well, under An or B (:numref:`tab-hvt-deep`). Under A
@@ -1292,17 +1301,19 @@ agrees.
 
 Each reference is the mean, die by die, of a structure and its copies.
 The copies stand in both halves of the die, so a gradient along the die
-moves the mean less than it moves any one of them. A copy lost on a die
+moves the mean less than it moves any one of them. The predicted ratio
+uses the value of the first-named structure alone, which lies within
+about 1 % of the mean of the copies' predictions. A copy lost on a die
 leaves the mean of the others. A reference all of whose copies break down
 on no die, for instance because they are shorted, is replaced by
 structures whose prediction equals its own within 2 % under every
-simulated process (:numref:`tab-hvt-stand-ins`). The copies of NT20 differ from it by up to
-1.6 % in the simulation (NT20c under BD), so a stand-in differs no more
-than a copy does.
+simulated process (:numref:`tab-hvt-stand-ins`). The copies of NT20 differ
+from it by up to 1.6 % in the simulation (NT20c under BD), within the
+resolution of its voltage ramp (:ref:`hv-test-predictions`), so a stand-in
+differs no more than a copy does.
 
 The first row of stand-ins with a measured member is used, and the report
-names it. A structure not yet simulated has no prediction to compare, and
-joins its row once it has one. The decision of :numref:`tab-hvt-decision`
+names it. The decision of :numref:`tab-hvt-decision`
 uses the same stand-ins for the values of groups 1 and 4. NT1, NA0p6C0
 and DC0 are not stand-ins: their predictions differ, by 40 %, 31 % and
 3.5 % under BL.
@@ -1453,8 +1464,9 @@ measured and predicted ratios with their verdict, and the agreement range
 with the absolute verdict. The factor of each die and the result without
 any outlier follow, then each copy against its original, then P2 to P5,
 each with the verdict of its rule, and "no prediction" for every quantity
-the simulation does not give. A structure not yet simulated is reported
-with its measured values and "not simulated". The report ends with the inconclusive items of
+the simulation does not give. A structure without a simulated value under
+the family is reported with its measured values and no verdict. The report
+ends with the inconclusive items of
 :numref:`tab-hvt-inconclusive` that the records show, the current balance
 among them, and with any file it could not use.
 
@@ -1470,8 +1482,8 @@ the file and row named.
 ``--example DIR`` writes a synthetic set of records under BL, so that the
 script can be tried without silicon. Those files are not measurements.
 Each breakdown sweep is an ideal diode at the predicted voltage with a
-spread of 3 % between dies. A structure not yet simulated takes the
-prediction of the structure whose section it shares: a copy its
+spread of 3 % between dies. A structure without a value under the family
+takes that of the structure whose section it shares: a copy its
 original's, and NH10 and NH35 that of NT20. The area capacitance is the published model
 times the simulated ratio of :numref:`tab-hvt-mc-cap` under the family's
 deep layer, linear between its biases.
@@ -1509,7 +1521,7 @@ structures, and some not at all (:numref:`tab-hvt-tell`).
    * - P-well everywhere (A), everywhere but beside NAT (An), or only
        where drawn (B)
      - Yes, firmly
-     - Groups 1 to 3, by differences of tens of volts
+     - Groups 1, 3 and 4, by differences of tens of volts
        (:numref:`tab-hvt-decision`)
    * - Deep P layer under N-wells or not (D or L), when some N-well edge
        is clear of P-well
@@ -1541,7 +1553,7 @@ structures, and some not at all (:numref:`tab-hvt-tell`).
    * - Under A: P-well in the strip beside NAT, or NAT that blocks
        nothing
      - No
-     - Both give group 3 the value of group 1
+     - Both give group 4 the value of group 1
    * - A breakdown set at a vertex, or coefficients that are off
      - Only with photographs
      - The light of the avalanche on NT20, NC0 and NC15. A cut corner that
@@ -1711,7 +1723,7 @@ Open questions
   gap for punch-through, 15 % or 1 V for the ring step, and the
   capacitance threshold half-way between L and D? Each rests on the
   simulation's own spread, not on silicon.
-* Does the shift of the effective gap with doping, 0.328 µm per e-fold,
+* Does the shift of the effective gap with doping, 0.322 µm per e-fold,
   hold at gaps other than 2 µm? Only NR3_2 was simulated at three
   dopings.
 * Is a band of 0.85 to 1.15 right for the outlier check by die? It rests
