@@ -11,7 +11,11 @@ micrometres (a "p" stands for the decimal point). Unless a name says otherwise t
   R   floating rings (number, then first gap)
   G   gated diode: the plate has its own pad      S  ring 1 has its own pad
   b, c  further copies                             L  wide Metal5 lead
-  V   in the 6 V (Dualgate) area
+  V   in the 6 V (Dualgate) area                   H  half the side of the well
+
+The first 78 sites (rows 0 to 12) are the die as first laid out for the quarter slot. The
+sites after them (MORE_ONE_PAD_FIRST onwards) fill the rest of the half slot 0p5x1: variants
+that the first set lacked, and second copies placed far from their originals.
 
 The P+ ring of a ring structure is at least 15 um beyond its last ring, so that the rings
 and not the P+ ring limit it.
@@ -105,11 +109,91 @@ ONE_PAD = [
     ("NT20V", s(dualgate=True)),
 ]
 
-SITES = TWO_PAD + ONE_PAD
+# --- the second half of the die -------------------------------------------------------------
+# Row 13 is odd, so it takes single-pad structures: the ones the quarter slot had no room for.
+MORE_ONE_PAD_FIRST = [
+    ("NT10", s(term=10.0)), ("NA2", s(nat_gap=2.0)),
+    ("DW1p5", s(kind="dnw", pwell_gap=1.5)), ("DM1_10", s(kind="dnw", plates={"m1": 10.0})),
+    ("DPM12", s(kind="dnw", plates={"poly": 2.0, "m1": 5.0, "m2": 9.0})),
+    ("DAo1C0", s(kind="dnw", nat_gap=-1.0, corner=0.0)),
+]
+
+MORE_TWO_PAD = [
+    # contacted rings under NAT at the gaps the plain series has: the spacing rule for
+    # neighbouring wells where no P-well lies between them
+    ("NAR1S2", s(rings=rings(2.0), sense=True, nat_gap=0.6)),
+    ("NAR1S5", s(rings=rings(5.0), term=25.0, sense=True, nat_gap=0.6)),
+    ("NAR1S12", s(rings=rings(12.0), term=32.0, sense=True, nat_gap=0.6)),
+    # gated diodes: a Metal2 plate (thicker oxide), the same under NAT, and the deep N-well.
+    # Polysilicon may not lie under NAT (rules NAT.9 and NAT.12), so no plate there is poly.
+    ("NGM2", s(plates={"m2": 6.0}, gate=True)),
+    ("NAGM2", s(plates={"m2": 6.0}, gate=True, nat_gap=0.6)),
+    ("DGM1", s(kind="dnw", plates={"m1": 6.0}, gate=True)),
+    # second copies of two-pad structures, far from the first
+    ("NR1S3b", s(rings=rings(3.0), sense=True)),
+    ("NR1S5b", s(rings=rings(5.0), term=25.0, sense=True)),
+    ("NAR1S3b", s(rings=rings(3.0), sense=True, nat_gap=0.6)),
+    ("NGM1b", s(plates={"m1": 6.0}, gate=True)),
+    ("NAGM1b", s(plates={"m1": 6.0}, gate=True, nat_gap=0.6)),
+]
+
+MORE_ONE_PAD = [
+    # corners: cuts between the square corner and the standard 8 um, plain and under NAT, and
+    # a plate on a square corner under NAT
+    ("NC2", s(corner=2.0)), ("NC4", s(corner=4.0)),
+    ("NA0p6C4", s(nat_gap=0.6, corner=4.0)), ("NA0p6C15", s(nat_gap=0.6, corner=15.0)),
+    ("NAM1_6C0", s(nat_gap=0.6, plates={"m1": 6.0}, corner=0.0)),
+    # the 6 V area: the P-well reference, a plate, NAT and a ring beside the plain well NT20V
+    ("NW0V", s(pwell_gap=0.0, dualgate=True)), ("NM1_6V", s(plates={"m1": 6.0}, dualgate=True)),
+    ("NA0p6V", s(nat_gap=0.6, dualgate=True)), ("NR1_2V", s(rings=rings(2.0), dualgate=True)),
+    # drawn P-well and P+ ring distances between the first set's steps; NAT further out
+    ("NW2", s(pwell_gap=2.0)), ("NW10", s(pwell_gap=10.0)),
+    ("NT2", s(term=2.0)), ("NT3", s(term=3.0)), ("NA0p6T5", s(nat_gap=0.6, term=5.0)),
+    ("NA1", s(nat_gap=1.0)), ("NA4", s(nat_gap=4.0)),
+    # plates: longer Metal1, shorter Metal2, longer polysilicon; under NAT longer Metal1,
+    # Metal2 at two lengths and the stepped plate of the two metals
+    ("NM1_15", s(plates={"m1": 15.0})), ("NM2_3", s(plates={"m2": 3.0})), ("NP6", s(plates={"poly": 6.0})),
+    ("NAM1_15", s(nat_gap=0.6, plates={"m1": 15.0})), ("NAM2_3", s(nat_gap=0.6, plates={"m2": 3.0})),
+    ("NAM2_6", s(nat_gap=0.6, plates={"m2": 6.0})),
+    ("NAM12", s(nat_gap=0.6, plates={"m1": 5.0, "m2": 9.0})),
+    # rings: two rings, one ring far out, three rings at wider gaps; under NAT one ring at
+    # 3 um, two, five, and three with a plate
+    ("NR2_2", s(rings=rings(2.0, 2.5), term=25.0)), ("NR1_5", s(rings=rings(5.0), term=25.0)),
+    ("NR3_3", s(rings=rings(3.0, 3.5, 4.0), term=32.0)),
+    ("NAR1_3", s(rings=rings(3.0), nat_gap=0.6)),
+    ("NAR2_2", s(rings=rings(2.0, 2.5), term=25.0, nat_gap=0.6)),
+    ("NAR5_2", s(rings=rings(2.0, 2.5, 3.0, 3.5, 4.0), term=40.0, nat_gap=0.6)),
+    ("NAR3M1", s(rings=rings(2.0, 2.5, 3.0), plates={"m1": 3.0}, term=30.0, nat_gap=0.6)),
+    # the size of the well: its eight vertices stay, its straight edges shrink or grow
+    ("NH10", s(half=10.0)), ("NH35", s(half=35.0)),
+    # deep N-well: the P+ ring between 2.6 um and 20 um
+    ("DT5", s(kind="dnw", term=5.0)), ("DT10", s(kind="dnw", term=10.0)),
+    # the wide lead where no P-well shields the surface from it
+    ("NA0p6L", s(nat_gap=0.6, lead_w=30.0)),
+    # second copies, far from the first: the references of every group and the structures
+    # the decisions rest on
+    ("OPENb", s(kind="open")), ("NT20d", s()), ("NW0c", s(pwell_gap=0.0)),
+    ("NA0p6c", s(nat_gap=0.6)), ("NM1_6c", s(plates={"m1": 6.0})), ("NC0c", s(corner=0.0)),
+    ("NT20Vb", s(dualgate=True)), ("DT20c", s(kind="dnw")),
+    ("NAM1_6b", s(nat_gap=0.6, plates={"m1": 6.0})),
+    ("NR1_2b", s(rings=rings(2.0))), ("NAR1_2b", s(rings=rings(2.0), nat_gap=0.6)),
+    ("NP4b", s(plates={"poly": 4.0})), ("NM2_12b", s(plates={"m2": 12.0})),
+    ("NC15b", s(corner=15.0)), ("NT1b", s(term=1.0)), ("NT5b", s(term=5.0)),
+    ("NW1p5b", s(pwell_gap=1.5)), ("NW3b", s(pwell_gap=3.0)), ("NW6b", s(pwell_gap=6.0)),
+    ("NA0p6C0b", s(nat_gap=0.6, corner=0.0)), ("NM1_6C0b", s(plates={"m1": 6.0}, corner=0.0)),
+    ("NPM12b", s(plates={"poly": 2.0, "m1": 5.0, "m2": 9.0})),
+    ("NAM2_12b", s(nat_gap=0.6, plates={"m2": 12.0})),
+    ("DM1_6b", s(kind="dnw", plates={"m1": 6.0})), ("DAo1b", s(kind="dnw", nat_gap=-1.0)),
+    ("NR3_2b", s(rings=rings(2.0, 2.5, 3.0), term=30.0)),
+    ("NAR3_2b", s(rings=rings(2.0, 2.5, 3.0), term=30.0, nat_gap=0.6)),
+]
+
+SITES = TWO_PAD + ONE_PAD + MORE_ONE_PAD_FIRST + MORE_TWO_PAD + MORE_ONE_PAD
 
 # Wells too large for a standard site; no fill block (it would exceed the NDMY size limit).
 BIG = {"corner": 20.0, "term": 6.0, "block": False}
-LARGE = [
+# The first band, lowest: the wells of the quarter-slot die.
+BAND_1 = [
     ("CVN", {"half": 100.0, **BIG}),
     ("CVD", {"kind": "dnw", "half": 100.0, **BIG}),
     # no fill block either, so that the two sizes differ in size alone
@@ -122,3 +206,18 @@ LARGE = [
     # out, the most that keeps the fill block over the termination under 15000 um2
     ("CVNA2", {"half": 100.0, "corner": 20.0, "term": 11.0, "nat_gap": 0.6, "block": "ring"}),
 ]
+
+# The second band: the deep N-well's second size (its area against its edge), a third and
+# smaller size of the N-well and of the N-well under NAT, a second copy of CVN, the N-well in
+# the 6 V area and a second copy of CVNA.
+BAND_2 = [
+    ("CVD2", {"kind": "dnw", "half": 50.0, **BIG}),
+    ("CVN3", {"half": 25.0, **BIG}),
+    ("CVNA3", {"half": 25.0, "corner": 20.0, "term": 20.0, "nat_gap": 0.6, "block": "ring"}),
+    ("CVNb", {"half": 100.0, **BIG}),
+    # the N-well in the 6 V area, and a second copy of the well under NAT
+    ("CVNV", {"half": 50.0, "dualgate": True, **BIG}),
+    ("CVNAb", {"half": 50.0, "corner": 20.0, "term": 20.0, "nat_gap": 0.6, "block": "ring"}),
+]
+BANDS = [BAND_1, BAND_2]
+LARGE = BAND_1 + BAND_2

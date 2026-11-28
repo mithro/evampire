@@ -4,7 +4,7 @@
 
 RAW.gds is the layout chip.py writes. All three steps run inside the wafer.space precheck
 container, which holds KLayout and the gf180mcuD PDK: the PDK's seal-ring script, its fill
-script, then precheck.py for slot 0p5x0p5. Before them check_nets.py verifies the
+script, then precheck.py for slot 0p5x1. Before them check_nets.py verifies the
 connections against MANIFEST.json (both files are written by chip.py). WORKDIR receives ring.gds, filled.gds, the
 final hvtest.oas and the precheck run directory; every step logs to WORKDIR/<step>.log.
 """
@@ -17,7 +17,7 @@ import sys
 
 IMAGE = "ghcr.io/wafer-space/gf180mcu-precheck:latest"
 TOP = "hvtest"
-SLOT, DIE_W, DIE_H = "0p5x0p5", 1936, 2531
+SLOT, DIE_W, DIE_H = "0p5x1", 1936, 5122
 TECH = "$PDK_ROOT/$PDK/libs.tech/klayout/tech"
 
 

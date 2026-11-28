@@ -38,7 +38,7 @@ for l, d, col in STACK:
     view.insert_layer(view.end_layers(), p)
 view.max_hier()
 ly = view.active_cellview().layout()
-bb = kdb.DBox(*box) if box else kdb.DBox(0, 0, 1936, 2531)
+bb = kdb.DBox(*box) if box else kdb.DBox(0, 0, 1936, 5122)
 h = int(w * bb.height() / bb.width())
 view.resize(w, h)
 view.zoom_box(bb)

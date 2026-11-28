@@ -20,12 +20,12 @@ import junction
 import layers as L
 import structures
 
-DIE_W, DIE_H = 1936.0, 2531.0
+DIE_W, DIE_H = 1936.0, 5122.0  # wafer.space slot 0p5x1
 EDGE = 60.0  # keep-out from the die edge (seal ring 26 um, guideline 30 um to pads)
 PAD = 100.0  # Metal5 pad side
 PAD_OPEN = 90.0
 SITE_W, SITE_H = 300.0, 150.0  # site pitch
-LARGE_BAND = 300.0  # band at the top for wells too big for a site
+LARGE_BAND = 300.0  # height of one band at the top for wells too big for a site
 BUS_W = 6.0
 LABEL_H = 20.0  # height of the Metal5 labels
 
@@ -51,6 +51,7 @@ def place(top, cell, x, y):
 
 
 def build(sites, large=()):
+    """sites: [(name, params)]; large: bands of [(name, params)], the first band lowest."""
     layout = kdb.Layout()
     layout.dbu = geom.DBU
     top = layout.create_cell("hvtest")
@@ -64,7 +65,7 @@ def build(sites, large=()):
         up.shapes(layout.layer(*via)).insert(geom.contacts(sq, junction.VIA, junction.VIA_PITCH, 0.3))
     cols = int((DIE_W - 2 * EDGE) // SITE_W)
     # the bottom strip holds the bus pads, the top band the large structures
-    rows = int((DIE_H - 2 * EDGE - 160.0 - LARGE_BAND) // SITE_H)
+    rows = int((DIE_H - 2 * EDGE - 160.0 - LARGE_BAND * len(large)) // SITE_H)
     taken = set()
     manifest = {"die": [DIE_W, DIE_H], "sites": []}
     y_bus = EDGE + 130.0
@@ -74,7 +75,7 @@ def build(sites, large=()):
         two = params.get("sense") or params.get("gate")
         slot += 1
         if two:  # the site above in the same column holds the second pad
-            if row % 2 == 1:
+            if row % 2 == 1 or (col, row + 1) in taken:
                 raise ValueError(f"{name}: two-pad structures must sit in an even row")
             taken.add((col, row + 1))
         while (slot % cols, slot // cols) in taken:
@@ -106,34 +107,39 @@ def build(sites, large=()):
             site["aux_pad"] = [px, ay]
             site["aux_role"] = role
         manifest["sites"].append(site)
-    # large structures in the top band, each with its pad to the east
+    # large structures in bands above the sites, each with its pad to the east
     y_top = y_bus + 30.0 + rows * SITE_H
-    x_next = EDGE + BUS_W + 4.0
-    for name, params in large:
-        p = {**junction.DEFAULTS, **params}
-        bh = junction.block_half(p)
-        cx = x_next + bh
-        cy = y_top + LARGE_BAND / 2
-        px = cx + bh + 20.0 + PAD / 2
-        x_next = px + PAD / 2 + 20.0
-        if px + PAD / 2 > DIE_W - EDGE or bh > 125.0:
-            raise ValueError(f"{name}: does not fit the large band")
-        place(top, junction.build(layout, f"s_{name}", params), cx, cy)
-        place(top, pad, px, cy)
-        top.shapes(m5).insert(geom.box(cx + bh, cy - junction.LEAD_W / 2, px - PAD / 2, cy + junction.LEAD_W / 2))
-        label(top, layout, name, px - PAD / 2, cy + PAD / 2 + 5.0)
-        # substrate: a strap straight down from the bottom of the P+ ring to the top bus
-        ring_bottom = cy - (p["half"] + p["term"])
-        top.shapes(m1).insert(geom.box(cx - BUS_W / 2, y_top, cx + BUS_W / 2, ring_bottom))
-        manifest["sites"].append({"name": name, "params": p, "pad": [px, cy], "centre": [cx, cy]})
+    for band, wells in enumerate(large):
+        y_band = y_top + band * LARGE_BAND
+        x_next = EDGE + BUS_W + 4.0
+        for name, params in wells:
+            p = {**junction.DEFAULTS, **params}
+            bh = junction.block_half(p)
+            cx = x_next + bh
+            cy = y_band + LARGE_BAND / 2
+            px = cx + bh + 20.0 + PAD / 2
+            x_next = px + PAD / 2 + 20.0
+            if px + PAD / 2 > DIE_W - EDGE or bh > 125.0:
+                raise ValueError(f"{name}: does not fit the large band")
+            place(top, junction.build(layout, f"s_{name}", params), cx, cy)
+            place(top, pad, px, cy)
+            top.shapes(m5).insert(geom.box(cx + bh, cy - junction.LEAD_W / 2, px - PAD / 2, cy + junction.LEAD_W / 2))
+            label(top, layout, name, px - PAD / 2, cy + PAD / 2 + 5.0)
+            # substrate: a strap straight down from the bottom of the P+ ring to the band's bus
+            ring_bottom = cy - (p["half"] + p["term"])
+            top.shapes(m1).insert(geom.box(cx - BUS_W / 2, y_band, cx + BUS_W / 2, ring_bottom))
+            manifest["sites"].append({"name": name, "params": p, "pad": [px, cy], "centre": [cx, cy]})
     if (slot - 1) // cols >= rows:
         raise ValueError(f"sites need {(slot - 1) // cols + 1} rows; {rows} fit")
     # column buses and the bottom bus on Metal1, with substrate pads
     for col in range(cols):
         x0 = EDGE + col * SITE_W
         top.shapes(m1).insert(geom.box(x0, y_bus, x0 + BUS_W, y_top))
-    if large:  # a bus along the top of the columns, which the large wells strap down to
-        top.shapes(m1).insert(geom.box(EDGE, y_top, EDGE + cols * SITE_W, y_top + BUS_W))
+    for band in range(len(large)):  # a bus under each band, which its wells strap down to
+        y_band = y_top + band * LARGE_BAND
+        top.shapes(m1).insert(geom.box(EDGE, y_band, EDGE + cols * SITE_W, y_band + BUS_W))
+        if band:  # joined to the bus below along the west edge
+            top.shapes(m1).insert(geom.box(EDGE, y_band - LARGE_BAND, EDGE + BUS_W, y_band + BUS_W))
     top.shapes(m1).insert(geom.box(EDGE, y_bus - BUS_W, EDGE + cols * SITE_W, y_bus))
     stack = layout.create_cell("sub_pad")
     place(stack, pad, 0, 0)
@@ -148,8 +154,8 @@ def build(sites, large=()):
         place(top, stack, px, y_bus - BUS_W - 8.0 - PAD / 2)
         manifest["sub_pads"].append([px, y_bus - BUS_W - 8.0 - PAD / 2])
         label(top, layout, "SUB", px + PAD / 2 + 8.0, y_bus - BUS_W - 8.0 - PAD / 2 - LABEL_H / 2)
-    if large:  # one more substrate pad at the right end of the top bus
-        px, py = EDGE + cols * SITE_W - PAD / 2, y_top + BUS_W + 8.0 + PAD / 2
+    for band in range(len(large)):  # one more substrate pad at the right end of each band's bus
+        px, py = EDGE + cols * SITE_W - PAD / 2, y_top + band * LARGE_BAND + BUS_W + 8.0 + PAD / 2
         top.insert(kdb.CellInstArray(stack.cell_index(), kdb.Trans(2, False, geom.nm(px), geom.nm(py))))
         manifest["sub_pads"].append([px, py])
         label(top, layout, "SUB", px - PAD / 2, py + PAD / 2 + 5.0)
@@ -157,7 +163,7 @@ def build(sites, large=()):
 
 
 if __name__ == "__main__":
-    layout, manifest = build(structures.SITES, structures.LARGE)
+    layout, manifest = build(structures.SITES, structures.BANDS)
     opts = kdb.SaveLayoutOptions()
     opts.write_context_info = False
     layout.write(sys.argv[1], opts)
