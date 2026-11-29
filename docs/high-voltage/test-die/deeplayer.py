@@ -24,7 +24,10 @@ breakdown()  what the breakdown voltages point to, never an answer. The
            the voltage of the predicted cap, and either at most D_SHARE
            above with the plate ratio of the first row at 1, or all at one
            voltage. Anything less that leans one way points there too,
-           and the reason says what falls short.
+           and the reason says what falls short. Two cases show nothing:
+           every measured ratio agrees with both of its predictions; or
+           the designs are flat, against L, while more than D_SHARE of
+           them exceed and stand clearly above the predicted cap.
 deep()     joins the three kinds of evidence: the breakdown voltages, the
            capacitance call of cv.py and the avalanche light of light.py.
            Under An and B an answer needs two kinds that agree and none
@@ -207,7 +210,7 @@ def breakdown(data, pw, ev):
     None only when the designs show nothing either way. deep() treats the
     two alike: neither decides without a second kind of evidence."""
     m, plate_d, plate_why, first = first_row(data, pw, ev)
-    high, rows, volts, caps = [], [], [], []
+    high, rows, volts, caps, both, over = [], [], [], [], [], 0
     for orig, (members, refs, rd, rl) in sorted(voters(pw).items()):
         r, _, bound = data.ratio(members, refs, pw)  # a bound counts too
         if r is None:
@@ -218,8 +221,14 @@ def breakdown(data, pw, ev):
         v = data.value(members)
         if v is not None:
             volts.append(v)
+        if not bound and pd.ratio_agrees(r, rl) and (
+                pd.ratio_agrees(r, rd) or pd.ratio_agrees(r, 1.0)):
+            both.append(f"{orig} at {r:.2f}, with {rl:.2f} predicted under "
+                        f"L and {rd:.2f} under D")
         if up:
             high.append(f"{orig} ({r:.2f} against {rd:.2f})")
+            over += v is not None and v > caps[-1] \
+                and not p1rules.same(v, caps[-1])
     count = (f"{len(high)} of {len(rows)} measured capped designs exceed "
              f"their D prediction by more than {100 * pd.RATIO:.0f} %")
     kind, meas, pred = pattern(rows)
@@ -239,6 +248,12 @@ def breakdown(data, pw, ev):
     beside(data, pw, ev)
     if not rows:
         return None, "no capped plate or ring structure was measured", None
+    if len(both) == len(rows):      # no measured design tells L from D
+        who = "every" if len(rows) > 1 else "the one"
+        return None, (f"{count}; {who} measured capped design agrees with "
+                      f"both predictions within {100 * pd.RATIO:.0f} %: "
+                      + "; ".join(both[:3])
+                      + ("; and others" if len(both) > 3 else "")), None
     share = len(high) / len(rows)
     rings = [r for r in rows if r.ring]
     up = sum(1 for r in rings if r.high)
@@ -292,8 +307,15 @@ def breakdown(data, pw, ev):
             return "L", f"{count}, and {why}" + first, None
         return None, f"{mid}, but {why}" + first, "L"
     if kind == "flat":
-        return None, (f"{mid}; {quot}, not above them as L predicts "
-                      f"({pred:.2f}), without all stopping at one voltage"
+        text = f"{mid}; {quot}, not above them as L predicts ({pred:.2f})"
+        if over > D_SHARE * len(rows):
+            return None, (f"{text}, yet {over} of the designs that exceed "
+                          f"stand above the predicted cap of {capv:.1f} V by "
+                          f"more than {100 * p1rules.SAME[0]:.0f} % or "
+                          f"{p1rules.SAME[1]:g} V, more than the tenth that a "
+                          "cap allows: against the pattern of L and against "
+                          "the predicted cap" + first), None
+        return None, (f"{text}, without all stopping at one voltage"
                       + first), "D"
     lean = "L" if share >= L_SHARE or ring_l else None
     if kind == "between":
