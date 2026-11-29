@@ -1724,9 +1724,11 @@ probing.
 The first pass settles the surface P-well. For the deep layer its
 breakdown sweeps give only a pointer, from one plate, which the
 capacitance call of step 3 confirms or contradicts
-(:numref:`tab-hvt-deep-rule`). The deep-layer decision is made only after
-P2 and the photographs of step 10, since the avalanche light is the one
-check on a capacitance call.
+(:numref:`tab-hvt-deep-rule`). A deep-layer answer at step 3 is
+provisional, since the avalanche light is the one check on a capacitance
+call. The report names the photograph of step 10 that is outstanding,
+NR3_2b or NAR3_2b, and that photograph is taken before the answer is
+acted on.
 
 The rest of the die follows, with the least stressful procedure first on
 each structure (:numref:`tab-hvt-order`). The capacitance of a large well
@@ -1794,7 +1796,8 @@ since it destroys them (`Oxide under a plate (P6)`_).
      - First pass: P1
      - The 29 structures of :numref:`tab-hvt-first-pass`
    * - 3
-     - Limits from the script; first pass: P2, and the decision
+     - Limits from the script; first pass: P2. The surface P-well is
+       decided, and the deep layer provisionally
      - CVN, CVNb, CVN2 and CVN3, with OPEN and OPENb
    * - 4
      - P1; limits from the script; then P2
@@ -1836,8 +1839,9 @@ since it destroys them (`Oxide under a plate (P6)`_).
    :alt: Flow of thirteen steps on each die. 1, contact check with the
          well needle on NT1, and OPEN and OPENb swept to 150 V. 2, the
          first pass: P1 on the 29 structures of the decision. 3, the
-         limits from the script, P2 on CVN, CVNb, CVN2 and CVN3, and the
-         decision tables select the process assumption. 4, P1 on DT20
+         limits from the script and P2 on CVN, CVNb, CVN2 and CVN3; the
+         surface P-well is decided, and the deep layer provisionally. 4,
+         P1 on DT20
          with its copies, DT5, NT20V and NT20Vb, the limits from the
          script, then P2 on the other large wells. 5, the first part of
          P4 on the eight gated diodes. 6, on the 14 contacted rings, P5
@@ -2016,9 +2020,19 @@ The second test therefore compares two groups: the third of the measured
 designs that L predicts highest, and the third it predicts lowest. Their
 medians are predicted 1.23 apart as a quotient under L, and 1 under a
 cap. L needs the measured quotient above 1.15, the tolerance of "the
-same". A quotient below 1.075, half that tolerance above 1, points to D
+same". A quotient below 1.075, half that tolerance above 1, is against L
 at any share: the designs that L predicts highest are then no higher than
 the others. A quotient from 1.075 to 1.15 fits neither.
+
+A quotient below 1.075 points to D only if the designs can be capped at
+the simulated depth. A design stands clearly above the predicted cap when
+it exceeds and its voltage lies above its own D prediction by more than
+the tolerance of "the same", 15 % or 3 V. A cap allows at most a tenth of
+the measured designs to do so, the share that it allows to exceed. With
+more, the designs fit neither the pattern of L nor the predicted cap, and the
+breakdown voltages show nothing. Under B that is the case with plates at
+84 V, 1.25 times the plain well, beside rings that add nothing: 18 of 33
+designs then stand clearly above 61.1 V.
 
 The designs stop at one voltage when the quotient lies within 0.075 of 1
 and their ratios lie within 15 % of each other from the 10th to the 90th
@@ -2063,6 +2077,10 @@ light agrees with it.
    * - Observed on the measured capped designs
      - Points to
      - Stated in the reason
+   * - Every measured design has a ratio that agrees with both of its
+       predictions
+     - Nothing
+     - The ratios beside both predictions
    * - Two thirds or more exceed, at least two of them, and the quotient
        is above 1.15
      - L
@@ -2079,9 +2097,15 @@ light agrees with it.
        the plain well's edge is weaker than its prediction; whether a
        ring design is among them
    * - More than a tenth exceed, and the quotient is below 1.075 without
-       one common voltage
+       one common voltage; a tenth or less of the designs stand clearly
+       above the predicted cap
      - D
      - The count and the quotient
+   * - The same, with more than a tenth of the designs clearly above the
+       predicted cap
+     - Nothing
+     - The number of those designs, which is against the pattern of L and
+       against the predicted cap
    * - More than a tenth and fewer than two thirds exceed, and the
        quotient is above 1.15
      - L
@@ -2101,6 +2125,13 @@ act, for instance over an oxide thicker than the simulated one, reads 1
 under L as well. One plate at 1, as in the first pass, is therefore weak
 evidence, and so are plates at 1 on a die whose rings are all lost. The
 reason names each such shortfall.
+
+A ratio that agrees with both predictions shows nothing. The plate of the
+first row is predicted at 1.27 under L, so a measured ratio from 1.08 to
+1.15 lies within 15 % of 1.27 and of 1. When every measured design agrees
+with both of its predictions, the breakdown voltages show nothing. One
+plate in the first pass can do so. The capacitance call beside it then
+does not decide alone.
 
 The reason also states the voltage of the designs beside the predicted
 cap. Plates and rings that add nothing stand at the plain well's voltage
@@ -2190,9 +2221,10 @@ where the surface limits a well.
    * - The third of those designs that L predicts highest over the third
        it predicts lowest
      - Above 1.15: higher than the plain well by different amounts
-     - Below 1.075. Within 0.075 of 1, with the designs within 15 % of
-       each other from the 10th to the 90th percentile: all stop at one
-       voltage, set at the bottom of the well
+     - Below 1.075, with a tenth or less of the designs clearly above
+       the predicted cap. Within 0.075 of 1, with the designs within
+       15 % of each other from the 10th to the 90th percentile: all stop
+       at one voltage, set at the bottom of the well
    * - That voltage against the cap predicted under D
      - –
      - The same, within 15 % or 3 V
@@ -2439,7 +2471,10 @@ column ``light`` of the P1 records. It reduces the last sweep of P5 and
 the oxide sweep P6 after the other procedures. The report opens with the decision of
 :numref:`tab-hvt-decision` and
 :numref:`tab-hvt-deep`, or the reason it is undecided, and the values
-behind it, the absolute windows among them. One row per structure then
+behind it, the absolute windows among them. A deep-layer answer that
+rests on the breakdown voltages and the capacitance, with no avalanche
+light that bears on it, is marked provisional. The line names the
+photograph still to take, NR3_2b or NAR3_2b. One row per structure then
 gives the median, the number of dies, the spread, the reference, the
 measured and predicted ratios with their verdict, and the agreement range
 with the absolute verdict. The factor of each die and the result without
@@ -2474,7 +2509,10 @@ neither is a prediction. The large wells have their breakdown sweep on
 the first die only, as in :numref:`tab-hvt-order`, and the sweep of P3
 ends at 1 µA. The area capacitance is the published model
 times the simulated ratio of :numref:`tab-hvt-mc-cap` under the family's
-deep layer, linear between its biases.
+deep layer, linear between its biases. The five photographed copies
+carry a fourth sweep with the column ``light``, as BL would show it:
+``edge`` on NT20c, NC0b, NC15b and NR3_2b, and ``bottom`` on DT20c. The
+report of the example therefore rests on all three kinds of evidence.
 
 ``test_analyse.py``, ``test_capacitance.py``, ``test_decide.py``,
 ``test_light.py``, ``test_endsweeps.py`` and ``test_records.py`` run the
@@ -2511,7 +2549,13 @@ design capped at 75 V or 85 V, or BD with a weak plain edge or with every
 plate lost, stays undecided beside a capacitance call of L. BL with every
 plate 10 % or 20 % weak, or every ring 10 % weak, stays undecided beside a
 call of D. One ineffective plate in the first pass under BL points to D,
-and a call of L leaves it undecided.
+and a call of L leaves it undecided. One plate at 1.10 or 1.13 in the
+first pass shows nothing, and no capacitance call beside it decides.
+
+Two sets under BL fit neither L nor the predicted cap. In one the plates
+stand at 1.25 times the plain well and the rings add nothing. In the
+other the plates stand at 1.5 times and the rings at 1.2 times. A
+capacitance call of D, or light across the bottom, leaves each undecided.
 
 Under BL and AnL with every plate and ring held within 5 % of its plain
 well, a set at 84 V and a set at 56 V both point to D, and neither gives
@@ -2614,12 +2658,29 @@ says nothing about terminations: every N-well structure breaks down at the
 same low voltage. That is a valid result. It would show that no junction
 of an N-well to the substrate reaches 57 V in this process as it stands.
 
-A wrong capacitance call can still give a wrong deep-layer answer in two
-cases. Under A the call is believed, because nothing else bears on the
-question. Under An and B it stands when the breakdown voltages point the
-same way and no photograph is recorded. Terminations that add nothing
-under L, beside a capacitance that calls D, give D. The photographs are
-the check under An and B, and under A the die has none.
+One wrong second observation can still give a wrong deep-layer answer,
+where the breakdown voltages point the same way. Under An and B that
+happens in four kinds of set:
+
+* Under L, every plate and ring stands near the plain well, or all stop
+  at one voltage up to 1.3 times it. A capacitance call of D, or a
+  reading of light across the bottom, then gives D. So does a die whose
+  rings add nothing and whose plates stand within 15 % of the predicted
+  cap.
+* Under D, the plain edge is weak and the plates or the rings are lost or
+  add nothing. A call or a reading of L then gives L.
+* A layer under the whole wafer lies so deep that it caps only the rings,
+  near 95 V. A call or a reading of L gives L.
+* In the first pass one plate points alone, and no ring design is
+  measured. A wrong capacitance call that agrees with it stands until the
+  photograph of step 10.
+
+Under A the capacitance call is believed, because nothing else bears on
+the question, and the die has no check on it. Two wrong observations that
+agree give a wrong answer wherever the breakdown voltages do not
+contradict them. On the synthetic sets of the review
+(:ref:`hv-test-submission`), a true photograph removed every wrong answer
+under An and B where the ring design could be photographed.
 
 Each outcome of the decision leads to a design step
 (:numref:`tab-hvt-outcomes`). Under L with a clear edge, a termination and
