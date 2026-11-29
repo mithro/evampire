@@ -303,8 +303,8 @@ def order():
         ("1", "Contact check", "well needle on NT1; OPEN and OPENb to "
          "150 V"),
         ("2", "First pass: P1", "the 29 structures of the decision tables"),
-        ("3", "Script limits; P2; decision", "CVN, CVNb, CVN2, CVN3; the "
-         "assumption"),
+        ("3", "Limits; P2; surface P-well", "CVN, CVNb, CVN2, CVN3; deep "
+         "layer provisional"),
         ("4", "P1; script limits; P2", "DT20, DT5, NT20V and copies; other "
          "large wells"),
         ("5", "P4, first part", "the 8 gated diodes, before any breakdown"),
