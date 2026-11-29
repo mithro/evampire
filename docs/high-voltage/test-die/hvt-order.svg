@@ -13,8 +13,8 @@
 <line x1="320" y1="76" x2="320" y2="89" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow)"/>
 <rect x="60" y="136" width="520" height="32" rx="5" fill="#eef3f8" stroke="#222222"/>
 <text x="40" y="157" text-anchor="middle" font-size="13" font-weight="bold" fill="#222222">3</text>
-<text x="72" y="157" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">Script limits; P2; decision</text>
-<text x="568" y="157" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">CVN, CVNb, CVN2, CVN3; the assumption</text>
+<text x="72" y="157" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">Limits; P2; surface P-well</text>
+<text x="568" y="157" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">CVN, CVNb, CVN2, CVN3; deep layer provisional</text>
 <line x1="320" y1="122" x2="320" y2="135" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow)"/>
 <rect x="60" y="182" width="520" height="32" rx="5" fill="#eef3f8" stroke="#222222"/>
 <text x="40" y="203" text-anchor="middle" font-size="13" font-weight="bold" fill="#222222">4</text>
