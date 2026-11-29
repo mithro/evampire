@@ -15,6 +15,9 @@ call()          (D, L or None, reason) for deeplayer.deep(). "bottom" on a
                 on a capped design selects L; on the plain reference it
                 says nothing, since a weak plain edge under D shows it
                 too. Under A the light shows the surface limit only.
+outstanding()   the line of the report when a deep-layer answer rests on
+                the breakdown voltages and the capacitance, with no light
+                that bears on it: it names the photograph still to take.
 
 Standard library only.
 
@@ -23,6 +26,20 @@ SPDX-License-Identifier: Apache-2.0
 
 import deeplayer
 import measure
+
+
+RING = {"B": "NR3_2b", "An": "NAR3_2b"}   # the capped ring design of step 10
+
+
+def outstanding(pw, answer, seen):
+    """None, or what the report adds to deep-layer answer `answer` under
+    surface P-well pw when seen, the result of call(), selects nothing."""
+    if answer is None or pw not in RING or seen[0]:
+        return None
+    return (f"Provisional: {answer} rests on the breakdown voltages and the "
+            f"capacitance, and no avalanche light bears on it ({seen[1]}). "
+            f"The photograph of {RING[pw]} is outstanding: take it before "
+            "the answer is acted on.")
 
 
 def observations(sweeps):

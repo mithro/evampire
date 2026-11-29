@@ -25,7 +25,8 @@ all swept prints "wait" and their names; --lost DIE.STRUCTURE declares
 one of them unusable.
 
 --example DIR writes a SYNTHETIC measurement set under process BL into
-DIR (synth.py), so that the script can be tried without silicon.
+DIR (synth.py), with the avalanche light of that process on the
+photographed copies, so that the script can be tried without silicon.
 
 Standard library only.
 
@@ -295,6 +296,8 @@ def report(r):
            "## Decision", "",
            f"- Surface P-well: **{r.pwell or 'undecided'}**: {r.pwell_why}.",
            f"- Deep P layer: **{r.deep or 'undecided'}**: {r.deep_why}."]
+    todo = decide.light.outstanding(r.pwell, r.deep, r.light)
+    out += [f"- {todo}"] if todo else []
     if r.forced:
         out.append(f"- Compared under **{r.forced}**, named by hand.")
     elif r.families:
@@ -350,7 +353,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.example:
         import synth
-        synth.make(a.example, "BL", sweeps=3, extra=True)
+        synth.make(a.example, "BL", sweeps=3, extra=True, light=True)
         print(f"SYNTHETIC measurement set under BL written to {a.example}")
         return 0
     if not a.measurements:
