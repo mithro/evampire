@@ -186,7 +186,10 @@ An order for the die states the items of :numref:`tab-hvt-order-list`.
      - ``hvtest``
    * - Delivery
      - Bare dies. The chip-on-board option is not selected, so the
-       identification cells and the pad mask do not apply
+       precheck applies neither the identification cells nor the pad mask
+   * - Confirmation before purchase
+     - wafer.space confirms that an upload for bare dies needs no
+       identification cells (`Open questions`_)
    * - Dies
      - At least five, from different positions along the reel
        (:ref:`hvt-sample`)
@@ -196,10 +199,11 @@ An order for the die states the items of :numref:`tab-hvt-order-list`.
 
 Four cells of the wafer.space library identify a die:
 ``gf180mcu_ws_ip__qrcode_id``, ``gf180mcu_ws_ip__shuttle_id``,
-``gf180mcu_ws_ip__project_id`` and ``gf180mcu_ws_ip__marker``. They
-belong to the chip-on-board option alone. The README of release 1.7.3 of
-the precheck [HV-WS-PRECHECK]_ lists its checks, and four of them stand
-under the line "If the CoB switch is selected:". The precheck then
+``gf180mcu_ws_ip__project_id`` and ``gf180mcu_ws_ip__marker``. The
+precheck requires them for the chip-on-board option alone. The README of
+release 1.7.3 of the precheck [HV-WS-PRECHECK]_ lists its checks, and
+four of them stand under the line "If the CoB switch is selected:". The
+precheck then
 ensures that the four cells exist, with one instance of each at the
 location of the project template. It replaces their contents with the
 value of ``--id``, and checks the pad openings against the pad mask of
@@ -212,12 +216,14 @@ Without the option, the script ``scripts/klayout/generate_id.py`` fills
 those of the four cells that are present and passes a layout that has
 none.
 
-This die has none of the four cells and no pad ring, and
-``silicon/hvtest/flow.py`` runs the precheck without ``--cob``. The file
-that passes that run (:numref:`tab-hvt-precheck`) is therefore a complete
-bare-die submission by the precheck's own definition. Nothing about the
-layout depends on the packaging. Bare dies are chosen when the order is
-placed (:numref:`tab-hvt-order-list`).
+This die has none of the four cells and no pad ring. The precheck
+requires the four cells and the pad mask only with ``--cob``.
+``silicon/hvtest/flow.py`` runs it without that option, and the file
+passes (:numref:`tab-hvt-precheck`). The README defines the checks and
+calls chip-on-board a packaging option. It does not say what the upload
+of the platform accepts, so that is confirmed with wafer.space before
+purchase (:numref:`tab-hvt-order-list`). Nothing about the layout depends
+on the packaging, and bare dies are chosen when the order is placed.
 
 Independent reviews
 -------------------
@@ -236,7 +242,9 @@ review and the corrected method; its findings are the rows marked
 measurement sets and read the method as a technician would; its findings
 are the rows marked "Verification". A final assessment on the same day
 judged the die and the method against four criteria; its findings are the
-rows marked "Assessment".
+rows marked "Assessment". A check of the rule of two kinds of evidence on
+the same day read the deep-layer decision path by path and ran it on
+synthetic sets; its findings are the rows marked "Rule check".
 
 .. list-table:: Findings of the reviews and what changed
    :name: tab-hvt-reviews
@@ -502,8 +510,41 @@ rows marked "Assessment".
    * - Assessment
      - The page named no items of the order, and did not say whether the
        identification cells of the library are needed
-     - :numref:`tab-hvt-order-list`; the cells are required for
-       chip-on-board orders only
+     - :numref:`tab-hvt-order-list`; the precheck requires the cells
+       with ``--cob`` only
+   * - Rule check
+     - One plate in the first pass whose ratio agreed with both
+       predictions still pointed to L or to D, so the capacitance call
+       beside it decided
+     - A ratio that agrees with both predictions shows nothing
+       (:numref:`tab-hvt-deep-rule`)
+   * - Rule check
+     - A quotient below 1.075 pointed to D whatever the voltage: so did
+       working plates beside rings that add nothing, and plates that
+       hold more than the rings
+     - No pointer when more than a tenth of the designs stand clearly
+       above the predicted cap (:numref:`tab-hvt-deep-rule`)
+   * - Rule check
+     - The script gave a firm deep-layer answer after the first pass,
+       where the method takes the photographs first
+     - Such an answer is marked provisional and names the photograph
+       still to take; step 3 says what is decided there
+       (:numref:`tab-hvt-order`)
+   * - Rule check
+     - The documented example held no observation of the avalanche light
+     - The example carries the light of its process on the five
+       photographed copies
+   * - Rule check
+     - The limits of the rule named one way in which a wrong second
+       observation misleads
+     - Every remaining way listed (:ref:`hv-test-method`)
+   * - Rule check
+     - A file that passes without ``--cob`` was called a complete
+       bare-die submission by the precheck's definition, which its
+       README does not state
+     - The text states what the precheck checks; the confirmation with
+       wafer.space is an open question and an item of
+       :numref:`tab-hvt-order-list`
 
 The final review also put numbers on its confidence three times: for the
 die and method as it found them, after the corrections of the rows marked
@@ -816,6 +857,27 @@ limited by the process, not by the set of variants
        more with margin
      - 35 % to 40 %
 
+The check of the rule of two kinds of evidence read the code of the
+deep-layer decision path by path. No path gives a firm answer on one kind
+of evidence under An or B, and none ignores an observation that
+contradicts. It ran the analysis on 692 synthetic measurement sets, each
+with eight combinations of a capacitance call and a light observation,
+true or wrong.
+
+The decision on the surface P-well was never wrong. The deep-layer
+decision was never wrong without a wrong second observation, and a true
+photograph removed every wrong answer where one existed. The rule is not
+too timid: at the nominal values with a spread of 3 % or 8 % between
+dies, and the capacitance measured on every die, all 234 sets were
+decided correctly.
+
+The check found nothing that blocks measurement. The six rows marked
+"Rule check" correct its minor findings. Its estimates describe the rule
+as it found it, before those changes: about 88 % that the deep-layer
+decision is correct or honestly undecided, and about 55 % that it is
+correct and not undecided. They are that reviewer's alone, and no
+estimate exists for the state after those changes.
+
 The reviews left four things open. No simulation represents a vertex in
 three dimensions. The effect of the Metal5 lead is bounded by four
 structures, for a plain well, a plate, a ring and a well under NAT, and
@@ -830,3 +892,6 @@ Open questions
   same file? The local precheck is one release behind.
 * Does the Metal4 fill under a pad change what the pad holds at 150 V? The
   fill floats, 0.9 µm below the pad.
+* Does an upload for bare dies need the four identification cells? The
+  precheck passes the file without them when run without ``--cob``. To be
+  confirmed with wafer.space before purchase.
