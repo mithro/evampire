@@ -137,20 +137,39 @@ def nominal(st, hyp):
     return nom
 
 
+# The copies whose avalanche light method.rst photographs, with the capped
+# ring design that the surface P-well names.
+PHOTOGRAPHED = ("NT20c", "NC0b", "NC15b", "DT20c")
+
+
+def seen(st, hyp):
+    """What the avalanche light shows on st under process hyp: "bottom" on
+    a deep N-well, and under D on an N-well with cut corners whose edge is
+    clear of P-well; "edge" elsewhere."""
+    p = pd.STRUCTS[st]
+    cap = pd.parse(hyp)[2] == "D" and p["corner"] \
+        and not procs.surface_is_pwell(st, hyp)
+    return "bottom" if p["kind"] == "dnw" or cap else "edge"
+
+
 def make(out, hyp, factor=1.0, dies=5, spread=0.03, seed=1, sweeps=1,
-         extra=False, edits=None, dope=1.0):
+         extra=False, edits=None, dope=1.0, light=False):
     """Write a measurement set under process `hyp` into out, with the
     substrate doping dope times the nominal in P2 and P5. edits maps
     (structure, die number or None for every die) to "short", "none" (no
     breakdown), "drop" (no file), "leak" (the substrate returns 70 % of
     the well current), a number (the breakdown voltage times it) or
     ("volts", v) (the breakdown voltage itself). A large well has its
-    breakdown sweep on the first die only, as in method.rst. Returns
+    breakdown sweep on the first die only, as in method.rst. light adds
+    the sweep after the photographs to the copies of PHOTOGRAPHED and the
+    ring design, with what seen() gives in its column `light`. Returns
     {(structure, die): the breakdown voltage written, or None}."""
     out = pathlib.Path(out)
     out.mkdir(parents=True, exist_ok=True)
     rnd, edits, truth = random.Random(seed), edits or {}, {}
     names = [s["name"] for s in pd.MAN["sites"]]
+    shots = PHOTOGRAPHED + (
+        "NAR3_2b" if pd.parse(hyp)[1] == "An" else "NR3_2b",) if light else ()
     for k in range(1, dies + 1):
         die, todo = f"SYN{k}", []
         for st in names:        # the values first: the limits need them
@@ -178,6 +197,9 @@ def make(out, hyp, factor=1.0, dies=5, spread=0.03, seed=1, sweeps=1,
                       diode(None if bv is None else bv + walk, leak,
                             what == "short", back=0.7 if what == "leak"
                             else 1.0))
+            if st in shots and bv is not None and what != "short":
+                write(out, die, st, "P1", sweeps + 1,
+                      diode(bv + 0.1 * sweeps), light=seen(st, hyp))
             if extra:
                 extras(out, die, st, hyp, factor, bv, sweeps, dope,
                        sweep_top(st, die, truth))
