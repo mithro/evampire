@@ -145,8 +145,15 @@ def test_light_call():
     assert light.call({"NR3_2b": {"R1": "none seen"}}, "B")[0] is None
     assert light.call({"DT20c": {"R1": "bottom"}}, "B")[0] is None
     assert light.call({"NR3_2b": {"R1": "bottom"}}, "A")[0] is None
+    assert not light.call({"NR3_2b": {"R1": "edge", "R2": "none seen"}},
+                          "B").clash
     got = light.call({"NR3_2b": {"R1": "bottom", "R2": "edge"}}, "B")
-    assert got[0] is None and "disagree" in got[1]
+    assert got[0] is None and got.clash and "the photographs disagree: " \
+        "light across the bottom on NR3_2b (R1) and at the edge on " \
+        "NR3_2b (R2)" in got[1], got
+    got = light.call({"NT20c": {"R1": "bottom"}, "NR3_2b": {"R1": "edge"}},
+                     "B")
+    assert got[0] is None and got.clash and "NT20c (R1)" in got[1], got
 
 
 def test_light_column(tmp_path):
@@ -206,7 +213,9 @@ def test_neither_l_nor_the_predicted_cap(tmp_path, pw, plates, rings):
 def test_ratio_that_fits_both_shows_nothing():
     """One plate in the first pass at 1.10 or 1.13 lies within 15 % of 1
     and of the 1.27 of L: no pointer, and a capacitance call beside it
-    does not decide. At 1.0 it points to D and at 1.3 to L."""
+    does not decide. The reason names what was compared, and no count of
+    designs that exceed: 1.13 exceeds the 0.97 of D by more than 15 %.
+    At 1.0 it points to D and at 1.3 to L."""
     class One:
         notes = []
         s = {}
@@ -225,8 +234,13 @@ def test_ratio_that_fits_both_shows_nothing():
         for call in "LD":
             got = deeplayer.deep(One(m), "B", [], (call, "call " + call))
             assert got[0] is None and "does not decide alone" in got[1], got
-            assert "the one measured capped design agrees with both " \
-                "predictions" in got[1], got
+            assert "the one measured capped design lies within 15 % of " \
+                "its L prediction, and of its D prediction or of 1, the " \
+                "ratio of a plate or ring that adds nothing: NM1_6 at " \
+                f"{m:.2f}, with 1.27 predicted under L and 0.97 under D" \
+                in got[1], got
+            assert "exceed" not in got[1] and "agrees with both" \
+                not in got[1], got
     got = deeplayer.deep(One(1.0), "B", [], ("D", "call D"))
     assert got[0] == "D" and "point to D" in got[1], got
     got = deeplayer.deep(One(1.3), "B", [], ("L", "call L"))
@@ -238,6 +252,8 @@ def test_outstanding_photograph_and_example(tmp_path):
     the photograph still to take. The example set carries the light of
     BL on the photographed copies, and its answer rests on all three."""
     none = light.call({}, "B")
+    assert light.copies("B") == ["NR3_2b", "NAR3_2b", "NAR1_2b", "NR1_2b"]
+    assert light.copies("An") == ["NAR3_2b", "NAR1_2b"]
     assert "NR3_2b is outstanding" in light.outstanding("B", "L", none)
     assert "NAR3_2b is outstanding" in light.outstanding("An", "D", none)
     assert light.outstanding("B", None, none) is None
@@ -260,3 +276,90 @@ def test_outstanding_photograph_and_example(tmp_path):
         and synth.seen("NC0b", "BD") == "edge" \
         and synth.seen("NR3_2b", "AnD") == "edge" \
         and synth.seen("NAR3_2b", "AnD") == "bottom"
+
+
+class Lost:
+    """Stands for decide.Data: the named structures were swept and broke
+    down on no die."""
+
+    def __init__(self, *names):
+        self.s = dict.fromkeys(names)
+
+    def measured(self, name):
+        return name not in self.s
+
+
+def test_photograph_without_light_or_structure():
+    """A photograph that showed no light is not outstanding and does not
+    confirm. A copy lost on every die passes the photograph to the next
+    copy of a capped ring design, and with none left the report says so."""
+    dark = {"NR3_2b": {"R1": "none seen"}}
+    got = light.outstanding("B", "L", light.call(dark, "B"), dark)
+    assert "The photograph of NR3_2b showed no light, which does not " \
+        "confirm L: the answer stays provisional." in got, got
+    assert "outstanding" not in got
+    other = {"NT20c": {"R1": "edge"}}
+    got = light.outstanding("B", "D", light.call(other, "B"), other)
+    assert "The photograph of NR3_2b is outstanding" in got, got
+    got = light.outstanding("B", "L", light.call({}, "B"), {},
+                            Lost("NR3_2b"))
+    assert "NR3_2b: lost on every die. The photograph of NAR3_2b is " \
+        "outstanding" in got, got
+    got = light.outstanding("An", "L", light.call({}, "An"), {},
+                            Lost("NAR3_2b", "NAR1_2b"))
+    assert "NAR3_2b, NAR1_2b: lost on every die. No copy of a capped ring " \
+        "design is left to photograph" in got and "outstanding" not in got
+    dark = {"NAR3_2b": {"R1": "none seen"}}
+    got = light.outstanding("B", "L", light.call(dark, "B"), dark,
+                            Lost("NR3_2b"))
+    assert "The photograph of NAR3_2b showed no light" in got, got
+
+
+def test_shorted_ring_copy_in_the_report(tmp_path):
+    """With NR3_2b shorted on every die the report names NAR3_2b."""
+    synth.make(tmp_path / "m", "BL", dies=2, extra=True,
+               edits={("NR3_2b", None): "short"})
+    r = analyse.Result(tmp_path / "m")
+    assert r.deep == "L", r.deep_why
+    text = analyse.report(r)
+    assert "NR3_2b: lost on every die. The photograph of NAR3_2b is " \
+        "outstanding" in text
+
+
+@pytest.mark.parametrize("seen", [
+    {"NR3_2b": "edge", "NT20c": "bottom"},        # a plain copy against it
+    {"NR3_2b": "bottom", "NAR3_2b": "edge"}])     # two copies of one design
+def test_photographs_that_disagree(tmp_path, seen):
+    """Breakdown voltages and capacitance agree on L. Photographs that
+    disagree with each other give no call, and the answer is undecided:
+    one of them contradicts it. The report names the records, and no
+    photograph is called outstanding."""
+    d = tmp_path / "m"
+    synth.make(d, "BL", dies=2, extra=True)
+    assert analyse.Result(d).deep == "L"
+    for st, what in seen.items():
+        synth.write(d, "SYN1", st, "P1", 9, synth.diode(60.0), light=what)
+    r = analyse.Result(d)
+    assert r.light[0] is None and r.light.clash
+    assert r.deep is None and "the photographs disagree" in r.deep_why
+    assert "no observation that contradicts is set aside" in r.deep_why
+    assert "point to L" in r.deep_why and "the capacitance selects L" \
+        in r.deep_why, r.deep_why
+    assert all(f"{st} (SYN1)" in r.deep_why for st in seen), r.deep_why
+    assert "Provisional" not in analyse.report(r)
+
+
+def test_two_records_of_one_die_are_both_kept(tmp_path):
+    """A second record of the same structure on the same die that differs
+    is not dropped: the two disagree, on one die as on two."""
+    d = tmp_path / "m"
+    synth.make(d, "BL", dies=2, extra=True)
+    synth.write(d, "SYN1", "NR3_2b", "P1", 8, synth.diode(60.0), light="edge")
+    synth.write(d, "SYN1", "NR3_2b", "P1", 9, synth.diode(60.0),
+                light="bottom")
+    r = analyse.Result(d)
+    assert r.seen["NR3_2b"] == {"SYN1": "edge", "SYN1, sweep 9": "bottom"}
+    assert r.light.clash and r.deep is None, r.deep_why
+    synth.write(d, "SYN1", "NR3_2b", "P1", 9, synth.diode(60.0), light="edge")
+    r = analyse.Result(d)
+    assert r.seen["NR3_2b"] == {"SYN1": "edge"} and r.deep == "L"

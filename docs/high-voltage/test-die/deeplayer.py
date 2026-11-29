@@ -25,14 +25,17 @@ breakdown()  what the breakdown voltages point to, never an answer. The
            above with the plate ratio of the first row at 1, or all at one
            voltage. Anything less that leans one way points there too,
            and the reason says what falls short. Two cases show nothing:
-           every measured ratio agrees with both of its predictions; or
-           the designs are flat, against L, while more than D_SHARE of
-           them exceed and stand clearly above the predicted cap.
+           every measured ratio lies within pred_data.RATIO of its L
+           prediction and of its D prediction or of 1; or the designs are
+           flat, against L, while more than D_SHARE of them exceed and
+           stand clearly above the predicted cap.
 deep()     joins the three kinds of evidence: the breakdown voltages, the
            capacitance call of cv.py and the avalanche light of light.py.
            Under An and B an answer needs two kinds that agree and none
-           that contradicts. One kind alone is reported as what it points
-           to, with what is missing. L with terminations that add nothing
+           that contradicts. Photographs that disagree with each other
+           contradict either answer, so the layer is then undecided. One
+           kind alone is reported as what it points to, with what is
+           missing. L with terminations that add nothing
            and D near the predicted cap have the same breakdown voltages.
            Under A the capacitance is the only kind, and its call stands.
 
@@ -245,14 +248,15 @@ def breakdown(data, pw, ev):
     if v is not None:
         ev.append(f"The capped designs that broke down stand at {v:.1f} V "
                   f"(median); the cap predicted under {pw}D is {capv:.1f} V")
-    beside(data, pw, ev)
+    p1rules.beside(data, pw, ev)
     if not rows:
         return None, "no capped plate or ring structure was measured", None
     if len(both) == len(rows):      # no measured design tells L from D
         who = "every" if len(rows) > 1 else "the one"
-        return None, (f"{count}; {who} measured capped design agrees with "
-                      f"both predictions within {100 * pd.RATIO:.0f} %: "
-                      + "; ".join(both[:3])
+        return None, (f"{who} measured capped design lies within "
+                      f"{100 * pd.RATIO:.0f} % of its L prediction, and of "
+                      "its D prediction or of 1, the ratio of a plate or "
+                      "ring that adds nothing: " + "; ".join(both[:3])
                       + ("; and others" if len(both) > 3 else "")), None
     share = len(high) / len(rows)
     rings = [r for r in rows if r.ring]
@@ -328,22 +332,6 @@ def breakdown(data, pw, ev):
     return None, mid + ring_txt + first, lean
 
 
-def beside(data, pw, ev):
-    """Evidence only: the N-wells above the agreement range of their D
-    prediction in volts. Square corners and close rings are expected
-    there, and do not decide."""
-    above = []
-    for name, s in sorted(data.s.items()):
-        if name in pd.STRUCTS and pd.STRUCTS[name]["kind"] == "nw" \
-                and s.median is not None:
-            lo, hi, _ = pd.band(name, pw + "D")
-            if lo is not None and s.median > pd.agreement(lo, hi)[1]:
-                above.append(name)
-    if above:
-        ev.append("Beside the ratios, without deciding: above the agreement "
-                  "range of their D prediction: " + ", ".join(above))
-
-
 def deep(data, pw, ev, cap=(None, "no capacitance result"),
          light=(None, "no photograph recorded")):
     """(L, D or None, reason) from tab-hvt-deep: the breakdown voltages
@@ -361,8 +349,8 @@ def deep(data, pw, ev, cap=(None, "no capacitance result"),
               f"{cap[1]}")
     ev.append(f"Deep layer from the avalanche light: {light[0] or 'none'}: "
               f"{light[1]}")
-    seen = [(c, what, r) for what, (c, r) in
-            (("the capacitance", cap), ("the avalanche light", light)) if c]
+    seen = [(x[0], what, x[1]) for what, x in
+            (("the capacitance", cap), ("the avalanche light", light)) if x[0]]
     said = " and ".join(f"{what} selects {c}" for c, what, _ in seen)
     by = " and ".join(what for _, what, _ in seen)
     because = "; ".join(r for _, _, r in seen)
@@ -375,6 +363,12 @@ def deep(data, pw, ev, cap=(None, "no capacitance result"),
             f"; {said}, which does not decide alone" if seen else "")
     point = bd or lean
     to = f"the breakdown voltages point to {point} ({why})"
+    if getattr(light, "clash", False):  # each answer has a record against it
+        return None, (f"{light[1]}: one of them contradicts either answer, "
+                      "and no observation that contradicts is set aside"
+                      + (f"; {to}" if point else "") + (
+                          f"; the capacitance selects {cap[0]} ({cap[1]})"
+                          if cap[0] else ""))
     if len({c for c, _, _ in seen}) == 2:
         return None, (f"the capacitance selects {cap[0]} ({cap[1]}), while "
                       f"the avalanche light selects {light[0]} ({light[1]})"

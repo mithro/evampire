@@ -11,6 +11,8 @@ ratio_verdict()  a measured ratio, or a lower bound on one, against the
                  predicted ratio.
 die_factors()    the outlier check by die: the median over structures of
                  the die's value over the median of all dies.
+beside()         evidence beside the deep-layer ratios (deeplayer.py): the
+                 N-wells above the agreement range of their D prediction.
 
 Standard library only.
 
@@ -191,3 +193,19 @@ def copy_ratios(first):
             out.append((orig, cp, dist, m, len(rs),
                         "agrees" if pd.ratio_agrees(m, 1.0) else "differs"))
     return out
+
+
+def beside(data, pw, ev):
+    """Evidence only: the N-wells above the agreement range of their D
+    prediction in volts. Square corners and close rings are expected
+    there, and do not decide."""
+    above = []
+    for name, s in sorted(data.s.items()):
+        if name in pd.STRUCTS and pd.STRUCTS[name]["kind"] == "nw" \
+                and s.median is not None:
+            lo, hi, _ = pd.band(name, pw + "D")
+            if lo is not None and s.median > pd.agreement(lo, hi)[1]:
+                above.append(name)
+    if above:
+        ev.append("Beside the ratios, without deciding: above the agreement "
+                  "range of their D prediction: " + ", ".join(above))

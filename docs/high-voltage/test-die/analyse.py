@@ -75,8 +75,8 @@ class Result:
         self.evidence = []
         self.cap = procs.p2(known)
         self.pwell, self.pwell_why = decide.pwell(self.data, self.evidence)
-        self.light = decide.light.call(
-            decide.light.observations(known), self.pwell)
+        self.seen = decide.light.observations(known)
+        self.light = decide.light.call(self.seen, self.pwell)
         self.deep, self.deep_why = decide.deep(
             self.data, self.pwell, self.evidence,
             (self.cap["call"], self.cap["why"]), self.light)
@@ -296,7 +296,7 @@ def report(r):
            "## Decision", "",
            f"- Surface P-well: **{r.pwell or 'undecided'}**: {r.pwell_why}.",
            f"- Deep P layer: **{r.deep or 'undecided'}**: {r.deep_why}."]
-    todo = decide.light.outstanding(r.pwell, r.deep, r.light)
+    todo = decide.light.outstanding(r.pwell, r.deep, r.light, r.seen, r.data)
     out += [f"- {todo}"] if todo else []
     if r.forced:
         out.append(f"- Compared under **{r.forced}**, named by hand.")
