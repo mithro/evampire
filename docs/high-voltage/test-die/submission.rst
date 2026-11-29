@@ -138,7 +138,9 @@ submission. :numref:`tab-hvt-precheck` gives the result for the submitted
 file. The table is drawn from the record of that run,
 ``silicon/hvtest/PRECHECK.txt``, and so is the next sentence. The record
 names the image of the run and its release. The platform runs the latest
-image [HV-WS-PLATFORM]_, which can be a later release.
+image [HV-WS-PLATFORM]_. The last row of the table gives the result of
+the committed file with the image that carried the tag ``latest`` on the
+date shown. A release after that one can add checks.
 
 .. include:: hvt-precheck-note.inc
 
@@ -1001,20 +1003,18 @@ rule's table, the provisional line and the list of limits, and they are
 the rows marked "Last check". The check found nothing that blocks
 measurement.
 
-The reviews left four things open. No simulation represents a vertex in
+The reviews left three things open. No simulation represents a vertex in
 three dimensions. The effect of the Metal5 lead is bounded by four
 structures, for a plain well, a plate, a ring and a well under NAT, and
-not simulated. The platform runs the latest image of the precheck, which
-can be a later release than the image of the recorded run
-(:numref:`tab-hvt-precheck`). No silicon has been measured, so every
+not simulated. No silicon has been measured, so every
 prediction rests on public numbers alone.
 
 Open questions
 --------------
 
-* Does the wafer.space platform, which runs the latest image of the
-  precheck, pass the same file? :numref:`tab-hvt-precheck` names the
-  image of the recorded run.
+* Does a release of the precheck after the one in the last row of
+  :numref:`tab-hvt-precheck` add a check that the file does not pass? The
+  platform runs the latest image, so the check at upload answers it.
 * Does the Metal4 fill under a pad change what the pad holds at 150 V? The
   fill floats, 0.9 µm below the pad.
 * Does an identification cell become mandatory for bare-die projects

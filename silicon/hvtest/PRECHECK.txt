@@ -18,3 +18,4 @@ precheck: Check for Magic DRC errors clear.
 precheck: Check for KLayout DRC errors clear.
 precheck exit: 0
 precheck rerun on the committed hvtest.oas itself: exit 0 (2026-11-29)
+precheck 1.8.1 on the committed hvtest.oas: exit 0, all five checks clear (2026-11-29; image digest sha256 a375c181703277c25235273b73ab74a3d162d1cc84d097c282aeef21d65015fe, built 2026-11-26, the tag latest that the platform runs)
