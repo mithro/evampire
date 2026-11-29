@@ -162,3 +162,101 @@ def test_light_column(tmp_path):
                 light="everywhere")
     with pytest.raises(measure.RecordError, match="light is 'everywhere'"):
         measure.read(tmp_path / "R1.NT20c.P1.4.csv")
+
+
+# The sets below are those of the check of the rule of two kinds of
+# evidence (submission.rst, rows marked "Rule check").
+def levels(pw, plates, rings):
+    """Truth L with every capped plate design at `plates` times its plain
+    reference and every capped ring design at `rings` times it."""
+    hyp = pw + "L"
+    edits = {}
+    for members, *_ in deeplayer.voters(pw).values():
+        for n in members:
+            ref = synth.nominal(pd.ratio_value(n, hyp)[0], hyp)
+            k = rings if pd.STRUCTS[n]["rings"] else plates
+            edits[(n, None)] = ("volts", k * ref)
+    return edits
+
+
+@pytest.mark.parametrize("pw", ["B", "An"])
+@pytest.mark.parametrize("plates,rings", [(1.25, 1.0), (1.5, 1.2)])
+def test_neither_l_nor_the_predicted_cap(tmp_path, pw, plates, rings):
+    """Working plates beside rings that add nothing, or plates that hold
+    more than the rings: flat, against L, yet clearly above the predicted
+    cap. Nothing points to D, so a capacitance call of D alone, or light
+    across the bottom alone, leaves the deep layer undecided."""
+    synth.make(tmp_path / "m", pw + "L", edits=levels(pw, plates, rings))
+    r = analyse.Result(tmp_path / "m")
+    assert r.pwell == pw and r.deep is None, r.deep_why
+    assert "against the pattern of L and against the predicted cap" \
+        in r.deep_why, r.deep_why
+    if (pw, plates) == ("B", 1.25):
+        assert "18 of 33 measured capped designs exceed" in r.deep_why
+        assert "yet 18 of the designs that exceed stand above" in r.deep_why
+    below = light.call({light.RING[pw]: {"SYN1": "bottom"}}, pw)
+    assert below[0] == "D"
+    for cap, seen in ((("D", "call D"), light.call({}, pw)), (NONE, below)):
+        got = deeplayer.deep(r.data, pw, [], cap, seen)
+        assert got[0] is None and "does not decide alone" in got[1], got
+    got = deeplayer.deep(r.data, pw, [], ("D", "call D"), below)
+    assert got[0] == "D" and "select D" in got[1], got
+
+
+def test_ratio_that_fits_both_shows_nothing():
+    """One plate in the first pass at 1.10 or 1.13 lies within 15 % of 1
+    and of the 1.27 of L: no pointer, and a capacitance call beside it
+    does not decide. At 1.0 it points to D and at 1.3 to L."""
+    class One:
+        notes = []
+        s = {}
+
+        def __init__(self, m):
+            self.m = m
+
+        def ratio(self, names, refs, pw=None):
+            return (self.m, 5, False) if names[0] == "NM1_6" \
+                else (None, 0, False)
+
+        def value(self, names, sub=False):
+            return 67.0 * self.m
+
+    for m in (1.10, 1.13):
+        for call in "LD":
+            got = deeplayer.deep(One(m), "B", [], (call, "call " + call))
+            assert got[0] is None and "does not decide alone" in got[1], got
+            assert "the one measured capped design agrees with both " \
+                "predictions" in got[1], got
+    got = deeplayer.deep(One(1.0), "B", [], ("D", "call D"))
+    assert got[0] == "D" and "point to D" in got[1], got
+    got = deeplayer.deep(One(1.3), "B", [], ("L", "call L"))
+    assert got[0] == "L" and "point to L" in got[1], got
+
+
+def test_outstanding_photograph_and_example(tmp_path):
+    """An answer from the breakdown voltages and the capacitance names
+    the photograph still to take. The example set carries the light of
+    BL on the photographed copies, and its answer rests on all three."""
+    none = light.call({}, "B")
+    assert "NR3_2b is outstanding" in light.outstanding("B", "L", none)
+    assert "NAR3_2b is outstanding" in light.outstanding("An", "D", none)
+    assert light.outstanding("B", None, none) is None
+    assert light.outstanding("A", "L", none) is None
+    assert light.outstanding("B", "L", ("L", "seen")) is None
+    synth.make(tmp_path / "c", "BL", dies=2, extra=True)
+    r = analyse.Result(tmp_path / "c")
+    assert r.deep == "L" and "- Provisional: L rests on the breakdown " \
+        "voltages and the capacitance" in analyse.report(r)
+    synth.make(tmp_path / "e", "BL", dies=2, sweeps=3, extra=True, light=True)
+    r = analyse.Result(tmp_path / "e")
+    seen = light.observations(r.sweeps)
+    assert {n: set(by.values()) for n, by in seen.items()} == {
+        "NT20c": {"edge"}, "NC0b": {"edge"}, "NC15b": {"edge"},
+        "NR3_2b": {"edge"}, "DT20c": {"bottom"}}
+    assert r.light[0] == "L" and r.deep == "L", r.deep_why
+    assert "the capacitance and the avalanche light confirm it" in r.deep_why
+    assert "Provisional" not in analyse.report(r)
+    assert synth.seen("NR3_2b", "BD") == "bottom" \
+        and synth.seen("NC0b", "BD") == "edge" \
+        and synth.seen("NR3_2b", "AnD") == "edge" \
+        and synth.seen("NAR3_2b", "AnD") == "bottom"
