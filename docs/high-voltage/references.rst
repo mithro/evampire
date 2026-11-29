@@ -70,6 +70,22 @@ gf180mcu process data
    <https://github.com/wafer-space/gf180mcu-precheck>`__, the checks a
    submitted layout must pass, with the die size of each slot.
 
+.. [HV-WS-PLATFORM] wafer.space, `platform.wafer.space
+   <https://github.com/wafer-space/platform.wafer.space>`__, the
+   submission platform, at commit 9ec5795: the precheck command it
+   builds, the image it runs and the steps of a submission.
+
+.. [HV-WS-ID-ISSUE] wafer.space, `gf180mcu-precheck, issue 51
+   <https://github.com/wafer-space/gf180mcu-precheck/issues/51>`__,
+   "Precheck not verifying the ID actually exists", opened on 4 November
+   2026.
+
+.. [HV-WS-PRICE] wafer.space, `wafer-space.github.io
+   <https://github.com/wafer-space/wafer-space.github.io>`__, the source
+   of the website, at commit d7e479a: the price page ``price.html`` with
+   ``_data/slots.yml``, for the dies of a slot and the chip-on-board
+   addition.
+
 .. [HV-GF180-TCAD] `mithro/gf180-tcad
    <https://github.com/mithro/gf180-tcad>`__, device simulation of
    gf180mcu structures; the junction simulations are in

@@ -136,7 +136,9 @@ Checks
 The precheck is the set of checks that wafer.space runs on every
 submission. :numref:`tab-hvt-precheck` gives the result for the submitted
 file. The table is drawn from the record of that run,
-``silicon/hvtest/PRECHECK.txt``, and so is the next sentence.
+``silicon/hvtest/PRECHECK.txt``, and so is the next sentence. The record
+names the image of the run and its release. The platform runs the latest
+image [HV-WS-PLATFORM]_, which can be a later release.
 
 .. include:: hvt-precheck-note.inc
 
@@ -149,6 +151,44 @@ file. The table is drawn from the record of that run,
 The Magic step of the precheck also reports warnings about duplicate
 instances of fill cells. They are benign: they do not block the
 precheck, and the Magic DRC check in :numref:`tab-hvt-precheck` is clear.
+
+Release 1.8.1 of the precheck [HV-WS-PRECHECK]_ also fixes the frame of
+a layout, in ``scripts/klayout/check_size.py``. The origin is at (0, 0),
+the database unit is 0.001 µm, and the top cell has the size of its slot,
+1936 µm by 5122 µm for 0p5x1. One marker layer must hold shapes and four
+layers must hold none (:numref:`tab-hvt-frame`). The committed file meets
+each condition: its top cell spans (0, 0) to (1936, 5122) µm at a
+database unit of 0.001 µm.
+
+.. list-table:: Layers that precheck 1.8.1 requires or forbids, and the
+                shapes on them in ``hvtest.oas``
+   :name: tab-hvt-frame
+   :header-rows: 1
+   :widths: 40 30 30
+
+   * - Layer
+     - Rule
+     - Shapes in the file
+   * - GUARD_RING_MK (167/5), the marker of the seal ring
+     - Required
+     - 1
+   * - Via5 (82/0)
+     - Forbidden
+     - 0
+   * - MetalTop (53/0)
+     - Forbidden
+     - 0
+   * - ESD (24/0)
+     - Forbidden
+     - 0
+   * - Layer 96/0, the fuse layers
+     - Forbidden
+     - 0
+
+``precheck.py`` of that release then runs the checkers for density,
+zero-area polygons, antenna, Magic DRC and KLayout DRC. It switches off
+the stop on error for Magic DRC alone, so Magic violations are reported
+and do not fail the precheck.
 
 Passing these checks means the foundry can make the die. It says nothing
 about any structure holding its voltage, since no rule is written for more
@@ -163,8 +203,8 @@ checked layout back out. :numref:`tab-hvt-precheck` gives its checksum.
 
 The dies arrive bare [HV-WS-SITE]_. They are measured on a probe station,
 or wire-bonded by the user to a carrier of their own. The chip-on-board
-option of wafer.space needs the library's pad ring at its standard
-positions, which this die does not have.
+option of wafer.space is an addition to a slot, at a price, and needs the
+library's default pad ring, which this die does not have [HV-WS-PRICE]_.
 
 An order for the die states the items of :numref:`tab-hvt-order-list`.
 
@@ -188,8 +228,23 @@ An order for the die states the items of :numref:`tab-hvt-order-list`.
      - Bare dies. The chip-on-board option is not selected, so the
        precheck applies neither the identification cells nor the pad mask
    * - Confirmation before purchase
-     - wafer.space confirms that an upload for bare dies needs no
-       identification cells (`Open questions`_)
+     - On issue 51 of the precheck [HV-WS-ID-ISSUE]_ or in the
+       project-template channel of wafer.space: whether an identification
+       cell becomes mandatory for bare-die projects before the submission
+       deadline of 16 December 2026 (`Open questions`_)
+   * - Project on the platform
+     - Created with "Request Chip-on-Board (CoB) packaging" unticked, so
+       the platform runs the precheck without ``--cob``
+   * - Upload
+     - By a URL to the file, with its checksum, which the platform
+       verifies after the download
+   * - Check on the platform
+     - Starts by itself once the checksum is verified, with the latest
+       image of the precheck. The file revision must pass before it can
+       be submitted
+   * - Export compliance
+     - Certified on the platform after the check passes, before a slot is
+       requested
    * - Dies
      - At least five, from different positions along the reel
        (:ref:`hvt-sample`)
@@ -199,31 +254,59 @@ An order for the die states the items of :numref:`tab-hvt-order-list`.
 
 Four cells of the wafer.space library identify a die:
 ``gf180mcu_ws_ip__qrcode_id``, ``gf180mcu_ws_ip__shuttle_id``,
-``gf180mcu_ws_ip__project_id`` and ``gf180mcu_ws_ip__marker``. The
-precheck requires them for the chip-on-board option alone. The README of
-release 1.7.3 of the precheck [HV-WS-PRECHECK]_ lists its checks, and
-four of them stand under the line "If the CoB switch is selected:". The
-precheck then
+``gf180mcu_ws_ip__project_id`` and ``gf180mcu_ws_ip__marker``. This die
+has none of them and no pad ring. Neither the precheck nor the platform,
+as published, requires the cells for an order of bare dies, so nothing is
+missing from the layout.
+
+The README of the precheck [HV-WS-PRECHECK]_ reads the same on this point
+at releases 1.7.3 and 1.8.1. It lists the checks, and four of them stand
+under the line "If the CoB switch is selected:". The precheck then
 ensures that the four cells exist, with one instance of each at the
 location of the project template. It replaces their contents with the
 value of ``--id``, and checks the pad openings against the pad mask of
 the slot.
 
-The same README gives ``--cob`` as the option to pass "to use the CoB
-(Chip-On-Board) packaging option". The help text of ``precheck.py`` for
-it reads "Use the CoB (Chip-On-Board) packaging option (extra checks)."
-Without the option, the script ``scripts/klayout/generate_id.py`` fills
-those of the four cells that are present and passes a layout that has
-none.
+The script ``scripts/klayout/generate_id.py`` of release 1.8.1 agrees
+with the README. It stops for a missing cell only under ``if cob:``.
+Without ``--cob`` it fills those of the four cells that are present and
+passes a layout that has none. A cell with one of the four names must
+have the bounding box of the cell it is replaced by, with the option or
+without it.
 
-This die has none of the four cells and no pad ring. The precheck
-requires the four cells and the pad mask only with ``--cob``.
-``silicon/hvtest/flow.py`` runs it without that option, and the file
-passes (:numref:`tab-hvt-precheck`). The README defines the checks and
-calls chip-on-board a packaging option. It does not say what the upload
-of the platform accepts, so that is confirmed with wafer.space before
-purchase (:numref:`tab-hvt-order-list`). Nothing about the layout depends
-on the packaging, and bare dies are chosen when the order is placed.
+The platform decides whether the option is passed [HV-WS-PLATFORM]_. At
+commit 9ec5795 of its repository,
+``wafer_space/projects/precheck_command.py`` builds the command from
+``--input``, ``--output``, ``--top``, ``--slot`` and ``--id``. It appends
+``--cob`` only when the project's field ``chip_on_board`` is set. That
+field is the tick box "Request Chip-on-Board (CoB) packaging" of a
+project, and it is off unless ticked.
+
+The same repository gives the steps of a submission
+(:numref:`tab-hvt-order-list`). The file is uploaded by a URL with a
+checksum. The check starts once the checksum is verified, with the image
+tag ``latest``. A file revision must pass it before it can be submitted,
+and the reticle is built from the layout that the check writes out. An
+export-compliance certification precedes the request for a slot.
+
+Without chip-on-board the pad ring is free. The price page reads "You are
+free to use any pad ring configuration — or no pad ring at all."
+[HV-WS-PRICE]_ Each slot gives 1000 dies.
+
+``silicon/hvtest/flow.py`` runs the precheck without ``--cob``, as the
+platform does for a project with the box unticked, and the file passes
+(:numref:`tab-hvt-precheck`). Nothing about the layout depends on the
+packaging.
+
+One risk remains. Issue 51 of the precheck [HV-WS-ID-ISSUE]_, opened on
+4 November 2026 and open on 29 November 2026, proposes to fail when no
+identification cell is found, "whether or not ``--cob`` is set". It
+reports four bare-die layouts of run 2 that passed without the four
+cells. Release 1.8.1 does not implement the proposal. The platform runs
+the tag ``latest``, so such a change would apply to the next check with
+no change on the platform. Whether a cell becomes mandatory before the submission
+deadline of 16 December 2026 is therefore confirmed before purchase
+(`Open questions`_).
 
 Independent reviews
 -------------------
@@ -244,7 +327,10 @@ are the rows marked "Verification". A final assessment on the same day
 judged the die and the method against four criteria; its findings are the
 rows marked "Assessment". A check of the rule of two kinds of evidence on
 the same day read the deep-layer decision path by path and ran it on
-synthetic sets; its findings are the rows marked "Rule check".
+synthetic sets; its findings are the rows marked "Rule check". A last
+check on the same day repeated the runs of the rule check and aimed
+further sets at the two rows it had changed; its findings are the rows
+marked "Last check".
 
 .. list-table:: Findings of the reviews and what changed
    :name: tab-hvt-reviews
@@ -545,6 +631,27 @@ synthetic sets; its findings are the rows marked "Rule check".
      - The text states what the precheck checks; the confirmation with
        wafer.space is an open question and an item of
        :numref:`tab-hvt-order-list`
+   * - Last check
+     - The reason of a ratio that fits both predictions said that the
+       design exceeds its D prediction and agrees with it. The table of
+       the rule left out two outcomes and the least number of ring
+       designs
+     - The reason states what was compared, without the count; every
+       outcome has a row (:numref:`tab-hvt-deep-rule`)
+   * - Last check
+     - The provisional line called a photograph outstanding when it had
+       shown no light, when photographs disagreed and when the copy was
+       shorted. Photographs that disagreed were set aside beside a firm
+       answer
+     - Photographs that disagree leave the deep layer undecided; the
+       line tells the cases apart and names the next copy
+       (:ref:`hv-test-method`)
+   * - Last check
+     - The limits of the rule gave a bound of 1.3 times the plain well
+       that the rule does not have, and left out one kind of set under D
+     - The bound removed and the kind added; the list is stated as
+       incomplete, with the statement that held in every set
+       (:ref:`hv-test-method`)
 
 The final review also put numbers on its confidence three times: for the
 die and method as it found them, after the corrections of the rows marked
@@ -867,9 +974,10 @@ true or wrong.
 The decision on the surface P-well was never wrong. The deep-layer
 decision was never wrong without a wrong second observation, and a true
 photograph removed every wrong answer where one existed. The rule is not
-too timid: at the nominal values with a spread of 3 % or 8 % between
-dies, and the capacitance measured on every die, all 234 sets were
-decided correctly.
+too timid. Of the sets with the capacitance measured on every die, 192
+hold the nominal predictions with a spread of 3 % or 8 % between dies,
+and 42 hold every prediction scaled by 0.7 to 1.3. All 234 were decided
+correctly.
 
 The check found nothing that blocks measurement. The six rows marked
 "Rule check" correct its minor findings. Its estimates describe the rule
@@ -878,20 +986,38 @@ decision is correct or honestly undecided, and about 55 % that it is
 correct and not undecided. They are that reviewer's alone, and no
 estimate exists for the state after those changes.
 
+The last check, on 29 November 2026, repeated the 692 sets of the rule
+check with its own run, and its results equalled the author's exactly. It
+ran 1432 further sets aimed at the two rows of
+:numref:`tab-hvt-deep-rule` that the rule check had changed. In neither
+campaign was a deep-layer answer wrong without a wrong second
+observation.
+
+On the 1432 sets the decision on the surface P-well was never wrong: it
+was right on 1388 and undecided on 44. The 234 sets with the capacitance
+on every die, at a spread of 3 % or 8 %, were again all decided
+correctly. The findings concerned the wording of a reason and of the
+rule's table, the provisional line and the list of limits, and they are
+the rows marked "Last check". The check found nothing that blocks
+measurement.
+
 The reviews left four things open. No simulation represents a vertex in
 three dimensions. The effect of the Metal5 lead is bounded by four
 structures, for a plain well, a plate, a ring and a well under NAT, and
-not simulated. The precheck container is one release of the process
-files behind the one the wafer.space platform runs. No silicon has been
-measured, so every prediction rests on public numbers alone.
+not simulated. The platform runs the latest image of the precheck, which
+can be a later release than the image of the recorded run
+(:numref:`tab-hvt-precheck`). No silicon has been measured, so every
+prediction rests on public numbers alone.
 
 Open questions
 --------------
 
-* Does the wafer.space platform, with its newer process files, pass the
-  same file? The local precheck is one release behind.
+* Does the wafer.space platform, which runs the latest image of the
+  precheck, pass the same file? :numref:`tab-hvt-precheck` names the
+  image of the recorded run.
 * Does the Metal4 fill under a pad change what the pad holds at 150 V? The
   fill floats, 0.9 µm below the pad.
-* Does an upload for bare dies need the four identification cells? The
-  precheck passes the file without them when run without ``--cob``. To be
-  confirmed with wafer.space before purchase.
+* Does an identification cell become mandatory for bare-die projects
+  before the submission deadline of 16 December 2026? Issue 51 of the
+  precheck proposes it [HV-WS-ID-ISSUE]_. To be confirmed there, or in
+  the project-template channel of wafer.space, before purchase.
