@@ -4,7 +4,7 @@ Simulated human body model discharges
 =====================================
 
 A simulated human body model discharge into the bidirectional pad
-``gf180mcu_fd_io__bi_t``, with DVSS grounded, drives a current through each
+:cell:`gf180mcu_fd_io__bi_t`, with DVSS grounded, drives a current through each
 protection device. Each current is compared with the current at which the
 foundry measured that device failing (:ref:`esd-limits`). The simulation is
 set up as :doc:`simulation` describes, and :doc:`results-iec` gives the IEC

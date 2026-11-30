@@ -98,7 +98,7 @@ gf180mcu process data
 .. [USBSER-GF180-SC] GlobalFoundries, `gf180mcu_fd_sc_mcu7t5v0 standard
    cell library
    <https://gf180mcu-pdk.readthedocs.io/en/latest/digital/standard_cells/gf180mcu_fd_sc_mcu7t5v0/index.html>`__:
-   cell gf180mcu_fd_sc_mcu7t5v0__dffq_1, and the `databook conditions
+   cell :cell:`gf180mcu_fd_sc_mcu7t5v0__dffq_1`, and the `databook conditions
    <https://gf180mcu-pdk.readthedocs.io/en/latest/digital/standard_cells/gf180mcu_fd_sc_mcu7t5v0/setup.html>`__
    (typical corner, 5.00 V, 25 °C).
 

@@ -20,12 +20,12 @@ The foundry I/O library, gf180mcu_fd_io, targets 2000 V
 The library ships a netlist of every cell ([ESD-GF180-IO-SRC]_). Three of
 them contain the protection structures that follow:
 
-* ``gf180mcu_fd_io__bi_t``, the bidirectional digital pad. The input-only
-  pads ``in_c`` and ``in_s`` contain the same protection.
-* ``gf180mcu_fd_io__dvdd`` and ``gf180mcu_fd_io__dvss``, the pads that
+* :cell:`gf180mcu_fd_io__bi_t`, the bidirectional digital pad. The input-only
+  pads :cell:`in_c <gf180mcu_fd_io__in_c>` and :cell:`in_s <gf180mcu_fd_io__in_s>` contain the same protection.
+* :cell:`gf180mcu_fd_io__dvdd` and :cell:`gf180mcu_fd_io__dvss`, the pads that
   bring the I/O supply DVDD and its ground DVSS onto the chip. Each one
   contains a :term:`rail clamp`.
-* ``gf180mcu_fd_io__asig_5p0``, the analogue pad, which has diodes only.
+* :cell:`gf180mcu_fd_io__asig_5p0`, the analogue pad, which has diodes only.
 
 Protection structure
 --------------------
@@ -53,7 +53,7 @@ DVSS.
          transistor connected between DVDD and DVSS.
    :width: 100%
 
-   The ESD protection of gf180mcu_fd_io__bi_t, and the rail clamp in each
+   The ESD protection of :cell:`gf180mcu_fd_io__bi_t`, and the rail clamp in each
    DVDD and DVSS pad.
 
 .. figure:: figures/gds-cell.svg
@@ -65,7 +65,7 @@ DVSS.
          the input buffer and logic at the right edge.
    :width: 100%
 
-   The layout of gf180mcu_fd_io__bi_t, with the bond pad at the left as in
+   The layout of :cell:`gf180mcu_fd_io__bi_t`, with the bond pad at the left as in
    :numref:`fig-esd-io-cell`. Red and blue mark the primary and the
    secondary protection in both. :ref:`esd-layout-floorplan` describes
    each part.
@@ -240,7 +240,7 @@ the layout.
          DVSS, and leaves at the right for the input buffer.
    :width: 100%
 
-   The secondary protection of gf180mcu_fd_io__bi_t in the layout: the
+   The secondary protection of :cell:`gf180mcu_fd_io__bi_t` in the layout: the
    blue part of :numref:`fig-esd-io-cell`. :ref:`esd-layout-secondary`
    gives the size of each part.
 
@@ -273,7 +273,7 @@ pad.
          from DVSS to DVDD and four supply capacitors at the right edge.
    :width: 100%
 
-   The rail clamp in the layout of gf180mcu_fd_io__dvdd, in the orange of
+   The rail clamp in the layout of :cell:`gf180mcu_fd_io__dvdd`, in the orange of
    the rail clamp in :numref:`fig-esd-io-cell`. :ref:`esd-layout-clamp`
    describes the clamp transistor's fingers.
 
@@ -435,7 +435,7 @@ follows the first path along the rails to a supply pad.
        pad. Above about 9.7 V the PMOS drain also conducts in avalanche,
        from DVDD to the pad
 
-The analogue pad ``asig_5p0`` has the same two diode paths, with larger
+The analogue pad :cell:`asig_5p0 <gf180mcu_fd_io__asig_5p0>` has the same two diode paths, with larger
 dedicated diodes, each four 150 µm² parts (600 µm² in all), and no
 series resistor
 ([ESD-ASIG-CDL]_). Its signal reaches the core directly, so the core
