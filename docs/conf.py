@@ -188,7 +188,61 @@ def _std_label(target):
     return f"std-{slug}"
 
 
+# :cell:`gf180mcu_fd_io__bi_t` shows the name of a gf180mcu library cell in
+# a fixed-width font and links it to the part of the PDK documentation that
+# describes the cell. An explicit title gives the link text, as in
+# :cell:`bi_t <gf180mcu_fd_io__bi_t>`.
+#
+# The I/O library documents its cells by type, so each I/O cell is listed
+# here with the page for its type. The standard cell libraries have one page
+# per cell, at an address made from the cell's name.
+#
+# A cell that is neither listed nor in a standard cell library is a build
+# error, so add it to _IO_CELL_PAGES first.
+_PDK_DOCS = "https://gf180mcu-pdk.readthedocs.io/en/latest/"
+_IO_CELL_PAGES = {
+    "gf180mcu_fd_io__bi_t": "tri_state_1.html",
+    "gf180mcu_fd_io__bi_24t": "tri_state_2.html",
+    "gf180mcu_fd_io__in_c": "input_only.html",
+    "gf180mcu_fd_io__in_s": "input_only.html",
+    "gf180mcu_fd_io__asig_5p0": "analog.html",
+    "gf180mcu_fd_io__dvdd": "power.html",
+    "gf180mcu_fd_io__dvss": "power.html",
+}
+_STANDARD_CELL = re.compile(
+    r"(gf180mcu_fd_sc_mcu[79]t5v0)__([a-z0-9_]+?)_[0-9]+")
+
+
+def _cell_url(cell):
+    """Return the PDK documentation address of a cell, or None."""
+    if cell in _IO_CELL_PAGES:
+        return f"{_PDK_DOCS}IPs/IO/gf180mcu_fd_io/{_IO_CELL_PAGES[cell]}"
+    match = _STANDARD_CELL.fullmatch(cell)
+    if match:
+        library, family = match.groups()
+        return (f"{_PDK_DOCS}digital/standard_cells/{library}/cells/"
+                f"{family}/{cell}.html")
+    return None
+
+
+def _cell_role(name, rawtext, text, lineno, inliner, options=None,
+               content=None):
+    has_title, title, target = split_explicit_title(text)
+    target = target.strip()
+    url = _cell_url(target)
+    if url is None:
+        message = inliner.reporter.error(
+            f"unknown gf180mcu cell '{target}' in the :cell: role; add it "
+            f"to _IO_CELL_PAGES in conf.py", line=lineno)
+        problem = inliner.problematic(rawtext, rawtext, message)
+        return [problem], [message]
+    node = nodes.reference(rawtext, "", refuri=url)
+    node += nodes.literal(title, title)
+    return [node], []
+
+
 def setup(app):
+    app.add_role("cell", _cell_role)
     app.add_role("clause", _make_standard_role(
         "Clause", lambda n: f"ieee8023-clause-{n.split('.')[0]}"))
     app.add_role("pd", _make_standard_role(
