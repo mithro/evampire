@@ -152,9 +152,15 @@ def param_rows(name):
         if p["dualgate"]:
             rows.append(["Area", "6 V: the thick-oxide layer covers "
                          + tdkit.DUALGATE[p["dualgate"]]])
-        rows.append(["Fill block", {True: "Whole structure", False: "None",
-                                    "ring": "Termination zone only"}
-                     [p["block"]]])
+        block = {True: "Whole structure", False: "None",
+                 "ring": "Termination zone only"}[p["block"]]
+        if name in MAN.get("ndmy_trimmed", ()):
+            block += (". The block of the active-silicon fill (NDMY) leaves "
+                      "out the 13.5 µm at the west of the structure, to stay "
+                      "20 µm from the shuttle identification cell; the "
+                      "block of the polysilicon and metal fill (PMNDMY) is "
+                      "whole (:ref:`hvt-id-cells`)")
+        rows.append(["Fill block", block])
     rows.append(["Metal5 lead", f"{num(p['lead_w'])} µm wide"])
     rows.append(["Site", position(site)])
     what = "Pad" if p["kind"] == "open" else "Well pad"

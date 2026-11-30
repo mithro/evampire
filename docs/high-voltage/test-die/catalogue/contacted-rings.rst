@@ -94,7 +94,7 @@ NR1S2
    * - Floating ring 1
      - 2 µm wide, after a gap of 2 µm
    * - Fill block
-     - Whole structure
+     - Whole structure. The block of the active-silicon fill (NDMY) leaves out the 13.5 µm at the west of the structure, to stay 20 µm from the shuttle identification cell; the block of the polysilicon and metal fill (PMNDMY) is whole (:ref:`hvt-id-cells`)
    * - Metal5 lead
      - 6 µm wide
    * - Site

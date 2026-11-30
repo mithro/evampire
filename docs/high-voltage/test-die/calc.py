@@ -263,7 +263,9 @@ def agreement_rules():
 def bus_resistance(sheet=0.09, width=6.0):
     """Resistance between two substrate pads through the Metal1 buses of
     chip.py: six column buses joined by a bus along the south edge and by
-    the bus under each band of large wells. Nodal analysis."""
+    the bus under each band of large wells. The first column's bus starts
+    north of the shuttle identification cell and meets the south bus
+    through a strap 3.5 um wide east of that cell. Nodal analysis."""
     _, man = tdkit.load()
     cols, pitch, x0, ybot = 6, 300.0, 60.0, 190.0
     ytop = ybot + 30.0 + 28 * 150.0
@@ -272,16 +274,23 @@ def bus_resistance(sheet=0.09, width=6.0):
     nodes = [("s", k) for k in range(cols)] + [("t", k) for k in range(cols)]
     nodes += [("u", 0), ("e1",), ("e2",), ("p1",)]
     edges = []
+    x_id, y_id, strap = 90.5, 376.1, 3.5     # ID_X, ID_Y, FEED_W of chip.py
     for k in range(cols):
-        edges.append((("s", k), ("t", k), r(ytop - ybot)))
         if k:
-            edges.append((("s", k - 1), ("s", k), r(pitch)))
+            edges.append((("s", k), ("t", k), r(ytop - ybot)))
             edges.append((("t", k - 1), ("t", k), r(pitch)))
+        else:       # ("s", 0) is the west end of the south bus, at x_id
+            edges.append((("s", 0), ("t", 0), sheet * (y_id - ybot) / strap
+                          + r(x_id - x0) + r(ytop - y_id)))
+    edges.append((("s", 0), ("s", 1), r(pitch - (x_id - x0))))
+    edges.append((("s", 1), ("p1",), r(100.0)))          # SUB1 is 100 um on
+    edges.append((("p1",), ("s", 2), r(pitch - 100.0)))
+    for k in range(3, cols):
+        edges.append((("s", k - 1), ("s", k), r(pitch)))
     end = x0 + cols * pitch - 50.0          # the east substrate pads
     edges.append((("t", cols - 1), ("e1",), r(end - x0 - (cols - 1) * pitch)))
     edges.append((("t", 0), ("u", 0), r(band)))          # the west join
     edges.append((("u", 0), ("e2",), r(end - x0)))
-    edges.append((("s", 0), ("p1",), r(100.0)))          # SUB1 is 100 um in
     idx = {n: k for k, n in enumerate(nodes)}
 
     def between(a, b):

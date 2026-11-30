@@ -327,9 +327,10 @@ def order():
 
 def build():
     return flow("From the generator to the submitted file", [
-        ("1", "chip.py", "raw.gds: structures, pads, buses; manifest.json"),
+        ("1", "chip.py", "raw.gds: structures, pads, buses, ID cells; "
+         "manifest.json"),
         ("2", "check_nets.py", "every pad reaches its own well, ring or "
-         "plate"),
+         "plate; ID cells clear"),
         ("3", "Seal ring", "PDK script: ring.gds, 1936 µm × 5122 µm"),
         ("4", "Dummy fill", "PDK script, Metal4 fill allowed under Metal5"),
         ("5", "Precheck", "wafer.space checks for slot 0p5x1"),

@@ -1,6 +1,6 @@
 Pad,Connects to,"Centre x, y (µm)"
-SUB1,"Substrate, through every P+ ring","160, 126"
-SUB2,"Substrate, through every P+ ring","460, 126"
+SUB1,"Substrate, through every P+ ring","460, 126"
+SUB2,"Substrate, through every P+ ring","620, 126"
 SUB3,"Substrate, through every P+ ring","760, 126"
 SUB4,"Substrate, through every P+ ring","1060, 126"
 SUB5,"Substrate, through every P+ ring","1360, 126"
