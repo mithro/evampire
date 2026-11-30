@@ -6,7 +6,12 @@ DRC cannot see an open circuit or a wrong connection, so this checks, from the g
 alone: every well pad reaches the N+ ring of its own well and nothing else's; no two pads
 share a net; no pad is on the substrate net; every P+ ring and every substrate pad is on
 one substrate net; a ring-sense pad reaches ring 1; a gate pad reaches its plate and not
-the well. It exits non-zero and lists the problems if any check fails.
+the well. It also checks the identification cells of idcells.py: each is placed once, at
+its box, with the bounding box of its file in ip/, and no other shape of the layout, on any
+layer, lies within idcells.CLEAR of that box, so that no shape written into a cell can
+touch a pad net or the substrate net; and no other NDMY shape lies within
+idcells.NDMY_SPACE of a text cell (rule DE.4). It exits non-zero and lists the problems
+if any check fails.
 """
 
 from __future__ import annotations
@@ -16,6 +21,7 @@ import sys
 
 import klayout.db as kdb
 
+import idcells
 import layers as L
 
 STACK = [(L.CONTACT, L.METAL1), (L.METAL1, L.VIA1), (L.VIA1, L.METAL2), (L.METAL2, L.VIA2),
@@ -50,6 +56,46 @@ def extract(layout):
     return l2n, lay, ptap
 
 
+def id_cells(layout, man):
+    """Problems with the identification cells: presence, box, and isolation."""
+    problems = []
+    top, dbu = layout.top_cell(), layout.dbu
+    want = [(c["name"], tuple(c["bbox"])) for c in man.get("id_cells", [])]
+    if want != [(name, box) for name, _, box in idcells.CELLS]:
+        problems.append("the manifest's id_cells differ from idcells.CELLS")
+    ids = [layout.cell(name).cell_index() for name, _, _ in idcells.CELLS if layout.cell(name)]
+    for name, _, box in idcells.CELLS:
+        cell = layout.cell(name)
+        if cell is None:
+            problems.append(f"{name}: no such cell")
+            continue
+        ref = kdb.Layout()
+        ref.read(str(idcells.IP / f"{name}.gds"))
+        if cell.dbbox() != ref.cell(name).dbbox():
+            problems.append(f"{name}: bounding box {cell.dbbox()} is not that of ip/{name}.gds")
+        parents = list(cell.each_parent_inst())
+        insts = [q.child_inst() for q in parents]
+        if len(insts) != 1 or parents[0].parent_cell_index() != top.cell_index() or insts[0].size() != 1:
+            problems.append(f"{name}: placed {len(insts)} times; it must be placed once, in {top.name}")
+            continue
+        if insts[0].dbbox() != kdb.DBox(*box):
+            problems.append(f"{name}: placed at {insts[0].dbbox()}, not at {box}")
+        # every shape that does not belong to an identification cell stays CLEAR away
+        for li in layout.layer_indexes():
+            info = layout.get_info(li)
+            wide = (info.layer, info.datatype) == L.NDMY and name in idcells.NDMY_CELLS
+            d = idcells.NDMY_SPACE if wide else idcells.CLEAR
+            zone = kdb.DBox(*box).enlarged(d, d).to_itype(dbu)
+            it = kdb.RecursiveShapeIterator(layout, top, li, zone, False)
+            it.unselect_cells(ids)
+            near = kdb.Region(it) & kdb.Region(zone)
+            # a shape that only touches the zone's edge is d away, and is allowed
+            if not near.is_empty():
+                problems.append(f"{name}: layer {info.layer}/{info.datatype} has a shape within "
+                                f"{d} um, at {near.bbox().to_dtype(dbu)}")
+    return problems
+
+
 def main(argv):
     layout = kdb.Layout()
     layout.read(argv[0])
@@ -58,9 +104,10 @@ def main(argv):
 
     def net(layer, x, y):
         n = l2n.probe_net(lay[layer] if not isinstance(layer, kdb.Region) else layer, kdb.DPoint(x, y))
-        return None if n is None else n.cluster_id
+        # cluster numbers repeat from cell to cell, so a net is named by its cell as well
+        return None if n is None else (n.circuit().name, n.cluster_id)
 
-    problems = []
+    problems = id_cells(layout, man)
     subs = {net(L.METAL5, x, y) for x, y in man["sub_pads"]}
     if len(subs) != 1 or None in subs:
         problems.append(f"substrate pads are on {len(subs)} nets")
@@ -118,7 +165,8 @@ def main(argv):
                         problems.append(f"{name}: {layer} plate is not tied to the well")
     for line in problems:
         print("PROBLEM", line)
-    print(f"{len(man['sites'])} sites checked, {len(problems)} problem(s)")
+    print(f"{len(man['sites'])} sites and {len(man.get('id_cells', []))} identification cells checked, "
+          f"{len(problems)} problem(s)")
     return 1 if problems else 0
 
 
