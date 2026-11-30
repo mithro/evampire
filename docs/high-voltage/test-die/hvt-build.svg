@@ -5,11 +5,11 @@
 <rect x="60" y="44" width="520" height="32" rx="5" fill="#eef3f8" stroke="#222222"/>
 <text x="40" y="65" text-anchor="middle" font-size="13" font-weight="bold" fill="#222222">1</text>
 <text x="72" y="65" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">chip.py</text>
-<text x="568" y="65" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">raw.gds: structures, pads, buses; manifest.json</text>
+<text x="568" y="65" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">raw.gds: structures, pads, buses, ID cells; manifest.json</text>
 <rect x="60" y="90" width="520" height="32" rx="5" fill="#eef3f8" stroke="#222222"/>
 <text x="40" y="111" text-anchor="middle" font-size="13" font-weight="bold" fill="#222222">2</text>
 <text x="72" y="111" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">check_nets.py</text>
-<text x="568" y="111" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">every pad reaches its own well, ring or plate</text>
+<text x="568" y="111" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">every pad reaches its own well, ring or plate; ID cells clear</text>
 <line x1="320" y1="76" x2="320" y2="89" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow)"/>
 <rect x="60" y="136" width="520" height="32" rx="5" fill="#eef3f8" stroke="#222222"/>
 <text x="40" y="157" text-anchor="middle" font-size="13" font-weight="bold" fill="#222222">3</text>
