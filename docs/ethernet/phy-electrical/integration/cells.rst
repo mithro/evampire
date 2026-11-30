@@ -64,12 +64,12 @@ Cell libraries
 
 Three families of standard cells are available:
 
-* ``gf180mcu_fd_sc_mcu7t5v0`` and ``gf180mcu_fd_sc_mcu9t5v0``, the
+* :library:`gf180mcu_fd_sc_mcu7t5v0` and :library:`gf180mcu_fd_sc_mcu9t5v0`, the
   foundry's 7-track and 9-track libraries. Both are built from the 5 V
   transistors and characterised at 1.8 V, 3.3 V and 5 V
   ([PHY-GF180SC]_). The track count is the number of routing tracks in the
   height of one cell row.
-* ``gf180mcu_osu_sc_gp9t3v3`` and ``gf180mcu_osu_sc_gp12t3v3`` from
+* :library:`gf180mcu_osu_sc_gp9t3v3` and :library:`gf180mcu_osu_sc_gp12t3v3` from
   Oklahoma State University, characterised for a 3.3 V supply at the
   typical corner and 25 °C ([PHY-OSU]_).
 * Custom cells, including non-traditional logic styles such as

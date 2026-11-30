@@ -10,7 +10,7 @@ measured the limits of each device.
 Library rating
 --------------
 
-The foundry I/O library, gf180mcu_fd_io, targets 2000 V
+The foundry I/O library, :library:`gf180mcu_fd_io`, targets 2000 V
 :term:`human body model <Human body model>`, 200 V machine model and 500 V
 :term:`charged device model <Charged device model>` on every pad
 ([ESD-GF180-IO]_, ESD protection page). It also targets ±100 mA

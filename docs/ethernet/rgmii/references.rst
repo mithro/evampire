@@ -69,7 +69,7 @@ gf180mcu libraries and designs
 
 .. [RGMII-OCDPADFRAME] R. Timothy Edwards, `gf180mcu_caravel_padframe
    <https://github.com/RTimothyEdwards/gf180mcu_caravel_padframe>`__, a
-   padframe built from gf180mcu_ocd_io cells.
+   padframe built from :library:`gf180mcu_ocd_io` cells.
 
 .. [RGMII-IORE] `gf180mcu_io_re <https://github.com/89Mods/gf180mcu_io_re>`__,
    schematics of the :cell:`gf180mcu_fd_io__bi_24t` pad cell reverse-engineered from
