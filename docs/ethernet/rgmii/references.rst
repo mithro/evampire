@@ -54,7 +54,7 @@ gf180mcu libraries and designs
 
 .. [RGMII-GF180IO] GlobalFoundries and Google, `gf180mcu_fd_io I/O cell
    library <https://github.com/google/globalfoundries-pdk-libs-gf180mcu_fd_io>`__:
-   datasheet and Liberty timing files of the cell gf180mcu_fd_io__bi_t.
+   datasheet and Liberty timing files of the cell :cell:`gf180mcu_fd_io__bi_t`.
 
 .. [RGMII-GF180SC] GlobalFoundries and Google, `gf180mcu_fd_sc_mcu9t5v0
    standard-cell library
@@ -70,7 +70,7 @@ gf180mcu libraries and designs
    padframe built from gf180mcu_ocd_io cells.
 
 .. [RGMII-IORE] `gf180mcu_io_re <https://github.com/89Mods/gf180mcu_io_re>`__,
-   schematics of the gf180mcu_fd_io__bi_24t pad cell reverse-engineered from
+   schematics of the :cell:`gf180mcu_fd_io__bi_24t` pad cell reverse-engineered from
    its layout.
 
 .. [RGMII-WAFERSPACE] wafer.space, `gf180mcu Project Template

@@ -16,7 +16,7 @@ with the typical-corner gf180mcu device models at 27 °C
 ([ESD-GF180-MODELS]_). The circuit is the foundry's own netlists of three
 pads ([ESD-GF180-IO-SRC]_):
 
-* one bidirectional pad, ``gf180mcu_fd_io__bi_t``, which receives the
+* one bidirectional pad, :cell:`gf180mcu_fd_io__bi_t`, which receives the
   discharge;
 * one DVDD supply pad and one DVSS supply pad, each with its rail clamp,
   joined to the bidirectional pad by the DVDD and DVSS rings.
