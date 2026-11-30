@@ -750,7 +750,11 @@ to a bus along the bottom of its band.
 
 Every P+ ring joins a Metal1 bus that runs up the west side of its column.
 The six column buses join along the south edge, where six substrate pads
-connect to them. The bus under each band of large wells has one more
+connect to them. Five of the six stand 100 µm east of a column bus, under
+columns 2 to 6. The identification cells take the place under column 1
+(`Identification cells`_), so the sixth pad, SUB2, stands between SUB1
+and SUB3, with its label north of the bus. The bus under each band of
+large wells has one more
 substrate pad at its east end, and the two band buses join the column
 buses along the west edge (:numref:`tab-hvt-pads`). All eight substrate
 pads are one net, and each is labelled SUB on the die; the numbers are
@@ -762,7 +766,10 @@ table of its group.
    :name: fig-hvt-floorplan
    :alt: Southern half of the floor plan, north up, with axes in
          micrometres. Six substrate pads, SUB1 to SUB6, lie along the
-         south edge at y of 126 µm. Above them fourteen rows of sites at a
+         south edge at y of 126 µm, the first at x of 460 µm. West of
+         them, in the south-west corner, three grey boxes are the
+         identification cells: the QR code, the project text east of it
+         and the shuttle text north of it. Above them fourteen rows of sites at a
          pitch of 150 µm fill six columns at a pitch of 300 µm, up to y of
          2245 µm. Each site shows a structure with its named pad to the
          east, coloured by group. The lowest row holds the six contacted
@@ -802,7 +809,8 @@ bands at the north (:numref:`fig-hvt-die-view-north`).
          stand in six columns and 28 rows, each with its structure's name
          above it and a thin lead running west to a small octagonal
          structure. Grey bus lines frame each column and join six pads
-         marked SUB along the south edge. Two bands of large wells with
+         marked SUB along the south edge. A QR code and two lines of
+         text fill the south-west corner. Two bands of large wells with
          their pads lie along the north edge, eleven wells in all, with a
          SUB pad at the east end of each band. Two sites, OPEN and OPENb,
          have a pad and a lead but no structure.
@@ -818,10 +826,15 @@ bands at the north (:numref:`fig-hvt-die-view-north`).
          bearing that name. A thin grey line runs from the ring of each
          structure north and then east to a second pad, named NR1S2.R
          and NR1S3.R. Below the bus along the south edge are two pads
-         marked SUB.
+         marked SUB, one with its label to its east and one with its
+         label above it. In the corner a QR code stands with the text
+         0000 to its east and the same text, turned to read downwards,
+         to its north. The bus of the first column starts above that
+         text and steps east round it down to the south bus.
 
    The south-west corner of the die: two contacted rings, their second
-   pads and two substrate pads.
+   pads, two substrate pads and the placeholders of the identification
+   cells.
 
 .. figure:: hvt-die-view-north.png
    :name: fig-hvt-die-view-north
@@ -839,6 +852,109 @@ bands at the north (:numref:`fig-hvt-die-view-north`).
    :name: tab-hvt-pads
    :file: hvt-tab-pads.csv
    :header-rows: 1
+
+.. _hvt-id-cells:
+
+Identification cells
+--------------------
+
+Three cells of the wafer.space library in the south-west corner of the
+die carry the eight-character ID of the project
+(:numref:`fig-hvt-id-cells`). ``gf180mcu_ws_ip__qrcode_id`` is a QR code
+of the ID. ``gf180mcu_ws_ip__shuttle_id`` and
+``gf180mcu_ws_ip__project_id`` are its first and last four characters as
+text, which name the run and the project. The precheck of wafer.space
+clears each cell and writes the ID into it on Metal1 to Metal5
+(:ref:`hv-test-submission`). The cells in the layout are therefore
+placeholders, copied from the project template [HV-WS-TEMPLATE]_ into
+``silicon/hvtest/ip``; they read 0000.
+
+The ID is the same on every die of the project. It tells which project
+and run a die belongs to, and not where on the wafer the die was.
+
+.. figure:: hvt-id-cells.svg
+   :name: fig-hvt-id-cells
+   :alt: Plan of the south-west 700 µm by 520 µm of the die. The QR code
+         cell is a square from 26 µm to 168.8 µm in x and y, against the
+         seal ring. The project text cell lies east of it and the shuttle
+         text cell north of it, each 195.5 µm long and 59.5 µm wide. A
+         dashed outline 5 µm round each cell marks the space kept clear.
+         The south bus starts east of the shuttle cell. A narrow strap
+         runs north from its end along the east side of the cell, meets
+         the west tab of NR1S2 and steps west above the cell to the bus
+         of column 1. The fill block of NR1S2 is shaded from 20 µm east
+         of the shuttle cell. SUB1 and SUB2 hang below the south bus at x
+         of 460 µm and 620 µm.
+
+   The identification cells, the substrate bus round them and the first
+   site, drawn from the positions the layout generator reports.
+
+Each cell stands where the project template places it
+(:numref:`tab-hvt-id-cells`). That is also where the precheck requires
+it for a chip-on-board project, so a check of the positions passes for
+these three cells. ``check_id.py`` makes the tests of the precheck on a
+layout (:ref:`hv-test-reproduction`).
+
+.. list-table:: Identification cells of the layout
+   :name: tab-hvt-id-cells
+   :header-rows: 1
+   :widths: 22 30 26 22
+
+   * - Cell
+     - Placement
+     - Corners x, y (µm)
+     - Fill it blocks
+   * - ``qrcode_id``
+     - As drawn
+     - 26, 26 and 168.8, 168.8
+     - Polysilicon and metal (PMNDMY)
+   * - ``shuttle_id``
+     - A quarter turn clockwise, so that the text reads from north to
+       south
+     - 26, 175.6 and 85.5, 371.1
+     - Active silicon (NDMY), polysilicon and metal (PMNDMY)
+   * - ``project_id``
+     - As drawn
+     - 175.6, 26 and 371.1, 85.5
+     - Active silicon (NDMY), polysilicon and metal (PMNDMY)
+
+The shapes that the precheck writes may reach the edge of a cell's box,
+so no other shape of the layout lies within 5 µm of a box, on any layer.
+The south bus starts at x of 90.5 µm, and the bus of column 1 at y of
+376.1 µm, north of the shuttle cell. A Metal1 strap 3.5 µm wide runs up
+the east side of that cell from the south bus to the bus of column 1.
+The substrate tab of NR1S2 ends on the strap. ``check_nets.py`` stops
+the build if a cell is missing or misplaced, or if any other shape is
+closer than 5 µm to one.
+
+The shuttle cell also decides the shape of one fill block. Rule DE.4
+keeps two NDMY shapes 20 µm apart unless they merge, and rule DE.3
+limits a merged shape (:numref:`tab-hvt-rules`). The NDMY box of the
+shuttle cell is 11632 µm², and the fill block of NR1S2, 6.5 µm east of
+it, is 6400 µm². Merged they would be more than 18000 µm², above the
+15000 µm² of rule DE.3. The NDMY of NR1S2 therefore starts 20 µm from
+the shuttle cell and leaves out the west 13.5 µm of the block. No drawn
+layer of the structure changes, and its PMNDMY block is whole.
+
+The strip without NDMY holds the west side of the P+ ring and the outer
+8.5 µm of the termination zone inside it. A dummy square of active
+silicon is 5 µm across. In a filled layout of this die no such square
+lies closer than 3.3 µm to drawn active silicon or 3.6 µm to an NDMY
+shape. A square inside the ring would need 5 + 3.3 + 3.6 = 11.9 µm
+between the P+ ring and the NDMY edge, and has 8.5 µm. The corners of
+the block outside the P+ ring have room for one, beyond the ring that
+ends the structure. ``check_fill.py`` tests a filled layout for dummy
+shapes inside every fill block, this one included
+(:ref:`hv-test-reproduction`).
+
+The library has a fourth cell, ``gf180mcu_ws_ip__marker``: an alignment
+mark 245 µm square for chip-on-board assembly, placed 36 µm in from the
+north-east corner. On this die its box runs from 1655 µm to 1900 µm in x
+and from 4841 µm to 5086 µm in y. The pad of the large well CVNAb covers
+1630 µm to 1730 µm in x and 4820 µm to 4920 µm in y, so the two overlap.
+The layout therefore holds no marker. The precheck requires the marker
+only for a chip-on-board project, which this die is not
+(:ref:`hv-test-submission`).
 
 Design rules behind the layout
 ------------------------------
@@ -882,6 +998,11 @@ circuits at 6 V or less, so passing them says nothing about holding 57 V.
        ring. The largest block is 120 µm square. The large wells without
        NAT carry no block. Those under NAT block fill over the
        termination zone only
+   * - DE.4 [HV-GF180-DRM]_ (Section 10.8)
+     - Two shapes that block the fill of active silicon are 20 µm apart,
+       or merged
+     - The block of NR1S2 starts 20 µm from the shuttle identification
+       cell (`Identification cells`_)
    * - MDN.10f [HV-GF180-DRM]_ (Section 10.12.1)
      - Polysilicon more than 6 V from the substrate is "not allowed".
        No rule check exists for it

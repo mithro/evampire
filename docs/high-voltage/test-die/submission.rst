@@ -107,8 +107,10 @@ container, which holds the layout tool and the process files
 .. figure:: hvt-build.svg
    :name: fig-hvt-build
    :alt: Flow of six steps. 1, chip.py writes raw.gds with the
-         structures, pads and buses, and manifest.json. 2, check_nets.py
-         confirms that every pad reaches its own well, ring or plate. 3,
+         structures, pads, buses and identification cells, and
+         manifest.json. 2, check_nets.py
+         confirms that every pad reaches its own well, ring or plate, and
+         that the identification cells stand clear. 3,
          the seal-ring script of the process files adds the ring at the
          die size of 1936 µm by 5122 µm. 4, the fill script adds dummy
          fill, with Metal4 fill allowed under Metal5. 5, the wafer.space
@@ -119,9 +121,11 @@ container, which holds the layout tool and the process files
 
 A design-rule check cannot see an open circuit or a wrong connection.
 ``check_nets.py`` therefore extracts the nets from the drawn shapes and
-stops the build unless four things hold. Every well pad reaches the N+
+stops the build unless five things hold. Every well pad reaches the N+
 ring of its own well. Every second pad reaches its ring or its plate. All
-P+ rings and substrate pads are one net. No two pads share a net.
+P+ rings and substrate pads are one net. No two pads share a net. Each
+identification cell is placed once, at its position, and no other shape
+lies within 5 µm of it (:ref:`hvt-id-cells`).
 
 The seal ring comes from the script in the process files. The fill script
 of the same files adds the dummy shapes that the density rules need,
@@ -228,12 +232,12 @@ An order for the die states the items of :numref:`tab-hvt-order-list`.
      - ``hvtest``
    * - Delivery
      - Bare dies. The chip-on-board option is not selected, so the
-       precheck applies neither the identification cells nor the pad mask
+       precheck requires neither the marker nor the pad mask
    * - Confirmation before purchase
      - On issue 51 of the precheck [HV-WS-ID-ISSUE]_ or in the
-       project-template channel of wafer.space: whether an identification
-       cell becomes mandatory for bare-die projects before the submission
-       deadline of 16 December 2026 (`Open questions`_)
+       project-template channel of wafer.space: whether a check for the
+       identification cells of a bare-die project would also require the
+       marker, which this die cannot hold (`Open questions`_)
    * - Project on the platform
      - Created with "Request Chip-on-Board (CoB) packaging" unticked, so
        the platform runs the precheck without ``--cob``
@@ -254,12 +258,13 @@ An order for the die states the items of :numref:`tab-hvt-order-list`.
      - Passed on the date in :numref:`tab-hvt-precheck`, with the image
        named there, run without ``--cob``
 
-Four cells of the wafer.space library identify a die:
-``gf180mcu_ws_ip__qrcode_id``, ``gf180mcu_ws_ip__shuttle_id``,
-``gf180mcu_ws_ip__project_id`` and ``gf180mcu_ws_ip__marker``. This die
-has none of them and no pad ring. Neither the precheck nor the platform,
-as published, requires the cells for an order of bare dies, so nothing is
-missing from the layout.
+Four cells of the wafer.space library belong to the identification of a
+die: ``gf180mcu_ws_ip__qrcode_id``, ``gf180mcu_ws_ip__shuttle_id``,
+``gf180mcu_ws_ip__project_id`` and ``gf180mcu_ws_ip__marker``. The
+layout that the generator builds holds the first three, at the positions
+of the project template, and no marker and no pad ring
+(:ref:`hvt-id-cells`). Neither the precheck nor the platform, as
+published, requires any of the four for an order of bare dies.
 
 The README of the precheck [HV-WS-PRECHECK]_ reads the same on this point
 at releases 1.7.3 and 1.8.1. It lists the checks, and four of them stand
@@ -275,6 +280,15 @@ Without ``--cob`` it fills those of the four cells that are present and
 passes a layout that has none. A cell with one of the four names must
 have the bounding box of the cell it is replaced by, with the option or
 without it.
+
+The three cells of the layout therefore receive the ID of the project in
+a check without ``--cob``. The script, run on the layout that
+``chip.py`` writes with the ID G803HVT1, replaces the three cells and
+ends without an error. ``silicon/hvtest/check_id.py`` makes the script's
+tests of names, bounding boxes, instance counts and positions without
+the precheck image (:ref:`hv-test-reproduction`). With ``--cob`` the
+script would stop for the missing marker, so the layout suits a bare-die
+project only.
 
 The platform decides whether the option is passed [HV-WS-PLATFORM]_. At
 commit 9ec5795 of its repository,
@@ -300,14 +314,19 @@ platform does for a project with the box unticked, and the file passes
 (:numref:`tab-hvt-precheck`). Nothing about the layout depends on the
 packaging.
 
-One risk remains. Issue 51 of the precheck [HV-WS-ID-ISSUE]_, opened on
-4 November 2026 and open on 29 November 2026, proposes to fail when no
-identification cell is found, "whether or not ``--cob`` is set". It
-reports four bare-die layouts of run 2 that passed without the four
-cells. Release 1.8.1 does not implement the proposal. The platform runs
-the tag ``latest``, so such a change would apply to the next check with
-no change on the platform. Whether a cell becomes mandatory before the submission
-deadline of 16 December 2026 is therefore confirmed before purchase
+One risk is reduced and not removed. Issue 51 of the precheck
+[HV-WS-ID-ISSUE]_, opened on 4 November 2026 and open on 29 November
+2026, proposes to fail when no identification cell is found, "whether or
+not ``--cob`` is set". It reports four bare-die layouts of run 2 that
+passed without the four cells. Release 1.8.1 does not implement the
+proposal. The
+platform runs the tag ``latest``, so such a change would apply to the
+next check with no change on the platform. A check that requires the QR
+code and the two text cells, at the template's positions or anywhere,
+passes for the layout the generator builds. A check that also requires
+the marker fails for it, because the marker's place holds the pad of
+CVNAb (:ref:`hvt-id-cells`). Whether the marker would be required of a
+bare-die project is therefore confirmed before purchase
 (`Open questions`_).
 
 Independent reviews
@@ -599,7 +618,8 @@ marked "Last check".
      - The page named no items of the order, and did not say whether the
        identification cells of the library are needed
      - :numref:`tab-hvt-order-list`; the precheck requires the cells
-       with ``--cob`` only
+       with ``--cob`` only, and the layout holds three of the four
+       (:ref:`hvt-id-cells`)
    * - Rule check
      - One plate in the first pass whose ratio agreed with both
        predictions still pointed to L or to D, so the capacitance call
@@ -1017,7 +1037,10 @@ Open questions
   platform runs the latest image, so the check at upload answers it.
 * Does the Metal4 fill under a pad change what the pad holds at 150 V? The
   fill floats, 0.9 µm below the pad.
-* Does an identification cell become mandatory for bare-die projects
-  before the submission deadline of 16 December 2026? Issue 51 of the
-  precheck proposes it [HV-WS-ID-ISSUE]_. To be confirmed there, or in
-  the project-template channel of wafer.space, before purchase.
+* Would a check for the identification cells of a bare-die project
+  require the marker as well? Issue 51 of the precheck proposes to fail
+  a layout without an identification cell [HV-WS-ID-ISSUE]_. The layout
+  holds the QR code and the two text cells, and cannot hold the marker
+  at the template's position (:ref:`hvt-id-cells`). To be confirmed
+  there, or in the project-template channel of wafer.space, before
+  purchase.

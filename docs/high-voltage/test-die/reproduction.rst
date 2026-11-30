@@ -59,18 +59,33 @@ Layout
 ------
 
 The layout is rebuilt by ``chip.py`` and checked by ``flow.py``, as
-:ref:`hv-test-submission` sets out. Two checks apply. The floor plan that
+:ref:`hv-test-submission` sets out. Four checks apply. The floor plan that
 the rebuild writes equals the committed one, so ``cmp`` prints nothing.
-The flow ends with exit 0 for every step, and each check of
-:numref:`tab-hvt-precheck` reads "clear":
+``check_id.py`` prints "check_id: PASS". The flow ends with exit 0 for
+every step, and each check of :numref:`tab-hvt-precheck` reads "clear".
+``check_fill.py`` reports no dummy shape inside a fill block or an
+identification cell:
 
 .. code-block:: sh
 
    uv run --with klayout python silicon/hvtest/chip.py \
        WORKDIR/raw.gds WORKDIR/manifest.json
    cmp WORKDIR/manifest.json docs/high-voltage/test-die/manifest.json
+   uv run --with klayout python silicon/hvtest/check_id.py WORKDIR/raw.gds
    uv run python silicon/hvtest/flow.py \
        WORKDIR/raw.gds WORKDIR/manifest.json WORKDIR
+   uv run --with klayout python silicon/hvtest/check_fill.py \
+       WORKDIR/filled.gds WORKDIR/manifest.json
+
+``check_id.py`` makes the tests that the precheck makes before it writes
+the project's ID into the identification cells (:ref:`hvt-id-cells`):
+the three cells exist, each has the bounding box of the cell that
+replaces it, and each is placed once, at the position of the project
+template. It needs no container, so it runs before the flow. With
+``--cob`` it also requires the marker, and fails for this die. The
+cells themselves are the files of ``silicon/hvtest/ip``, copied from the
+project template [HV-WS-TEMPLATE]_ at the commit that ``SOURCE.md``
+beside them records, with the checksum of each file.
 
 Two runs of ``chip.py`` write GDS files that differ byte for byte, so a
 rebuilt ``hvtest.oas`` is checked by the precheck and not by its
@@ -107,7 +122,7 @@ same, and so is each image, byte for byte, so a pass is again a
    P=silicon/hvtest/probe_view.py D=docs/high-voltage/test-die
    uv run --with klayout python $P WORKDIR/raw.gds $D/hvt-die-view.png 1400
    uv run --with klayout python $P WORKDIR/raw.gds \
-       $D/hvt-die-view-detail.png 1500 40 40 700 520
+       $D/hvt-die-view-detail.png 1500 20 20 720 529
    uv run --with klayout python $P WORKDIR/raw.gds \
        $D/hvt-die-view-north.png 1500 40 4440 830 4960
 

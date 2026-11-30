@@ -26,7 +26,7 @@ before anything else. The pads
 are joined by Metal1 buses 6 µm wide: one up each of the six columns,
 4.2 mm long, one along the south edge and one under each band of large
 wells. At the published 90 mΩ per square [HV-GF180-EP-5-1]_ the network
-gives 20 Ω between the two ends of the south row, and 53 Ω from SUB1 to
+gives 14 Ω between the two ends of the south row, and 49 Ω from SUB1 to
 SUB8 at the far corner (:download:`calc.py <calc.py>`, section 6). Two
 probes in good contact therefore read a few tens of ohms.
 The back of the die also connects to the substrate, so the chuck is a
@@ -2768,7 +2768,11 @@ Sample size and records
 
 At least five dies are measured, taken from different positions along the
 reel on which the bare dies arrive [HV-WS-SITE]_. Dies from one position
-may be neighbours on the wafer, and would understate the spread.
+may be neighbours on the wafer, and would understate the spread. The QR
+code and the text in the south-west corner of a die name its project and
+its run, and are the same on every die (:ref:`hvt-id-cells`). They do
+not tell one die from another, so each die takes its identifier from its
+position on the reel.
 
 The whole die takes about 17 hours of probing: 6.6 hours of P1 with the
 avalanche light, 3.0 of P2 with its corrections, 2.1 of P3, 2.0 of P4,

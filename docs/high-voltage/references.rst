@@ -75,6 +75,11 @@ gf180mcu process data
    submission platform, at commit 9ec5795: the precheck command it
    builds, the image it runs and the steps of a submission.
 
+.. [HV-WS-TEMPLATE] wafer.space, `gf180mcu-project-template
+   <https://github.com/wafer-space/gf180mcu-project-template>`__, at
+   commit 01a69b1: the identification cells in ``ip/`` and their
+   positions in ``librelane/macros/``. Apache License 2.0.
+
 .. [HV-WS-ID-ISSUE] wafer.space, `gf180mcu-precheck, issue 51
    <https://github.com/wafer-space/gf180mcu-precheck/issues/51>`__,
    "Precheck not verifying the ID actually exists", opened on 4 November
