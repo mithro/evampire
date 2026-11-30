@@ -6,7 +6,7 @@ Top metal and pad openings are drawn bright and the lower layers dimmer, each op
 order of the stack. The colours are chosen for legibility; they are not a model of the films.
 With no box the whole die is drawn. Three figures of docs/high-voltage/test-die/ are made
 with it from the layout of chip.py: hvt-die-view.png (width 1400, no box),
-hvt-die-view-detail.png (width 1500, box 40 40 700 520) and hvt-die-view-north.png (width
+hvt-die-view-detail.png (width 1500, box 20 20 720 529) and hvt-die-view-north.png (width
 1500, box 40 4440 830 4960).
 
 SPDX-License-Identifier: Apache-2.0

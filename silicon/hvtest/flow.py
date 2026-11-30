@@ -5,8 +5,11 @@
 RAW.gds is the layout chip.py writes. All three steps run inside the wafer.space precheck
 container, which holds KLayout and the gf180mcuD PDK: the PDK's seal-ring script, its fill
 script, then precheck.py for slot 0p5x1. Before them check_nets.py verifies the
-connections against MANIFEST.json (both files are written by chip.py). WORKDIR receives ring.gds, filled.gds, the
-final hvtest.oas and the precheck run directory; every step logs to WORKDIR/<step>.log.
+connections and the identification cells against MANIFEST.json (both files are written by
+chip.py). WORKDIR receives ring.gds, filled.gds, the final hvtest.oas and the precheck run
+directory; every step logs to WORKDIR/<step>.log. The precheck writes the ID into the
+identification cells (idcells.py). check_id.py tests those cells beforehand without the
+container, and check_fill.py tests filled.gds for dummy shapes where none may lie.
 """
 
 import os
