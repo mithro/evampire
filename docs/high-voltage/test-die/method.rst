@@ -36,7 +36,7 @@ the current that leaves by the substrate.
 
 One substrate needle with the chuck is an acceptable return. The buses
 carry at most the current limit of 10 µA, which drops 0.5 mV across their
-53 Ω, so one seated needle holds the whole substrate net at 0 V. The
+49 Ω, so one seated needle holds the whole substrate net at 0 V. The
 chuck is not relied on: the back of the die is bare P-type silicon, and
 its contact to the chuck may be resistive or rectifying. Two conditions
 are checked on each die, since one needle gives no resistance between
@@ -309,8 +309,8 @@ after the three sweeps of the copy and after the sweeps at 85 °C
 (`Order of work`_). Each exposure holds the well at 10 µA for 60 s at
 most, and one structure for 300 s in all. If the camera shows nothing,
 the exposure is lengthened within those limits, and the current is not
-raised. A structure that still shows no light is recorded as "no light
-seen", which decides nothing. A sweep passes 10 µA for a
+raised. A structure that still shows no light is recorded as ``none
+seen``, which decides nothing. A sweep passes 10 µA for a
 fraction of a second, so the hold puts several hundred times more charge
 through the junction than the three sweeps do. One more sweep after the
 last exposure records how far the hold moved the breakdown voltage.
@@ -2193,8 +2193,13 @@ no single limit. Above the predicted cap they fit neither a cap nor the
 pattern of L, and only there does the count of designs clearly above the
 cap remove the pointer.
 
-Every reason in the report but that of a ratio that fits both gives the
-count, as "30 of 33 measured capped designs exceed". It also says where the first-row ratio lies when that
+A reason that rests on the share of the designs gives the count, as
+"30 of 33 measured capped designs exceed". Four reasons give none. They
+are a ratio that fits both, no capped plate or ring structure measured,
+and a single design above its D prediction where L needs two independent
+designs. The fourth is photographs that disagree beside breakdown
+voltages that show nothing. A reason with the count also says where the
+first-row ratio lies when that
 ratio agrees with both predictions or with neither. It says why the first
 row falls short when it does, and lists its plate among the outliers only
 if that plate exceeds. Whether a structure lies above the agreement range of its D
@@ -2221,11 +2226,25 @@ the only kind of evidence. Its call is the answer there, and the reason
 says that it rests on one kind.
 
 The avalanche light is the third kind
-(`Breakdown sweep (P1)`_). Light across the well bottom, on a capped
-design or on a plain well, selects D. Light at the edge or at the corner
-vertices of a capped design selects L: the edge limits that design, and
-no cap does. At the edge of a plain well alone it decides nothing, since
-a weak plain edge shows it under D as well.
+(`Breakdown sweep (P1)`_). Light across the well bottom selects D on
+every N-well that the simulation under D limits at its bottom. Those are
+the wells whose D prediction lies within 5 % of that of the plain
+reference. They include every capped design and, under B, the plain
+reference and the corner of 15 µm among the photographed copies. Light
+at the edge or at the corner vertices of a capped design selects L: the
+edge limits that design, and no cap does. At the edge of a plain well
+alone it decides nothing, since a weak plain edge shows it under D as
+well.
+
+Light across the bottom of any other N-well is not counted. The square
+corner of a plain well breaks down at its vertices below the cap under L
+and under D alike, and under An so does the surface of a well outside NAT
+(:numref:`tab-hvt-pred-band`). A record of ``bottom`` on NC0b, or under
+An on NT20c or NR3_2b, therefore contradicts the simulation under both
+assumptions. The reason names the structure and says that the record is
+not counted. A record of ``bottom`` on a well without a simulated
+prediction is named and not counted either. The deep N-well DT20c shows
+the bottom under every assumption and decides nothing.
 
 The light confirms what the breakdown voltages point to, as the
 capacitance does. If it contradicts them, or the capacitance call, the
