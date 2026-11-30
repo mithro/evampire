@@ -200,8 +200,10 @@ a wafer.space shuttle, described on
 
 ```sh
 uv run --with klayout python silicon/hvtest/chip.py OUT.gds MANIFEST.json   # the layout
+uv run --with klayout python silicon/hvtest/check_id.py OUT.gds             # identification cells, as the precheck tests them
 uv run python silicon/hvtest/drc.py OUT.gds WORKDIR                         # KLayout DRC only
 uv run python silicon/hvtest/flow.py OUT.gds MANIFEST.json WORKDIR          # nets, seal ring, fill, precheck
+uv run --with klayout python silicon/hvtest/check_fill.py WORKDIR/filled.gds MANIFEST.json   # no dummy fill in a fill block or an ID cell
 uv run --with klayout python silicon/hvtest/probe_view.py OUT.gds OUT.png 1400   # the three die-view figures (reproduction.rst)
 uv run --with klayout python silicon/hvtest/export.py silicon/hvtest/structures.json
 ```
@@ -213,6 +215,21 @@ uv run --with klayout python silicon/hvtest/export.py silicon/hvtest/structures.
   test-die figures script.
 - `check_nets.py` extracts the nets from the layout. DRC cannot see an open or
   a wrong connection, and one was found that way, so the flow runs it first.
+  It also checks the identification cells: placed once, at their boxes, with
+  no other shape within 5 µm.
+- `idcells.py` places the wafer.space identification cells
+  (`gf180mcu_ws_ip__qrcode_id`, `__shuttle_id`, `__project_id`) in the
+  south-west corner, where the project template has them. The GDS files are
+  unmodified copies in `silicon/hvtest/ip/`; `SOURCE.md` there records the
+  source commit, the licence and the checksums. The precheck replaces the
+  contents of these cells with the project's ID, so nothing else may be drawn
+  in or near their boxes, and the substrate bus and the first south SUB pad
+  are placed round them. The marker cell is not placed: its box covers the
+  signal pad of CVNAb. The NDMY fill block of NR1S2 is cut back to 20 µm from
+  the shuttle ID cell (rule DE.4); `check_fill.py` confirms on the filled
+  layout that no dummy shape landed in a fill block.
+- `check_id.py` repeats the tests of the precheck's `generate_id.py` (cell
+  names, bounding boxes, one instance each, positions) without Docker.
 - The simulated predictions come from mithro/gf180-tcad
   (`experiments/hv-junction`), which holds a copy of `structures.json`.
   `docs/high-voltage/test-die/import_predictions.py` reads its records.
