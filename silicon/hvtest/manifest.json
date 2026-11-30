@@ -4948,11 +4948,11 @@
  ],
  "sub_pads": [
   [
-   160.0,
+   460.0,
    126.0
   ],
   [
-   460.0,
+   620.0,
    126.0
   ],
   [
@@ -4979,5 +4979,40 @@
    1810.0,
    4784.0
   ]
+ ],
+ "id_cells": [
+  {
+   "name": "gf180mcu_ws_ip__qrcode_id",
+   "bbox": [
+    26.0,
+    26.0,
+    168.8,
+    168.8
+   ],
+   "orientation": "N"
+  },
+  {
+   "name": "gf180mcu_ws_ip__shuttle_id",
+   "bbox": [
+    26.0,
+    175.6,
+    85.5,
+    371.1
+   ],
+   "orientation": "E"
+  },
+  {
+   "name": "gf180mcu_ws_ip__project_id",
+   "bbox": [
+    175.6,
+    26.0,
+    371.1,
+    85.5
+   ],
+   "orientation": "N"
+  }
+ ],
+ "ndmy_trimmed": [
+  "NR1S2"
  ]
 }
