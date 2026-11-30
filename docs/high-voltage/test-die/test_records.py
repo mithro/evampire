@@ -14,6 +14,8 @@ SPDX-License-Identifier: Apache-2.0
 import pathlib
 import sys
 
+import pytest
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 import analyse  # noqa: E402
@@ -57,6 +59,22 @@ def hot_set(tmp_path, hot):
         synth.write(m, "SYN1", "NT20", "P1", idx, synth.diode(bv))
     synth.write(m, "SYN1", "NT20", "P1", 4, synth.diode(hot), temp=85.0)
     return [i for i in analyse.Result(m).issues if i.startswith("NT20 on")]
+
+
+def test_light_column_holds_one_observation(tmp_path):
+    """The column `light` may be filled on one row or on all. Two different
+    values in one record are rejected, not read as the first."""
+    synth.write(tmp_path, "R1", "NT20d", "P1", 4, synth.diode(60.0),
+                light="edge")
+    path = tmp_path / "R1.NT20d.P1.4.csv"
+    rows = path.read_text().splitlines()
+    blank = [r[:-len("edge")] for r in rows[1:-1]]
+    path.write_text("\n".join(rows[:1] + blank + rows[-1:]) + "\n")
+    assert measure.read(path).light == "edge"
+    path.write_text("\n".join(rows[:-1] + [blank[0] + "bottom"]) + "\n")
+    with pytest.raises(measure.RecordError, match="row %d: light is 'bottom'"
+                       ", and an earlier row says 'edge'" % len(rows)):
+        measure.read(path)
 
 
 def test_hot_sweep_against_last_room_sweep(tmp_path):

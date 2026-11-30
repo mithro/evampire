@@ -153,6 +153,10 @@ def read(path):
         if seen and seen not in LIGHT:
             raise RecordError(f"{path}: row {line}: light is {seen!r}, not "
                               "one of " + ", ".join(LIGHT))
+        if seen and light and seen != light:
+            raise RecordError(f"{path}: row {line}: light is {seen!r}, and "
+                              f"an earlier row says {light!r}; one record "
+                              "holds one observation")
         light = light or seen or None
         row = {}
         for key in NUMERIC:
