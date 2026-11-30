@@ -200,10 +200,10 @@ a wafer.space shuttle, described on
 
 ```sh
 uv run --with klayout python silicon/hvtest/chip.py OUT.gds MANIFEST.json   # the layout
-uv run --with klayout python silicon/hvtest/check_id.py OUT.gds             # identification cells, as the precheck tests them
+uv run --with klayout python silicon/hvtest/check_id.py OUT.gds             # identification cells, by the precheck's chip-on-board tests
 uv run python silicon/hvtest/drc.py OUT.gds WORKDIR                         # KLayout DRC only
 uv run python silicon/hvtest/flow.py OUT.gds MANIFEST.json WORKDIR          # nets, seal ring, fill, precheck
-uv run --with klayout python silicon/hvtest/check_fill.py WORKDIR/filled.gds MANIFEST.json   # no dummy fill in a fill block or an ID cell
+uv run --with klayout python silicon/hvtest/check_fill.py WORKDIR/filled.gds MANIFEST.json   # no dummy fill in a fill block or an ID cell (also on hvtest.oas)
 uv run --with klayout python silicon/hvtest/probe_view.py OUT.gds OUT.png 1400   # the three die-view figures (reproduction.rst)
 uv run --with klayout python silicon/hvtest/export.py silicon/hvtest/structures.json
 ```
@@ -228,8 +228,13 @@ uv run --with klayout python silicon/hvtest/export.py silicon/hvtest/structures.
   signal pad of CVNAb. The NDMY fill block of NR1S2 is cut back to 20 µm from
   the shuttle ID cell (rule DE.4); `check_fill.py` confirms on the filled
   layout that no dummy shape landed in a fill block.
-- `check_id.py` repeats the tests of the precheck's `generate_id.py` (cell
-  names, bounding boxes, one instance each, positions) without Docker.
+- `check_id.py` applies the chip-on-board tests of the precheck's
+  `generate_id.py` (cell names, bounding boxes, one instance each,
+  positions) to the three cells, without Docker. Without `--cob` the
+  precheck itself tests only the bounding box of a cell that is present.
+- `check_fill.py` takes a dummy shape to be one on datatype 4, or one on
+  datatype 0 inside a fill cell (`COMP_FILL`, `POLY2_FILL`, `METALn_FILL`):
+  the precheck's output holds dummy polysilicon and metal on datatype 0.
 - The simulated predictions come from mithro/gf180-tcad
   (`experiments/hv-junction`), which holds a copy of `structures.json`.
   `docs/high-voltage/test-die/import_predictions.py` reads its records.
