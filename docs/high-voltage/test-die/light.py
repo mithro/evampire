@@ -9,14 +9,23 @@ vertices of a capped design shows that its edge limits it.
 The observation is the optional column `light` of a P1 record
 (measure.py): "bottom", "edge" or "none seen".
 
+bottom_under_d()  whether the simulation under D limits a structure at its
+                bottom: an N-well whose D prediction lies within
+                deeplayer.CAPPED of that of the plain reference. Every
+                capped design, the plain reference and the corner of
+                15 um do; a square corner, and under An a well outside
+                NAT, break down at the edge or the corner far below it.
+
 observations()  {structure: {die: what was seen}} from the sweeps. Every
                 record is kept: a later one of the same die that differs
                 stands beside the first.
 call()          Seen(D, L or None, reason, clash) for deeplayer.deep().
-                "bottom" on a capped design or on the plain reference
-                selects D. "edge" on a capped design selects L; on the
-                plain reference it says nothing, since a weak plain edge
-                under D shows it too. Records of both kinds give no call
+                "bottom" on a structure of bottom_under_d() selects D.
+                On any other N-well it contradicts the simulation under
+                L and under D alike: the reason names it, and it is not
+                counted. "edge" on a capped design selects L; on a plain
+                well it says nothing, since a weak plain edge under D
+                shows it too. Records of both kinds give no call
                 and set clash: one of them contradicts either answer, so
                 deep() leaves the layer undecided. Under A the light
                 shows the surface limit only.
@@ -92,6 +101,15 @@ def observations(sweeps):
     return out
 
 
+def bottom_under_d(name, pw):
+    """Whether the simulation under D and surface P-well pw limits
+    structure `name` at the bottom of its N-well."""
+    ref = pd.nominal(deeplayer.DEEP[pw][1][0], pw + "D")
+    own = pd.nominal(name, pw + "D") if name in pd.STRUCTS else None
+    return bool(own and ref) and pd.STRUCTS[name]["kind"] == "nw" \
+        and own >= (1 - deeplayer.CAPPED) * ref
+
+
 def call(obs, pw):
     """Seen(D, L or None, reason, clash) from {structure: {die:
     observation}} under surface P-well pw."""
@@ -102,28 +120,41 @@ def call(obs, pw):
                     "a well, not the deep layer")
     capped = {m for members, *_ in deeplayer.voters(pw).values()
               for m in members}
-    plain = set(deeplayer.DEEP[pw][1])
     seen = {what: sorted(n for n, by in obs.items() if what in by.values()
-                         and n in (capped | plain if what == "bottom"
-                                   else capped))
+                         and (bottom_under_d(n, pw) if what == "bottom"
+                              else n in capped))
             for what in measure.LIGHT[:2]}
     bottom, edge = seen["bottom"], seen["edge"]
+    rest = sorted(n for n, by in obs.items() if "bottom" in by.values()
+                  and n not in bottom and n in pd.STRUCTS
+                  and pd.STRUCTS[n]["kind"] == "nw")
+    odd = [n for n in rest if pd.nominal(n, pw + "D")]
+    note = "" if not odd else (
+        f". Light across the bottom of {', '.join(odd)} is not counted: it "
+        "contradicts the simulation, which limits that structure at its "
+        "edge or its corners under L and under D")
+    if len(rest) > len(odd):
+        note += (". Light across the bottom of "
+                 + ", ".join(n for n in rest if n not in odd)
+                 + " is not counted: no simulation predicts where it "
+                 "breaks down")
     if bottom and edge:
         on = {what: ", ".join(
             n + " (" + ", ".join(d for d, x in sorted(obs[n].items())
                                  if x == what) + ")"
             for n in names) for what, names in seen.items()}
         return Seen(None, "the photographs disagree: light across the bottom "
-                    f"on {on['bottom']} and at the edge on {on['edge']}",
-                    True)
+                    f"on {on['bottom']} and at the edge on {on['edge']}"
+                    + note, True)
     if bottom:
         return Seen("D", "light across the well bottom on "
-                    f"{', '.join(bottom)}: a layer under the well caps it")
+                    f"{', '.join(bottom)}: a layer under the well caps it"
+                    + note)
     if edge:
         return Seen("L", "light at the edge or the vertices of "
                     f"{', '.join(edge)}, a capped design: its edge limits "
-                    "it, not a cap")
-    return Seen(None, "no light across the bottom, and none at the edge of "
-                "a capped design: " + ", ".join(
-                    f"{n} {'/'.join(sorted(set(by.values())))}"
-                    for n, by in sorted(obs.items())))
+                    "it, not a cap" + note)
+    return Seen(None, "no light across the bottom of a well that D would "
+                "limit there, and none at the edge of a capped design: "
+                + ", ".join(f"{n} {'/'.join(sorted(set(by.values())))}"
+                            for n, by in sorted(obs.items())) + note)

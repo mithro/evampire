@@ -134,8 +134,8 @@ def test_two_kinds_of_evidence():
 
 
 def test_light_call():
-    """Where the light counts: on a capped design or, for the bottom, on
-    the plain reference; never under A."""
+    """Where the light counts: at the edge on a capped design, and across
+    the bottom where D limits the bottom; never under A."""
     assert light.call({}, "B")[0] is None
     assert light.call({"NT20c": {"R1": "bottom"}}, "B")[0] == "D"
     assert light.call({"NT20c": {"R1": "edge"}}, "B")[0] is None
@@ -144,6 +144,7 @@ def test_light_call():
     assert light.call({"NAR3_2b": {"R1": "edge"}}, "An")[0] == "L"
     assert light.call({"NR3_2b": {"R1": "none seen"}}, "B")[0] is None
     assert light.call({"DT20c": {"R1": "bottom"}}, "B")[0] is None
+    assert "not counted" not in light.call({"DT20c": {"R1": "bottom"}}, "B")[1]
     assert light.call({"NR3_2b": {"R1": "bottom"}}, "A")[0] is None
     assert not light.call({"NR3_2b": {"R1": "edge", "R2": "none seen"}},
                           "B").clash
@@ -154,6 +155,37 @@ def test_light_call():
     got = light.call({"NT20c": {"R1": "bottom"}, "NR3_2b": {"R1": "edge"}},
                      "B")
     assert got[0] is None and got.clash and "NT20c (R1)" in got[1], got
+
+
+def test_bottom_where_d_limits_the_bottom():
+    """Light across the bottom counts for D on every N-well that the
+    simulation under D limits at its bottom. On a square corner, and under
+    An on a well outside NAT, it contradicts the simulation: the reason
+    says so, and the record is not counted."""
+    for pw in ("B", "An"):
+        was = {m for members, *_ in deeplayer.voters(pw).values()
+               for m in members} | set(deeplayer.DEEP[pw][1])
+        assert all(light.bottom_under_d(n, pw) for n in was), pw
+    assert light.bottom_under_d("NC15b", "B")
+    assert not any(light.bottom_under_d(n, "B") for n in ("NC0b", "DT20c"))
+    assert not any(light.bottom_under_d(n, "An")
+                   for n in ("NT20c", "NC15b", "NR3_2b", "NC0b"))
+    got = light.call({"NC15b": {"R1": "bottom"}}, "B")
+    assert got[0] == "D" and "NC15b" in got[1] and "not counted" not in got[1]
+    for name, pw in (("NC0b", "B"), ("NT20c", "An"), ("NR3_2b", "An")):
+        got = light.call({name: {"R1": "bottom"}}, pw)
+        assert got[0] is None and not got.clash, got
+        assert got[1].startswith("no light across the bottom of a well that "
+                                 "D would limit there") and (
+            f"Light across the bottom of {name} is not counted: it "
+            "contradicts the simulation") in got[1], got
+    got = light.call({"CVN": {"R1": "bottom"}}, "B")
+    assert got[0] is None and "of CVN is not counted: no simulation" in got[1]
+    got = light.call({"NC0b": {"R1": "bottom"}, "NR3_2b": {"R1": "edge"}}, "B")
+    assert got[0] == "L" and not got.clash and "of NC0b is not counted" in got[1]
+    got = light.call({"NC0b": {"R1": "bottom"}, "NC15b": {"R2": "bottom"}}, "B")
+    assert got[0] == "D" and "bottom on NC15b:" in got[1] \
+        and "of NC0b is not counted" in got[1], got
 
 
 def test_light_column(tmp_path):
