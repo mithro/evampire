@@ -865,9 +865,15 @@ of the ID. ``gf180mcu_ws_ip__shuttle_id`` and
 ``gf180mcu_ws_ip__project_id`` are its first and last four characters as
 text, which name the run and the project. The precheck of wafer.space
 clears each cell and writes the ID into it on Metal1 to Metal5
-(:ref:`hv-test-submission`). The cells in the layout are therefore
-placeholders, copied from the project template [HV-WS-TEMPLATE]_ into
-``silicon/hvtest/ip``; they read 0000.
+(:ref:`hv-test-submission`). The layout that the generator writes
+therefore holds placeholders, copied from the project template
+[HV-WS-TEMPLATE]_ into ``silicon/hvtest/ip``; they read 0000.
+
+The committed file ``hvtest.oas`` is the output of the precheck, so its
+cells hold the ID that ``flow.py`` passes, G803HVT1. Its QR code decodes
+to that ID, the project text reads HVT1, and the shuttle text reads G803
+from north to south. The check on the platform writes the cells again,
+with the ID of the project.
 
 The ID is the same on every die of the project. It tells which project
 and run a die belongs to, and not where on the wafer the die was.
@@ -892,8 +898,8 @@ and run a die belongs to, and not where on the wafer the die was.
 Each cell stands where the project template places it
 (:numref:`tab-hvt-id-cells`). That is also where the precheck requires
 it for a chip-on-board project, so a check of the positions passes for
-these three cells. ``check_id.py`` makes the tests of the precheck on a
-layout (:ref:`hv-test-reproduction`).
+these three cells. ``check_id.py`` applies the chip-on-board tests to the
+three cells of a layout (:ref:`hv-test-reproduction`).
 
 .. list-table:: Identification cells of the layout
    :name: tab-hvt-id-cells
@@ -919,13 +925,21 @@ layout (:ref:`hv-test-reproduction`).
      - Active silicon (NDMY), polysilicon and metal (PMNDMY)
 
 The shapes that the precheck writes may reach the edge of a cell's box,
-so no other shape of the layout lies within 5 µm of a box, on any layer.
+so the generator draws no other shape within 5 µm of a box, on any layer.
 The south bus starts at x of 90.5 µm, and the bus of column 1 at y of
 376.1 µm, north of the shuttle cell. A Metal1 strap 3.5 µm wide runs up
 the east side of that cell from the south bus to the bus of column 1.
 The substrate tab of NR1S2 ends on the strap. ``check_nets.py`` stops
 the build if a cell is missing or misplaced, or if any other shape is
 closer than 5 µm to one.
+
+The fill script runs after that check and follows the fill blocks of the
+cells (:numref:`tab-hvt-id-cells`). The QR code blocks polysilicon and
+metal fill only, so the committed file has dummy squares of active
+silicon inside its box. Such squares also lie 4.1 µm from the boxes of
+the two text cells. Dummy polysilicon and metal stay 6 µm or more from
+every box, and the nearest drawn shape is the strap, 5.0 µm from the
+shuttle cell.
 
 The shuttle cell also decides the shape of one fill block. Rule DE.4
 keeps two NDMY shapes 20 µm apart unless they merge, and rule DE.3
@@ -943,9 +957,17 @@ active silicon and from an NDMY shape. A square inside the ring would
 need 5 + 3.5 + 3.5 = 12 µm between the P+ ring and the NDMY edge, and
 has 8.5 µm, so none lies there. The two west corners of the block,
 outside the cut corners of the P+ ring, have room, and the filled layout
-has four squares there. They lie beyond the grounded ring that ends the
-structure, 3.5 µm or more from it. At every other structure the nearest
-square is 6.5 µm or more from the ring. NR1_2 is the same structure
+has four squares there. The two nearest are 3.80 µm and 4.23 µm from the
+active silicon of the P+ ring. The other two straddle the west edge of
+the block, 10 µm or more from the ring.
+
+A dummy square is active silicon with neither a P+ nor an N+ implant and
+no contact, connected to nothing. The four lie beyond the grounded ring
+that ends the structure, 21.9 µm or more from ring 1, the nearest
+N-well. At every other structure with a fill block the nearest square is
+6.6 µm or more from the P+ ring. The seven large wells without a fill
+block have squares 3.5 µm to 4.6 µm from their P+ rings
+(`Large wells and open references`_). NR1_2 is the same structure
 without the ring pad and has a whole block, so the pair shows any effect.
 ``check_fill.py`` tests a filled layout for dummy shapes inside every
 fill block. In this strip it accepts squares of active silicon only
