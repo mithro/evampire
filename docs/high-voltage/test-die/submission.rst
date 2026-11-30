@@ -158,9 +158,8 @@ submission. :numref:`tab-hvt-precheck` gives the result for the submitted
 file. The table is drawn from the record of that run,
 ``silicon/hvtest/PRECHECK.txt``, and so is the next sentence. The record
 names the image of the run and its release. The platform runs the latest
-image [HV-WS-PLATFORM]_. The last row of the table gives the result of
-the committed file with the image that carried the tag ``latest`` on the
-date shown. A release after that one can add checks.
+image [HV-WS-PLATFORM]_. The image of the record carried the tag
+``latest`` on the date shown. A release after that one can add checks.
 
 .. include:: hvt-precheck-note.inc
 
@@ -1091,8 +1090,8 @@ prediction rests on public numbers alone.
 Open questions
 --------------
 
-* Does a release of the precheck after the one in the last row of
-  :numref:`tab-hvt-precheck` add a check that the file does not pass? The
+* Does a release of the precheck after the one that
+  :numref:`tab-hvt-precheck` names add a check that the file does not pass? The
   platform runs the latest image, so the check at upload answers it.
 * Does the Metal4 fill under a pad change what the pad holds at 150 V? The
   fill floats, 0.9 µm below the pad.
