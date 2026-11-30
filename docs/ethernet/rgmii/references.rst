@@ -59,7 +59,9 @@ gf180mcu libraries and designs
 .. [RGMII-GF180SC] GlobalFoundries and Google, `gf180mcu_fd_sc_mcu9t5v0
    standard-cell library
    <https://github.com/google/globalfoundries-pdk-libs-gf180mcu_fd_sc_mcu9t5v0>`__:
-   Liberty timing files of the cells buf_2 and dffq_1.
+   Liberty timing files of the cells
+   :cell:`buf_2 <gf180mcu_fd_sc_mcu9t5v0__buf_2>` and
+   :cell:`dffq_1 <gf180mcu_fd_sc_mcu9t5v0__dffq_1>`.
 
 .. [RGMII-OCDIO] R. Timothy Edwards, `gf180mcu_ocd_io
    <https://github.com/RTimothyEdwards/gf180mcu_ocd_io>`__, a split-voltage
