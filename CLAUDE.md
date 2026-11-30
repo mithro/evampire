@@ -32,7 +32,9 @@ uv run python docs/check_source.py docs   # fast: source-only check, no build
    - IEEE table, figure and annex numbers such as "Table 145-24" or
      "Annex 33A";
    - named standards such as IEEE 802.1AB or IEC 61000-4-2, which need
-     `:std:`.
+     `:std:`;
+   - gf180mcu cell names such as `gf180mcu_fd_io__bi_t`, which need
+     `:cell:`.
 
    `docs/standards.rst` is exempt.
 2. `sphinx-build -W --keep-going` turns every warning into an error. Common
@@ -208,6 +210,14 @@ comes from the gf180mcu PDK and is not in this repository.
 | `:typec:` | `` :typec:`Section 4.5.2.2` `` | USB Type-C specification |
 | `:std:` | `` :std:`802.1AB` ``, `` :std:`IEC 61000-4-2` `` | label `std-<slug>` on the standards page |
 | `:wikipedia:` | `` :wikipedia:`frames <Ethernet_frame>` `` | English Wikipedia |
+| `:cell:` | `` :cell:`gf180mcu_fd_io__bi_t` ``, `` :cell:`bi_t <gf180mcu_fd_io__bi_t>` `` | the cell in the gf180mcu PDK documentation |
+
+Every gf180mcu cell name uses `:cell:`, and `check_source.py` fails on one
+written as plain text. File names such as `gf180mcu_fd_io__bi_t.cdl` are
+not cell names. The PDK documents I/O cells by type, so `_IO_CELL_PAGES` in
+`conf.py` names the page for each I/O cell; a cell missing from it is a
+build error. Standard cells need no entry: their address is made from the
+name.
 
 A `:clause:` or `:std:` target with no entry in `docs/standards.rst` is a
 build error, so add the entry first:
