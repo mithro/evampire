@@ -63,8 +63,9 @@ The layout is rebuilt by ``chip.py`` and checked by ``flow.py``, as
 the rebuild writes equals the committed one, so ``cmp`` prints nothing.
 ``check_id.py`` prints "check_id: PASS". The flow ends with exit 0 for
 every step, and each check of :numref:`tab-hvt-precheck` reads "clear".
-``check_fill.py`` reports no dummy shape inside a fill block or an
-identification cell:
+``check_fill.py`` ends with "0 dummy shape(s) inside", after one line
+that starts "NOTE NR1S2" for the squares of active silicon beside the
+shuttle cell (:ref:`hvt-id-cells`):
 
 .. code-block:: sh
 

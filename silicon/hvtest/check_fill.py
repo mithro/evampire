@@ -14,7 +14,11 @@ instead of the markers:
      writes Metal1 to Metal5 there), and no dummy COMP inside a text cell.
 
 The NDMY of a structure named under "ndmy_trimmed" in the manifest stops short of a text
-cell (idcells.py), so test 1 is the proof that no dummy COMP landed in the strip it leaves.
+cell (idcells.py), and the fill script puts dummy COMP in the corners of the strip it
+leaves. There the script accepts dummy COMP on two conditions, and reports it as a NOTE:
+the squares lie outside the P+ ring that ends the structure (outside the outline of its
+drawn COMP), and no closer to drawn COMP than the 3.5 um the fill script keeps (DCF.4).
+Dummy shapes of any other layer, or dummy COMP that fails a condition, count as found.
 It prints the shapes it finds and exits non-zero if there are any.
 """
 
@@ -30,6 +34,7 @@ import junction
 import layers as L
 
 FILL = 4  # datatype of the dummy shapes
+DCF4 = 3.5  # um the fill script keeps between dummy COMP and drawn COMP
 COMP_POLY = [L.COMP, L.POLY2]
 ALL = COMP_POLY + L.METALS
 
@@ -41,14 +46,26 @@ def main(argv):
     top, dbu = layout.top_cell(), layout.dbu
     found = 0
 
-    def dummies(what, zone: kdb.Region, layers):
+    def dummies(what, zone: kdb.Region, layers, trimmed=False):
         nonlocal found
         box = zone.bbox()
         for layer, _ in layers:
             li = layout.find_layer(layer, FILL)
             if li is None:
                 continue
-            hit = kdb.Region(top.begin_shapes_rec_overlapping(li, box)) & zone
+            tiles = kdb.Region(top.begin_shapes_rec_overlapping(li, box))
+            hit = tiles & zone
+            if trimmed and (layer, 0) == L.COMP and not hit.is_empty():
+                # whole squares that reach into the zone, against the structure's drawn COMP
+                squares = tiles.interacting(zone)
+                drawn = kdb.Region(top.begin_shapes_rec_overlapping(layout.find_layer(*L.COMP), box))
+                near = squares & drawn.sized(round((DCF4 - 0.01) / dbu))  # as the fill script sizes it
+                inside = squares & drawn.hulls()
+                if near.is_empty() and inside.is_empty():
+                    print(f"NOTE {what}: {squares.count()} dummy COMP square(s) in the corners of "
+                          f"the strip without NDMY, at {hit.bbox().to_dtype(dbu)}: outside the "
+                          f"P+ ring and {DCF4} um or more from drawn COMP")
+                    continue
             if not hit.is_empty():
                 found += hit.count()
                 print(f"FILL {what}: {hit.count()} shape(s) on {layer}/{FILL} at {hit.bbox().to_dtype(dbu)}")
@@ -64,7 +81,7 @@ def main(argv):
         zone = square(*s["centre"], junction.block_half(p))
         if p["block"] == "ring":  # the well itself receives fill
             zone -= square(*s["centre"], p["half"] - 1.0)
-        dummies(s["name"], zone, ALL)
+        dummies(s["name"], zone, ALL, s["name"] in man.get("ndmy_trimmed", ()))
         blocks += 1
     for c in man.get("id_cells", []):
         zone = kdb.Region(kdb.DBox(*c["bbox"]).to_itype(dbu))

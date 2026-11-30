@@ -938,14 +938,19 @@ layer of the structure changes, and its PMNDMY block is whole.
 
 The strip without NDMY holds the west side of the P+ ring and the outer
 8.5 µm of the termination zone inside it. A dummy square of active
-silicon is 5 µm across. In a filled layout of this die no such square
-lies closer than 3.3 µm to drawn active silicon or 3.6 µm to an NDMY
-shape. A square inside the ring would need 5 + 3.3 + 3.6 = 11.9 µm
-between the P+ ring and the NDMY edge, and has 8.5 µm. The corners of
-the block outside the P+ ring have room for one, beyond the ring that
-ends the structure. ``check_fill.py`` tests a filled layout for dummy
-shapes inside every fill block, this one included
-(:ref:`hv-test-reproduction`).
+silicon is 5 µm across, and the fill script keeps it 3.5 µm from drawn
+active silicon and from an NDMY shape. A square inside the ring would
+need 5 + 3.5 + 3.5 = 12 µm between the P+ ring and the NDMY edge, and
+has 8.5 µm, so none lies there. The two west corners of the block,
+outside the cut corners of the P+ ring, have room, and the filled layout
+has four squares there. They lie beyond the grounded ring that ends the
+structure, 3.5 µm or more from it. At every other structure the nearest
+square is 6.5 µm or more from the ring. NR1_2 is the same structure
+without the ring pad and has a whole block, so the pair shows any effect.
+``check_fill.py`` tests a filled layout for dummy shapes inside every
+fill block. In this strip it accepts squares of active silicon only
+outside the P+ ring and 3.5 µm or more from drawn active silicon, and
+reports them (:ref:`hv-test-reproduction`).
 
 The library has a fourth cell, ``gf180mcu_ws_ip__marker``: an alignment
 mark 245 µm square for chip-on-board assembly, placed 36 µm in from the
