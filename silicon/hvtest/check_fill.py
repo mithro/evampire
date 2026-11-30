@@ -2,10 +2,13 @@
 
     uv run --with klayout python silicon/hvtest/check_fill.py FILLED.gds MANIFEST.json
 
-FILLED.gds is a layout after the PDK's fill script (filled.gds or hvtest.oas of flow.py).
-The fill script draws its squares on datatype 4 of COMP, Poly2 and Metal1 to Metal5. The
-layout keeps them away with the layers NDMY and PMNDMY, and this script looks at the result
-instead of the markers:
+FILLED.gds is a layout after the PDK's fill script: filled.gds of flow.py, or the
+precheck's output hvtest.oas. The fill script draws its squares on datatype 4 of COMP,
+Poly2 and Metal1 to Metal5, in the cells COMP_FILL, POLY2_FILL and METAL1_FILL to
+METAL5_FILL. The precheck's output keeps dummy COMP on datatype 4 and holds dummy Poly2 and
+metal on datatype 0 of the same cells. A dummy shape is therefore a shape on datatype 4, or
+a shape on datatype 0 inside one of those cells. The layout keeps them away with the layers
+NDMY and PMNDMY, and this script looks at the result instead of the markers:
 
   1. no dummy shape of any layer lies inside the fill block of a standard structure (the
      square out to 3 um beyond its P+ ring), or over the termination zone of a large well
@@ -33,7 +36,8 @@ import idcells
 import junction
 import layers as L
 
-FILL = 4  # datatype of the dummy shapes
+FILL = 4  # datatype of the dummy shapes in the fill script's output
+FILL_CELLS = "_FILL"  # end of the names of the cells that hold them, placed once in the top cell
 DCF4 = 3.5  # um the fill script keeps between dummy COMP and drawn COMP
 COMP_POLY = [L.COMP, L.POLY2]
 ALL = COMP_POLY + L.METALS
@@ -45,15 +49,24 @@ def main(argv):
     man = json.load(open(argv[1]))
     top, dbu = layout.top_cell(), layout.dbu
     found = 0
+    fill_insts = [i for i in top.each_inst() if i.cell.name.endswith(FILL_CELLS)]
+    if len(fill_insts) != 7 or any(i.is_regular_array() for i in fill_insts):
+        sys.exit(f"check_fill: expected 7 fill cells placed once each, found "
+                 f"{[i.cell.name for i in fill_insts]}")
 
     def dummies(what, zone: kdb.Region, layers, trimmed=False):
         nonlocal found
         box = zone.bbox()
         for layer, _ in layers:
+            tiles = kdb.Region()
             li = layout.find_layer(layer, FILL)
-            if li is None:
-                continue
-            tiles = kdb.Region(top.begin_shapes_rec_overlapping(li, box))
+            if li is not None:
+                tiles += kdb.Region(top.begin_shapes_rec_overlapping(li, box))
+            li = layout.find_layer(layer, 0)
+            for inst in fill_insts if li is not None else ():  # datatype 0 counts in a fill cell only
+                t = inst.trans
+                part = kdb.Region(inst.cell.begin_shapes_rec_overlapping(li, t.inverted() * box))
+                tiles += part.transformed(t)
             hit = tiles & zone
             if trimmed and (layer, 0) == L.COMP and not hit.is_empty():
                 # whole squares that reach into the zone, against the structure's drawn COMP
@@ -68,7 +81,7 @@ def main(argv):
                     continue
             if not hit.is_empty():
                 found += hit.count()
-                print(f"FILL {what}: {hit.count()} shape(s) on {layer}/{FILL} at {hit.bbox().to_dtype(dbu)}")
+                print(f"FILL {what}: {hit.count()} dummy shape(s) on layer {layer} at {hit.bbox().to_dtype(dbu)}")
 
     def square(cx, cy, half):
         return kdb.Region(kdb.DBox(cx - half, cy - half, cx + half, cy + half).to_itype(dbu))
