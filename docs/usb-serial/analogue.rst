@@ -355,13 +355,13 @@ product also faces the stronger system-level discharge test, which
 gf180mcu standard I/O cells
 ---------------------------
 
-The ``gf180mcu_fd_io`` library has a bidirectional pad :cell:`bi_t <gf180mcu_fd_io__bi_t>` with 4, 8,
+The :library:`gf180mcu_fd_io` library has a bidirectional pad :cell:`bi_t <gf180mcu_fd_io__bi_t>` with 4, 8,
 12 or 16 mA drive and fast or slow slew, and a 24 mA version :cell:`bi_24t <gf180mcu_fd_io__bi_24t>`. It
 also has CMOS and Schmitt input pads :cell:`in_c <gf180mcu_fd_io__in_c>` and :cell:`in_s <gf180mcu_fd_io__in_s>`, and an analogue
 pad :cell:`asig_5p0 <gf180mcu_fd_io__asig_5p0>` with two protection diodes rated for 10 mA DC
 ([USBSER-GF180-IO]_, cell list). :numref:`tab-usbser-gf180-io` compares them with the requirements.
 
-.. list-table:: gf180mcu_fd_io cells against the full-speed requirements
+.. list-table:: :library:`gf180mcu_fd_io` cells against the full-speed requirements
    :name: tab-usbser-gf180-io
    :header-rows: 1
    :widths: 26 37 37

@@ -81,12 +81,12 @@ limit of a 5 V supply.
 The I/O supply affects the core supply only through the choice of pad
 library:
 
-gf180mcu_fd_io, the foundry library
+:library:`gf180mcu_fd_io`, the foundry library
    Offered by the wafer.space project template at 5 V or 3.3 V. Its I/O
    supply and core supply are connected together [RGMII-WAFERSPACE]_. The
    timing files of :cell:`gf180mcu_fd_io__bi_t` also cover a 2.5 V supply, in the
    2v25, 2v50 and 2v75 corners [RGMII-GF180IO]_.
-gf180mcu_ocd_io, a community library
+:library:`gf180mcu_ocd_io`, a community library
    Keeps the I/O supply and the core supply separate, with the I/O supply
    at least as high as the core supply [RGMII-WAFERSPACE]_
    [RGMII-OCDIO]_.
@@ -105,7 +105,7 @@ A custom I/O cell
          ratings.
    :align: center
 
-The gf180mcu_fd_io datasheet gives input thresholds of 0.8 V low and
+The :library:`gf180mcu_fd_io` datasheet gives input thresholds of 0.8 V low and
 2.0 V high, and output currents, for a 4.5 V to 5.5 V supply
 ([RGMII-GF180IO]_ "Electrical Characteristics"). The thresholds at 3.3 V
 are listed under :ref:`rgmii-io-open-questions`.
@@ -258,7 +258,7 @@ RGMII allows at most 0.75 ns from 20 % to 80 % of each edge (see
 100 Mbit/s are not affected.
 
 evampire runs its RGMII ports at up to 1000 Mbit/s (see :ref:`the transceiver requirements <req-transceivers>`).
-These limits belong to the standard gf180mcu_fd_io cells, which are
+These limits belong to the standard :library:`gf180mcu_fd_io` cells, which are
 general-purpose 5 V pads, not to the gf180mcu process.
 
 :numref:`fig-rgmii-pad-edges` compares the edges with the limit.
@@ -313,7 +313,7 @@ edge rate at the expected load, and protection against
 the standard pads. It also needs Liberty timing and a board-level model at
 all corners. Open designs that a custom cell can start from:
 
-* gf180mcu_ocd_io, a community pad library that wafer.space lists as
+* :library:`gf180mcu_ocd_io`, a community pad library that wafer.space lists as
   silicon-verified [RGMII-WAFERSPACE]_ [RGMII-OCDIO]_, used in an open
   padframe design [RGMII-OCDPADFRAME]_;
 * schematics of the :cell:`gf180mcu_fd_io__bi_24t` pad, reverse-engineered from its
