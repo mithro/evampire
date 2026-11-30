@@ -1,0 +1,7 @@
+Name,6 V area over,P-well start (µm),NAT start (µm),Variant,"Pad centre x, y (µm)"
+:ref:`NT20V <hvt-s-nt20v>`,The whole structure,–,–,In the 6 V area,"1790, 2095"
+:ref:`NW0V <hvt-s-nw0v>`,The whole structure,0,–,In the 6 V area,"1190, 2995"
+:ref:`NT20Vw <hvt-s-nt20vw>`,"The well and its edge, to 0.5 µm beyond the edge",–,–,"6 V area over the well and its edge, to 0.5 µm beyond the edge","1490, 2995"
+:ref:`NA0p6V <hvt-s-na0p6v>`,The whole structure,–,0.6,In the 6 V area,"1790, 2995"
+:ref:`NT20Vt <hvt-s-nt20vt>`,"The termination only, outside 0.5 µm beyond the edge",–,–,"6 V area over the termination only, outside 0.5 µm beyond the edge","290, 3145"
+:ref:`NT20Vb <hvt-s-nt20vb>`,The whole structure,–,–,In the 6 V area; Second copy of NT20V,"1190, 3895"
