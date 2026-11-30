@@ -1,21 +1,19 @@
 # Result of silicon/hvtest/flow.py on the layout of this commit's generator
-date: 2026-11-29
-precheck image: ghcr.io/wafer-space/gf180mcu-precheck@sha256:f6c0cb88efce8769ec87de5a2035ada731fd8fffb1b3e5e1968078f6dd191c2f (1.7.3, PDK open_pdks d658698)
-sha256 hvtest.oas: f0ddb078d836017ab18ca5eef397f92f671701cacb0c06953290acfa286e61a7
-connections (check_nets.py): 157 sites checked, 0 problem(s)
-density COMP ratio	28.732614075544323 %
-density Poly2 ratio	16.68302322655713 %
-density Metal1 ratio	35.26989608611854 %
-density Metal2 ratio	32.14820795371852 %
-density Metal3 ratio	33.41923794940638 %
-density Metal4 ratio	33.70819967987711 %
-density Metal5 ratio	37.23417870488994 %
-density MetalTop ratio	37.23417870488994 %
+date: 2026-11-30
+precheck image: ghcr.io/wafer-space/gf180mcu-precheck@sha256:a375c181703277c25235273b73ab74a3d162d1cc84d097c282aeef21d65015fe (1.8.1, built 2026-11-26, the tag latest; PDK open_pdks 2fdf40d)
+sha256 hvtest.oas: 0375e272636ef2ace5e70bd8c53381bafd9a7e3396c5e21b0939c2a5e2bec146
+connections (check_nets.py): 157 sites and 3 identification cells checked, 0 problem(s)
+density COMP ratio	27.31826066245994 %
+density Poly2 ratio	15.145413628033827 %
+density Metal1 ratio	33.86843243858126 %
+density Metal2 ratio	30.75945331786637 %
+density Metal3 ratio	32.013622002276676 %
+density Metal4 ratio	32.30407624116193 %
+density Metal5 ratio	36.849801555879516 %
+density MetalTop ratio	36.849801555879516 %
 precheck: Check for KLayout density errors clear.
 precheck: Check for KLayout zero area polygons count clear.
 precheck: Check for KLayout antenna errors clear.
 precheck: Check for Magic DRC errors clear.
 precheck: Check for KLayout DRC errors clear.
 precheck exit: 0
-precheck rerun on the committed hvtest.oas itself: exit 0 (2026-11-29)
-precheck 1.8.1 on the committed hvtest.oas: exit 0, all five checks clear (2026-11-29; image digest sha256 a375c181703277c25235273b73ab74a3d162d1cc84d097c282aeef21d65015fe, built 2026-11-26, the tag latest that the platform runs)
