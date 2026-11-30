@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="485" height="700" viewBox="0 0 485 700" font-family="sans-serif" font-size="13">
-<rect width="485" height="700" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="485" height="718" viewBox="0 0 485 718" font-family="sans-serif" font-size="13">
+<rect width="485" height="718" fill="white"/>
 <text x="14" y="18" text-anchor="start" font-size="12" font-weight="bold" fill="#222222">Southern half: substrate pads and rows 0 to 13</text>
 <text x="14" y="34" text-anchor="start" font-size="11" font-weight="normal" fill="#666666">North up; x and y in µm from the south-west corner</text>
 <rect x="14" y="46" width="425.9" height="510.4" rx="0" fill="#fafafa" stroke="#222222"/>
@@ -316,10 +316,10 @@
 <rect x="373.0" y="61.8" width="34.8" height="1.4" rx="0" fill="#9aa5b1" stroke="none"/>
 <rect x="396.8" y="51.5" width="22.0" height="22.0" rx="0" fill="#f5b46e" stroke="#222222"/>
 <text x="407.8" y="48.5" text-anchor="middle" font-size="10" font-weight="normal" fill="#222222">DAo1C0</text>
-<rect x="38.2" y="517.7" width="22.0" height="22.0" rx="0" fill="#7fa7d6" stroke="#222222"/>
-<text x="49.2" y="515.7" text-anchor="middle" font-size="10" font-weight="normal" fill="#222222">SUB1</text>
 <rect x="104.2" y="517.7" width="22.0" height="22.0" rx="0" fill="#7fa7d6" stroke="#222222"/>
-<text x="115.2" y="515.7" text-anchor="middle" font-size="10" font-weight="normal" fill="#222222">SUB2</text>
+<text x="115.2" y="515.7" text-anchor="middle" font-size="10" font-weight="normal" fill="#222222">SUB1</text>
+<rect x="139.4" y="517.7" width="22.0" height="22.0" rx="0" fill="#7fa7d6" stroke="#222222"/>
+<text x="150.4" y="515.7" text-anchor="middle" font-size="10" font-weight="normal" fill="#222222">SUB2</text>
 <rect x="170.2" y="517.7" width="22.0" height="22.0" rx="0" fill="#7fa7d6" stroke="#222222"/>
 <text x="181.2" y="515.7" text-anchor="middle" font-size="10" font-weight="normal" fill="#222222">SUB3</text>
 <rect x="236.2" y="517.7" width="22.0" height="22.0" rx="0" fill="#7fa7d6" stroke="#222222"/>
@@ -328,6 +328,12 @@
 <text x="313.2" y="515.7" text-anchor="middle" font-size="10" font-weight="normal" fill="#222222">SUB5</text>
 <rect x="368.2" y="517.7" width="22.0" height="22.0" rx="0" fill="#7fa7d6" stroke="#222222"/>
 <text x="379.2" y="515.7" text-anchor="middle" font-size="10" font-weight="normal" fill="#222222">SUB6</text>
+<rect x="19.7" y="519.3" width="31.4" height="31.4" rx="0" fill="#b8b8b8" stroke="#222222"/>
+<text x="35.4" y="538.0" text-anchor="middle" font-size="8" font-weight="normal" fill="#222222">QR</text>
+<rect x="19.7" y="474.8" width="13.1" height="43.0" rx="0" fill="#b8b8b8" stroke="#222222"/>
+<text x="23.3" y="496.3" text-anchor="middle" font-size="8" font-weight="normal" fill="#222222" transform="rotate(90 23.3 496.3)">shuttle</text>
+<rect x="52.6" y="537.6" width="43.0" height="13.1" rx="0" fill="#b8b8b8" stroke="#222222"/>
+<text x="74.1" y="547.1" text-anchor="middle" font-size="8" font-weight="normal" fill="#222222">project</text>
 <text x="14.0" y="569.4" text-anchor="middle" font-size="10" font-weight="normal" fill="#666666">0</text>
 <text x="124.0" y="569.4" text-anchor="middle" font-size="10" font-weight="normal" fill="#666666">500</text>
 <text x="234.0" y="569.4" text-anchor="middle" font-size="10" font-weight="normal" fill="#666666">1000</text>
@@ -367,5 +373,7 @@
 <text x="176" y="662.4" text-anchor="start" font-size="10" font-weight="normal" fill="#222222">Open reference</text>
 <rect x="306" y="652.4" width="12" height="10" rx="0" fill="#7fa7d6" stroke="#222222"/>
 <text x="322" y="662.4" text-anchor="start" font-size="10" font-weight="normal" fill="#222222">Substrate pad</text>
-<text x="14" y="686.4" text-anchor="start" font-size="10" font-weight="normal" fill="#222222">Dashed: second pads, .R for ring 1 and .G for the plate.</text>
+<rect x="14" y="670.4" width="12" height="10" rx="0" fill="#b8b8b8" stroke="#222222"/>
+<text x="30" y="680.4" text-anchor="start" font-size="10" font-weight="normal" fill="#222222">Identification cell</text>
+<text x="14" y="704.4" text-anchor="start" font-size="10" font-weight="normal" fill="#222222">Dashed: second pads, .R for ring 1 and .G for the plate.</text>
 </svg>
