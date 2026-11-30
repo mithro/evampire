@@ -31,13 +31,14 @@ RAMP = 0.5                # rise from the last mark event to full voltage
 POWERED = [("inrush\n50–75 ms", 2.4), ("held to\n80 ms", 2.0),
            ("full\npower", 1.6)]
 V_ON = 54.0
+V_OP_MAX = 57.0           # top of the operating band
 
 BANDS = [
     # (low V, high V, fill colour, label)
     (2.7, 10.1, "#dbe8f5", "detection 2.7–10.1 V\nmark 6.9–10.1 V"),
     (14.5, 20.5, "#e2f0d9", "classification\n14.5–20.5 V"),
     (30.0, 42.0, "#fbe5d6", "turn on between\n30 and 42 V"),
-    (42.5, 57.0, "#ececec", "operating\n42.5–57 V"),
+    (42.5, V_OP_MAX, "#ececec", "operating\n42.5–57 V"),
 ]
 
 
@@ -125,14 +126,17 @@ def main(out_path):
         parts.append(text((xa + xb) / 2, ty(v) + dy, label, size=13))
     for i, (label, xa, xb) in enumerate(power_spans):
         if i:
-            parts.append(f'<line x1="{xa:.1f}" y1="{ty(V_ON) - 4:.1f}" '
+            # The tick reaches the top of the band, up to the labels it
+            # divides.
+            parts.append(f'<line x1="{xa:.1f}" y1="{ty(V_OP_MAX):.1f}" '
                          f'x2="{xa:.1f}" y2="{ty(V_ON) + 4:.1f}" '
                          'stroke="#1f4e79" stroke-width="1.5"/>')
         # Above the operating band, so no band edge runs behind the text.
-        # The first label is as wide as its segment; it has room on its
-        # left, above the ramp, so it moves there to clear the second.
-        parts.append(text((xa + xb) / 2 - (0 if i else 6),
-                          ty(BANDS[-1][1]) - 19, label, size=13))
+        # The first label is as wide as its segment, so it is shifted left,
+        # above the ramp, to even out the gaps between the labels. The two
+        # lines are 15 px apart; 19 leaves 5 px clear above the band.
+        parts.append(text((xa + xb) / 2 - (0 if i else 3),
+                          ty(V_OP_MAX) - 19, label, size=13))
 
     # Phase brackets under the time axis.
     det = (seg_spans[1][1], seg_spans[2][2], "detection")
