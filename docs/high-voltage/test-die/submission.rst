@@ -134,6 +134,22 @@ Metal4 is allowed under Metal5 for this die. The 187 pads are Metal5 and
 cover 1.87 mm², about 19 % of the die, and with no Metal4 beneath them
 the Metal4 density falls below the 30 % minimum.
 
+The fill depends on the release of the process files
+(:numref:`tab-hvt-precheck`). With those of release 1.8.1 the fill script
+also places dummy squares of active silicon round the pads, from the
+edge of a pad to 7 µm outside it: 2565 squares over the die. With those
+of release 1.7.3 these squares are absent. None of these
+squares lies within 10 µm of the fill block of a structure, or of the
+same square round a large well without a block.
+
+The squares are active silicon without an implant, in the field region
+outside every termination zone, so they add no junction and no conductor
+to a structure. The pad beside them is Metal5, 5.76 µm above the silicon
+(:ref:`hv-test-structures`). At 150 V that is a mean field of
+150 V / 5.76 µm = 0.26 MV/cm in the oxide between them. What the
+foundry's mask generation makes of such a square is not published
+(`Open questions`_).
+
 Checks
 ------
 
@@ -284,9 +300,10 @@ without it.
 The three cells of the layout therefore receive the ID of the project in
 a check without ``--cob``. The script, run on the layout that
 ``chip.py`` writes with the ID G803HVT1, replaces the three cells and
-ends without an error. ``silicon/hvtest/check_id.py`` makes the script's
-tests of names, bounding boxes, instance counts and positions without
-the precheck image (:ref:`hv-test-reproduction`). With ``--cob`` the
+ends without an error. ``silicon/hvtest/check_id.py`` applies the
+script's chip-on-board tests of names, bounding boxes, instance counts
+and positions to the three cells, without the precheck image
+(:ref:`hv-test-reproduction`). With ``--cob`` the
 script would stop for the missing marker, so the layout suits a bare-die
 project only.
 
@@ -351,7 +368,9 @@ the same day read the deep-layer decision path by path and ran it on
 synthetic sets; its findings are the rows marked "Rule check". A last
 check on the same day repeated the runs of the rule check and aimed
 further sets at the two rows it had changed; its findings are the rows
-marked "Last check".
+marked "Last check". An extraction on 30 November 2026 examined the
+committed file with the identification cells; its findings are the rows
+marked "Extraction".
 
 .. list-table:: Findings of the reviews and what changed
    :name: tab-hvt-reviews
@@ -674,6 +693,23 @@ marked "Last check".
      - The bound removed and the kind added; the list is stated as
        incomplete, with the statement that held in every set
        (:ref:`hv-test-method`)
+   * - Extraction
+     - ``check_fill.py`` took a dummy shape to be on datatype 4. In the
+       precheck's output only dummy active silicon is, so the script saw
+       no dummy polysilicon or metal in ``hvtest.oas``
+     - The script also counts the shapes of the fill cells, and gives
+       the same result on both files (:ref:`hv-test-reproduction`)
+   * - Extraction
+     - The pages gave the generator's layout for the committed file:
+       cells that read 0000 and no shape within 5 µm of a box. They put
+       the dummy squares 6.5 µm from every P+ ring but that of NR1S2
+     - Each file described as it is, with the distances at NR1S2 and at
+       the large wells without a fill block (:ref:`hvt-id-cells`)
+   * - Extraction
+     - The fill of release 1.8.1 places dummy active silicon round the
+       pads, which that of release 1.7.3 does not
+     - Stated with its geometry (`Build steps`_); what the foundry makes
+       of the squares is an open question
 
 The final review also put numbers on its confidence three times: for the
 die and method as it found them, after the corrections of the rows marked
@@ -829,7 +865,7 @@ were held down by the missing ring and spacing structures under NAT and
 the single copies of NW0 and NC0, which are now on the die.
 
 The fifth review, by a reader with no prior involvement, made its own
-extraction of the committed layout. It found 179 signal pads on 179
+extraction of the layout it was given. It found 179 signal pads on 179
 distinct nets and the 8 substrate pads on one net. Every well pad reached
 its own well, and every ring or plate pad its ring or plate only. A
 second check of 52 structures by flood fill, independent of the first
@@ -875,8 +911,8 @@ capped near 63 V.
    * - The variants suffice for a design decision between 60 V and 100 V
      - 40 %
 
-The follow-up review made its own extraction of the committed layout with
-the exchange. It found 187 pad openings at the pad centres of the floor
+The follow-up review made its own extraction of the layout with the
+exchange, before the identification cells. It found 187 pad openings at the pad centres of the floor
 plan, 179 signal pads on 179 distinct nets, and the 8 substrate pads on
 one net. The four exchanged structures have the drawn dimensions of the
 floor plan, and their well pads, ring pads and plates are connected as
@@ -938,7 +974,8 @@ variants that suffice. It judged each met, with minor issues, which are
 the rows marked "Assessment". It recommended no change to the layout.
 
 Its own checks agreed with the record. The SHA-256 checksum of the file
-equals that of the precheck (:numref:`tab-hvt-precheck`). The layout has
+it examined equalled that of the precheck record of that file. That
+layout, without the identification cells, has
 187 pad openings at the pad centres of the floor plan, 179 signal pads on
 179 distinct nets, and the 8 substrate pads on one net. The drawn
 dimensions and the connections of twelve structures equal the floor plan.
@@ -1023,6 +1060,28 @@ rule's table, the provisional line and the list of limits, and they are
 the rows marked "Last check". The check found nothing that blocks
 measurement.
 
+The extraction of 30 November 2026 ran its own scripts on the committed
+file, whose checksum is in :numref:`tab-hvt-precheck`. It found 179
+signal pads on 179 distinct nets, and the 8 substrate pads on one net
+that holds the P+ ring of every structure. Column 1 has two independent
+Metal1 paths to the substrate pads. All 187 pads have their opening at
+the pad centre of the floor plan.
+
+No shape of an identification cell is on any net, and the nearest drawn
+shape is the strap, 5.0 µm away. The three cells are present once each,
+at the boxes of the project template, and the QR code decodes to
+G803HVT1 (:ref:`hvt-id-cells`).
+
+A comparison with the file before the identification cells showed
+differences on the drawn layers in four places only. They are the boxes
+of the identification cells, the substrate bus round the shuttle cell and
+the NDMY of NR1S2. The fourth is the substrate pad at x of 620 µm with
+its label, which the earlier file has at x of 160 µm. The other
+drawn layers of NR1S2 are identical. The dummy fill differs as the two
+releases of the process files make it (`Build steps`_). The extraction
+found nothing that blocks submission, and its findings are the rows
+marked "Extraction".
+
 The reviews left three things open. No simulation represents a vertex in
 three dimensions. The effect of the Metal5 lead is bounded by four
 structures, for a plain well, a plate, a ring and a well under NAT, and
@@ -1037,6 +1096,10 @@ Open questions
   platform runs the latest image, so the check at upload answers it.
 * Does the Metal4 fill under a pad change what the pad holds at 150 V? The
   fill floats, 0.9 µm below the pad.
+* Does the foundry's mask generation treat dummy active silicon without
+  an implant in a way that matters beside a pad at 150 V? The fill of
+  release 1.8.1 places such squares up to the edge of a pad
+  (`Build steps`_).
 * Would a check for the identification cells of a bare-die project
   require the marker as well? Issue 51 of the precheck proposes to fail
   a layout without an identification cell [HV-WS-ID-ISSUE]_. The layout
