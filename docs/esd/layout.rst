@@ -48,7 +48,7 @@ figures share seven conventions:
 Bidirectional pad floorplan
 ---------------------------
 
-The bidirectional pad ``gf180mcu_fd_io__bi_t`` is 75 µm wide and 350 µm
+The bidirectional pad :cell:`gf180mcu_fd_io__bi_t` is 75 µm wide and 350 µm
 long ([ESD-BI-T-GDS]_). Its parts lie in this order from the bond pad
 towards the core (:numref:`fig-esd-gds-cell`):
 
@@ -84,7 +84,7 @@ largest part of the cell, and they are also its primary ESD protection
          block labelled input buffer and logic.
    :width: 100%
 
-   The parts of gf180mcu_fd_io__bi_t, drawn from its layout.
+   The parts of :cell:`gf180mcu_fd_io__bi_t`, drawn from its layout.
 
 .. _esd-layout-pad:
 
@@ -119,7 +119,7 @@ except through the drains and that wire.
          resistors and the 110 Ω.
    :width: 100%
 
-   The PAD net of gf180mcu_fd_io__bi_t: the bond pad, the metal 2 bus and
+   The PAD net of :cell:`gf180mcu_fd_io__bi_t`: the bond pad, the metal 2 bus and
    every drain the bus connects to.
 
 .. _esd-layout-driver-parts:
@@ -176,7 +176,7 @@ layout figures colour every area with no N-well as P-type silicon.
          arrow from the drain to the source marks the NPN transistor.
    :width: 100%
 
-   One corner of the NMOS output drivers of gf180mcu_fd_io__bi_t. Three of
+   One corner of the NMOS output drivers of :cell:`gf180mcu_fd_io__bi_t`. Three of
    the eight gates are shown, and 24 µm of their 38 µm width.
 
 .. _esd-layout-silicide:
@@ -266,7 +266,7 @@ drain diode adds to the foundry's test diode (:ref:`esd-simulation`).
    :width: 100%
 
    The discharge currents drawn on the output drivers of
-   gf180mcu_fd_io__bi_t.
+   :cell:`gf180mcu_fd_io__bi_t`.
 
 .. _esd-layout-secondary:
 
@@ -303,7 +303,7 @@ which is the diode's other terminal.
          diode.
    :width: 100%
 
-   The secondary protection of gf180mcu_fd_io__bi_t: four resistors and
+   The secondary protection of :cell:`gf180mcu_fd_io__bi_t`: four resistors and
    two diodes of two strips each.
 
 .. _esd-layout-clamp:
@@ -311,7 +311,7 @@ which is the diode's other terminal.
 Rail clamp layout
 -----------------
 
-The supply pad ``gf180mcu_fd_io__dvdd`` has the same outline as the
+The supply pad :cell:`gf180mcu_fd_io__dvdd` has the same outline as the
 bidirectional pad, and the rail clamp fills most of it ([ESD-DVDD-GDS]_,
 :numref:`fig-esd-gds-clamp`). The clamp transistor takes the place of the
 output drivers: four blocks of 20 fingers, each finger 50 µm wide. Behind
@@ -330,7 +330,7 @@ the rails.
          leaves out.
    :width: 100%
 
-   The parts of gf180mcu_fd_io__dvdd, drawn from its layout.
+   The parts of :cell:`gf180mcu_fd_io__dvdd`, drawn from its layout.
 
 The clamp transistor has no silicide block
 (:numref:`fig-esd-gds-clamp-fingers`). Between its gates, 0.7 µm long,
@@ -340,7 +340,7 @@ a block is 0.44 µm wide. The drains connect to DVDD and the sources to
 DVSS, alternately. A bar of polysilicon at each end of the fingers joins
 the 20 gates of a block.
 
-The DVSS pad ``gf180mcu_fd_io__dvss`` has the same netlist, and its layout
+The DVSS pad :cell:`gf180mcu_fd_io__dvss` has the same netlist, and its layout
 swaps the two nets' places. In the DVDD pad the end strips of each block
 are drains, six wide metal 2 buses are on DVDD and five narrow strips are
 on DVSS. In the DVSS pad the end strips are sources, the six buses are on
@@ -364,7 +364,7 @@ the silicide block is for (:ref:`esd-io-cells`).
          from each gate, with no silicide block.
    :width: 100%
 
-   One corner of the clamp transistor of gf180mcu_fd_io__dvdd. Sixteen of
+   One corner of the clamp transistor of :cell:`gf180mcu_fd_io__dvdd`. Sixteen of
    its 80 fingers are shown, and 9 µm of their 50 µm width.
 
 .. _esd-layout-ring:
@@ -421,8 +421,8 @@ the voltage at the pad (:doc:`results-hbm`).
          bus that runs over the clamp, back to the DVSS bond pad.
    :width: 100%
 
-   A positive discharge from PAD to DVSS, through gf180mcu_fd_io__bi_t and
-   the gf180mcu_fd_io__dvss cell beside it. The first 222 µm of each cell
+   A positive discharge from PAD to DVSS, through :cell:`gf180mcu_fd_io__bi_t` and
+   the :cell:`gf180mcu_fd_io__dvss` cell beside it. The first 222 µm of each cell
    are shown.
 
 Netlist and layout comparison

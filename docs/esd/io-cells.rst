@@ -10,7 +10,7 @@ measured the limits of each device.
 Library rating
 --------------
 
-The foundry I/O library, gf180mcu_fd_io, targets 2000 V
+The foundry I/O library, :library:`gf180mcu_fd_io`, targets 2000 V
 :term:`human body model <Human body model>`, 200 V machine model and 500 V
 :term:`charged device model <Charged device model>` on every pad
 ([ESD-GF180-IO]_, ESD protection page). It also targets ±100 mA
@@ -20,12 +20,12 @@ The foundry I/O library, gf180mcu_fd_io, targets 2000 V
 The library ships a netlist of every cell ([ESD-GF180-IO-SRC]_). Three of
 them contain the protection structures that follow:
 
-* ``gf180mcu_fd_io__bi_t``, the bidirectional digital pad. The input-only
-  pads ``in_c`` and ``in_s`` contain the same protection.
-* ``gf180mcu_fd_io__dvdd`` and ``gf180mcu_fd_io__dvss``, the pads that
+* :cell:`gf180mcu_fd_io__bi_t`, the bidirectional digital pad. The input-only
+  pads :cell:`in_c <gf180mcu_fd_io__in_c>` and :cell:`in_s <gf180mcu_fd_io__in_s>` contain the same protection.
+* :cell:`gf180mcu_fd_io__dvdd` and :cell:`gf180mcu_fd_io__dvss`, the pads that
   bring the I/O supply DVDD and its ground DVSS onto the chip. Each one
   contains a :term:`rail clamp`.
-* ``gf180mcu_fd_io__asig_5p0``, the analogue pad, which has diodes only.
+* :cell:`gf180mcu_fd_io__asig_5p0`, the analogue pad, which has diodes only.
 
 Protection structure
 --------------------
@@ -44,7 +44,7 @@ DVSS.
 .. figure:: figures/io-cell.svg
    :name: fig-esd-io-cell
    :alt: Schematic between a DVDD rail at the top and a DVSS rail at the
-         bottom, in two dashed boxes: the parts inside gf180mcu_fd_io__bi_t
+         bottom, in two dashed boxes: the parts inside :cell:`gf180mcu_fd_io__bi_t`
          on the left, and the parts inside the supply pads on the right.
          On the left, the PAD connects to a diode up to DVDD, labelled
          drain diode of PMOS drivers, 480 µm of gate, and a diode up from
@@ -58,7 +58,7 @@ DVSS.
          of 160 µm², in four parts, points from DVSS to DVDD.
    :width: 100%
 
-   The ESD protection of gf180mcu_fd_io__bi_t, and the rail clamp and
+   The ESD protection of :cell:`gf180mcu_fd_io__bi_t`, and the rail clamp and
    its diode in each DVDD and DVSS pad.
 
 .. figure:: figures/gds-cells.svg
@@ -79,7 +79,7 @@ DVSS.
    :width: 100%
 
    The parts of :numref:`fig-esd-io-cell` in the layouts of
-   gf180mcu_fd_io__bi_t, above, and gf180mcu_fd_io__dvdd, below, each in
+   :cell:`gf180mcu_fd_io__bi_t`, above, and :cell:`gf180mcu_fd_io__dvdd`, below, each in
    the schematic's colour, with a label that starts as the schematic's
    does. The layers are
    grey, and grey lettering names what the schematic leaves out.
@@ -306,7 +306,7 @@ the diodes in the layout.
          pull-up and pull-down resistors, which the schematic leaves out.
    :width: 100%
 
-   The secondary protection of gf180mcu_fd_io__bi_t in the layout: the
+   The secondary protection of :cell:`gf180mcu_fd_io__bi_t` in the layout: the
    blue part of :numref:`fig-esd-io-cell-secondary`, outlined in blue, with
    labels that start as the schematic's do.
    :ref:`esd-layout-secondary` gives the size of each part.
@@ -357,7 +357,7 @@ pad.
    :width: 100%
 
    The rail clamp and its diode of :numref:`fig-esd-io-cell-clamp` in the
-   layout of gf180mcu_fd_io__dvdd, in the schematic's order and with
+   layout of :cell:`gf180mcu_fd_io__dvdd`, in the schematic's order and with
    labels that start as the schematic's do.
    :ref:`esd-layout-clamp` describes each part.
 
@@ -528,7 +528,7 @@ the first case along the rails to a supply pad, and
        pad. Above about 9.7 V the PMOS drain also conducts in avalanche,
        from DVDD to the pad
 
-The analogue pad ``asig_5p0`` has the same two diode paths, with larger
+The analogue pad :cell:`asig_5p0 <gf180mcu_fd_io__asig_5p0>` has the same two diode paths, with larger
 dedicated diodes, each four 150 µm² parts (600 µm² in all), and no
 series resistor
 ([ESD-ASIG-CDL]_). Its signal reaches the core directly, so the core

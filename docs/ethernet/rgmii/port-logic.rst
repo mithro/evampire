@@ -66,7 +66,7 @@ and data are placed next to each other and routed alike.
 
 The paths from the byte register to flip-flop A last half a cycle, 4 ns, and
 are kept short. At the SS corner, 125 °C and 3.00 V, a
-gf180mcu_fd_sc_mcu9t5v0 dffq_1 flip-flop has a clock-to-output delay of
+:cell:`gf180mcu_fd_sc_mcu9t5v0__dffq_1` flip-flop has a clock-to-output delay of
 about 1.4 ns to 1.5 ns with a light load [RGMII-GF180SC]_. The standard
 cells and the I/O cells use different slow-corner supplies, 3.00 V and
 2.97 V; their Liberty file names end in 3v00 and 2v97.
@@ -105,8 +105,8 @@ data is valid only 1.0 ns before and 1.0 ns after each RXC edge (TsetupR,
 TholdR).
 
 Any delay on the clock path that the data path does not have moves the
-sampling point later and uses up the hold time. One gf180mcu_fd_sc_mcu9t5v0
-buf_2 stage takes about 0.36 ns at the SS corner [RGMII-GF180SC]_, so two
+sampling point later and uses up the hold time. One
+:cell:`gf180mcu_fd_sc_mcu9t5v0__buf_2` stage takes about 0.36 ns at the SS corner [RGMII-GF180SC]_, so two
 stages of clock buffering use most of the 1.0 ns. The clock buffer is
 therefore matched by an equal delay in the data paths, or by a shorter delay
 in the transceiver (see :ref:`rgmii-delay-choice`).
@@ -131,7 +131,7 @@ alternatives below show why, and what would change the choice.
 
 An uncalibrated chain of standard cells
    The delay of a standard cell varies about three times across corners. A
-   gf180mcu_fd_sc_mcu9t5v0 buf_2 with a light load takes about 0.12 ns at
+   :cell:`gf180mcu_fd_sc_mcu9t5v0__buf_2` with a light load takes about 0.12 ns at
    FF, 0.19 ns at TT and 0.36 ns at SS [RGMII-GF180SC]_. The arithmetic below
    shows that such a chain cannot hold 2 ns at every corner.
 A delay line calibrated by software
