@@ -34,7 +34,8 @@ uv run python docs/check_source.py docs   # fast: source-only check, no build
    - named standards such as IEEE 802.1AB or IEC 61000-4-2, which need
      `:std:`;
    - gf180mcu cell names such as `gf180mcu_fd_io__bi_t`, which need
-     `:cell:`.
+     `:cell:`, and library names such as `gf180mcu_fd_io`, which need
+     `:library:`.
 
    `docs/standards.rst` is exempt.
 2. `sphinx-build -W --keep-going` turns every warning into an error. Common
@@ -211,6 +212,7 @@ comes from the gf180mcu PDK and is not in this repository.
 | `:std:` | `` :std:`802.1AB` ``, `` :std:`IEC 61000-4-2` `` | label `std-<slug>` on the standards page |
 | `:wikipedia:` | `` :wikipedia:`frames <Ethernet_frame>` `` | English Wikipedia |
 | `:cell:` | `` :cell:`gf180mcu_fd_io__bi_t` ``, `` :cell:`bi_t <gf180mcu_fd_io__bi_t>` `` | the cell in the gf180mcu PDK documentation |
+| `:library:` | `` :library:`gf180mcu_fd_io` `` | the library in the gf180mcu PDK documentation, or its repository |
 
 Every gf180mcu cell name uses `:cell:`, and `check_source.py` fails on one
 written as plain text. File names such as `gf180mcu_fd_io__bi_t.cdl` are
@@ -218,6 +220,12 @@ not cell names. The PDK documents I/O cells by type, so `_IO_CELL_PAGES` in
 `conf.py` names the page for each I/O cell; a cell missing from it is a
 build error. Standard cells need no entry: their address is made from the
 name.
+
+Every gf180mcu library name uses `:library:` in the same way. `_LIBRARY_PAGES`
+in `conf.py` names the page for each library. A library that the PDK
+documentation does not describe, such as `gf180mcu_ocd_io`, links to its
+repository. Neither role works in `:alt:` text, and a library name that is
+the link text of a citation entry stays as it is.
 
 A `:clause:` or `:std:` target with no entry in `docs/standards.rst` is a
 build error, so add the entry first:
