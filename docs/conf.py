@@ -225,24 +225,50 @@ def _cell_url(cell):
     return None
 
 
-def _cell_role(name, rawtext, text, lineno, inliner, options=None,
-               content=None):
-    has_title, title, target = split_explicit_title(text)
-    target = target.strip()
-    url = _cell_url(target)
-    if url is None:
-        message = inliner.reporter.error(
-            f"unknown gf180mcu cell '{target}' in the :cell: role; add it "
-            f"to _IO_CELL_PAGES in conf.py", line=lineno)
-        problem = inliner.problematic(rawtext, rawtext, message)
-        return [problem], [message]
-    node = nodes.reference(rawtext, "", refuri=url)
-    node += nodes.literal(title, title)
-    return [node], []
+# :library:`gf180mcu_fd_io` does the same for the name of a gf180mcu library.
+# A library that the PDK documentation describes links to its first page
+# there. The PDK documentation has no page for the other libraries, so each
+# of those links to the repository that holds it.
+#
+# A library that is not listed is a build error, so add it to
+# _LIBRARY_PAGES first.
+_OSU_CELLS = "https://github.com/stineje/globalfoundries-pdk-libs-gf180mcu_osu_sc"
+_LIBRARY_PAGES = {
+    "gf180mcu_fd_io": f"{_PDK_DOCS}IPs/IO/gf180mcu_fd_io/index.html",
+    "gf180mcu_fd_sc_mcu7t5v0":
+        f"{_PDK_DOCS}digital/standard_cells/gf180mcu_fd_sc_mcu7t5v0/index.html",
+    "gf180mcu_fd_sc_mcu9t5v0":
+        f"{_PDK_DOCS}digital/standard_cells/gf180mcu_fd_sc_mcu9t5v0/index.html",
+    "gf180mcu_osu_sc_gp9t3v3": _OSU_CELLS,
+    "gf180mcu_osu_sc_gp12t3v3": _OSU_CELLS,
+    "gf180mcu_ocd_io": "https://github.com/RTimothyEdwards/gf180mcu_ocd_io",
+}
+
+
+def _make_name_role(kind, url_of, table):
+    """Return a role that links a name, shown in a fixed-width font."""
+    def role(name, rawtext, text, lineno, inliner, options=None,
+             content=None):
+        has_title, title, target = split_explicit_title(text)
+        target = target.strip()
+        url = url_of(target)
+        if url is None:
+            message = inliner.reporter.error(
+                f"unknown gf180mcu {kind} '{target}' in the :{kind}: role; "
+                f"add it to {table} in conf.py", line=lineno)
+            problem = inliner.problematic(rawtext, rawtext, message)
+            return [problem], [message]
+        node = nodes.reference(rawtext, "", refuri=url)
+        node += nodes.literal(title, title)
+        return [node], []
+    return role
 
 
 def setup(app):
-    app.add_role("cell", _cell_role)
+    app.add_role("cell", _make_name_role(
+        "cell", _cell_url, "_IO_CELL_PAGES"))
+    app.add_role("library", _make_name_role(
+        "library", _LIBRARY_PAGES.get, "_LIBRARY_PAGES"))
     app.add_role("clause", _make_standard_role(
         "Clause", lambda n: f"ieee8023-clause-{n.split('.')[0]}"))
     app.add_role("pd", _make_standard_role(
