@@ -13,8 +13,10 @@ bottom_under_d()  whether the simulation under D limits a structure at its
                 bottom: an N-well whose D prediction lies within
                 deeplayer.CAPPED of that of the plain reference. Every
                 capped design, the plain reference and the corner of
-                15 um do; a square corner, and under An a well outside
-                NAT, break down at the edge or the corner far below it.
+                15 um do; the square corner of a plain well, and under An
+                a well outside NAT, break down at the edge or the corner
+                far below it. The test is on voltage alone: the
+                predictions hold no place of breakdown.
 
 observations()  {structure: {die: what was seen}} from the sweeps. Every
                 record is kept: a later one of the same die that differs

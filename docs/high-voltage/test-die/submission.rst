@@ -369,7 +369,9 @@ check on the same day repeated the runs of the rule check and aimed
 further sets at the two rows it had changed; its findings are the rows
 marked "Last check". An extraction on 30 November 2026 examined the
 committed file with the identification cells; its findings are the rows
-marked "Extraction".
+marked "Extraction". A check on the same day examined the rule for
+light across the well bottom; its findings are the row marked "Light
+check".
 
 .. list-table:: Findings of the reviews and what changed
    :name: tab-hvt-reviews
@@ -709,6 +711,13 @@ marked "Extraction".
        pads, which that of release 1.7.3 does not
      - Stated with its geometry (`Build steps`_); what the foundry makes
        of the squares is an open question
+   * - Light check
+     - The page equated a D prediction within 5 % of the plain
+       reference's with a well that D limits at its bottom; the
+       predictions hold no place of breakdown, and NW2 lies 0.04 V
+       outside the line
+     - Stated as a voltage test that stands in for the place, with
+       its edge cases (:ref:`hv-test-method`)
 
 The final review also put numbers on its confidence three times: for the
 die and method as it found them, after the corrections of the rows marked
@@ -1080,6 +1089,13 @@ drawn layers of NR1S2 are identical. The dummy fill differs as the two
 releases of the process files make it (`Build steps`_). The extraction
 found nothing that blocks submission, and its findings are the rows
 marked "Extraction".
+
+The light check reran 2476 earlier synthetic sets and found every answer
+unchanged. Light across the bottom counts for D on 113 structures under
+B and 39 under An. Of 1200 further sets with light records as the
+physics would show them, none gave a wrong deep-layer answer with fewer
+than two wrong observations, and the surface P-well was right in all.
+It found nothing that blocks measurement.
 
 The reviews left three things open. No simulation represents a vertex in
 three dimensions. The effect of the Metal5 lead is bounded by four

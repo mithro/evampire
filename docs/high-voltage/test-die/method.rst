@@ -2227,10 +2227,16 @@ says that it rests on one kind.
 
 The avalanche light is the third kind
 (`Breakdown sweep (P1)`_). Light across the well bottom selects D on
-every N-well that the simulation under D limits at its bottom. Those are
-the wells whose D prediction lies within 5 % of that of the plain
-reference. They include every capped design and, under B, the plain
-reference and the corner of 15 µm among the photographed copies. Light
+every N-well whose D prediction lies within 5 % of that of the plain
+reference. The simulation records no place of breakdown, so that
+voltage test stands in for a well that D limits at its bottom. Some
+wells that pass it have a corner predicted at nearly the same voltage
+under L and may show the edge under D; light at their edge is not
+counted. A well near the 5 % line, such as NW2 just outside it, falls on
+either side within the 1.6 % by which copies of one layout differ in
+the simulation. The wells that pass include every capped design and,
+under B, the plain reference and the corner of 15 µm among the
+photographed copies. Light
 at the edge or at the corner vertices of a capped design selects L: the
 edge limits that design, and no cap does. At the edge of a plain well
 alone it decides nothing, since a weak plain edge shows it under D as
@@ -2242,9 +2248,13 @@ and under D alike, and under An so does the surface of a well outside NAT
 (:numref:`tab-hvt-pred-band`). A record of ``bottom`` on NC0b, or under
 An on NT20c or NR3_2b, therefore contradicts the simulation under both
 assumptions. The reason names the structure and says that the record is
-not counted. A record of ``bottom`` on a well without a simulated
+not counted. If the layer caps the wells well below the simulated
+61 V, the bottom can limit such a well too; the note then questions a
+true photograph, and the photograph of the ring design still decides.
+A record of ``bottom`` on a well without a simulated
 prediction is named and not counted either. The deep N-well DT20c shows
-the bottom under every assumption and decides nothing.
+the bottom under every assumption and decides nothing. A record whose
+``light`` column holds two different values is rejected as unreadable.
 
 The light confirms what the breakdown voltages point to, as the
 capacitance does. If it contradicts them, or the capacitance call, the
