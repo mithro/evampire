@@ -105,8 +105,8 @@ data is valid only 1.0 ns before and 1.0 ns after each RXC edge (TsetupR,
 TholdR).
 
 Any delay on the clock path that the data path does not have moves the
-sampling point later and uses up the hold time. One gf180mcu_fd_sc_mcu9t5v0
-buf_2 stage takes about 0.36 ns at the SS corner [RGMII-GF180SC]_, so two
+sampling point later and uses up the hold time. One
+:cell:`gf180mcu_fd_sc_mcu9t5v0__buf_2` stage takes about 0.36 ns at the SS corner [RGMII-GF180SC]_, so two
 stages of clock buffering use most of the 1.0 ns. The clock buffer is
 therefore matched by an equal delay in the data paths, or by a shorter delay
 in the transceiver (see :ref:`rgmii-delay-choice`).
