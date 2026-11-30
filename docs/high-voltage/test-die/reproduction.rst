@@ -65,7 +65,11 @@ the rebuild writes equals the committed one, so ``cmp`` prints nothing.
 every step, and each check of :numref:`tab-hvt-precheck` reads "clear".
 ``check_fill.py`` ends with "0 dummy shape(s) inside", after one line
 that starts "NOTE NR1S2" for the squares of active silicon beside the
-shuttle cell (:ref:`hvt-id-cells`):
+shuttle cell (:ref:`hvt-id-cells`). It gives the same result on
+``WORKDIR/filled.gds`` and on the precheck's output ``hvtest.oas``. The
+fill script draws its shapes on datatype 4 in seven fill cells, and the
+precheck's output holds the dummy polysilicon and metal on datatype 0 of
+those cells. The script therefore counts both as dummy shapes:
 
 .. code-block:: sh
 
@@ -78,12 +82,14 @@ shuttle cell (:ref:`hvt-id-cells`):
    uv run --with klayout python silicon/hvtest/check_fill.py \
        WORKDIR/filled.gds WORKDIR/manifest.json
 
-``check_id.py`` makes the tests that the precheck makes before it writes
-the project's ID into the identification cells (:ref:`hvt-id-cells`):
-the three cells exist, each has the bounding box of the cell that
+``check_id.py`` applies to the three identification cells the tests that
+the precheck makes with its chip-on-board switch (:ref:`hvt-id-cells`).
+The three cells exist, each has the bounding box of the cell that
 replaces it, and each is placed once, at the position of the project
-template. It needs no container, so it runs before the flow. With
-``--cob`` it also requires the marker, and fails for this die. The
+template. Those tests are stricter than the precheck of a bare-die
+project (:ref:`hv-test-submission`). The script needs no container, so
+it runs before the flow. With ``--cob`` it also requires the marker, and
+fails for this die. The
 cells themselves are the files of ``silicon/hvtest/ip``, copied from the
 project template [HV-WS-TEMPLATE]_ at the commit that ``SOURCE.md``
 beside them records, with the checksum of each file.
