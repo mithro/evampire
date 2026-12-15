@@ -139,8 +139,9 @@ for byte, so a rerun that changes a file means its inputs changed.
 
 The test-die script reads these inputs. `silicon/hvtest/structures.json`
 is written by `silicon/hvtest/export.py`. `silicon/hvtest/PRECHECK.txt` is
-written by hand from the logs of `flow.py`: the image digest, the checksum,
-the densities and the result of each check. `docs/high-voltage/test-die/manifest.json`
+written by hand: the densities and the result of each check from the logs of
+`flow.py`, the digest of the precheck image from `docker image inspect`, and
+the checksum from `sha256sum`. `docs/high-voltage/test-die/manifest.json`
 is the floor plan: copy it from the second argument of
 `uv run --with klayout python silicon/hvtest/chip.py OUT.gds MANIFEST.json`
 whenever the layout changes. `docs/high-voltage/test-die/predictions.json`
