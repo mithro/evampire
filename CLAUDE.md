@@ -6,9 +6,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Design documentation for evampire, a gf180mcu chip made through wafer.space.
 It is a three-port gigabit Ethernet hub with a RISC-V processor that moves
-power between Power over Ethernet and USB Type-C. There is no RTL yet, and the
-only layout is a test die of high-voltage structures (`silicon/hvtest/`). The repository is a Sphinx site published on Read the Docs
-(https://evampire.readthedocs.io/). Every pull request gets a preview at
+power between Power over Ethernet and USB Type-C. There is no silicon yet.
+The repository holds the design documentation, a Sphinx site published on
+Read the Docs (https://evampire.readthedocs.io/), the RTL in `rtl/`,
+written in Migen with LiteX, and the layout of a test die of high-voltage
+structures in `silicon/hvtest/`. Every pull request gets a preview at
 `https://evampire--<PR>.org.readthedocs.build/en/<PR>/`.
 
 ## Commands
@@ -56,6 +58,25 @@ build; no check renders a single page on its own.
 
 Chain commit and push after the check with `&&`, never `;`. A failing check
 must stop the push.
+
+### RTL
+
+`rtl/` is a `uv` project. It needs Verilator, a `riscv64-unknown-elf` GCC
+and the libevent, json-c and zlib development headers.
+
+```sh
+make -C rtl test            # every test, including a BIOS boot per CPU
+make -C rtl sim CPU=serv    # build one CPU and run it to the BIOS prompt
+```
+
+- Every LiteX package is pinned in `rtl/pyproject.toml` to a source
+  archive of one upstream commit, never a git URL. Update all the pins
+  together to the current upstream heads, then run `make -C rtl test`.
+- The processor core is a parameter: every change must pass with all of
+  `CPU_TYPES` in `rtl/evampire_rtl/soc.py`.
+- Every memory costs gf180mcu die area: keep memory sizes as parameters.
+- `docs/rtl/` documents the RTL. A change to the RTL updates its page in
+  the same pull request.
 
 ### Generated figures and numbers
 
@@ -273,7 +294,7 @@ uv run --with klayout python silicon/hvtest/export.py silicon/hvtest/structures.
 - Each topic is a folder with an `index.rst` and short child pages of about
   five A4 pages each, ordered simplest first. The topics are
   `ethernet/{rgmii,phy-electrical,magnetics}`, `power/{poe,usb-pd,converters}`,
-  `esd`, `high-voltage` and `usb-serial`. `power/index.rst` holds what the
+  `esd`, `high-voltage`, `usb-serial` and `rtl`. `power/index.rst` holds what the
   power topics share:
   roles, modes, the budget, translation, sharing, and the board
   configurations table (`tab-power-board-configs`). Pages link to that table
@@ -288,7 +309,7 @@ uv run --with klayout python silicon/hvtest/export.py silicon/hvtest/structures.
   into the group page that fits it.
 - Each topic has its own `references.rst`. Citation keys carry a per-topic
   prefix (`PHY-`, `MAG-`, `RGMII-`, `POE-`, `USBPD-`, `CONV-`, `ESD-`, `HV-`,
-  `USBSER-`)
+  `USBSER-`, `RTL-`)
   so they don't clash across the site. A new topic picks its own prefix.
 - `docs/glossary.rst` is one site-wide `.. glossary::` with `:sorted:`. Every
   `:term:` resolves there. When merging branches, keep the terms from both

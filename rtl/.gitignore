@@ -1,0 +1,2 @@
+# Build output of the simulation, ASIC and FPGA flows
+build/
