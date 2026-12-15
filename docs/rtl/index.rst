@@ -1,0 +1,147 @@
+.. _rtl:
+
+RTL
+===
+
+The digital logic of evampire is written in
+`Migen <https://github.com/m-labs/migen>`_, a hardware description language
+embedded in Python, and assembled into a system on chip with
+`LiteX <https://github.com/enjoy-digital/litex>`_. The source is in the
+``rtl/`` folder of the repository. Every change is simulated with
+`Verilator <https://www.veripool.org/verilator/>`_, which compiles the
+generated Verilog into a fast cycle-based simulation. The blocks follow
+:doc:`../architecture/index` one to one.
+
+Source tree
+-----------
+
+:numref:`tab-rtl-source` lists the parts of ``rtl/``. The project is a
+`uv <https://docs.astral.sh/uv/>`_ project, so ``uv`` installs the exact
+versions of Migen and LiteX that the lock file records.
+
+.. list-table:: Parts of the rtl folder
+   :name: tab-rtl-source
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Path
+     - Contents
+   * - ``pyproject.toml``, ``uv.lock``
+     - The Python packages, each LiteX package pinned to one upstream
+       commit.
+   * - ``evampire_rtl/soc.py``
+     - ``EvampireSoC``: the processor, its memories and a UART, on any
+       LiteX platform.
+   * - ``evampire_rtl/sim.py``
+     - The Verilator target: builds the SoC as a simulation binary and runs
+       it until a given text appears on the UART.
+   * - ``evampire_rtl/deps.py``
+     - Fetches the C library source (picolibc) that the pinned LiteX
+       package does not carry.
+   * - ``tests/``
+     - The tests, run with ``pytest``.
+   * - ``Makefile``
+     - ``make test`` runs every test; ``make sim CPU=<core>`` builds one
+       core and runs it to the BIOS prompt.
+
+LiteX is pinned to source archives of single commits, taken from the head
+of each upstream repository, because its releases on the Python package
+index lag its repositories. Updating means changing every pin together and
+running the tests.
+
+Build and simulation flow
+-------------------------
+
+:numref:`fig-rtl-flow` shows how one simulation is built. LiteX turns the
+Migen description into Verilog and compiles the
+LiteX BIOS, a small
+monitor program, with a RISC-V GCC. The BIOS image becomes the initial
+contents of the ROM in the Verilog. Verilator compiles the Verilog into one
+binary, whose UART is connected to its standard input and output.
+
+.. graphviz:: flow.dot
+   :name: fig-rtl-flow
+   :caption: From the Migen description and the BIOS to the boot test.
+   :alt: Flow diagram. EvampireSoC, written in Migen in Python, goes to the
+         LiteX builder. The builder writes sim.v in Verilog and compiles the
+         BIOS and picolibc with RISC-V GCC. The BIOS becomes the ROM
+         contents, the initial values in sim.v. Verilator turns sim.v into
+         the Vsim simulation binary, and the boot test reads its UART output
+         and waits for the litex> prompt.
+
+The boot test passes when the BIOS reaches its ``litex>`` prompt, which
+needs the processor, the ROM, the SRAM, the UART and the bus between them
+to work. The BIOS also checks its ROM image against a checksum
+(:wikipedia:`CRC <Cyclic_redundancy_check>`), and prints the processor
+it runs on, which the test compares with the one it built. The simulation
+skips the BIOS's wait for a program over the UART, which would take
+minutes to simulate.
+
+Processor core
+--------------
+
+The processor core is not chosen yet (:ref:`requirements`), so it is a
+parameter of ``EvampireSoC``, and every change is tested with the three
+cores of :numref:`tab-rtl-cores`. All three are open-source RISC-V cores
+that LiteX supports. Keeping all three working keeps the rest of the RTL
+free of anything specific to one core.
+
+.. list-table:: Processor cores tested with every change
+   :name: tab-rtl-cores
+   :header-rows: 1
+   :widths: 20 25 25 30
+
+   * - Core
+     - Instruction set
+     - BIOS image (bytes)
+     - Boot test, build included (s)
+   * - `VexRiscv <https://github.com/SpinalHDL/VexRiscv>`_ (default)
+     - RV32IM
+     - 23 052
+     - 23
+   * - `SERV <https://github.com/olofk/serv>`_
+     - RV32I
+     - 23 196
+     - 37
+   * - `PicoRV32 <https://github.com/YosysHQ/picorv32>`_
+     - RV32IM
+     - 23 540
+     - 19
+
+The instruction set is the one LiteX compiles the BIOS for (``-march``),
+and the image size is that of ``bios.bin``. The times were measured on
+one workstation and show only how long the test takes. SERV processes one
+bit at a time, so it needs many more clock cycles per instruction than the
+other two.
+
+Memories
+--------
+
+``EvampireSoC`` has a ROM for the program and an SRAM for data, both sized
+by parameters, because every bit of memory takes die area on gf180mcu.
+The defaults are 32 KiB of ROM and 8 KiB of SRAM. LiteX shrinks the ROM to
+the size of the image it holds, about 23 KiB for the BIOS. The BIOS uses
+under 2.2 KiB of the SRAM (``.data`` and ``.bss``) on all three cores, the
+rest being stack.
+
+Running the tests
+-----------------
+
+The tests need ``uv``, Verilator, a ``riscv64-unknown-elf`` GCC, and the
+libevent and json-c development headers that LiteX's simulation modules
+use. From the repository root:
+
+.. code-block:: sh
+
+   make -C rtl test                # every test, all three cores
+   make -C rtl sim CPU=serv        # one core, to the BIOS prompt
+
+The ``RTL`` workflow on GitHub runs the boot test for each core as a
+separate job on every pull request.
+
+Open questions
+--------------
+
+* Which processor core the chip uses.
+* The sizes of the program and data memories, and how the program memory
+  is loaded on the chip.

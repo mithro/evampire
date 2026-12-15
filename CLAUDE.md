@@ -6,9 +6,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Design documentation for evampire, a gf180mcu chip made through wafer.space.
 It is a three-port gigabit Ethernet hub with a RISC-V processor that moves
-power between Power over Ethernet and USB Type-C. There is no silicon and no
-RTL yet. The repository is a Sphinx site published on Read the Docs
-(https://evampire.readthedocs.io/). Every pull request gets a preview at
+power between Power over Ethernet and USB Type-C. There is no silicon yet.
+The repository holds the design documentation, a Sphinx site published on
+Read the Docs (https://evampire.readthedocs.io/), and the RTL in `rtl/`,
+written in Migen with LiteX. Every pull request gets a preview at
 `https://evampire--<PR>.org.readthedocs.build/en/<PR>/`.
 
 ## Commands
@@ -56,6 +57,25 @@ build; no check renders a single page on its own.
 
 Chain commit and push after the check with `&&`, never `;`. A failing check
 must stop the push.
+
+### RTL
+
+`rtl/` is a `uv` project. It needs Verilator, a `riscv64-unknown-elf` GCC
+and the libevent and json-c development headers.
+
+```sh
+make -C rtl test            # every test, including a BIOS boot per CPU
+make -C rtl sim CPU=serv    # build one CPU and run it to the BIOS prompt
+```
+
+- Every LiteX package is pinned in `rtl/pyproject.toml` to a source
+  archive of one upstream commit, never a git URL. Update all the pins
+  together to the current upstream heads, then run `make -C rtl test`.
+- The processor core is a parameter: every change must pass with all of
+  `CPU_TYPES` in `rtl/evampire_rtl/soc.py`.
+- Every memory costs gf180mcu die area: keep memory sizes as parameters.
+- `docs/rtl/` documents the RTL. A change to the RTL updates its page in
+  the same pull request.
 
 ### Generated figures and numbers
 
