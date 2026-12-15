@@ -8,7 +8,7 @@ entry here, or an entry names a structure that is not on the die.
 Fields of an entry: p purpose, w how it works, c compared with (structure,
 what differs), m measurement (added to the generated list of procedures
 and pads), r how to read the result (optional), l limits. In the texts,
-{NAME} links to a structure's entry and {P1} to {P5} to a procedure.
+{NAME} links to a structure's entry and {P1} to {P6} to a procedure.
 Simulated voltages do not belong here: they are in the generated tables.
 The entries are split over the cat_*.py modules by group, each module
 under 400 lines; cat_groups.py holds the introduction of each group.

@@ -1017,9 +1017,9 @@ Predicted
    junction model gives its capacitance at zero bias
    (:numref:`tab-hvt-sp-cvnb`). On each die the mean of :ref:`CVN
    <hvt-s-cvn>` and this copy is the point of the largest size in the fit.
-   The report gives that mean and not the two readings, so they are compared
-   in the records. A difference beyond 2.5 % at 0 V means one of them is not
-   to be trusted, and both wells are measured again.
+   The report uses that mean and lists neither of the two readings, so they
+   are compared in the records. A difference beyond 2.5 % at 0 V means one
+   of them is not to be trusted, and both wells are measured again.
 
 Limits
    The two copies are less than 1 mm apart, so they sample the reading

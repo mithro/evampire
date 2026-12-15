@@ -348,10 +348,10 @@ bare-die project is therefore confirmed before purchase
 Independent reviews
 -------------------
 
-Every review below was made by an AI agent (Claude), in a session of its
-own that had not worked on what it examined. The die, its simulation and
-these pages were made with the same AI model, so the reviews share its
-blind spots. No review by a person is on record.
+Every review below was made by an AI agent (Claude) that had not worked
+on what it examined. The die, its simulation and these pages were made
+with AI models of the same family, so the reviews can share their blind
+spots. No review by a person is on record.
 
 Four reviews examined the die in its
 quarter-slot form, which is rows 0 to 12 and the first band of the

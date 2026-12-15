@@ -223,7 +223,7 @@ E["CVNb"] = dict(
     c=[("CVN", "nothing but the position on the die")],
     m="As for {CVN}, in the same session.",
     r="On each die the mean of {CVN} and this copy is the point of the "
-      "largest size in the fit. The report gives that mean and not the "
+      "largest size in the fit. The report uses that mean and lists neither of the "
       "two readings, so they are compared in the records. A difference "
       "beyond 2.5 % at 0 V means one of them is not to be trusted, and "
       "both wells are measured again.",
