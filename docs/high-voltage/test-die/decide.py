@@ -61,6 +61,10 @@ class Summary:
         vals = [x for x, _ in pairs]
         self.n = len(vals)
         self.lo, self.hi = (min(vals), max(vals)) if vals else (None, None)
+        # unresolved, and left out of the decision, when half the dies or
+        # more did not break down: one sweep stopped early must not take
+        # a structure, and the checks that rest on it, out of it
+        self.unresolved = 2 * len(self.open_dies) >= self.n
         # a lower bound when a sweep without breakdown sets the median
         self.median, self.bound = p1rules.bound_median(pairs) if pairs \
             else (None, False)
@@ -112,7 +116,7 @@ class Data:
             names = self.resolve(names)
         vals = [self.s[n].median for n in names
                 if n in self.s and self.s[n].median is not None
-                and not self.s[n].bound]
+                and not self.s[n].unresolved]
         return sum(vals) / len(vals) if vals else None
 
     def die_mean(self, names, die, bounds=False):
@@ -299,8 +303,10 @@ def absolute(s, name, fam, rng):
         return "no range: the simulation gave no band"
     a, b = rng
     if s.bound:
-        return (f"above (no breakdown below {s.median:.1f} V)" if s.median > b
-                else f"inconclusive: no breakdown below {s.median:.1f} V")
+        what = (f"no breakdown below {s.median:.1f} V"
+                if len(s.open_dies) == s.n else
+                f"the median, {s.median:.1f} V, is a lower bound")
+        return f"above ({what})" if s.median > b else f"inconclusive: {what}"
     if a <= s.median <= b:
         return "in range"
     d = s.median - (b if s.median > b else a)

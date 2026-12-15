@@ -339,3 +339,38 @@ def test_median_of_an_even_number_of_dies(tmp_path):
     r = analyse.Result(folder, "BL")
     row = next(x for x in r.rows if x["name"] == "NR3_2")
     assert row["bound"] and row["m_bound"] and row["ratio"] != "agrees"
+
+
+def stop_early(folder, die, volts, names=None):
+    """End the P1 sweeps of a die at volts, before any breakdown, for the
+    structures named or for all of them."""
+    for w in measure.read_dir(folder)[0]:
+        if w.procedure == "P1" and w.die == die \
+                and (names is None or w.structure in names):
+            synth.write(folder, die, w.structure, "P1", w.sweep,
+                        [{"v_well_v": 0.5 * k, "i_well_a": 1e-12}
+                         for k in range(int(2 * volts) + 1)])
+
+
+def test_one_die_stopped_early_keeps_the_decision(tmp_path):
+    """A sweep stopped early on one die of five leaves its structure in the
+    decision, so it neither hides the check that rests on the structure
+    nor loses the answer."""
+    low = tmp_path / "ring"     # NT10 low on every die: the ring is first
+    synth.make(low, "BL", extra=True, edits={("NT10", None): 0.7})
+    before = analyse.Result(low)
+    assert before.pwell is None and "reached first" in before.pwell_why
+    stop_early(low, "SYN1", 30, ("NT10",))
+    after = analyse.Result(low)
+    assert after.pwell is None and "reached first" in after.pwell_why
+
+    good = tmp_path / "good"
+    synth.make(good, "BL", extra=True)
+    stop_early(good, "SYN1", 40)
+    r = analyse.Result(good)
+    assert (r.pwell, r.deep) == ("B", "L"), (r.pwell_why, r.deep_why)
+    s = r.summ["NM1_6"]
+    assert s.open_dies == ["SYN1"] and s.bound and not s.unresolved
+    row = next(x for x in r.rows if x["name"] == "NM1_6")
+    assert row["absolute"] == \
+        f"inconclusive: the median, {s.median:.1f} V, is a lower bound"
