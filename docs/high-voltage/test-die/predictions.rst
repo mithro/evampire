@@ -513,7 +513,12 @@ cylindrical node volumes are too large near the axis, which puts too much
 charge there and makes the field too high. Every corner value on these
 pages carries the error. The straight sections do not use those volumes.
 The branch ``hv/junction`` of gf180-tcad has a correction that uses the
-exact volumes, and no value on these pages comes from it.
+exact volumes, and no value on these pages comes from it. Trial runs of
+nine corners with the exact volumes are not in its records. In them the
+N-well corners under BL rise by less than 0.5 V. The corners of NT20 and
+NW3 under BD rise by up to 2 V, to the value of their straight edge. Those
+of the deep N-wells rise by 1 V for DT20 and 3 V for DC0. The agreement
+range of 15 % down and 25 % up is wider than each of these.
 
 For the contacted rings, the structures with a pad on ring 1, the
 simulation also records how far the potential of the ring rises at each
@@ -525,7 +530,9 @@ P5 does, and sweeps the well. The well current times the perimeter of
 ring 1 is the current that P5 measures, and the well voltage at which it
 reaches 1 nA is the predicted punch-through voltage
 (:numref:`tab-hvt-p5`, :numref:`fig-hvt-p5`). The second value of each
-cell is the breakdown voltage with the ring grounded. Where the first
+cell is the breakdown voltage with the ring grounded, where avalanche
+sets in. It is not a voltage the gap holds: at the narrow gaps the ring
+draws far more than 10 µA before it (:ref:`hv-test-method`). Where the first
 value is above the second, or is a lower bound, the junction breaks down
 before the ring draws 1 nA. For the six structures under NAT, the values
 under AnL and AnD equal those under BL and BD, and
@@ -803,9 +810,9 @@ no committed record holds it.
 Open questions
 --------------
 
-* How far do the exact node volumes move each corner value? The spread
-  between runs is 1.2 V, and the error common to all of them is not
-  known.
+* How far do the exact node volumes move the corner values that no trial
+  run covers, and does a finer mesh lower the straight edges of the deep
+  N-wells? A change of about 2 % there is under test in gf180-tcad.
 * Does the deep P layer exist, and does it lie under N-wells too? The fit
   to the published capacitances needs heavier doping at depth under both
   wells, and no public document names such a layer.
