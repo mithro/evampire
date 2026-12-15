@@ -3,21 +3,21 @@
 RTL
 ===
 
-The digital logic of evampire is written in
-`Migen <https://github.com/m-labs/migen>`_, a hardware description language
-embedded in Python, and assembled into a system on chip with
-`LiteX <https://github.com/enjoy-digital/litex>`_. The source is in the
-``rtl/`` folder of the repository. Every change is simulated with
-`Verilator <https://www.veripool.org/verilator/>`_, which compiles the
-generated Verilog into a fast cycle-based simulation. The blocks follow
-:doc:`../architecture/index` one to one.
+The digital logic of evampire is written in Migen [RTL-MIGEN]_, a
+hardware description language embedded in Python, and assembled into a
+system on chip with LiteX [RTL-LITEX]_. The source is in the ``rtl/``
+folder of the repository. It holds the processor of
+:doc:`../architecture/index` with its memories and a UART. Every change is
+simulated with Verilator [RTL-VERILATOR]_, which compiles the generated
+Verilog into a fast cycle-based simulation.
 
 Source tree
 -----------
 
-:numref:`tab-rtl-source` lists the parts of ``rtl/``. The project is a
-`uv <https://docs.astral.sh/uv/>`_ project, so ``uv`` installs the exact
-versions of Migen and LiteX that the lock file records.
+:numref:`tab-rtl-source` lists the parts of ``rtl/``. The project is a uv
+[RTL-UV]_ project, so ``uv`` installs the exact versions of Migen and LiteX
+that the lock file records, and Python 3.12, which ``.python-version``
+names.
 
 .. list-table:: Parts of the rtl folder
    :name: tab-rtl-source
@@ -26,7 +26,7 @@ versions of Migen and LiteX that the lock file records.
 
    * - Path
      - Contents
-   * - ``pyproject.toml``, ``uv.lock``
+   * - ``pyproject.toml``, ``uv.lock``, ``.python-version``
      - The Python packages, each LiteX package pinned to one upstream
        commit.
    * - ``evampire_rtl/soc.py``
@@ -36,8 +36,8 @@ versions of Migen and LiteX that the lock file records.
      - The Verilator target: builds the SoC as a simulation binary and runs
        it until a given text appears on the UART.
    * - ``evampire_rtl/deps.py``
-     - Fetches the C library source (picolibc) that the pinned LiteX
-       package does not carry.
+     - Fetches the C library source (picolibc [RTL-PICOLIBC]_) that the
+       pinned LiteX package does not carry, into ``build/deps``.
    * - ``tests/``
      - The tests, run with ``pytest``.
    * - ``Makefile``
@@ -53,9 +53,8 @@ Build and simulation flow
 -------------------------
 
 :numref:`fig-rtl-flow` shows how one simulation is built. LiteX turns the
-Migen description into Verilog and compiles the
-LiteX BIOS, a small
-monitor program, with a RISC-V GCC. The BIOS image becomes the initial
+Migen description into Verilog and compiles the LiteX BIOS, a small monitor
+program, with a RISC-V GCC. The BIOS image becomes the initial
 contents of the ROM in the Verilog. Verilator compiles the Verilog into one
 binary, whose UART is connected to its standard input and output.
 
@@ -95,18 +94,18 @@ free of anything specific to one core.
      - Instruction set
      - BIOS image (bytes)
      - Boot test, build included (s)
-   * - `VexRiscv <https://github.com/SpinalHDL/VexRiscv>`_ (default)
+   * - VexRiscv [RTL-VEXRISCV]_ (default)
      - RV32IM
      - 23 052
-     - 23
-   * - `SERV <https://github.com/olofk/serv>`_
+     - 15
+   * - SERV [RTL-SERV]_
      - RV32I
      - 23 196
-     - 37
-   * - `PicoRV32 <https://github.com/YosysHQ/picorv32>`_
+     - 33
+   * - PicoRV32 [RTL-PICORV32]_
      - RV32IM
      - 23 540
-     - 19
+     - 16
 
 The instruction set is the one LiteX compiles the BIOS for (``-march``),
 and the image size is that of ``bios.bin``. The times were measured on
@@ -119,17 +118,18 @@ Memories
 
 ``EvampireSoC`` has a ROM for the program and an SRAM for data, both sized
 by parameters, because every bit of memory takes die area on gf180mcu.
-The defaults are 32 KiB of ROM and 8 KiB of SRAM. LiteX shrinks the ROM to
+The defaults are 32 KiB of ROM and 4 KiB of SRAM. LiteX shrinks the ROM to
 the size of the image it holds, about 23 KiB for the BIOS. The BIOS uses
 under 2.2 KiB of the SRAM (``.data`` and ``.bss``) on all three cores, the
-rest being stack.
+rest being stack. 4 KiB is the smallest power of two with which the boot
+test passes on all three.
 
 Running the tests
 -----------------
 
 The tests need ``uv``, Verilator, a ``riscv64-unknown-elf`` GCC, and the
-libevent and json-c development headers that LiteX's simulation modules
-use. From the repository root:
+libevent, json-c and zlib development headers that LiteX's simulation
+modules use. From the repository root:
 
 .. code-block:: sh
 
@@ -145,3 +145,8 @@ Open questions
 * Which processor core the chip uses.
 * The sizes of the program and data memories, and how the program memory
   is loaded on the chip.
+
+.. toctree::
+   :hidden:
+
+   references

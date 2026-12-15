@@ -61,7 +61,7 @@ must stop the push.
 ### RTL
 
 `rtl/` is a `uv` project. It needs Verilator, a `riscv64-unknown-elf` GCC
-and the libevent and json-c development headers.
+and the libevent, json-c and zlib development headers.
 
 ```sh
 make -C rtl test            # every test, including a BIOS boot per CPU
@@ -181,7 +181,7 @@ comes from the gf180mcu PDK and is not in this repository.
 - Each topic is a folder with an `index.rst` and short child pages of about
   five A4 pages each, ordered simplest first. The topics are
   `ethernet/{rgmii,phy-electrical,magnetics}`, `power/{poe,usb-pd,converters}`,
-  `esd`, `high-voltage` and `usb-serial`. `power/index.rst` holds what the
+  `esd`, `high-voltage`, `usb-serial` and `rtl`. `power/index.rst` holds what the
   power topics share:
   roles, modes, the budget, translation, sharing, and the board
   configurations table (`tab-power-board-configs`). Pages link to that table
@@ -196,7 +196,7 @@ comes from the gf180mcu PDK and is not in this repository.
   into the group page that fits it.
 - Each topic has its own `references.rst`. Citation keys carry a per-topic
   prefix (`PHY-`, `MAG-`, `RGMII-`, `POE-`, `USBPD-`, `CONV-`, `ESD-`, `HV-`,
-  `USBSER-`)
+  `USBSER-`, `RTL-`)
   so they don't clash across the site. A new topic picks its own prefix.
 - `docs/glossary.rst` is one site-wide `.. glossary::` with `:sorted:`. Every
   `:term:` resolves there. When merging branches, keep the terms from both

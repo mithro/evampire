@@ -29,7 +29,7 @@ from evampire_rtl import deps
 from evampire_rtl.soc import CPU_TYPES, EvampireSoC
 
 # Colour and cursor codes, such as the ones around the BIOS prompt.
-_ANSI_ESCAPE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+_ANSI_ESCAPE = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
 
 # The simulated clock. Its value only scales the BIOS's timing loops.
 SYS_CLK_FREQ = int(1e6)
@@ -48,10 +48,10 @@ _IO = [
 ]
 
 
-def build(build_dir, cpu_type=CPU_TYPES[0], jobs=None):
+def build(build_dir, cpu_type=CPU_TYPES[0], jobs=os.cpu_count()):
     """Build the simulation and return the path of its binary."""
     build_dir = pathlib.Path(build_dir).resolve()
-    deps.ensure_picolibc(build_dir)
+    deps.ensure_picolibc()
     platform = SimPlatform("SIM", _IO)
     soc = EvampireSoC(platform,
         crg          = CRG(platform.request("sys_clk")),

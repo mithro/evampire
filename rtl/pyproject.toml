@@ -3,7 +3,7 @@ name = "evampire-rtl"
 version = "0.0.0"
 description = "RTL for evampire, a gf180mcu gigabit Ethernet hub with a RISC-V processor"
 license = "Apache-2.0"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
     "migen",
     "litex",

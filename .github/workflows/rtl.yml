@@ -18,7 +18,7 @@ jobs:
       - name: Install Verilator, the RISC-V compiler and the simulation libraries
         run: >
           sudo apt-get update && sudo apt-get install -y
-          verilator gcc-riscv64-unknown-elf libevent-dev libjson-c-dev
+          verilator gcc-riscv64-unknown-elf libevent-dev libjson-c-dev zlib1g-dev
 
       - uses: astral-sh/setup-uv@v6
 

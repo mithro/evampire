@@ -5,8 +5,7 @@ core is a parameter. ``CPU_TYPES`` lists the cores that every change is built
 and tested with.
 
 The memory sizes are parameters as well, because on gf180mcu every byte of
-SRAM costs die area. The defaults are the smallest sizes that hold the LiteX
-BIOS, which is the test program for now.
+memory costs die area. The program in the ROM is the LiteX BIOS.
 
 SPDX-License-Identifier: Apache-2.0
 """
@@ -16,9 +15,13 @@ from litex.soc.integration.soc_core import SoCCore
 # The cores built and tested by CI. The first is the default.
 CPU_TYPES = ("vexriscv", "serv", "picorv32")
 
-# Default memory sizes in bytes.
+# Default memory sizes in bytes. The ROM size is an upper limit: LiteX
+# shrinks the ROM to the program it holds (about 23 KiB for the BIOS).
+# The BIOS needs at most 2144 bytes of SRAM for its data on any of the
+# cores; 4 KiB leaves the rest for the stack, and is the smallest power of
+# two with which the boot test passes on all of them.
 ROM_SIZE = 0x8000
-SRAM_SIZE = 0x2000
+SRAM_SIZE = 0x1000
 
 
 class EvampireSoC(SoCCore):
