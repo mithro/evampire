@@ -2388,8 +2388,8 @@ leaves the mean of the others. A reference all of whose copies break down
 on no die, for instance because they are shorted, is replaced by
 structures whose prediction equals its own within 2 % under every
 simulated process (:numref:`tab-hvt-stand-ins`). The copies of NT20 differ
-from it by up to 1.6 % in the simulation (NT20c under BD), within the
-resolution of its voltage ramp (:ref:`hv-test-predictions`), so a stand-in
+from it by up to 1.6 % in the simulation (NT20c under BD), which is the
+spread of the corner sections (:ref:`hv-test-predictions`), so a stand-in
 differs no more than a copy does.
 
 The first row of stand-ins with a measured member is used, and the report
@@ -2442,7 +2442,9 @@ choices, set by the direction of the model's error in each regime.
 The measured value used is the median over the dies, from the first
 sweep at 25 °C, at 1 µA. A short is left out. A die without breakdown
 counts at the highest voltage it reached, and the median is then a lower
-bound on the same condition as the ratio above.
+bound on the same condition as the ratio above. The decisions on the
+surface P-well and the deep layer leave a structure out only if half the
+dies or more had no breakdown.
 
 Each die is checked against the others first. For every structure that
 broke down on three dies or more, the die's value is divided by the

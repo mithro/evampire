@@ -141,8 +141,9 @@ The simulations are in gf180-tcad, on the branch ``hv/junction`` of
 ``experiments/hv-junction/README.md`` gives the commands that rebuild each
 record, and ``results/hv-junction/*.json`` are the records. Each record
 pins the commit and the container image of its run and holds every case
-with its bias points. The commands of this section and the next run from
-the root of a checkout of that branch. The structure list there,
+with its bias points. The values on these pages come from the records at
+commit ``34858c5`` of that branch. The commands of this section and the
+next run from the root of a checkout of that commit. The structure list there,
 ``experiments/hv-junction/structures.json``, is a copy of
 ``silicon/hvtest/structures.json``, and ``cmp`` on the two prints nothing.
 

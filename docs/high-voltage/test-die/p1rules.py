@@ -27,10 +27,10 @@ import pred_data as pd
 # the reference, which is the mean of its copies (pred_data.REF_MEMBERS).
 # The copies of NT20 differ from it by up to 1.6 % in the simulation (NT20c
 # under BD), so a stand-in within 2 % differs no more than a copy does. A
-# copy is simulated with its original's section in a run with a different
-# voltage ramp, and the interpolation between ramp steps resolves about 1 V:
-# 2.9 % at worst, for DT20c under BD. A structure with no prediction under
-# any process is dropped from its tier.
+# copy is simulated with its original's section in a run of its own, and two
+# runs of one corner section differ by up to 1.2 V: 2.9 % at worst, for
+# DT20c under BD (predictions.rst gives the cause). A structure with no
+# prediction under any process is dropped from its tier.
 SAME_PRED = 0.02
 G1 = pd.REF_MEMBERS["NT20"]
 NW0 = pd.REF_MEMBERS["NW0"]

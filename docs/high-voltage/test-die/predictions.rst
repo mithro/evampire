@@ -503,11 +503,17 @@ last column lists what the simulation left open.
 Copies, lead controls, the size series and the structures in the 6 V area
 are simulated with the section of their original. A two-dimensional
 section holds neither the position on the die, the Metal5 lead, the size
-of the well nor the 6 V area. Those runs used a different voltage ramp from
-the runs of the originals, so a value can differ from the original's by up
-to about 1 V: 2.9 % at worst, for DT20c under BD. That is the resolution of
-the interpolation between the steps of a ramp, and a difference of that
-size between two structures is not a prediction.
+of the well nor the 6 V area. Two runs of one straight section agree
+within 0.1 V. Two runs of one corner section differ by up to 1.2 V, or
+2.9 % at worst, for DT20c under BD. A difference of that size between two
+structures is not a prediction.
+
+The corners differ because of an error in their simulation. DEVSIM's
+cylindrical node volumes are too large near the axis, which puts too much
+charge there and makes the field too high. Every corner value on these
+pages carries the error. The straight sections do not use those volumes.
+The branch ``hv/junction`` of gf180-tcad has a correction that uses the
+exact volumes, and no value on these pages comes from it.
 
 For the contacted rings, the structures with a pad on ring 1, the
 simulation also records how far the potential of the ring rises at each
@@ -797,6 +803,9 @@ no committed record holds it.
 Open questions
 --------------
 
+* How far do the exact node volumes move each corner value? The spread
+  between runs is 1.2 V, and the error common to all of them is not
+  known.
 * Does the deep P layer exist, and does it lie under N-wells too? The fit
   to the published capacitances needs heavier doping at depth under both
   wells, and no public document names such a layer.
