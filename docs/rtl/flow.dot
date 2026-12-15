@@ -1,0 +1,27 @@
+// How the RTL is built and simulated: the Migen description and the BIOS
+// become one Verilator binary that the boot test runs. Two columns, so the
+// text stays readable on a narrow screen.
+digraph flow {
+    layout=neato
+    splines=false
+    node [shape=box, style="rounded,filled", fillcolor="#ffffff", fontname="sans-serif", fontsize=11, width=2.1, height=0.55]
+    edge [fontname="sans-serif", fontsize=10]
+
+    soc       [label="EvampireSoC\n(Migen, Python)", pos="0,6!"]
+    litex     [label="LiteX builder", pos="0,4.5!", fillcolor="#e8f0fe"]
+    bios      [label="BIOS and picolibc\n(C, RISC-V GCC)", pos="3,4.5!", fillcolor="#e8f0fe"]
+    rom       [label="ROM contents\n(initial values)", pos="3,3!"]
+    verilog   [label="sim.v\n(Verilog)", pos="0,3!"]
+    verilator [label="Verilator", pos="0,1.5!", fillcolor="#e8f0fe"]
+    binary    [label="Vsim\n(simulation binary)", pos="0,0!"]
+    test      [label="Boot test: reads the\nUART, waits for litex>", pos="3,0!", fillcolor="#e6f4ea"]
+
+    soc -> litex
+    litex -> verilog
+    litex -> bios
+    bios -> rom
+    rom -> verilog
+    verilog -> verilator
+    verilator -> binary
+    binary -> test
+}

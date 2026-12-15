@@ -155,6 +155,8 @@ The chip
    Every requirement the design meets, and the questions still open.
 :doc:`architecture/index`
    The blocks inside evampire and how frames move between them.
+:doc:`rtl/index`
+   The digital logic in Migen and LiteX, and how it is simulated and tested.
 :doc:`ebat/index`
    ebat, evampire with the Ethernet data functions removed, keeping the
    same Power over Ethernet and USB Type-C circuits.
@@ -167,6 +169,7 @@ The chip
    Home <self>
    requirements
    architecture/index
+   rtl/index
    ebat/index
 
 Data interfaces
