@@ -348,7 +348,12 @@ bare-die project is therefore confirmed before purchase
 Independent reviews
 -------------------
 
-Four reviews by readers who had not worked on the die examined it in its
+Every review below was made by an AI agent (Claude), in a session of its
+own that had not worked on what it examined. The die, its simulation and
+these pages were made with the same AI model, so the reviews share its
+blind spots. No review by a person is on record.
+
+Four reviews examined the die in its
 quarter-slot form, which is rows 0 to 12 and the first band of the
 present die: one of the layout, one of the physics, a final one of the
 layout and the method together, and a fourth, fresh review with no prior
@@ -767,7 +772,7 @@ and finished predictions for the multi-ring structures. The second and
 third are now on the die, the first cannot be drawn, and the fourth is
 done.
 
-A fourth review, by a reader with no prior involvement, verified the
+A fourth review, by an agent with no prior involvement, verified the
 connections on the committed file with its own extraction, found no
 blocker and advised taping out the layout as it is. It also gave its
 confidence three times: as it found the die, after the changes in the
@@ -872,7 +877,7 @@ direction of the corner predictions, which are now fixed. The variants
 were held down by the missing ring and spacing structures under NAT and
 the single copies of NW0 and NC0, which are now on the die.
 
-The fifth review, by a reader with no prior involvement, made its own
+The fifth review, by an agent with no prior involvement, made its own
 extraction of the layout it was given. It found 179 signal pads on 179
 distinct nets and the 8 substrate pads on one net. Every well pad reached
 its own well, and every ring or plate pad its ring or plate only. A
