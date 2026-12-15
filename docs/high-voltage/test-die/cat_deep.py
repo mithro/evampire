@@ -184,8 +184,9 @@ E["CVNA"] = dict(
        ("CVNAb", "nothing: a second copy"),
        ("CVN2", "NAT and a ring at 20 µm in place of neither"),
        ("NA0p6", "a well 100 µm across in place of 30 µm")],
-    m="The bias follows the well's own breakdown voltage from {P1}, "
-      "and may need the external bias source of 60 V.",
+    m="Its limit comes from the small wells under NAT, {NA0p6} and "
+      "{NA0p6T10}, and the bias may need the external source of up to "
+      "60 V.",
     r="Capacitance that flattens beyond about 15 V: a deep P layer "
       "under N-wells, assumption D. Capacitance that keeps falling: "
       "none within the depth reached. On each die its mean with "
@@ -219,8 +220,8 @@ E["CVD"] = dict(
       "room to widen. This well measures that curve on silicon.",
     c=[("CVD2", "200 µm across in place of 100 µm"),
        ("CVN", "a deep N-well in place of an N-well")],
-    m="The bias stays below 80 % of this well's breakdown voltage, "
-      "which is expected near 30 V.",
+    m="Its limit comes from the small deep N-wells {DT20} and {DT5}, "
+      "which are expected to break down near 30 V.",
     r="With {CVD2}, the capacitance per area and per length of edge of "
       "the deep N-well, each against the published model. An area part "
       "that falls as slowly as the model's confirms a heavily doped "

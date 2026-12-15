@@ -34,7 +34,8 @@ PAGES = ["surround", "corners", "pwell", "nat", "dnw", "dualgate", "plates",
          "natplates", "rings", "natrings", "contact", "gated", "large"]
 PROCS = {"P1": "Breakdown sweep", "P2": "Capacitance against voltage",
          "P3": "Floating-ring potential", "P4": "Gated diode",
-         "P5": "Punch-through to a contacted ring"}
+         "P5": "Punch-through to a contacted ring",
+         "P6": "Oxide under a plate"}
 WELL = {"nw": "N-well", "dnw": "Deep N-well, with an N-well band under its "
         "contact ring", "open": "None"}
 # published zero-bias models: area F/m2 and edge F/m, by kind of well
@@ -182,7 +183,7 @@ def procedures(name):
         return ["P1", "P2"]
     if p["sense"]:
         return ["P1", "P3", "P5"]
-    return ["P1", "P4"] if p["gate"] else ["P1"]
+    return ["P1", "P4", "P6"] if p["gate"] else ["P1"]
 
 
 def measurement(name):
@@ -203,7 +204,8 @@ def measurement(name):
         limit = 60 if "poly" in p["plates"] else 80
         s += (f"For {{P1}} the two pads are shorted at the probes. In "
               f"{{P4}} the voltage between well and plate stays within "
-              f"{limit} V. ")
+              f"{limit} V. {{P6}} may destroy the structure and is the last "
+              f"step on a die. ")
     if "poly" in p["plates"]:
         s += ("On each die {P1} on this structure comes after every other "
               "breakdown sweep, because the oxide under its polysilicon "

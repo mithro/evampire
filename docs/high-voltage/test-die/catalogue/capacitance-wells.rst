@@ -335,8 +335,9 @@ Measurement
    Procedures :ref:`P1 <hvt-p1>` and :ref:`P2 <hvt-p2>` apply. The well pad
    is at 724, 4570 µm. The small wells of the same die set the bias limit of
    :ref:`P2 <hvt-p2>`. :ref:`P1 <hvt-p1>` follows :ref:`P2 <hvt-p2>`, on one
-   die only. The bias stays below 80 % of this well's breakdown voltage,
-   which is expected near 30 V.
+   die only. Its limit comes from the small deep N-wells :ref:`DT20
+   <hvt-s-dt20>` and :ref:`DT5 <hvt-s-dt5>`, which are expected to break
+   down near 30 V.
 
 Predicted
    No breakdown voltage is simulated for this structure. The published
@@ -533,8 +534,9 @@ Measurement
    Procedures :ref:`P1 <hvt-p1>` and :ref:`P2 <hvt-p2>` apply. The well pad
    is at 1276, 4570 µm. The small wells of the same die set the bias limit
    of :ref:`P2 <hvt-p2>`. :ref:`P1 <hvt-p1>` follows :ref:`P2 <hvt-p2>`, on
-   one die only. The bias follows the well's own breakdown voltage from
-   :ref:`P1 <hvt-p1>`, and may need the external bias source of 60 V.
+   one die only. Its limit comes from the small wells under NAT, :ref:`NA0p6
+   <hvt-s-na0p6>` and :ref:`NA0p6T10 <hvt-s-na0p6t10>`, and the bias may
+   need the external source of up to 60 V.
 
 Predicted
    No breakdown voltage is simulated for this structure. The published
@@ -1015,9 +1017,9 @@ Predicted
    junction model gives its capacitance at zero bias
    (:numref:`tab-hvt-sp-cvnb`). On each die the mean of :ref:`CVN
    <hvt-s-cvn>` and this copy is the point of the largest size in the fit.
-   Their ratio is reported; a difference beyond 2.5 % at 0 V means one of
-   the two readings is not to be trusted, and the fit is then made with each
-   in turn.
+   The report gives that mean and not the two readings, so they are compared
+   in the records. A difference beyond 2.5 % at 0 V means one of them is not
+   to be trusted, and both wells are measured again.
 
 Limits
    The two copies are less than 1 mm apart, so they sample the reading

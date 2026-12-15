@@ -68,7 +68,7 @@ E["NT20"] = dict(
        ("NT10", "the ring is at 20 µm in place of 10 µm"),
        ("NH10", "a well 30 µm across in place of 20 µm"),
        ("NC4", "a corner radius of 8 µm in place of 4 µm")],
-    m="It is the first structure swept on each die, and is swept again at "
+    m="It is swept in the first pass on each die, and again at "
       "85 °C. The light of its avalanche is photographed on a copy, "
       "{NT20c} or {NT20d}, so that this well is not held in avalanche. "
       "The group 1 value "

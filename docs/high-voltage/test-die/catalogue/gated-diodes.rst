@@ -123,18 +123,19 @@ Compared with
    * :ref:`NGM1 <hvt-s-ngm1>`: polysilicon over 0.32 µm in place of Metal1 over 1.18 µm.
 
 Measurement
-   Procedures :ref:`P1 <hvt-p1>` and :ref:`P4 <hvt-p4>` apply. The well pad
-   is at 290, 595 µm and the plate pad at 290, 745 µm. For :ref:`P1
-   <hvt-p1>` the two pads are shorted at the probes. In :ref:`P4 <hvt-p4>`
-   the voltage between well and plate stays within 60 V. On each die
-   :ref:`P1 <hvt-p1>` on this structure comes after every other breakdown
-   sweep, because the oxide under its polysilicon plate may fail first. A
-   failure that looks like a hard short is recorded apart from avalanche.
-   The plate is swept to +60 V with the well at 0 V and at 2 V, so that a
-   threshold over P-well falls inside the sweep. The oxide under the plate
-   sees the whole voltage between plate and well, which stays within 60 V:
-   1.92 MV/cm across the 0.312 µm that the oxide's extraction capacitance
-   gives.
+   Procedures :ref:`P1 <hvt-p1>`, :ref:`P4 <hvt-p4>` and :ref:`P6 <hvt-p6>`
+   apply. The well pad is at 290, 595 µm and the plate pad at 290, 745 µm.
+   For :ref:`P1 <hvt-p1>` the two pads are shorted at the probes. In
+   :ref:`P4 <hvt-p4>` the voltage between well and plate stays within 60 V.
+   :ref:`P6 <hvt-p6>` may destroy the structure and is the last step on a
+   die. On each die :ref:`P1 <hvt-p1>` on this structure comes after every
+   other breakdown sweep, because the oxide under its polysilicon plate may
+   fail first. A failure that looks like a hard short is recorded apart from
+   avalanche. The plate is swept to +60 V with the well at 0 V and at 2 V,
+   so that a threshold over P-well falls inside the sweep. The oxide under
+   the plate sees the whole voltage between plate and well, which stays
+   within 60 V: 1.92 MV/cm across the 0.312 µm that the oxide's extraction
+   capacitance gives.
 
 Predicted
    The simulated breakdown voltages are in :numref:`tab-hvt-sp-ngp4`. The
@@ -280,12 +281,13 @@ Compared with
    * :ref:`NGM1b <hvt-s-ngm1b>`: nothing: a second copy far to the north.
 
 Measurement
-   Procedures :ref:`P1 <hvt-p1>` and :ref:`P4 <hvt-p4>` apply. The well pad
-   is at 590, 595 µm and the plate pad at 590, 745 µm. For :ref:`P1
-   <hvt-p1>` the two pads are shorted at the probes. In :ref:`P4 <hvt-p4>`
-   the voltage between well and plate stays within 80 V. A plate at 0 V lets
-   the well reach 80 V, which covers the breakdown voltage predicted for
-   that case.
+   Procedures :ref:`P1 <hvt-p1>`, :ref:`P4 <hvt-p4>` and :ref:`P6 <hvt-p6>`
+   apply. The well pad is at 590, 595 µm and the plate pad at 590, 745 µm.
+   For :ref:`P1 <hvt-p1>` the two pads are shorted at the probes. In
+   :ref:`P4 <hvt-p4>` the voltage between well and plate stays within 80 V.
+   :ref:`P6 <hvt-p6>` may destroy the structure and is the last step on a
+   die. A plate at 0 V lets the well reach 80 V, which covers the breakdown
+   voltage predicted for that case.
 
 Predicted
    The simulated breakdown voltages are in :numref:`tab-hvt-sp-ngm1`. The
@@ -428,11 +430,12 @@ Compared with
    * :ref:`NAGM1b <hvt-s-nagm1b>`: nothing: a second copy far to the north.
 
 Measurement
-   Procedures :ref:`P1 <hvt-p1>` and :ref:`P4 <hvt-p4>` apply. The well pad
-   is at 890, 595 µm and the plate pad at 890, 745 µm. For :ref:`P1
-   <hvt-p1>` the two pads are shorted at the probes. In :ref:`P4 <hvt-p4>`
-   the voltage between well and plate stays within 80 V. As for :ref:`NGM1
-   <hvt-s-ngm1>`.
+   Procedures :ref:`P1 <hvt-p1>`, :ref:`P4 <hvt-p4>` and :ref:`P6 <hvt-p6>`
+   apply. The well pad is at 890, 595 µm and the plate pad at 890, 745 µm.
+   For :ref:`P1 <hvt-p1>` the two pads are shorted at the probes. In
+   :ref:`P4 <hvt-p4>` the voltage between well and plate stays within 80 V.
+   :ref:`P6 <hvt-p6>` may destroy the structure and is the last step on a
+   die. As for :ref:`NGM1 <hvt-s-ngm1>`.
 
 Predicted
    The simulated breakdown voltages are in :numref:`tab-hvt-sp-nagm1`. The
@@ -598,13 +601,14 @@ Compared with
    * :ref:`NAGM2 <hvt-s-nagm2>`: no NAT in place of NAT under the plate.
 
 Measurement
-   Procedures :ref:`P1 <hvt-p1>` and :ref:`P4 <hvt-p4>` apply. The well pad
-   is at 1190, 2395 µm and the plate pad at 1190, 2545 µm. For :ref:`P1
-   <hvt-p1>` the two pads are shorted at the probes. In :ref:`P4 <hvt-p4>`
-   the voltage between well and plate stays within 80 V. As for :ref:`NGM1
-   <hvt-s-ngm1>`. Its Metal2 plate starts 1.2 µm from the Metal2 of the
-   well's via stack, the same gap as the Metal1 plate of :ref:`NGM1
-   <hvt-s-ngm1>`.
+   Procedures :ref:`P1 <hvt-p1>`, :ref:`P4 <hvt-p4>` and :ref:`P6 <hvt-p6>`
+   apply. The well pad is at 1190, 2395 µm and the plate pad at 1190, 2545
+   µm. For :ref:`P1 <hvt-p1>` the two pads are shorted at the probes. In
+   :ref:`P4 <hvt-p4>` the voltage between well and plate stays within 80 V.
+   :ref:`P6 <hvt-p6>` may destroy the structure and is the last step on a
+   die. As for :ref:`NGM1 <hvt-s-ngm1>`. Its Metal2 plate starts 1.2 µm from
+   the Metal2 of the well's via stack, the same gap as the Metal1 plate of
+   :ref:`NGM1 <hvt-s-ngm1>`.
 
 Predicted
    The simulated breakdown voltages are in :numref:`tab-hvt-sp-ngm2`. The
@@ -752,11 +756,12 @@ Compared with
    * :ref:`NAM2_6 <hvt-s-nam2-6>`: the plate on its own pad in place of joined to the well.
 
 Measurement
-   Procedures :ref:`P1 <hvt-p1>` and :ref:`P4 <hvt-p4>` apply. The well pad
-   is at 1490, 2395 µm and the plate pad at 1490, 2545 µm. For :ref:`P1
-   <hvt-p1>` the two pads are shorted at the probes. In :ref:`P4 <hvt-p4>`
-   the voltage between well and plate stays within 80 V. As for :ref:`NGM2
-   <hvt-s-ngm2>`.
+   Procedures :ref:`P1 <hvt-p1>`, :ref:`P4 <hvt-p4>` and :ref:`P6 <hvt-p6>`
+   apply. The well pad is at 1490, 2395 µm and the plate pad at 1490, 2545
+   µm. For :ref:`P1 <hvt-p1>` the two pads are shorted at the probes. In
+   :ref:`P4 <hvt-p4>` the voltage between well and plate stays within 80 V.
+   :ref:`P6 <hvt-p6>` may destroy the structure and is the last step on a
+   die. As for :ref:`NGM2 <hvt-s-ngm2>`.
 
 Predicted
    The simulated breakdown voltages are in :numref:`tab-hvt-sp-nagm2`. The
@@ -923,13 +928,14 @@ Compared with
    * :ref:`DT20 <hvt-s-dt20>`: a Metal1 plate on its own pad in place of none.
 
 Measurement
-   Procedures :ref:`P1 <hvt-p1>` and :ref:`P4 <hvt-p4>` apply. The well pad
-   is at 1790, 2395 µm and the plate pad at 1790, 2545 µm. For :ref:`P1
-   <hvt-p1>` the two pads are shorted at the probes. In :ref:`P4 <hvt-p4>`
-   the voltage between well and plate stays within 80 V. In the second part
-   of :ref:`P4 <hvt-p4>` a plate at −10 V strengthens the field at the edge
-   and one at +20 V relieves it, so the spread of the breakdown over the
-   plate voltages is the result.
+   Procedures :ref:`P1 <hvt-p1>`, :ref:`P4 <hvt-p4>` and :ref:`P6 <hvt-p6>`
+   apply. The well pad is at 1790, 2395 µm and the plate pad at 1790, 2545
+   µm. For :ref:`P1 <hvt-p1>` the two pads are shorted at the probes. In
+   :ref:`P4 <hvt-p4>` the voltage between well and plate stays within 80 V.
+   :ref:`P6 <hvt-p6>` may destroy the structure and is the last step on a
+   die. In the second part of :ref:`P4 <hvt-p4>` a plate at −10 V
+   strengthens the field at the edge and one at +20 V relieves it, so the
+   spread of the breakdown over the plate voltages is the result.
 
 Predicted
    The simulated breakdown voltages are in :numref:`tab-hvt-sp-dgm1`. The
@@ -1085,11 +1091,13 @@ Compared with
    * :ref:`NAGM1b <hvt-s-nagm1b>`: the same check over NAT.
 
 Measurement
-   Procedures :ref:`P1 <hvt-p1>` and :ref:`P4 <hvt-p4>` apply. The well pad
-   is at 1190, 2695 µm and the plate pad at 1190, 2845 µm. For :ref:`P1
-   <hvt-p1>` the two pads are shorted at the probes. In :ref:`P4 <hvt-p4>`
-   the voltage between well and plate stays within 80 V. As for :ref:`NGM1
-   <hvt-s-ngm1>`, with the same settings and in the same session.
+   Procedures :ref:`P1 <hvt-p1>`, :ref:`P4 <hvt-p4>` and :ref:`P6 <hvt-p6>`
+   apply. The well pad is at 1190, 2695 µm and the plate pad at 1190, 2845
+   µm. For :ref:`P1 <hvt-p1>` the two pads are shorted at the probes. In
+   :ref:`P4 <hvt-p4>` the voltage between well and plate stays within 80 V.
+   :ref:`P6 <hvt-p6>` may destroy the structure and is the last step on a
+   die. As for :ref:`NGM1 <hvt-s-ngm1>`, with the same settings and in the
+   same session.
 
 Predicted
    The simulated breakdown voltages are in :numref:`tab-hvt-sp-ngm1b`. The
@@ -1234,11 +1242,13 @@ Compared with
    * :ref:`NGM1b <hvt-s-ngm1b>`: the same check without NAT.
 
 Measurement
-   Procedures :ref:`P1 <hvt-p1>` and :ref:`P4 <hvt-p4>` apply. The well pad
-   is at 1490, 2695 µm and the plate pad at 1490, 2845 µm. For :ref:`P1
-   <hvt-p1>` the two pads are shorted at the probes. In :ref:`P4 <hvt-p4>`
-   the voltage between well and plate stays within 80 V. As for :ref:`NAGM1
-   <hvt-s-nagm1>`, with the same settings and in the same session.
+   Procedures :ref:`P1 <hvt-p1>`, :ref:`P4 <hvt-p4>` and :ref:`P6 <hvt-p6>`
+   apply. The well pad is at 1490, 2695 µm and the plate pad at 1490, 2845
+   µm. For :ref:`P1 <hvt-p1>` the two pads are shorted at the probes. In
+   :ref:`P4 <hvt-p4>` the voltage between well and plate stays within 80 V.
+   :ref:`P6 <hvt-p6>` may destroy the structure and is the last step on a
+   die. As for :ref:`NAGM1 <hvt-s-nagm1>`, with the same settings and in the
+   same session.
 
 Predicted
    The simulated breakdown voltages are in :numref:`tab-hvt-sp-nagm1b`. The

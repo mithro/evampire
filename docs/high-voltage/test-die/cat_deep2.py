@@ -223,9 +223,10 @@ E["CVNb"] = dict(
     c=[("CVN", "nothing but the position on the die")],
     m="As for {CVN}, in the same session.",
     r="On each die the mean of {CVN} and this copy is the point of the "
-      "largest size in the fit. Their ratio is reported; a difference "
-      "beyond 2.5 % at 0 V means one of the two readings is not to be "
-      "trusted, and the fit is then made with each in turn.",
+      "largest size in the fit. The report gives that mean and not the "
+      "two readings, so they are compared in the records. A difference "
+      "beyond 2.5 % at 0 V means one of them is not to be trusted, and "
+      "both wells are measured again.",
     l="The two copies are less than 1 mm apart, so they sample the "
       "reading rather than a gradient along the die.")
 E["CVNAb"] = dict(
