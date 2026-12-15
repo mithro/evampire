@@ -6,7 +6,7 @@ The sets are SYNTHETIC (synth.py), edited file by file: structure names in
 the capitals the die prints, a hot sweep after walk-out, P5 recorded with
 two channels, a capacitance sweep beyond the bias limit of its die, the
 limits of P5 without a plain well, the record of P3 as a breakdown sweep,
-and a P5 sweep that ends in avalanche.
+a P5 sweep that ends in avalanche, and gated diodes that hold their limit.
 
 SPDX-License-Identifier: Apache-2.0
 """
@@ -260,3 +260,46 @@ def test_example_follows_the_page(tmp_path):
                for f in ("BL", "BD", "AnL", "AnD", "AL")
                if pd.STRUCTS[n]["kind"] != "open")
     assert r.summ["CVN"].n == 1 and r.summ["NAR5_2"].n == 5
+
+
+def hold(folder, die, st, top):
+    """Replace the P4 breakdown sweep of st on die, plate at 0 V, by one
+    that reaches top volts without breakdown."""
+    old = next(w for w in measure.read_dir(folder)[0]
+               if w.procedure == "P4" and (w.die, w.structure) == (die, st)
+               and measure.gated_part(w) == 2
+               and abs(w.col("v_aux_v")[0]) < 0.05)
+    synth.write(folder, die, st, "P4", old.sweep,
+                [{"v_well_v": float(v), "i_well_a": 1e-12, "v_aux_v": 0.0,
+                  "i_aux_a": 0.0} for v in range(int(top) + 1)])
+
+
+def test_gated_diode_without_breakdown(tmp_path):
+    """P4 sweeps that end at their voltage limit are lower bounds: they
+    stay in the count and the median, and the report lists them."""
+    folder = tmp_path / "m"
+    synth.make(folder, "BL", dies=5, extra=True)
+
+    def row():
+        r = analyse.Result(folder)
+        assert not r.errors
+        got = [x for x in r.other["P4"]
+               if x["name"] == "NGM1" and x["plate"] == 0.0]
+        assert len(got) == 1
+        return got[0], [i for i in r.issues if i.startswith("NGM1, P4")], r
+
+    base, notes, _ = row()
+    assert base["dies"] == 5 and not base["bound"] and not notes
+    hold(folder, "SYN1", "NGM1", 80)            # one die: the median is exact
+    one, notes, _ = row()
+    assert one["dies"] == 5 and not one["bound"] and len(notes) == 1
+    assert one["verdict"] == "in range" and "80.0 V on SYN1" in notes[0]
+    for die in ("SYN2", "SYN3", "SYN4"):        # four of five hold
+        hold(folder, die, "NGM1", 80)
+    four, notes, r = row()
+    assert four["dies"] == 5 and four["bound"] and four["bv"] == 80.0
+    assert four["verdict"] != "in range" and four["ratio"] != "agrees"
+    assert "| NGM1 | 0 | > 80.0 | 5 |" in analyse.report(r)
+    hold(folder, "SYN5", "NGM1", 80)            # all hold: the row stays
+    every, notes, _ = row()
+    assert every["bound"] and every["dies"] == 5 and "SYN5" in notes[0]

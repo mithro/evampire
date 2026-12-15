@@ -13,6 +13,7 @@ import statistics
 
 import cv
 import measure
+import p1rules
 import physics as ph
 import pred_data as pd
 import rules
@@ -40,9 +41,8 @@ def procedures(sweeps, first, fam, cap):
             p5.setdefault(w.structure, {}).setdefault(w.die, measure.punch(w))
         elif w.procedure == "P4" and measure.gated_part(w) == 2:
             plate = round(statistics.median(w.col("v_aux_v")), 1)
-            b = measure.breakdown(w)
-            if b.kind == "bv":
-                p4.setdefault((w.structure, plate), {})[w.die] = b.bv
+            p4.setdefault((w.structure, plate), {})[w.die] = \
+                measure.breakdown(w)
         elif w.procedure == "P4":
             well = round(statistics.median(w.col("v_well_v")), 2)
             p4a.setdefault((w.structure, well), {})[w.die] = \
@@ -95,14 +95,39 @@ def procedures(sweeps, first, fam, cap):
                            "vfb": vfb, "vt": vt,
                            "estimate": threshold_estimate(st, fam, well)})
     out["P4doping"] = gated_doping(out["P4a"])
+    out["P4notes"] = gated_notes(p4)
+    return out
+
+
+def gated_notes(p4):
+    """The P4 breakdown sweeps that gave no breakdown voltage."""
+    out = []
+    for (st, plate), by in sorted(p4.items()):
+        head = f"{st}, P4 with the plate at {plate:g} V"
+        shorts = sorted(d for d, b in by.items() if b.kind == "short")
+        held = sorted(d for d, b in by.items() if b.kind == "none")
+        if shorts:
+            out.append(f"{head}: short or leak on {', '.join(shorts)}; "
+                       "left out.")
+        if held:
+            out.append(f"{head}: no breakdown below " + ", ".join(
+                f"{by[d].limit:.1f} V on {d}" for d in held) + ".")
     return out
 
 
 def gated_row(st, plate, by, first, fam):
-    """P4, second part: the breakdown at one plate voltage."""
-    bv = med(list(by.values()))
-    row = {"name": st, "plate": plate, "dies": len(by), "bv": bv,
-           "verdict": "no prediction", "ratio": "no prediction"}
+    """P4, second part: the breakdown at one plate voltage. A sweep that
+    ended without breakdown is a lower bound, as in P1."""
+    vals = {d: (b.bv, False) if b.kind == "bv" else (b.limit, True)
+            for d, b in by.items() if b.kind != "short"}
+    bv, bound = p1rules.bound_median(vals.values()) if vals \
+        else (None, False)
+    row = {"name": st, "plate": plate, "dies": len(vals), "bv": bv,
+           "bound": bound, "verdict": "no prediction",
+           "ratio": "no prediction"}
+    if bv is None:
+        row["verdict"] = row["ratio"] = "short on every die"
+        return row
     if abs(plate) > 0.05 or not fam:
         return row
     g = rules.gated_band(st, fam)
@@ -111,18 +136,22 @@ def gated_row(st, plate, by, first, fam):
     lo, hi, joined = g
     a, b = pd.agreement(lo, hi)
     row["range"] = (a, b)
-    row["verdict"] = "in range" if a <= bv <= b else (
-        f"{'above' if bv > b else 'below'} the range")
-    rs = [x / first[(st, d)].bv for d, x in by.items()
+    if bound and bv <= b:
+        row["verdict"] = "inconclusive: a lower bound within or below " \
+            "the range"
+    else:
+        row["verdict"] = "in range" if a <= bv <= b else (
+            f"{'above' if bv > b else 'below'} the range")
+    rs = [(x / first[(st, d)].bv, held) for d, (x, held) in vals.items()
           if (st, d) in first and first[(st, d)].kind == "bv"]
     pred = pd.band_of(["G" + fam], st)[0]
     if rs and pred and joined:
-        m, p = med(rs), pred / joined
-        row["m_ratio"], row["p_ratio"] = m, p
+        (m, low), p = p1rules.bound_median(rs), pred / joined
+        row["m_ratio"], row["p_ratio"], row["m_bound"] = m, p, low
         if (pred < pd.REGIME) != (joined < pd.REGIME):
             row["ratio"] = "across regimes: not a test"
         else:
-            row["ratio"] = "agrees" if pd.ratio_agrees(m, p) else "disagrees"
+            row["ratio"] = p1rules.ratio_verdict(m, p, low)
     return row
 
 
@@ -293,8 +322,10 @@ def p4_md(o):
                 "|---|---|---|---|---|---|---|---|"]
         for r in o["P4"]:
             ratios = ("–" if "m_ratio" not in r else
-                      f"{r['m_ratio']:.2f}, {r['p_ratio']:.2f}")
-            out.append(f"| {r['name']} | {r['plate']:g} | {v(r['bv'])} | "
+                      ("> " if r["m_bound"] else "")
+                      + f"{r['m_ratio']:.2f}, {r['p_ratio']:.2f}")
+            out.append(f"| {r['name']} | {r['plate']:g} | "
+                       f"{v(r['bv'], r['bound'])} | "
                        f"{r['dies']} | {pair(r.get('range'))} | "
                        f"{r['verdict']} | {ratios} | {r['ratio']} |")
         out.append("")

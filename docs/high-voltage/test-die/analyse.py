@@ -136,6 +136,7 @@ class Result:
                 out.append(f"{n} on {d}: the knee does not move up at 85 °C "
                            f"({b1.bv:.1f} V on the last sweep at 25 °C to "
                            f"{bh.bv:.1f} V): not avalanche.")
+        out += self.other["P4notes"]
         out += self.open_check()
         out += self.balance_check()
         out += self.bias_check()
