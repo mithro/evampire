@@ -138,8 +138,9 @@ USB Power Delivery graph. Every script reproduces its committed files byte
 for byte, so a rerun that changes a file means its inputs changed.
 
 The test-die script reads these inputs. `silicon/hvtest/structures.json`
-is written by `silicon/hvtest/export.py`, and `silicon/hvtest/PRECHECK.txt`
-by the layout build. `docs/high-voltage/test-die/manifest.json`
+is written by `silicon/hvtest/export.py`. `silicon/hvtest/PRECHECK.txt` is
+written by hand from the logs of `flow.py`: the image digest, the checksum,
+the densities and the result of each check. `docs/high-voltage/test-die/manifest.json`
 is the floor plan: copy it from the second argument of
 `uv run --with klayout python silicon/hvtest/chip.py OUT.gds MANIFEST.json`
 whenever the layout changes. `docs/high-voltage/test-die/predictions.json`
@@ -210,7 +211,8 @@ uv run --with klayout python silicon/hvtest/export.py silicon/hvtest/structures.
 
 - `structures.py` is the list of structures and `junction.py` draws one. After
   changing either, rerun `export.py`, the flow (about an hour), and commit
-  `hvtest.oas`, `manifest.json` and `PRECHECK.txt` from its work directory;
+  `hvtest.oas` from its work directory, the `manifest.json` that `chip.py`
+  wrote, and a `PRECHECK.txt` brought up to date from its logs;
   then copy the manifest to `docs/high-voltage/test-die/` and rerun the
   test-die figures script.
 - `check_nets.py` extracts the nets from the layout. DRC cannot see an open or
