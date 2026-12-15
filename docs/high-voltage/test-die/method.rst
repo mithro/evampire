@@ -1298,6 +1298,8 @@ falls to a level between the two (:numref:`fig-hvt-gated-iv`).
    * - Well pad, second part
      - P1, repeated with the plate at −10 V, 0 V, +10 V and +20 V. Each
        sweep ends when the well is 80 V above the plate
+       (60 V with a polysilicon plate). A sweep without breakdown by
+       then gives a lower bound, as in P1
 
 The field threshold rises with the well voltage, because the inversion
 layer sits at the well's potential and the plate must deplete the silicon
@@ -2473,10 +2475,11 @@ section is a thin post whose field converges from all round, while a 90°
 vertex is a wedge, so its prediction is probably pessimistic: a measured
 value above it is expected. :numref:`tab-hvt-mc-radius` gives the
 corner section at radii of 0.5 µm, 1 µm, 2 µm, 4 µm and 8 µm. The corner
-series NC0, NC2, NC4, NT20 and NC15 is read against it: the report lists
-each measured value beside the simulated section of the same nominal
-radius, 1 µm for the square corner, with no verdict, since a cut corner
-is not an arc. A measured series that rises with the radius as the
+series NC0, NC2, NC4, NT20 and NC15 is read against it by hand, each
+measured value beside the simulated section of the same nominal radius,
+1 µm for the square corner. The report gives these structures the same
+verdicts as any other, and those verdicts take a cut corner for an arc.
+A measured series that rises with the radius as the
 sections do says the cut acts as a radius would; a flat one says the
 vertices decide. The photographs of the avalanche light show where.
 

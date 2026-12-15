@@ -16,7 +16,7 @@ different edges and compares the results with device simulation.
    One entry for every structure on the die: what it tests, how it works,
    what it is compared with, how it is measured and what is predicted.
 :doc:`test-die/method`
-   The five measurement procedures, the order of work, and the table that
+   The six measurement procedures, the order of work, and the table that
    turns the results into a conclusion about the process.
 :doc:`test-die/predictions`
    How the breakdown voltage of each structure is simulated, the
