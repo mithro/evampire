@@ -1,0 +1,41 @@
+"""The SoC boots the LiteX BIOS in Verilator with every candidate CPU.
+
+The BIOS checks its own ROM image (CRC) and prints the SoC it finds, so
+reaching its prompt shows that the CPU, ROM, SRAM, UART and bus all work.
+
+SPDX-License-Identifier: Apache-2.0
+"""
+
+import pathlib
+
+import pytest
+
+from evampire_rtl import sim
+from evampire_rtl.soc import CPU_TYPES
+
+BUILD_DIR = pathlib.Path(__file__).resolve().parent.parent / "build" / "tests" / "sim"
+
+# How each CPU names itself in the BIOS banner.
+BANNER_NAMES = {
+    "vexriscv": "VexRiscv",
+    "serv": "SERV",
+    "picorv32": "PicoRV32",
+}
+
+# Seconds for the simulation to reach the prompt, not counting the build. On
+# a workstation each test, build included, takes 20 to 40 s, so these leave a
+# wide margin for slower CI machines. SERV is bit-serial and takes about 32
+# cycles per instruction, so it gets longer.
+TIMEOUTS = {
+    "vexriscv": 300,
+    "serv": 600,
+    "picorv32": 300,
+}
+
+
+@pytest.mark.parametrize("cpu_type", CPU_TYPES)
+def test_bios_reaches_prompt(cpu_type):
+    binary = sim.build(BUILD_DIR / cpu_type, cpu_type)
+    output = sim.run(binary, until="litex>", timeout=TIMEOUTS[cpu_type])
+    assert "BIOS CRC passed" in output
+    assert f"CPU:\t\t{BANNER_NAMES[cpu_type]}" in output

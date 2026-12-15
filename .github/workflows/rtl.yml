@@ -1,0 +1,27 @@
+name: RTL
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  sim:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        cpu: [vexriscv, serv, picorv32]
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install Verilator, the RISC-V compiler and the simulation libraries
+        run: >
+          sudo apt-get update && sudo apt-get install -y
+          verilator gcc-riscv64-unknown-elf libevent-dev libjson-c-dev
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Boot the BIOS in Verilator
+        working-directory: rtl
+        run: uv run pytest -v -k "${{ matrix.cpu }}"
