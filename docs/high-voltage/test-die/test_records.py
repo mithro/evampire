@@ -20,6 +20,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 import analyse  # noqa: E402
 import measure  # noqa: E402
+import p1rules  # noqa: E402
 import pred_data as pd  # noqa: E402
 import limits  # noqa: E402
 import synth  # noqa: E402
@@ -303,3 +304,38 @@ def test_gated_diode_without_breakdown(tmp_path):
     hold(folder, "SYN5", "NGM1", 80)            # all hold: the row stays
     every, notes, _ = row()
     assert every["bound"] and every["dies"] == 5 and "SYN5" in notes[0]
+
+
+def test_median_of_an_even_number_of_dies(tmp_path):
+    """Of an even number of values the median is the mean of the middle
+    two: it is a lower bound as soon as the upper of them is one."""
+    f = p1rules.bound_median
+    assert f([(1.1, False), (2.2, True)]) == (pytest.approx(1.65), True)
+    assert f([(50, False), (55, False), (80, True), (80, True)])[1]
+    assert f([(50, False), (55, False), (60, False), (80, True)]) == (57.5, False)
+    assert f([(50, False), (55, False), (80, True)]) == (55, False)
+    assert f([(40, True), (55, False), (60, False)])[1]
+    for dies, held in ((2, 1), (4, 2)):
+        folder = tmp_path / f"m{dies}"
+        synth.make(folder, "BL", dies=dies, extra=True)
+        for k in range(held):
+            hold(folder, f"SYN{k + 1}", "NGM1", 80)
+        r = analyse.Result(folder)
+        row = next(x for x in r.other["P4"]
+                   if x["name"] == "NGM1" and x["plate"] == 0.0)
+        assert row["dies"] == dies and row["bound"] and row["m_bound"]
+        assert row["verdict"].startswith("inconclusive")
+        assert row["ratio"] != "agrees"
+    # P1: half of the dies of a ring structure hold to the end of the sweep
+    folder = tmp_path / "p1"
+    synth.make(folder, "BL", dies=2)
+    old = [w for w in measure.read_dir(folder)[0]
+           if w.procedure == "P1" and (w.die, w.structure) == ("SYN1", "NR3_2")]
+    assert old
+    for w in old:
+        synth.write(folder, "SYN1", "NR3_2", "P1", w.sweep,
+                    [{"v_well_v": float(v), "i_well_a": 1e-12}
+                     for v in range(151)])
+    r = analyse.Result(folder, "BL")
+    row = next(x for x in r.rows if x["name"] == "NR3_2")
+    assert row["bound"] and row["m_bound"] and row["ratio"] != "agrees"

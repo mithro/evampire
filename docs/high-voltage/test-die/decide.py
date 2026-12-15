@@ -13,8 +13,6 @@ analyse.py calls this module. Standard library only.
 SPDX-License-Identifier: Apache-2.0
 """
 
-import statistics
-
 import measure
 import p1rules
 from deeplayer import DEEP, deep  # noqa: F401  (analyse.py calls decide.deep)
@@ -58,12 +56,14 @@ class Summary:
         self.shorts = sorted(d for d, b in per_die.items() if b.kind == "short")
         self.open_dies = sorted(d for d, b in got.items() if b.kind == "none")
         self.no_knee = sorted(d for d, b in got.items() if not b.knee)
-        vals = [b.bv if b.kind == "bv" else b.limit for b in got.values()]
+        pairs = [(b.bv, False) if b.kind == "bv" else (b.limit, True)
+                 for b in got.values()]
+        vals = [x for x, _ in pairs]
         self.n = len(vals)
-        self.median = statistics.median(vals) if vals else None
         self.lo, self.hi = (min(vals), max(vals)) if vals else (None, None)
-        # a lower bound when half the dies or more did not break down
-        self.bound = bool(vals) and 2 * len(self.open_dies) >= len(vals)
+        # a lower bound when a sweep without breakdown sets the median
+        self.median, self.bound = p1rules.bound_median(pairs) if pairs \
+            else (None, False)
 
     def bv(self, die):
         b = self.per_die.get(die)

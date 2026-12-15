@@ -133,10 +133,14 @@ def ratio_verdict(m, p, bound):
 
 def bound_median(vals):
     """(median, bound) of [(value, is a lower bound)]: the median is exact
-    when every bound lies above it, since raising those values leaves it
-    where it is; otherwise it is a lower bound."""
-    m = statistics.median(v for v, _ in vals)
-    return m, any(b and v <= m for v, b in vals)
+    when every bound lies above the middle value, since raising those
+    values leaves it where it is; otherwise it is a lower bound. Of an
+    even number of values the median is the mean of the middle two, so
+    the upper of the two counts as the middle value."""
+    vals = list(vals)
+    top = statistics.median_high(v for v, _ in vals)
+    return (statistics.median(v for v, _ in vals),
+            any(b and v <= top for v, b in vals))
 
 
 def die_factors(first):

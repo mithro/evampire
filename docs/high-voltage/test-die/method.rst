@@ -2345,8 +2345,9 @@ the same regime.
 A die on which the structure does not break down by the end of its sweep
 gives a lower bound on its ratio: the highest voltage reached over the
 reference. The median over the dies is then a lower bound too, unless
-every bound lies above it. A lower bound above 1.15 times the predicted
-ratio disagrees. One between 0.85 and 1.15 times it agrees as far as a
+every bound lies above the middle value, or above the upper of the two
+middle values of an even number of dies. A lower bound above 1.15 times
+the predicted ratio disagrees. One between 0.85 and 1.15 times it agrees as far as a
 bound can, and one below 0.85 times it is inconclusive. A reference
 without breakdown gives no ratio on that die.
 
@@ -2441,7 +2442,7 @@ choices, set by the direction of the model's error in each regime.
 The measured value used is the median over the dies, from the first
 sweep at 25 °C, at 1 µA. A short is left out. A die without breakdown
 counts at the highest voltage it reached, and the median is then a lower
-bound if half the dies or more had none.
+bound on the same condition as the ratio above.
 
 Each die is checked against the others first. For every structure that
 broke down on three dies or more, the die's value is divided by the
