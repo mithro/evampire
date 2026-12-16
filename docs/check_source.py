@@ -22,9 +22,9 @@ there, so the text names standards, cells and libraries in plain words.
 
 The title of a cited document in a citation entry (a ``.. [KEY]`` block)
 names the standard by design, so no standard pattern is applied there. A
-library name in a citation entry is the text of the link to the cited
-document, so the library pattern is not applied there either. The cell
-pattern is.
+library name in a citation entry is usually the text of the link to the
+cited repository, so the library pattern is not applied there either. The
+cell pattern is.
 
 Usage: python check_source.py <docs-source-directory>
 
