@@ -689,8 +689,8 @@ for the edge section. At the corners it differs from the corner sections:
 These values are estimates to about 5 % to 10 %. They fall by 2 V to 3 V
 from the coarser mesh to the finer one, and the finer mesh is not shown to
 be converged at the vertices. The N+ ring is left out and the oxide is
-simplified. Its own two-dimensional program, on a finer mesh than the
-records, gives NT20 under BL about 0.6 V below them. No value of the
+simplified. The check's own two-dimensional program, on its finer mesh,
+gives NT20 under BL about 0.6 V below the records. No value of the
 prediction tables comes from these estimates.
 
 .. csv-table:: Corner breakdown of the drawn outline in three dimensions
