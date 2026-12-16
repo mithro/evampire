@@ -2,7 +2,7 @@ name: RTL ASIC flow
 
 # Places and routes the default core with LibreLane in wafer.space's
 # precheck image, and fails if a sign-off check (DRC, LVS, antenna) fails.
-# The image is about 11 GB and the flow takes about half an hour, so this
+# The image is about 11 GB and the flow takes an hour or more, so this
 # runs only when the RTL changes. `make -C rtl asic` runs every core.
 
 on:
@@ -16,7 +16,7 @@ on:
 jobs:
   asic:
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    timeout-minutes: 300
     steps:
       # The runner's preinstalled toolchains that the flow does not use, to
       # make room for the image.

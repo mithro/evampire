@@ -24,7 +24,7 @@ resources:
 
 # Place and route every CPU with LibreLane in wafer.space's precheck image
 # (Docker; about 11 GB the first time), and rewrite the results in
-# docs/rtl/asic. Each CPU takes about half an hour.
+# docs/rtl/asic. Each CPU takes half an hour to an hour.
 asic:
 	for cpu in vexriscv serv picorv32; do \
 		uv run python -m evampire_rtl.asic --cpu-type $$cpu || exit 1; \

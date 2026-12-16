@@ -43,8 +43,10 @@ timing.
    make -C rtl asic      # every core, then the results in docs/rtl/asic
 
 ``make -C rtl asic`` needs Docker, downloads the image (about 11 GB) the
-first time, and takes about half an hour for each core, of which about a
-quarter of an hour is the design-rule check of the eight macros. The ``RTL
+first time. On a workstation with 88 threads each core took between half
+an hour (SERV) and an hour (VexRiscv), of which 15 to 22 minutes was the
+design-rule check of the eight macros and up to 35 minutes the timing
+repair after the clock tree. The ``RTL
 ASIC flow`` workflow on GitHub places and routes the default core on every
 pull request that changes the RTL, and fails if a sign-off check fails.
 
@@ -187,7 +189,6 @@ and the antenna check for all three cores.
 .. csv-table:: Results after routing, by processor core
    :name: tab-rtl-asic-results
    :file: asic/results.csv
-   :class: wrap-anywhere
    :header-rows: 1
 
 The logic cells and area count every cell that is not fill, a tap, an end
@@ -201,7 +202,7 @@ parasitics), and the hold slack is the worst over all nine corners.
 
 The design-rule check is KLayout's run of the PDK's rule deck, the check
 that wafer.space's precheck runs. Magic's design-rule check, which
-LibreLane also runs by default, reports about 20 000 errors inside the
+LibreLane also runs by default, reports about twenty thousand errors inside the
 foundry's SRAM macros, where KLayout's deck reports none, and takes about
 12 minutes for it, so it is turned off. Outside the macros the two checks
 found the same one error, a routed Metal3 wire 0.3 µm from a macro's edge,
@@ -263,7 +264,7 @@ A negative slack means the path is too slow for that clock. A
 single-cycle path that misses by its slack meets a period longer by the
 same amount, so the ``Clock at ss`` column of
 :numref:`tab-rtl-asic-results` is the fastest clock that the slow corner
-allows. Hold slack is positive at every corner. The macros themselves are
+allows. Hold slack is positive at every corner for every core. The macros themselves are
 not the limit: their Liberty files give a shortest cycle of 6.6 ns at the
 typical corner and 11.9 ns at the slow one.
 

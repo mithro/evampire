@@ -4,7 +4,7 @@ Reads ``build/asic/<cpu>/runs/flow/final`` of each core and writes, into the
 directory given:
 
 - ``results.csv``: logic, timing at each process corner, and the sign-off
-  checks, one row per core;
+  checks, one column per core;
 - ``floorplan.svg``: each core's block, with the SRAM macros and the
   density of its logic cells;
 - ``timing.svg``: the setup slack of each core at each process corner.
@@ -200,10 +200,12 @@ def report(docs_dir, cpus=CPU_TYPES, build_dir=asic.BUILD_DIR):
                   config["MACROS"][asic.MACRO]["instances"].values()]
         top = config["DESIGN_NAME"]
         panels.append((cpu, logic_bins(final / "def" / f"{top}.def"), macros))
+    # One column per core, so that the table fits a narrow screen.
     with open(docs_dir / "results.csv", "w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
+        writer = csv.writer(f, lineterminator="\n")
+        writer.writerow(["Result"] + [r["Core"] for r in rows])
+        for key in list(rows[0])[1:]:
+            writer.writerow([key] + [r[key] for r in rows])
     (docs_dir / "floorplan.svg").write_text(floorplan_svg(panels))
     (docs_dir / "timing.svg").write_text(timing_svg(rows))
 

@@ -72,7 +72,7 @@ for `make resources`, about 0.7 GB) and the gf180mcu PDK libraries (about
 make -C rtl test            # every test, including a BIOS boot per CPU
 make -C rtl sim CPU=serv    # build one CPU and run it to the BIOS prompt
 make -C rtl resources       # memory and logic on gf180mcu, against budgets
-make -C rtl asic            # place and route every CPU with LibreLane (~30 min each)
+make -C rtl asic            # place and route every CPU with LibreLane (30-60 min each)
 ```
 
 - Every LiteX package is pinned in `rtl/pyproject.toml` to a source
