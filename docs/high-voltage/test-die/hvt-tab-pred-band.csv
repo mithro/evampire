@@ -159,7 +159,7 @@ NR3W3,"AL, AD, AnL, AnD",17.7 to 17.7,12.4 to 20.4,NW0,1.00,AL corner not simula
 NR3W3,BL,103.6 to 105.0,88.1 to 131.2,NT20,1.54,None
 NR3W3,BD,62.9 to 62.9,53.5 to 78.6,NT20,1.00,None
 NR5_1p4,"AL, AD, AnL, AnD",–,–,NW0,–,AL edge not resolved above 12.2 V; AL corner not simulated
-NR5_1p4,BL,109.4 to 109.4,93.0 to 136.8,NT20,1.63,BLq edge gave no result; BLq corner gave no result
+NR5_1p4,BL,109.4 to 109.4,93.0 to 136.8,NT20,1.63,BLq edge gave no result
 NR5_1p4,BD,62.9 to 62.9,53.5 to 78.6,NT20,1.00,None
 NR5_2,"AL, AD, AnL, AnD",17.7 to 17.7,12.4 to 20.4,NW0,1.00,AL corner not simulated
 NR5_2,BL,101.4 to 101.4,86.2 to 126.8,NT20,1.51,BLq edge gave no result

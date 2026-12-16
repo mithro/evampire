@@ -57,7 +57,7 @@ Limits of the group
 Rule NW.2b forbids a gap below 1.4 µm. The simulation ends its ionisation
 path at a ring, so the ring predictions are the weakest on the die. Under A,
 :ref:`NR3_1p5 <hvt-s-nr3-1p5>` and :ref:`NR5_1p4 <hvt-s-nr5-1p4>` are not
-resolved, and three five-ring cases with oxide charge gave no result; the
+resolved, and two five-ring edges with oxide charge gave no result; the
 tables of the entries mark them. Rings under NAT are in the :doc:`group of
 their own <nat-rings>`, and rings with a pad in the :doc:`contacted rings
 <contacted-rings>`.
@@ -1113,7 +1113,7 @@ Limits
      - 1.63 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - failed
-     - failed
+     - 110.4
      - –
      - –
      - –

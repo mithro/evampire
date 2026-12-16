@@ -137,13 +137,12 @@ another, so the renders cannot fall behind the layout unnoticed.
 Simulations and records
 -----------------------
 
-The simulations are in gf180-tcad, on the branch ``hv/junction`` of
-`pull request 237 <https://github.com/mithro/gf180-tcad/pull/237>`__.
+The simulations are in gf180-tcad, in ``experiments/hv-junction``.
 ``experiments/hv-junction/README.md`` gives the commands that rebuild each
 record, and ``results/hv-junction/*.json`` are the records. Each record
 pins the commit and the container image of its run and holds every case
 with its bias points. The values on these pages come from the records at
-commit ``6d32bef`` of that branch. The commands of this section and the
+commit ``abba964`` of gf180-tcad. The commands of this section and the
 next run from the root of a checkout of that commit. The structure list there,
 ``experiments/hv-junction/structures.json``, is a copy of
 ``silicon/hvtest/structures.json``, and ``cmp`` on the two prints nothing.
@@ -197,7 +196,8 @@ Records to predictions
 
 ``import_predictions.py`` builds ``predictions.json`` from the prediction
 records, in the order main, rest, rest2, rest3, mem, gaps, sharp, rest5,
-ring128, big, bigx, big2, swap, family, family3, annulus and annulus128. A
+ring128, big, bigx, big2, swap, family, family3, annulus, annulus128 and
+annulus128b. A
 later record replaces an earlier one case by case. Its first argument is the
 list of the present cases with their parameters, which ``predict.py`` of
 gf180-tcad writes. A row recorded with other parameters is left out, and the
@@ -214,7 +214,7 @@ records p5, p5b, p5c, p5d and p5e, whose cases hold ring 1 at 0 V. A pass leaves
        $R/mem.json $R/gaps.json $R/sharp.json $R/rest5.json \
        $R/ring128.json $R/big.json $R/bigx.json $R/big2.json \
        $R/swap.json $R/family.json $R/family3.json \
-       $R/annulus.json $R/annulus128.json
+       $R/annulus.json $R/annulus128.json $R/annulus128b.json
    uv run python docs/high-voltage/test-die/import_predictions.py \
        --p5 $R/p5.json $R/p5b.json $R/p5c.json $R/p5d.json \
        $R/p5e.json
