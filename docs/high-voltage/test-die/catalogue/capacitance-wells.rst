@@ -66,6 +66,14 @@ OPEN
 
    OPEN in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-OPEN.svg
+   :name: fig-hvt-l-open
+   :alt: Two views of OPEN from above, drawn from the submission file.
+         The silicon is empty. In the metal a Metal5 lead enters from the
+         east and ends over bare silicon.
+
+   OPEN in the submitted layout.
+
 .. list-table:: OPEN: drawn parameters and position
    :name: tab-hvt-s-open
    :header-rows: 1
@@ -87,7 +95,8 @@ OPEN
 Purpose
    The part of every reading that is not the junction: a pad and a lead with
    no well. :numref:`fig-hvt-s-open` shows the structure and
-   :numref:`tab-hvt-s-open` lists what is drawn.
+   :numref:`tab-hvt-s-open` lists what is drawn. :numref:`fig-hvt-l-open`
+   shows it in the submitted layout.
 
 How it works
    A Metal5 lead and a pad stand over bare substrate on a standard site.
@@ -148,7 +157,9 @@ Purpose
    A second copy of :ref:`OPEN <hvt-s-open>`, in the north half of the die,
    about 1.8 mm from the first and nearer the large wells.
    :numref:`fig-hvt-s-openb` shows the structure and
-   :numref:`tab-hvt-s-openb` lists what is drawn.
+   :numref:`tab-hvt-s-openb` lists what is drawn. Its layout is that of
+   :ref:`OPEN <hvt-s-open>`, shape for shape, shown in
+   :numref:`fig-hvt-l-open`.
 
 How it works
    The drawing is identical to :ref:`OPEN <hvt-s-open>`. The capacitance of
@@ -188,6 +199,17 @@ CVN
 
    CVN in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-CVN.svg
+   :name: fig-hvt-l-cvn
+   :alt: Two views of CVN from above, drawn from the submission file.
+         Silicon: a square N-well 200 µm across with a ring of N+ contacts
+         inside its edge; and the P+ ring round all. Metal: Metal1 over the
+         contacts of the well and of the P+ ring; the Metal5 lead to the
+         east. A red line from the centre to the east marks the
+         cross-section.
+
+   CVN in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: CVN: drawn parameters and position
    :name: tab-hvt-s-cvn
    :header-rows: 1
@@ -221,7 +243,8 @@ CVN
 Purpose
    The largest N-well: 200 µm across, for the doping profile under an
    N-well. :numref:`fig-hvt-s-cvn` shows the structure and
-   :numref:`tab-hvt-s-cvn` lists what is drawn.
+   :numref:`tab-hvt-s-cvn` lists what is drawn. :numref:`fig-hvt-l-cvn`
+   shows it in the submitted layout.
 
 How it works
    Its flat bottom supplies more than nine tenths of its capacitance, so the
@@ -286,6 +309,17 @@ CVD
 
    CVD in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-CVD.svg
+   :name: fig-hvt-l-cvd
+   :alt: Two views of CVD from above, drawn from the submission file.
+         Silicon: a square deep N-well 200 µm across with a ring of N+
+         contacts inside its edge; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; the Metal5 lead
+         to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   CVD in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: CVD: drawn parameters and position
    :name: tab-hvt-s-cvd
    :header-rows: 1
@@ -319,7 +353,8 @@ CVD
 Purpose
    The large deep N-well: 200 µm across, for the doping under a deep N-well.
    :numref:`fig-hvt-s-cvd` shows the structure and :numref:`tab-hvt-s-cvd`
-   lists what is drawn.
+   lists what is drawn. :numref:`fig-hvt-l-cvd` shows it in the submitted
+   layout.
 
 How it works
    The published deep N-well capacitance falls unusually slowly with
@@ -382,6 +417,17 @@ CVN2
 
    CVN2 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-CVN2.svg
+   :name: fig-hvt-l-cvn2
+   :alt: Two views of CVN2 from above, drawn from the submission file.
+         Silicon: a square N-well 100 µm across with a ring of N+ contacts
+         inside its edge; and the P+ ring round all. Metal: Metal1 over the
+         contacts of the well and of the P+ ring; the Metal5 lead to the
+         east. A red line from the centre to the east marks the
+         cross-section.
+
+   CVN2 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: CVN2: drawn parameters and position
    :name: tab-hvt-s-cvn2
    :header-rows: 1
@@ -416,7 +462,8 @@ Purpose
    The middle N-well: 100 µm across, the second of three sizes that separate
    the capacitance of the edge from that of the bottom.
    :numref:`fig-hvt-s-cvn2` shows the structure and :numref:`tab-hvt-s-cvn2`
-   lists what is drawn.
+   lists what is drawn. :numref:`fig-hvt-l-cvn2` shows it in the submitted
+   layout.
 
 How it works
    Its area is a quarter of that of :ref:`CVN <hvt-s-cvn>` and its perimeter
@@ -479,6 +526,17 @@ CVNA
 
    CVNA in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-CVNA.svg
+   :name: fig-hvt-l-cvna
+   :alt: Two views of CVNA from above, drawn from the submission file.
+         Silicon: a square N-well 100 µm across with a ring of N+ contacts
+         inside its edge; the dashed outline of the NAT layer; and the P+
+         ring round all. Metal: Metal1 over the contacts of the well and of
+         the P+ ring; the Metal5 lead to the east. A red line from the
+         centre to the east marks the cross-section.
+
+   CVNA in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: CVNA: drawn parameters and position
    :name: tab-hvt-s-cvna
    :header-rows: 1
@@ -515,7 +573,8 @@ Purpose
    An N-well whose capacitance can be followed beyond the plain well's
    breakdown. That sweep shows whether a deep P layer lies under N-wells.
    :numref:`fig-hvt-s-cvna` shows the structure and :numref:`tab-hvt-s-cvna`
-   lists what is drawn.
+   lists what is drawn. :numref:`fig-hvt-l-cvna` shows it in the submitted
+   layout.
 
 How it works
    NAT from 0.6 µm and a P+ ring 20 µm away let the well hold more voltage
@@ -579,6 +638,17 @@ CVNA2
 
    CVNA2 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-CVNA2.svg
+   :name: fig-hvt-l-cvna2
+   :alt: Two views of CVNA2 from above, drawn from the submission
+         file. Silicon: a square N-well 200 µm across with a ring of N+
+         contacts inside its edge; the dashed outline of the NAT layer; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; the Metal5 lead to the east. A red line from
+         the centre to the east marks the cross-section.
+
+   CVNA2 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: CVNA2: drawn parameters and position
    :name: tab-hvt-s-cvna2
    :header-rows: 1
@@ -615,7 +685,8 @@ Purpose
    The large N-well with NAT: 200 µm across, to separate the bottom of
    :ref:`CVNA <hvt-s-cvna>` from its edge at voltages the plain wells cannot
    reach. :numref:`fig-hvt-s-cvna2` shows the structure and
-   :numref:`tab-hvt-s-cvna2` lists what is drawn.
+   :numref:`tab-hvt-s-cvna2` lists what is drawn. :numref:`fig-hvt-l-cvna2`
+   shows it in the submitted layout.
 
 How it works
    A deep P layer under the well shows in the capacitance of the flat
@@ -676,6 +747,17 @@ CVD2
 
    CVD2 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-CVD2.svg
+   :name: fig-hvt-l-cvd2
+   :alt: Two views of CVD2 from above, drawn from the submission file.
+         Silicon: a square deep N-well 100 µm across with a ring of N+
+         contacts inside its edge; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; the Metal5 lead
+         to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   CVD2 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: CVD2: drawn parameters and position
    :name: tab-hvt-s-cvd2
    :header-rows: 1
@@ -710,6 +792,7 @@ Purpose
    The smaller deep N-well: 100 µm across, to separate the capacitance of
    the deep N-well's edge from that of its bottom. :numref:`fig-hvt-s-cvd2`
    shows the structure and :numref:`tab-hvt-s-cvd2` lists what is drawn.
+   :numref:`fig-hvt-l-cvd2` shows it in the submitted layout.
 
 How it works
    Its area is a quarter of that of :ref:`CVD <hvt-s-cvd>` and its perimeter
@@ -768,6 +851,17 @@ CVN3
 
    CVN3 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-CVN3.svg
+   :name: fig-hvt-l-cvn3
+   :alt: Two views of CVN3 from above, drawn from the submission file.
+         Silicon: a square N-well 76 µm across with a ring of N+ contacts
+         inside its edge; and the P+ ring round all. Metal: Metal1 over the
+         contacts of the well and of the P+ ring; the Metal5 lead to the
+         east. A red line from the centre to the east marks the
+         cross-section.
+
+   CVN3 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: CVN3: drawn parameters and position
    :name: tab-hvt-s-cvn3
    :header-rows: 1
@@ -801,7 +895,8 @@ CVN3
 Purpose
    The smallest N-well: 76 µm across, the third size of the plain N-wells.
    :numref:`fig-hvt-s-cvn3` shows the structure and :numref:`tab-hvt-s-cvn3`
-   lists what is drawn.
+   lists what is drawn. :numref:`fig-hvt-l-cvn3` shows it in the submitted
+   layout.
 
 How it works
    By the published model its edge supplies about 17 % of its capacitance at
@@ -864,6 +959,17 @@ CVNA3
 
    CVNA3 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-CVNA3.svg
+   :name: fig-hvt-l-cvna3
+   :alt: Two views of CVNA3 from above, drawn from the submission
+         file. Silicon: a square N-well 76 µm across with a ring of N+
+         contacts inside its edge; the dashed outline of the NAT layer; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; the Metal5 lead to the east. A red line from
+         the centre to the east marks the cross-section.
+
+   CVNA3 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: CVNA3: drawn parameters and position
    :name: tab-hvt-s-cvna3
    :header-rows: 1
@@ -899,7 +1005,8 @@ CVNA3
 Purpose
    The smallest N-well with NAT: 76 µm across, the third size of the wells
    under NAT. :numref:`fig-hvt-s-cvna3` shows the structure and
-   :numref:`tab-hvt-s-cvna3` lists what is drawn.
+   :numref:`tab-hvt-s-cvna3` lists what is drawn. :numref:`fig-hvt-l-cvna3`
+   shows it in the submitted layout.
 
 How it works
    It repeats :ref:`CVNA <hvt-s-cvna>` at about 57 % of the area, with the
@@ -996,7 +1103,9 @@ CVNb
 Purpose
    A second copy of :ref:`CVN <hvt-s-cvn>`, in the second band, about 0.8 mm
    from the first. :numref:`fig-hvt-s-cvnb` shows the structure and
-   :numref:`tab-hvt-s-cvnb` lists what is drawn.
+   :numref:`tab-hvt-s-cvnb` lists what is drawn. Its layout is that of
+   :ref:`CVN <hvt-s-cvn>`, shape for shape, shown in
+   :numref:`fig-hvt-l-cvn`.
 
 How it works
    The drawing is identical to :ref:`CVN <hvt-s-cvn>`. The largest well
@@ -1053,6 +1162,17 @@ CVNV
 
    CVNV in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-CVNV.svg
+   :name: fig-hvt-l-cvnv
+   :alt: Two views of CVNV from above, drawn from the submission file.
+         Silicon: a square N-well 100 µm across with a ring of N+ contacts
+         inside its edge; the dotted outline of the 6 V area; and the P+
+         ring round all. Metal: Metal1 over the contacts of the well and of
+         the P+ ring; the Metal5 lead to the east. A red line from the
+         centre to the east marks the cross-section.
+
+   CVNV in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: CVNV: drawn parameters and position
    :name: tab-hvt-s-cvnv
    :header-rows: 1
@@ -1089,6 +1209,7 @@ Purpose
    An N-well of 100 µm in the 6 V area: whether the thick-oxide area changes
    the well itself, as well as its surroundings. :numref:`fig-hvt-s-cvnv`
    shows the structure and :numref:`tab-hvt-s-cvnv` lists what is drawn.
+   :numref:`fig-hvt-l-cvnv` shows it in the submitted layout.
 
 How it works
    The foundry's two N-well diode models have the same capacitance per area
@@ -1183,7 +1304,9 @@ CVNAb
 Purpose
    A second copy of :ref:`CVNA <hvt-s-cvna>`, in the second band.
    :numref:`fig-hvt-s-cvnab` shows the structure and
-   :numref:`tab-hvt-s-cvnab` lists what is drawn.
+   :numref:`tab-hvt-s-cvnab` lists what is drawn. Its layout is that of
+   :ref:`CVNA <hvt-s-cvna>`, shape for shape, shown in
+   :numref:`fig-hvt-l-cvna`.
 
 How it works
    The drawing is identical to :ref:`CVNA <hvt-s-cvna>`. The NAT wells are

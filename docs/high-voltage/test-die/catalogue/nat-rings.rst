@@ -64,6 +64,18 @@ NAR1_2
 
    NAR1_2 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NAR1_2.svg
+   :name: fig-hvt-l-nar1-2
+   :alt: Two views of NAR1_2 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; 1 floating ring round it; the dashed
+         outline of the NAT layer; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; the Metal5 lead
+         to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   NAR1_2 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NAR1_2: drawn parameters and position
    :name: tab-hvt-s-nar1-2
    :header-rows: 1
@@ -102,6 +114,7 @@ Purpose
    One floating ring under NAT: what a ring gains where no P-well lies
    between it and the well. :numref:`fig-hvt-s-nar1-2` shows the structure
    and :numref:`tab-hvt-s-nar1-2` lists what is drawn.
+   :numref:`fig-hvt-l-nar1-2` shows it in the submitted layout.
 
 How it works
    The ring is 2 µm wide at a gap of 2 µm. NAT is cut into strips that keep
@@ -197,6 +210,18 @@ NAR3_2
 
    NAR3_2 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NAR3_2.svg
+   :name: fig-hvt-l-nar3-2
+   :alt: Two views of NAR3_2 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; 3 floating rings round it; the dashed
+         outline of the NAT layer; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; the Metal5 lead
+         to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   NAR3_2 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NAR3_2: drawn parameters and position
    :name: tab-hvt-s-nar3-2
    :header-rows: 1
@@ -240,6 +265,7 @@ Purpose
    multi-ring termination where no P-well lies between the rings.
    :numref:`fig-hvt-s-nar3-2` shows the structure and
    :numref:`tab-hvt-s-nar3-2` lists what is drawn.
+   :numref:`fig-hvt-l-nar3-2` shows it in the submitted layout.
 
 How it works
    The rings repeat those of :ref:`NR3_2 <hvt-s-nr3-2>`, with the P+ ring 30
@@ -331,6 +357,18 @@ NAR1_3
 
    NAR1_3 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NAR1_3.svg
+   :name: fig-hvt-l-nar1-3
+   :alt: Two views of NAR1_3 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; 1 floating ring round it; the dashed
+         outline of the NAT layer; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; the Metal5 lead
+         to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   NAR1_3 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NAR1_3: drawn parameters and position
    :name: tab-hvt-s-nar1-3
    :header-rows: 1
@@ -370,6 +408,7 @@ Purpose
    <hvt-s-nar1-2>`, the gap series of a single ring where no P-well lies
    between ring and well. :numref:`fig-hvt-s-nar1-3` shows the structure and
    :numref:`tab-hvt-s-nar1-3` lists what is drawn.
+   :numref:`fig-hvt-l-nar1-3` shows it in the submitted layout.
 
 How it works
    NAT covers the gap from 0.6 µm to 0.6 µm short of the ring, a strip 1.8
@@ -458,6 +497,18 @@ NAR2_2
 
    NAR2_2 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NAR2_2.svg
+   :name: fig-hvt-l-nar2-2
+   :alt: Two views of NAR2_2 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; 2 floating rings round it; the dashed
+         outline of the NAT layer; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; the Metal5 lead
+         to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   NAR2_2 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NAR2_2: drawn parameters and position
    :name: tab-hvt-s-nar2-2
    :header-rows: 1
@@ -500,6 +551,7 @@ Purpose
    :ref:`NAR3_2 <hvt-s-nar3-2>` and :ref:`NAR5_2 <hvt-s-nar5-2>`.
    :numref:`fig-hvt-s-nar2-2` shows the structure and
    :numref:`tab-hvt-s-nar2-2` lists what is drawn.
+   :numref:`fig-hvt-l-nar2-2` shows it in the submitted layout.
 
 How it works
    The rings repeat those of :ref:`NR2_2 <hvt-s-nr2-2>`, with the P+ ring 25
@@ -589,6 +641,18 @@ NAR5_2
 
    NAR5_2 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NAR5_2.svg
+   :name: fig-hvt-l-nar5-2
+   :alt: Two views of NAR5_2 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; 5 floating rings round it; the dashed
+         outline of the NAT layer; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; the Metal5 lead
+         to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   NAR5_2 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NAR5_2: drawn parameters and position
    :name: tab-hvt-s-nar5-2
    :header-rows: 1
@@ -636,6 +700,7 @@ Purpose
    termination under NAT, matching :ref:`NR5_2 <hvt-s-nr5-2>`.
    :numref:`fig-hvt-s-nar5-2` shows the structure and
    :numref:`tab-hvt-s-nar5-2` lists what is drawn.
+   :numref:`fig-hvt-l-nar5-2` shows it in the submitted layout.
 
 How it works
    The gaps widen from 2 µm to 4 µm and the P+ ring is 40 µm out. NAT is cut
@@ -726,6 +791,18 @@ NAR3M1
 
    NAR3M1 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NAR3M1.svg
+   :name: fig-hvt-l-nar3m1
+   :alt: Two views of NAR3M1 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; 3 floating rings round it; the dashed
+         outline of the NAT layer; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; Metal1 plate over
+         the well edge; the Metal5 lead to the east. A red line from the
+         centre to the east marks the cross-section.
+
+   NAR3M1 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NAR3M1: drawn parameters and position
    :name: tab-hvt-s-nar3m1
    :header-rows: 1
@@ -771,6 +848,7 @@ Purpose
    :ref:`NR3M1 <hvt-s-nr3m1>` where no P-well lies between the rings.
    :numref:`fig-hvt-s-nar3m1` shows the structure and
    :numref:`tab-hvt-s-nar3m1` lists what is drawn.
+   :numref:`fig-hvt-l-nar3m1` shows it in the submitted layout.
 
 How it works
    The plate, joined to the well, extends 3 µm and covers the first gap and
@@ -898,7 +976,9 @@ NAR1_2b
 Purpose
    A second copy of :ref:`NAR1_2 <hvt-s-nar1-2>`, far to the north: the
    spread of a ring under NAT. :numref:`fig-hvt-s-nar1-2b` shows the
-   structure and :numref:`tab-hvt-s-nar1-2b` lists what is drawn.
+   structure and :numref:`tab-hvt-s-nar1-2b` lists what is drawn. Its layout
+   is that of :ref:`NAR1_2 <hvt-s-nar1-2>`, shape for shape, shown in
+   :numref:`fig-hvt-l-nar1-2`.
 
 How it works
    The drawing is identical to :ref:`NAR1_2 <hvt-s-nar1-2>`. Its strips are
@@ -1035,7 +1115,9 @@ Purpose
    A second copy of :ref:`NAR3_2 <hvt-s-nar3-2>`, far to the north: the
    spread of the multi-ring termination under NAT.
    :numref:`fig-hvt-s-nar3-2b` shows the structure and
-   :numref:`tab-hvt-s-nar3-2b` lists what is drawn.
+   :numref:`tab-hvt-s-nar3-2b` lists what is drawn. Its layout is that of
+   :ref:`NAR3_2 <hvt-s-nar3-2>`, shape for shape, shown in
+   :numref:`fig-hvt-l-nar3-2`.
 
 How it works
    The drawing is identical to :ref:`NAR3_2 <hvt-s-nar3-2>`. Seven uncovered

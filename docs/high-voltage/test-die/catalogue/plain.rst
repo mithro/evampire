@@ -72,6 +72,17 @@ NT1
 
    NT1 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NT1.svg
+   :name: fig-hvt-l-nt1
+   :alt: Two views of NT1 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; and the P+ ring round all. Metal: Metal1 over the
+         contacts of the well and of the P+ ring; the Metal5 lead to the
+         east. A red line from the centre to the east marks the
+         cross-section.
+
+   NT1 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NT1: drawn parameters and position
    :name: tab-hvt-s-nt1
    :header-rows: 1
@@ -106,6 +117,7 @@ Purpose
    Tests whether a P+ region 1 µm from an N-well, with no P-well, is enough
    to explain the published 14 V. :numref:`fig-hvt-s-nt1` shows the
    structure and :numref:`tab-hvt-s-nt1` lists what is drawn.
+   :numref:`fig-hvt-l-nt1` shows it in the submitted layout.
 
 How it works
    The P+ ring is so heavily doped that the depletion region cannot enter
@@ -193,6 +205,17 @@ NT5
 
    NT5 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NT5.svg
+   :name: fig-hvt-l-nt5
+   :alt: Two views of NT5 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; and the P+ ring round all. Metal: Metal1 over the
+         contacts of the well and of the P+ ring; the Metal5 lead to the
+         east. A red line from the centre to the east marks the
+         cross-section.
+
+   NT5 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NT5: drawn parameters and position
    :name: tab-hvt-s-nt5
    :header-rows: 1
@@ -226,7 +249,8 @@ NT5
 Purpose
    Finds whether a P+ ring 5 µm away already limits the well.
    :numref:`fig-hvt-s-nt5` shows the structure and :numref:`tab-hvt-s-nt5`
-   lists what is drawn.
+   lists what is drawn. :numref:`fig-hvt-l-nt5` shows it in the submitted
+   layout.
 
 How it works
    In substrate doped at 3.5 × 10\ :sup:`15` cm\ :sup:`-3` a flat depletion
@@ -310,6 +334,17 @@ NT20
 
    NT20 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NT20.svg
+   :name: fig-hvt-l-nt20
+   :alt: Two views of NT20 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; and the P+ ring round all. Metal: Metal1 over the
+         contacts of the well and of the P+ ring; the Metal5 lead to the
+         east. A red line from the centre to the east marks the
+         cross-section.
+
+   NT20 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NT20: drawn parameters and position
    :name: tab-hvt-s-nt20
    :header-rows: 1
@@ -344,7 +379,8 @@ Purpose
    The reference structure of the die: a plain N-well with the default
    dimensions, against which every termination is read.
    :numref:`fig-hvt-s-nt20` shows the structure and :numref:`tab-hvt-s-nt20`
-   lists what is drawn.
+   lists what is drawn. :numref:`fig-hvt-l-nt20` shows it in the submitted
+   layout.
 
 How it works
    Nothing is drawn in its 20 µm of termination zone, so what the process
@@ -503,7 +539,9 @@ NT20b
 Purpose
    Gives the spread across one die: a second copy of the reference well,
    about 1.2 mm from the first. :numref:`fig-hvt-s-nt20b` shows the
-   structure and :numref:`tab-hvt-s-nt20b` lists what is drawn.
+   structure and :numref:`tab-hvt-s-nt20b` lists what is drawn. Its layout
+   is that of :ref:`NT20 <hvt-s-nt20>`, shape for shape, shown in
+   :numref:`fig-hvt-l-nt20`.
 
 How it works
    The drawing is identical to :ref:`NT20 <hvt-s-nt20>`. Any difference
@@ -581,6 +619,17 @@ NT20L
 
    NT20L in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NT20L.svg
+   :name: fig-hvt-l-nt20l
+   :alt: Two views of NT20L from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; the Metal5 lead
+         to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   NT20L in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NT20L: drawn parameters and position
    :name: tab-hvt-s-nt20l
    :header-rows: 1
@@ -614,7 +663,8 @@ NT20L
 Purpose
    Shows whether the Metal5 lead changes the junction it crosses.
    :numref:`fig-hvt-s-nt20l` shows the structure and
-   :numref:`tab-hvt-s-nt20l` lists what is drawn.
+   :numref:`tab-hvt-s-nt20l` lists what is drawn. :numref:`fig-hvt-l-nt20l`
+   shows it in the submitted layout.
 
 How it works
    The lead is at the well's voltage, 5.76 µm above the silicon, and acts as
@@ -726,7 +776,9 @@ Purpose
    A third copy of the reference well. The plain well is one half of the
    breakdown ratio that bears on whether a deep P layer lies under N-wells.
    :numref:`fig-hvt-s-nt20c` shows the structure and
-   :numref:`tab-hvt-s-nt20c` lists what is drawn.
+   :numref:`tab-hvt-s-nt20c` lists what is drawn. Its layout is that of
+   :ref:`NT20 <hvt-s-nt20>`, shape for shape, shown in
+   :numref:`fig-hvt-l-nt20`.
 
 How it works
    The drawing is identical to :ref:`NT20 <hvt-s-nt20>`. Whether a plate
@@ -806,6 +858,17 @@ NT10
 
    NT10 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NT10.svg
+   :name: fig-hvt-l-nt10
+   :alt: Two views of NT10 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; and the P+ ring round all. Metal: Metal1 over the
+         contacts of the well and of the P+ ring; the Metal5 lead to the
+         east. A red line from the centre to the east marks the
+         cross-section.
+
+   NT10 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NT10: drawn parameters and position
    :name: tab-hvt-s-nt10
    :header-rows: 1
@@ -841,6 +904,7 @@ Purpose
    ring stops mattering is found between :ref:`NT5 <hvt-s-nt5>` and
    :ref:`NT20 <hvt-s-nt20>`. :numref:`fig-hvt-s-nt10` shows the structure
    and :numref:`tab-hvt-s-nt10` lists what is drawn.
+   :numref:`fig-hvt-l-nt10` shows it in the submitted layout.
 
 How it works
    In substrate doped at 3.5 × 10\ :sup:`15` cm\ :sup:`-3` a flat depletion
@@ -920,6 +984,17 @@ NT2
 
    NT2 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NT2.svg
+   :name: fig-hvt-l-nt2
+   :alt: Two views of NT2 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; and the P+ ring round all. Metal: Metal1 over the
+         contacts of the well and of the P+ ring; the Metal5 lead to the
+         east. A red line from the centre to the east marks the
+         cross-section.
+
+   NT2 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NT2: drawn parameters and position
    :name: tab-hvt-s-nt2
    :header-rows: 1
@@ -953,7 +1028,8 @@ NT2
 Purpose
    Puts the P+ ring 2 µm from the well, the second step of the ring-distance
    series. :numref:`fig-hvt-s-nt2` shows the structure and
-   :numref:`tab-hvt-s-nt2` lists what is drawn.
+   :numref:`tab-hvt-s-nt2` lists what is drawn. :numref:`fig-hvt-l-nt2`
+   shows it in the submitted layout.
 
 How it works
    The depletion region in the substrate meets the P+ ring after widening by
@@ -1032,6 +1108,17 @@ NT3
 
    NT3 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NT3.svg
+   :name: fig-hvt-l-nt3
+   :alt: Two views of NT3 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; and the P+ ring round all. Metal: Metal1 over the
+         contacts of the well and of the P+ ring; the Metal5 lead to the
+         east. A red line from the centre to the east marks the
+         cross-section.
+
+   NT3 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NT3: drawn parameters and position
    :name: tab-hvt-s-nt3
    :header-rows: 1
@@ -1065,7 +1152,8 @@ NT3
 Purpose
    Puts the P+ ring 3 µm from the well, between :ref:`NT2 <hvt-s-nt2>` and
    :ref:`NT5 <hvt-s-nt5>`. :numref:`fig-hvt-s-nt3` shows the structure and
-   :numref:`tab-hvt-s-nt3` lists what is drawn.
+   :numref:`tab-hvt-s-nt3` lists what is drawn. :numref:`fig-hvt-l-nt3`
+   shows it in the submitted layout.
 
 How it works
    Three micrometres is about the flat depletion width in the substrate at a
@@ -1178,7 +1266,9 @@ NT20d
 Purpose
    The fourth copy of the reference well, in the northern half of the die,
    about 3 mm from :ref:`NT20 <hvt-s-nt20>`. :numref:`fig-hvt-s-nt20d` shows
-   the structure and :numref:`tab-hvt-s-nt20d` lists what is drawn.
+   the structure and :numref:`tab-hvt-s-nt20d` lists what is drawn. Its
+   layout is that of :ref:`NT20 <hvt-s-nt20>`, shape for shape, shown in
+   :numref:`fig-hvt-l-nt20`.
 
 How it works
    The drawing is identical to :ref:`NT20 <hvt-s-nt20>`. The other three
@@ -1294,7 +1384,9 @@ NT1b
 Purpose
    A second copy of :ref:`NT1 <hvt-s-nt1>`, near the north of the die, for
    the spread of a well limited by a close P+ ring. :numref:`fig-hvt-s-nt1b`
-   shows the structure and :numref:`tab-hvt-s-nt1b` lists what is drawn.
+   shows the structure and :numref:`tab-hvt-s-nt1b` lists what is drawn. Its
+   layout is that of :ref:`NT1 <hvt-s-nt1>`, shape for shape, shown in
+   :numref:`fig-hvt-l-nt1`.
 
 How it works
    The drawing is identical to :ref:`NT1 <hvt-s-nt1>`. The 1 µm between the
@@ -1408,7 +1500,8 @@ NT5b
 Purpose
    A second copy of :ref:`NT5 <hvt-s-nt5>`, near the north of the die.
    :numref:`fig-hvt-s-nt5b` shows the structure and :numref:`tab-hvt-s-nt5b`
-   lists what is drawn.
+   lists what is drawn. Its layout is that of :ref:`NT5 <hvt-s-nt5>`, shape
+   for shape, shown in :numref:`fig-hvt-l-nt5`.
 
 How it works
    The drawing is identical to :ref:`NT5 <hvt-s-nt5>`. Whether the ring at 5

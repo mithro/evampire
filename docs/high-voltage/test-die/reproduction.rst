@@ -118,20 +118,21 @@ The script also stops if a page names a structure that is not on the die,
 or if ``manifest.json`` and ``structures.json`` list different
 structures.
 
-The three views of the die from above are rendered from a layout that
-``chip.py`` writes, by ``probe_view.py``: the whole die, and the
-south-west and north-west corners. The shapes of every build are the
-same, and so is each image, byte for byte, so a pass is again a
-``git status`` that shows no change:
+The renders of the layout, the pad map and the tables of area and layers on
+:ref:`hv-test-layout`, and the render of each structure in the catalogue, are
+drawn from ``hvtest.oas`` by ``dieviews.py``. It takes a few minutes. A pass
+is again a ``git status`` that shows no change:
 
 .. code-block:: sh
 
-   P=silicon/hvtest/probe_view.py D=docs/high-voltage/test-die
-   uv run --with klayout python $P WORKDIR/raw.gds $D/hvt-die-view.png 1400
-   uv run --with klayout python $P WORKDIR/raw.gds \
-       $D/hvt-die-view-detail.png 1500 20 20 720 529
-   uv run --with klayout python $P WORKDIR/raw.gds \
-       $D/hvt-die-view-north.png 1500 40 4440 830 4960
+   uv run --with klayout==0.30.14 --with pillow==13.0.0 \
+       python silicon/hvtest/dieviews.py
+   git status --short docs/high-voltage/test-die/layout
+
+The script also checks the layout against ``manifest.json``: each pad has
+its opening, and each copy has the shapes of its original. It records the
+checksum of the file it read, and ``figures.py`` stops if ``hvtest.oas`` has
+another, so the renders cannot fall behind the layout unnoticed.
 
 Simulations and records
 -----------------------

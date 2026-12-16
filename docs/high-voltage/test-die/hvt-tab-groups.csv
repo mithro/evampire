@@ -1,0 +1,15 @@
+No.,Group,Structures,Varies
+1,:doc:`Plain N-wells <catalogue/plain>`,12,Distance from the well to the P+ ring
+2,:doc:`Corners and well size <catalogue/corners>`,9,Corner cut and size of the well
+3,:doc:`Drawn P-well <catalogue/p-well>`,11,Distance of a drawn P-well
+4,:doc:`NAT layer <catalogue/nat>`,13,Width of the strip between the well and NAT
+5,:doc:`Deep N-wells <catalogue/deep-n-well>`,16,"Edge, plates and surroundings of a deep N-well"
+6,:doc:`6 V area <catalogue/six-volt>`,6,The 6 V area over all or part of a structure
+7,:doc:`Field plates <catalogue/field-plates>`,22,Layer and length of a field plate
+8,:doc:`Plates under NAT <catalogue/nat-plates>`,10,The same under NAT
+9,:doc:`Floating rings <catalogue/floating-rings>`,15,"Number, gap and width of floating rings"
+10,:doc:`Floating rings under NAT <catalogue/nat-rings>`,8,The same under NAT
+11,:doc:`Contacted rings <catalogue/contacted-rings>`,14,Gap to a ring with a pad of its own
+12,:doc:`Gated diodes <catalogue/gated-diodes>`,8,Layer and length of a plate with a pad of its own
+13,:doc:`Capacitance wells and open references <catalogue/capacitance-wells>`,11,Kind and size of a well for capacitance
+14,:doc:`Open references <catalogue/capacitance-wells>`,2,Pad and lead alone

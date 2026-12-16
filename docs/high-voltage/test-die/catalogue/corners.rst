@@ -73,6 +73,17 @@ NC0
 
    NC0 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NC0.svg
+   :name: fig-hvt-l-nc0
+   :alt: Two views of NC0 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; and the P+ ring round all. Metal: Metal1 over the
+         contacts of the well and of the P+ ring; the Metal5 lead to the
+         east. A red line from the centre to the east marks the
+         cross-section.
+
+   NC0 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NC0: drawn parameters and position
    :name: tab-hvt-s-nc0
    :header-rows: 1
@@ -106,7 +117,8 @@ NC0
 Purpose
    Measures what a square corner costs against a corner cut at 45°.
    :numref:`fig-hvt-s-nc0` shows the structure and :numref:`tab-hvt-s-nc0`
-   lists what is drawn.
+   lists what is drawn. :numref:`fig-hvt-l-nc0` shows it in the submitted
+   layout.
 
 How it works
    At a vertex the depletion region wraps round a point, so field lines
@@ -235,6 +247,17 @@ NC15
 
    NC15 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NC15.svg
+   :name: fig-hvt-l-nc15
+   :alt: Two views of NC15 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; and the P+ ring round all. Metal: Metal1 over the
+         contacts of the well and of the P+ ring; the Metal5 lead to the
+         east. A red line from the centre to the east marks the
+         cross-section.
+
+   NC15 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NC15: drawn parameters and position
    :name: tab-hvt-s-nc15
    :header-rows: 1
@@ -268,7 +291,8 @@ NC15
 Purpose
    Tells whether the length of the corner cut matters once the vertex is
    135°. :numref:`fig-hvt-s-nc15` shows the structure and
-   :numref:`tab-hvt-s-nc15` lists what is drawn.
+   :numref:`tab-hvt-s-nc15` lists what is drawn. :numref:`fig-hvt-l-nc15`
+   shows it in the submitted layout.
 
 How it works
    The cut for a 15 µm radius takes 8.8 µm off each side and leaves an
@@ -384,7 +408,9 @@ NC0b
 Purpose
    A second copy of the square-cornered well :ref:`NC0 <hvt-s-nc0>`, for the
    spread of a breakdown set at a vertex. :numref:`fig-hvt-s-nc0b` shows the
-   structure and :numref:`tab-hvt-s-nc0b` lists what is drawn.
+   structure and :numref:`tab-hvt-s-nc0b` lists what is drawn. Its layout is
+   that of :ref:`NC0 <hvt-s-nc0>`, shape for shape, shown in
+   :numref:`fig-hvt-l-nc0`.
 
 How it works
    The drawing is identical to :ref:`NC0 <hvt-s-nc0>`. A vertex concentrates
@@ -466,6 +492,17 @@ NC2
 
    NC2 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NC2.svg
+   :name: fig-hvt-l-nc2
+   :alt: Two views of NC2 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; and the P+ ring round all. Metal: Metal1 over the
+         contacts of the well and of the P+ ring; the Metal5 lead to the
+         east. A red line from the centre to the east marks the
+         cross-section.
+
+   NC2 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NC2: drawn parameters and position
    :name: tab-hvt-s-nc2
    :header-rows: 1
@@ -499,7 +536,8 @@ NC2
 Purpose
    The shortest corner cut: that of a 2 µm radius, 1.2 µm along each side.
    :numref:`fig-hvt-s-nc2` shows the structure and :numref:`tab-hvt-s-nc2`
-   lists what is drawn.
+   lists what is drawn. :numref:`fig-hvt-l-nc2` shows it in the submitted
+   layout.
 
 How it works
    Each 90° corner becomes two vertices of 135° only 1.2 µm apart. The
@@ -581,6 +619,17 @@ NC4
 
    NC4 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NC4.svg
+   :name: fig-hvt-l-nc4
+   :alt: Two views of NC4 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; and the P+ ring round all. Metal: Metal1 over the
+         contacts of the well and of the P+ ring; the Metal5 lead to the
+         east. A red line from the centre to the east marks the
+         cross-section.
+
+   NC4 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NC4: drawn parameters and position
    :name: tab-hvt-s-nc4
    :header-rows: 1
@@ -614,7 +663,8 @@ NC4
 Purpose
    A corner cut of a 4 µm radius, 2.3 µm along each side: half the standard
    cut. :numref:`fig-hvt-s-nc4` shows the structure and
-   :numref:`tab-hvt-s-nc4` lists what is drawn.
+   :numref:`tab-hvt-s-nc4` lists what is drawn. :numref:`fig-hvt-l-nc4`
+   shows it in the submitted layout.
 
 How it works
    The vertices stand 2.3 µm apart, about half the width of the depletion
@@ -691,6 +741,17 @@ NH10
 
    NH10 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NH10.svg
+   :name: fig-hvt-l-nh10
+   :alt: Two views of NH10 from above, drawn from the submission file.
+         Silicon: a square N-well 20 µm across with a ring of N+ contacts
+         inside its edge; and the P+ ring round all. Metal: Metal1 over the
+         contacts of the well and of the P+ ring; the Metal5 lead to the
+         east. A red line from the centre to the east marks the
+         cross-section.
+
+   NH10 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NH10: drawn parameters and position
    :name: tab-hvt-s-nh10
    :header-rows: 1
@@ -724,7 +785,8 @@ NH10
 Purpose
    A well 20 µm across in place of 30 µm, with the same corners: the small
    end of the size series. :numref:`fig-hvt-s-nh10` shows the structure and
-   :numref:`tab-hvt-s-nh10` lists what is drawn.
+   :numref:`tab-hvt-s-nh10` lists what is drawn. :numref:`fig-hvt-l-nh10`
+   shows it in the submitted layout.
 
 How it works
    The corner cut stays that of an 8 µm radius, so the eight vertices keep
@@ -808,6 +870,17 @@ NH35
 
    NH35 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NH35.svg
+   :name: fig-hvt-l-nh35
+   :alt: Two views of NH35 from above, drawn from the submission file.
+         Silicon: a square N-well 70 µm across with a ring of N+ contacts
+         inside its edge; and the P+ ring round all. Metal: Metal1 over the
+         contacts of the well and of the P+ ring; the Metal5 lead to the
+         east. A red line from the centre to the east marks the
+         cross-section.
+
+   NH35 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NH35: drawn parameters and position
    :name: tab-hvt-s-nh35
    :header-rows: 1
@@ -841,7 +914,8 @@ NH35
 Purpose
    A well 70 µm across in place of 30 µm: the large end of the size series.
    :numref:`fig-hvt-s-nh35` shows the structure and :numref:`tab-hvt-s-nh35`
-   lists what is drawn.
+   lists what is drawn. :numref:`fig-hvt-l-nh35` shows it in the submitted
+   layout.
 
 How it works
    The straight edges grow to 60.6 µm while the eight vertices stay those of
@@ -952,7 +1026,9 @@ NC0c
 Purpose
    The third copy of the square-cornered well :ref:`NC0 <hvt-s-nc0>`, near
    the north of the die. :numref:`fig-hvt-s-nc0c` shows the structure and
-   :numref:`tab-hvt-s-nc0c` lists what is drawn.
+   :numref:`tab-hvt-s-nc0c` lists what is drawn. Its layout is that of
+   :ref:`NC0 <hvt-s-nc0>`, shape for shape, shown in
+   :numref:`fig-hvt-l-nc0`.
 
 How it works
    The drawing is identical to :ref:`NC0 <hvt-s-nc0>`. A vertex concentrates
@@ -1066,7 +1142,9 @@ NC15b
 Purpose
    A second copy of :ref:`NC15 <hvt-s-nc15>`, the longest corner cut, near
    the north of the die. :numref:`fig-hvt-s-nc15b` shows the structure and
-   :numref:`tab-hvt-s-nc15b` lists what is drawn.
+   :numref:`tab-hvt-s-nc15b` lists what is drawn. Its layout is that of
+   :ref:`NC15 <hvt-s-nc15>`, shape for shape, shown in
+   :numref:`fig-hvt-l-nc15`.
 
 How it works
    The drawing is identical to :ref:`NC15 <hvt-s-nc15>`. With the corners

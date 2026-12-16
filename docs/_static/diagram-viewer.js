@@ -19,7 +19,7 @@
   "use strict";
 
   var DIAGRAMS = "article object.graphviz, article img[src$='.svg'], " +
-    "article img[src*='wavedrom-']";
+    "article img[src*='wavedrom-'], article img[src*='hvt-l-']";
 
   // Zoom is measured against the scale at which the whole diagram fits the
   // window, so 1 is "fit" on every screen size.

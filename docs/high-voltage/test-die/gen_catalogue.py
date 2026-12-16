@@ -21,6 +21,7 @@ import re
 import catalogue as cat
 import fig_entry
 import fig_group
+import fig_layout
 import physics as ph
 import pred_data as pd
 import pred_extra as px
@@ -283,6 +284,9 @@ def entry(name, files):
            wrap(":alt: " + fig_entry.alt(name), "         ")
            .replace("         :alt:", "   :alt:", 1), "",
            f"   {name} in plan view and in cross-section.", "",
+           *[wrap(x[:5] + " " + x[5:], "         ").replace(
+               "         :alt:", "   :alt:", 1) if x.startswith(":alt:")
+             else x for x in fig_layout.figure(name, slug)[0]],
            table(f"{name}: drawn parameters and position",
                  f"tab-hvt-s-{s}", ["Parameter", "Value"], param_rows(name),
                  "35 65")]
@@ -299,7 +303,8 @@ def entry(name, files):
                  f"ring 1.")
     parts = [
         ("Purpose", e["p"] + f" :numref:`fig-hvt-s-{s}` shows the "
-         f"structure and :numref:`tab-hvt-s-{s}` lists what is drawn."),
+         f"structure and :numref:`tab-hvt-s-{s}` lists what is drawn."
+         + fig_layout.figure(name, slug)[1]),
         ("How it works", e["w"]),
         ("Measurement", measurement(name)),
         ("Predicted", text),
