@@ -1,0 +1,79 @@
+"""The LibreLane configuration and the report of its results, without running
+the flow (which needs Docker and about half an hour per core).
+
+SPDX-License-Identifier: Apache-2.0
+"""
+
+import pytest
+
+from evampire_rtl import asic, asic_report
+
+NAMES = [f"sram_r{r}_b{b}" for r in range(2) for b in range(4)]
+
+
+def boxes(instances, margin=0.0):
+    w, h = asic.MACRO_SIZE
+    return [(x - margin, y - margin, x + w + margin, y + h + margin)
+            for x, y in (i["location"] for i in instances.values())]
+
+
+def test_macros_fit_the_die_without_overlap():
+    instances = asic._macro_instances(NAMES)
+    assert len(instances) == 8
+    placed = boxes(instances, asic.MACRO_KEEPOUT)
+    for x0, y0, x1, y1 in placed:
+        assert 0 <= x0 and x1 <= asic.DIE[0] and 0 <= y0 and y1 <= asic.DIE[1]
+    for i, a in enumerate(placed):
+        for b in placed[i + 1:]:
+            apart = a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1]
+            assert apart, (a, b)
+
+
+def test_config_names_every_macro_and_its_keepout():
+    cfg = asic.config("evampire", ["evampire.v"], NAMES)
+    macro = cfg["MACROS"][asic.MACRO]
+    assert sorted(macro["instances"]) == NAMES
+    assert set(macro["lib"]) == set(asic.MACRO_LIB_CORNERS)
+    obstructions = cfg["ROUTING_OBSTRUCTIONS"]
+    assert len(obstructions) == 8
+    for (layer, *box), want in zip(obstructions, boxes(macro["instances"],
+                                                       asic.MACRO_KEEPOUT)):
+        assert layer == "Metal3"
+        assert box == pytest.approx(want)
+    assert cfg["CLOCK_PERIOD"] == pytest.approx(20.0)
+    # Sign-off DRC is KLayout's.
+    assert cfg["RUN_MAGIC_DRC"] is False
+
+
+def metrics(**override):
+    m = {f"design__instance__count__class:{c}": 10
+         for c in asic_report.LOGIC_CLASSES}
+    m.update({f"design__instance__area__class:{c}": 1000.0
+              for c in asic_report.LOGIC_CLASSES})
+    for name in ("timing__setup__ws", "timing__hold__ws"):
+        for x in ("min", "nom", "max"):
+            for corner, lib in asic_report.CORNERS.items():
+                m[f"{name}__corner:{x}_{lib}"] = 5.0
+    m.update({"design__lvs_error__count": 0, "klayout__drc_error__count": 0,
+              "antenna__violating__nets": 0})
+    m.update(override)
+    return m
+
+
+def test_summary_takes_the_worst_extraction_corner():
+    m = metrics(**{"timing__setup__ws__corner:max_ss_125C_4v50": -2.0,
+                   "timing__hold__ws__corner:min_ff_n40C_5v50": 0.25})
+    row = asic_report.summary("serv", m)
+    assert row["Logic cells"] == 80
+    assert row["Flip-flops"] == 10
+    assert row["Logic area (mm²)"] == "0.008"
+    assert row["Setup slack ss (ns)"] == "-2.00"
+    assert row["Setup slack tt (ns)"] == "5.00"
+    assert row["Hold slack (ns)"] == "0.25"
+    # 20 ns missed by 2 ns: 22 ns, 45.5 MHz.
+    assert row["Clock at ss (MHz)"] == "45.5"
+
+
+def test_summary_clock_is_the_target_when_timing_is_met():
+    row = asic_report.summary("serv", metrics())
+    assert row["Clock at ss (MHz)"] == "50.0"

@@ -173,7 +173,12 @@ def main():
     parser.add_argument("--cpu-type", default=CPU_TYPES[0], choices=CPU_TYPES)
     parser.add_argument("--config-only", action="store_true",
                         help="write the configuration without running the flow")
+    parser.add_argument("--print-image", action="store_true",
+                        help="print the pinned image's name and exit")
     args = parser.parse_args()
+    if args.print_image:
+        print(IMAGE)
+        return
     work = build(args.cpu_type)
     print(f"configuration in {work / 'config.json'}")
     if not args.config_only:

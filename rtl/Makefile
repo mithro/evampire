@@ -2,10 +2,11 @@
 # json-c and zlib development headers for LiteX's simulation modules. The
 # RISC-V GCC, picolibc, the OSS CAD Suite and the gf180mcu PDK libraries are
 # downloaded into build/ (see evampire_rtl/deps.py and evampire_rtl/pdk.py).
+# The SRAM test needs Icarus Verilog, and make asic needs Docker.
 
 CPU ?= vexriscv
 
-.PHONY: test sim resources clean
+.PHONY: test sim resources asic clean
 
 # Every test, including a BIOS boot in Verilator for each candidate CPU.
 test:
@@ -20,6 +21,15 @@ sim:
 # about 2 GB of PDK libraries into build/pdk the first time.
 resources:
 	uv run python -m evampire_rtl.resources --check --docs ../docs/rtl/resources
+
+# Place and route every CPU with LibreLane in wafer.space's precheck image
+# (Docker; about 11 GB the first time), and rewrite the results in
+# docs/rtl/asic. Each CPU takes about half an hour.
+asic:
+	for cpu in vexriscv serv picorv32; do \
+		uv run python -m evampire_rtl.asic --cpu-type $$cpu || exit 1; \
+	done
+	uv run python -m evampire_rtl.asic_report ../docs/rtl/asic
 
 clean:
 	rm -rf build
