@@ -44,7 +44,7 @@ DVSS.
 .. figure:: figures/io-cell.svg
    :name: fig-esd-io-cell
    :alt: Schematic between a DVDD rail at the top and a DVSS rail at the
-         bottom, in two dashed boxes: the parts inside :cell:`gf180mcu_fd_io__bi_t`
+         bottom, in two dashed boxes: the parts inside gf180mcu_fd_io__bi_t
          on the left, and the parts inside the supply pads on the right.
          On the left, the PAD connects to a diode up to DVDD, labelled
          drain diode of PMOS drivers, 480 µm of gate, and a diode up from
