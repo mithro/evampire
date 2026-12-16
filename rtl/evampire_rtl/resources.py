@@ -298,17 +298,23 @@ def area_chart(reports):
     """Return an SVG bar chart of each CPU's logic, RAM and ROM area."""
     rows = [(r["cpu_type"], area_breakdown(r)) for r in reports]
     largest = max(sum(parts) for _, parts in rows)
-    scale = 300 / (math.ceil(largest / 2) * 2)
+    # The smallest round step that needs at most 10 ticks to pass the
+    # largest bar.
+    step = next(s for s in (0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50)
+                if math.ceil(largest / s) <= 10)
+    ticks = math.ceil(largest / step)
+    scale = 300 / (ticks * step)
     left, top, bar, gap = 80, 30, 26, 16
     height = top + len(rows) * (bar + gap) + 50
     svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="420" height="{height}" '
            f'viewBox="0 0 420 {height}" font-family="sans-serif" font-size="12">',
            f'<rect width="420" height="{height}" fill="white"/>']
-    for x_mm2 in range(0, math.ceil(largest / 2) * 2 + 1, 2):
+    for i in range(ticks + 1):
+        x_mm2 = round(i * step, 1)
         x = left + x_mm2 * scale
         svg.append(f'<line x1="{x:.1f}" y1="{top - 6}" x2="{x:.1f}" '
                    f'y2="{top + len(rows) * (bar + gap) - gap + 6}" stroke="#ddd"/>')
-        svg.append(f'<text x="{x:.1f}" y="{top - 10}" text-anchor="middle">{x_mm2}</text>')
+        svg.append(f'<text x="{x:.1f}" y="{top - 10}" text-anchor="middle">{x_mm2:g}</text>')
     for i, (cpu, parts) in enumerate(rows):
         y = top + i * (bar + gap)
         svg.append(f'<text x="{left - 8}" y="{y + bar / 2 + 4}" text-anchor="end">{cpu}</text>')

@@ -16,18 +16,18 @@
 
 [vexriscv]
 ram_bits = 34112
-rom_bits = 196767
-logic_flops = 1280
-logic_area_um2 = 168031
+rom_bits = 63
+logic_flops = 1490
+logic_area_um2 = 197822
 
 [serv]
 ram_bits = 34240
-rom_bits = 187871
-logic_flops = 626
-logic_area_um2 = 78400
+rom_bits = 63
+logic_flops = 836
+logic_area_um2 = 108737
 
 [picorv32]
 ram_bits = 34240
-rom_bits = 190751
-logic_flops = 1602
-logic_area_um2 = 237612
+rom_bits = 63
+logic_flops = 1812
+logic_area_um2 = 267318
