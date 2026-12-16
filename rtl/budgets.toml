@@ -18,7 +18,7 @@
 ram_bits = 34112
 rom_bits = 63
 logic_flops = 1490
-logic_area_um2 = 197822
+logic_area_um2 = 197900
 
 [serv]
 ram_bits = 34240
@@ -30,4 +30,4 @@ logic_area_um2 = 108737
 ram_bits = 34240
 rom_bits = 63
 logic_flops = 1812
-logic_area_um2 = 267318
+logic_area_um2 = 267685
