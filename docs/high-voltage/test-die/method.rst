@@ -1040,9 +1040,15 @@ The punch-through voltage is the well voltage at which the ring reaches
 step whose well current is below 100 nA. Above that level the junction is
 entering avalanche, the wait is dropped, and the ring reading has not
 settled. Both are compared with the simulated ring potential
-(:numref:`fig-hvt-pred-ring`). The median over the dies is used; when
-half the dies or more show no onset, the result is "none" up to the
-median of the highest well voltages.
+(:numref:`fig-hvt-pred-ring`). The median over the dies is used. A die
+without an onset counts at the highest well voltage of its sweep. Where
+such a die sets the median, by the condition given for a ratio in
+`Comparison with predictions`_, the median is known between two ends. The
+lower end is that median. The upper end is the median with those dies
+taken as high as any voltage, and it exists while they are fewer than
+half. Ends within 0.1 V of each other count as the median. Otherwise the
+result agrees only if both ends lie in the agreement range. When no die
+shows an onset, the result is "none" up to the median of those voltages.
 
 The punch-through voltage rises with the square of the gap, so the same
 error in micrometres is a small error in volts at a wide gap and a large
@@ -1522,8 +1528,8 @@ current leaves by the substrate pads. A sweep that ends at its voltage
 limit with neither is recorded as neither. The ring current against well
 voltage also gives the current available to the meter in P3 at each
 voltage. The median over the dies is compared with the prediction by the
-rule of P3, through the equivalent gap (:numref:`tab-hvt-pt-range`); when
-half the dies or more reach no 1 nA, the result is "none". The
+rule of P3, through the equivalent gap (:numref:`tab-hvt-pt-range`), and a
+die that reaches no 1 nA counts as a die without an onset does there. The
 predictions of P5 come from the nominal process of each family alone,
 because p5.json holds no other member. They are moved to the substrate
 doping of the dies as in P3 (`Substrate doping of the gap`_), or span the

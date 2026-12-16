@@ -16,6 +16,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import analyse  # noqa: E402
 import endsweeps  # noqa: E402
 import limits  # noqa: E402
+import measure  # noqa: E402
+import p1rules  # noqa: E402
 import pred_data as pd  # noqa: E402
 import rules  # noqa: E402
 import synth  # noqa: E402
@@ -125,3 +127,78 @@ def test_limits_wait_for_their_references(tmp_path, capsys):
     assert analyse.main([str(m), "--limits", "--lost", "SYN1.NT20Vb"]) == 0
     text = capsys.readouterr().out
     assert "| SYN1 | CVNV | P2 | 14." in text and "NT20Vb (lost)" in text
+
+
+def test_over_dies():
+    """A die without a value counts at the voltage its sweep reached."""
+    f = p1rules.over_dies
+    assert f([(50, 60), (52, 60), (54, 60), (None, 60), (None, 60)]) \
+        == (54, 54, False, 54)      # exact: both bounds lie above it
+    assert f([(50, 60), (None, 60)]) == (None, 55, True, None)
+    assert f([(None, 60), (None, 64)]) == (None, 62, False, None)
+    assert f([(50, 60), (52, 60), (None, 30)]) == (None, 50, True, 52)
+    # one die of five stopped just short: the other four fix the median
+    assert f([(55.0, 60), (55.1, 60), (55.15, 60), (55.3, 60),
+              (None, 54.9)])[::2] == (55.1, False)
+
+
+def test_verdict_of_a_median_between_two_ends():
+    """Both ends in the range agree, both below it disagree, and ends on
+    two sides of a limit decide nothing."""
+    _, lo, hi = rules.pt_range("NR1S5", "BL", "P5", 1.0)
+
+    def say(low, high):
+        return rules.pt_verdict("NR1S5", "BL", "P5", None, low, 1.0, True,
+                                high)
+    assert say(lo + 1, hi - 1).startswith("agrees")
+    assert say(lo - 9, lo - 1).startswith("disagrees")
+    assert say(lo - 1, lo + 1).startswith("inconclusive")
+    assert say(hi - 1, hi + 1).startswith("inconclusive")
+    assert say(lo + 1, None).startswith("inconclusive")
+    assert say(hi + 1, None).startswith("disagrees")
+
+
+def quiet(m, die, st, proc, sweep, column):
+    """Keep one current or voltage of a recorded sweep at nothing."""
+    w = next(w for w in measure.read_dir(m)[0] if (
+        w.die, w.structure, w.procedure, w.sweep) == (die, st, proc, sweep))
+    rows = [{k: r[k] for k in ("v_well_v", "i_well_a", "v_aux_v", "i_aux_a",
+                               "i_sub_a")} | {column: 0.0} for r in w.rows]
+    synth.write(m, die, st, proc, sweep, rows)
+    return max(r["v_aux_v" if proc == "P6" else "v_well_v"] for r in rows)
+
+
+def test_dies_without_a_value_are_counted(tmp_path):
+    """One die of two shows no onset in P3, no ring current in either
+    sweep of P5 and no plate current in P6: each median is a lower bound,
+    no verdict says "agrees", and no row says "none"."""
+    m = tmp_path / "m"
+    synth.make(m, "BL", dies=2, extra=True)
+    for w in measure.read_dir(m)[0]:    # a plate that conducts on both dies
+        if w.procedure == "P6" and w.structure == "NGP4":
+            synth.write(m, w.die, "NGP4", "P6", w.sweep, [
+                {"v_well_v": 0.0, "i_well_a": 0.0, "v_aux_v": float(k),
+                 "i_aux_a": 1e-12 if k < 120 else 2e-7, "i_sub_a": 0.0}
+                for k in range(121)])
+    whole = analyse.Result(m)
+    assert not whole.errors
+    assert rows_of(whole, "P3")["NR1S3"]["verdict"] == "agrees"
+    assert rows_of(whole, "P5")["NR1S3"]["verdict"] == "agrees"
+    assert not rows_of(whole, "P6")["NGP4"]["bound"]
+
+    for proc, sweep, col in (("P3", 1, "v_aux_v"), ("P5", 1, "i_aux_a"),
+                             ("P5", 2, "i_aux_a")):
+        quiet(m, "SYN1", "NR1S3", proc, sweep, col)
+    quiet(m, "SYN1", "NGP4", "P6", 1, "i_aux_a")
+    r = analyse.Result(m)
+    assert not r.errors
+    for key, name in (("P3", "onset"), ("P5", "pt"), ("P5final", "pt")):
+        row = rows_of(r, key)["NR1S3"]
+        assert row[name] is None and row["mixed"] and row["dies"] == 2, key
+        assert "is a lower bound" in row["verdict"], (key, row["verdict"])
+        assert not row["verdict"].startswith("agrees"), key
+    p6 = rows_of(r, "P6")["NGP4"]
+    assert p6["bound"] and p6["dies"] == 2
+    text = analyse.report(r)
+    for key in ("P3", "P5", "P5final"):
+        assert f"> {rows_of(r, key)['NR1S3']['low']:.1f} |" in text, key
