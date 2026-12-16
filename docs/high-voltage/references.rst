@@ -42,6 +42,7 @@ gf180mcu process data
    `7.5, Comp <https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_07_06.html>`__,
    `9.2, bond pad guidelines <https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_09_2.html>`__,
    `9.4.5, probe pad design guidelines <https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_09_4_5.html>`__,
+   `14.6.3, metal slotting <https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_14_6_3.html>`__,
    `10.5, native Vt NMOS <https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_10_05.html>`__,
    `10.8, dummy exclude layers <https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_10_08.html>`__ and
    `10.12.1, 10 V LDNMOS rules <https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_10_12_1.html>`__.

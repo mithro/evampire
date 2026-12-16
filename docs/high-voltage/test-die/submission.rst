@@ -158,8 +158,9 @@ submission. :numref:`tab-hvt-precheck` gives the result for the submitted
 file. The table is drawn from the record of that run,
 ``silicon/hvtest/PRECHECK.txt``, and so is the next sentence. The record
 names the image of the run and its release. The platform runs the latest
-image [HV-WS-PLATFORM]_. The image of the record carried the tag
-``latest`` on the date shown. A release after that one can add checks.
+image [HV-WS-PLATFORM]_. The last row of the table gives the result of
+the committed file with release 1.8.3, which carried the tag ``latest``
+on the date shown. A release after that one can add checks.
 
 .. include:: hvt-precheck-note.inc
 
@@ -171,7 +172,16 @@ image [HV-WS-PLATFORM]_. The image of the record carried the tag
 
 The Magic step of the precheck also reports warnings about duplicate
 instances of fill cells. They are benign: they do not block the
-precheck, and the Magic DRC check in :numref:`tab-hvt-precheck` is clear.
+precheck, and the Magic DRC check of release 1.8.1 is clear.
+
+The Magic DRC check of release 1.8.3 warns of one rule, MSLOTMT.1, that
+Metal5 wider than 30 µm needs slots. All its markers lie on the 187 probe
+pads, which are 100 µm wide. A pad is not slotted: the design manual keeps
+slots 5 µm away from the top metal directly under a pad [HV-GF180-DRM]_
+(Section 14.6.3). The KLayout check of the same rule leaves pads out and
+finds no violation on the file. The Magic rule does not leave them out.
+The precheck passes with the warning, because ``precheck.py`` does not stop
+on Magic DRC errors.
 
 Release 1.8.1 of the precheck [HV-WS-PRECHECK]_ also fixes the frame of
 a layout, in ``scripts/klayout/check_size.py``. The origin is at (0, 0),

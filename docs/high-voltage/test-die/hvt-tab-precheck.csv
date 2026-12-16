@@ -17,3 +17,4 @@ Magic DRC errors,Clear
 KLayout DRC errors,Clear
 Precheck exit,0
 Precheck rerun on the committed hvtest.oas itself,exit 0 (2026-11-30)
+Precheck 1.8.3 on the committed hvtest.oas,"exit 0 (2026-12-16; image digest sha256 f5b6e2c3c8e307b7aa99b7d4fc8011455fb08390fa61a16033424b3f0671d063, built 2026-12-10, PDK open_pdks 1851992, the tag latest); density, zero area polygons, antenna and KLayout DRC clear; Magic DRC warns of rule MSLOTMT.1 on the 187 probe pads and of nothing else, and does not stop the precheck"
