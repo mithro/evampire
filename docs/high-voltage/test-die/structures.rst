@@ -331,7 +331,7 @@ Group 2 changes the outline of the plain well (:numref:`fig-hvt-corners`,
 :numref:`tab-hvt-corners`). The C series cuts the corners for a nominal
 radius of 0 µm, 2 µm, 4 µm and 15 µm, beside the 8 µm of NT20, which shows
 how much of the breakdown is set at the vertices (:ref:`hv-junctions`).
-The simulated corner sections at radii from 0.5 µm to 8 µm
+The simulated corner sections at radii from 1 µm to 15 µm
 (:numref:`tab-hvt-mc-radius`) give the trend the series is read against.
 NC0b and NC0c are copies of the square-cornered NC0, and NC15b of NC15.
 

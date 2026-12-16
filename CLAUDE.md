@@ -185,8 +185,10 @@ is the floor plan: copy it from the second argument of
 `uv run --with klayout python silicon/hvtest/chip.py OUT.gds MANIFEST.json`
 whenever the layout changes. `docs/high-voltage/test-die/predictions.json`
 holds the simulated breakdown voltages. It is written by
-`uv run python docs/high-voltage/test-die/import_predictions.py RECORD.json ...`
-from the records in `results/hv-junction/` of mithro/gf180-tcad; its schema
+`uv run python docs/high-voltage/test-die/import_predictions.py CASES.json RECORD.json ...`
+from the records in `results/hv-junction/` of mithro/gf180-tcad, where
+`predict.py CASES.json rest` writes the present cases: a row recorded with other
+parameters is left out; its schema
 is in the docstring of `pred_data.py`. The same script with `--p5 P5.json`
 writes `p5.json` from the runs with ring 1 held at 0 V; never pass those
 records without the option, because their case names equal the ordinary

@@ -53,9 +53,10 @@ Every corner on the die is a 45° cut. A cut corner is simulated as an arc of
 the nominal radius, and its 135° vertices are not modelled, so its
 prediction is optimistic. A square corner is simulated as a cylinder of 1 µm
 radius, a thin post far smaller than the depletion region, so its prediction
-is probably pessimistic. The sections of :numref:`tab-hvt-mc-radius` at 2 µm
-and 4 µm are the corner predictions of :ref:`NC2 <hvt-s-nc2>` and :ref:`NC4
-<hvt-s-nc4>` themselves. The simulation has one section for every size of
+is probably pessimistic. The sections of :numref:`tab-hvt-mc-radius` are the
+corner predictions of :ref:`NC0 <hvt-s-nc0>`, :ref:`NC2 <hvt-s-nc2>`,
+:ref:`NC4 <hvt-s-nc4>`, :ref:`NT20 <hvt-s-nt20>` and :ref:`NC15
+<hvt-s-nc15>` themselves. The simulation has one section for every size of
 well, so :ref:`NH10 <hvt-s-nh10>` and :ref:`NH35 <hvt-s-nh35>` share the
 prediction of :ref:`NT20 <hvt-s-nt20>`.
 
@@ -185,49 +186,49 @@ Limits
      - –
    * - BL
      - 76.0
-     - 46.1
-     - 44.1 to 52.1
-     - 37.5 to 65.1
+     - 46.5
+     - 44.6 to 52.4
+     - 37.9 to 65.5
      - 0.69 of :ref:`NT20 <hvt-s-nt20>`
    * - BLhi
      - 66.7
-     - 44.1
+     - 44.6
      - –
      - –
      - –
    * - BLlo
      - 94.4
-     - 49.4
+     - 49.8
      - –
      - –
      - –
    * - BLq
      - 79.9
-     - 48.0
+     - 48.4
      - –
      - –
      - –
    * - BLq3
      - 86.2
-     - 52.1
+     - 52.4
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 46.0
-     - 44.1 to 49.3
-     - 37.5 to 61.6
-     - 0.75 of :ref:`NT20 <hvt-s-nt20>`
+     - 46.5
+     - 44.6 to 49.7
+     - 37.9 to 62.1
+     - 0.74 of :ref:`NT20 <hvt-s-nt20>`
    * - BDhi
      - 62.9
-     - 44.1
+     - 44.6
      - –
      - –
      - –
    * - BDlo
      - 62.5
-     - 49.3
+     - 49.7
      - –
      - –
      - –
@@ -356,10 +357,10 @@ Limits
      - –
    * - BD
      - 62.9
-     - 59.6
-     - 59.6 to 59.6
-     - 50.7 to 74.5
-     - 0.97 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nc0b:
 
@@ -460,22 +461,22 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 76.0
-     - 46.1
-     - 46.1 to 48.0
-     - 39.2 to 60.0
+     - 46.5
+     - 46.5 to 48.4
+     - 39.5 to 60.5
      - 0.69 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.8
-     - 48.0
+     - 48.4
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 46.0
-     - 46.0 to 46.0
-     - 39.1 to 57.5
-     - 0.75 of :ref:`NT20 <hvt-s-nt20>`
+     - 46.5
+     - 46.5 to 46.5
+     - 39.5 to 58.1
+     - 0.74 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nc2:
 
@@ -587,22 +588,22 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 76.0
-     - 53.7
-     - 53.7 to 56.0
-     - 45.6 to 70.0
+     - 53.8
+     - 53.8 to 56.1
+     - 45.7 to 70.1
      - 0.80 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.8
-     - 56.0
+     - 56.1
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 53.3
-     - 53.3 to 53.3
-     - 45.3 to 66.6
-     - 0.87 of :ref:`NT20 <hvt-s-nt20>`
+     - 53.5
+     - 53.5 to 53.5
+     - 45.5 to 66.9
+     - 0.85 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nc4:
 
@@ -709,13 +710,13 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 76.0
-     - 61.1
-     - 61.1 to 64.0
-     - 51.9 to 80.0
+     - 61.2
+     - 61.2 to 64.1
+     - 52.0 to 80.1
      - 0.91 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.8
-     - 64.0
+     - 64.1
      - –
      - –
      - –
@@ -724,7 +725,7 @@ Limits
      - 59.8
      - 59.8 to 59.8
      - 50.8 to 74.8
-     - 0.98 of :ref:`NT20 <hvt-s-nt20>`
+     - 0.95 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nh10:
 
@@ -838,22 +839,22 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.2
-     - 56.9 to 87.8
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.8
-     - 70.2
+     - 70.3
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 62.2
-     - 62.2 to 62.2
-     - 52.9 to 77.8
-     - 1.02 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nh35:
 
@@ -962,22 +963,22 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.2
-     - 56.9 to 87.8
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.8
-     - 70.2
+     - 70.3
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 62.2
-     - 62.2 to 62.2
-     - 52.9 to 77.8
-     - 1.02 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nc0c:
 
@@ -1077,22 +1078,22 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 76.0
-     - 46.1
-     - 46.1 to 48.0
-     - 39.2 to 60.0
+     - 46.5
+     - 46.5 to 48.4
+     - 39.5 to 60.5
      - 0.69 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.8
-     - 48.0
+     - 48.4
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 46.0
-     - 46.0 to 46.0
-     - 39.1 to 57.5
-     - 0.75 of :ref:`NT20 <hvt-s-nt20>`
+     - 46.5
+     - 46.5 to 46.5
+     - 39.5 to 58.1
+     - 0.74 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nc15b:
 
@@ -1206,7 +1207,7 @@ Limits
      - –
    * - BD
      - 62.9
-     - 60.6
-     - 60.6 to 60.6
-     - 51.5 to 75.8
-     - 0.99 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`

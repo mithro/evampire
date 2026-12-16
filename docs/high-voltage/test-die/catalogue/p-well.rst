@@ -168,7 +168,7 @@ Limits
      - 18.0
      - 17.8 to 17.8
      - 12.5 to 20.5
-     - 0.29, across regimes: not a test of :ref:`NT20 <hvt-s-nt20>`
+     - 0.28, across regimes: not a test of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nw0:
 
@@ -296,7 +296,7 @@ Limits
      - 18.0
      - 17.8 to 17.8
      - 12.5 to 20.5
-     - 0.29, across regimes: not a test of :ref:`NT20 <hvt-s-nt20>`
+     - 0.28, across regimes: not a test of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nw1p5:
 
@@ -414,7 +414,7 @@ Limits
      - 51.3
      - 51.3 to 51.9
      - 43.6 to 64.9
-     - 0.77 of :ref:`NT20 <hvt-s-nt20>`
+     - 0.76 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 52.6
      - 51.9
@@ -426,7 +426,7 @@ Limits
      - 51.0
      - 51.0 to 51.0
      - 43.4 to 63.8
-     - 0.83 of :ref:`NT20 <hvt-s-nt20>`
+     - 0.81 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nw3:
 
@@ -542,13 +542,13 @@ Limits
      - –
    * - BL
      - 72.1
-     - 65.2
-     - 59.7 to 72.9
-     - 50.7 to 91.1
+     - 65.3
+     - 59.8 to 72.9
+     - 50.8 to 91.1
      - 0.97 of :ref:`NT20 <hvt-s-nt20>`
    * - BLhi
      - 65.5
-     - 59.7
+     - 59.8
      - –
      - –
      - –
@@ -572,9 +572,9 @@ Limits
      - –
    * - BD
      - 62.9
-     - 61.2
-     - 58.8 to 61.2
-     - 50.0 to 76.5
+     - 62.9
+     - 58.8 to 62.9
+     - 50.0 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BDhi
      - 62.9
@@ -584,7 +584,7 @@ Limits
      - –
    * - BDlo
      - 62.5
-     - 59.2
+     - 62.5
      - –
      - –
      - –
@@ -700,9 +700,9 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.3
-     - 56.9 to 87.9
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.8
@@ -712,10 +712,10 @@ Limits
      - –
    * - BD
      - 62.9
-     - 61.7
-     - 61.7 to 61.7
-     - 52.4 to 77.1
-     - 1.01 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nw2:
 
@@ -840,7 +840,7 @@ Limits
      - 58.1
      - 58.1 to 58.1
      - 49.4 to 72.6
-     - 0.95 of :ref:`NT20 <hvt-s-nt20>`
+     - 0.92 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nw10:
 
@@ -949,22 +949,22 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.2
-     - 56.9 to 87.8
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.8
-     - 70.2
+     - 70.3
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 62.2
-     - 62.2 to 62.2
-     - 52.9 to 77.8
-     - 1.02 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nw0c:
 
@@ -1082,7 +1082,7 @@ Limits
      - 18.0
      - 17.8 to 17.8
      - 12.5 to 20.5
-     - 0.29, across regimes: not a test of :ref:`NT20 <hvt-s-nt20>`
+     - 0.28, across regimes: not a test of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nw1p5b:
 
@@ -1187,7 +1187,7 @@ Limits
      - 51.3
      - 51.3 to 51.9
      - 43.6 to 64.9
-     - 0.77 of :ref:`NT20 <hvt-s-nt20>`
+     - 0.76 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 52.6
      - 51.9
@@ -1199,7 +1199,7 @@ Limits
      - 51.0
      - 51.0 to 51.0
      - 43.4 to 63.8
-     - 0.83 of :ref:`NT20 <hvt-s-nt20>`
+     - 0.81 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nw3b:
 
@@ -1298,9 +1298,9 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 72.2
-     - 65.2
-     - 65.2 to 67.5
-     - 55.4 to 84.4
+     - 65.3
+     - 65.3 to 67.5
+     - 55.5 to 84.4
      - 0.97 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 74.5
@@ -1310,10 +1310,10 @@ Limits
      - –
    * - BD
      - 62.9
-     - 62.4
-     - 62.4 to 62.4
-     - 53.0 to 78.0
-     - 1.02 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nw6b:
 
@@ -1411,19 +1411,19 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.2
-     - 56.9 to 87.8
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.8
-     - 70.2
+     - 70.3
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 62.2
-     - 62.2 to 62.2
-     - 52.9 to 77.8
-     - 1.02 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`

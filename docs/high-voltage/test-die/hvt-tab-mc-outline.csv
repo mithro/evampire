@@ -1,0 +1,6 @@
+Structure,Corner,Corner section (V),"Drawn outline, 0.2 µm mesh (V)","Drawn outline, 0.12 µm mesh (V)"
+NT20,"cut, with eight vertices of 135°",67.1,63.3,60.4
+NC15,long cut,70.6,63.4,–
+NC0,square,46.5,57.7,55.3
+NM1_6,"cut, under a Metal1 plate",85.0,84.4,–
+NM1_6C0,"square, under a Metal1 plate",64.1,80.6,–

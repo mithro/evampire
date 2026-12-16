@@ -143,7 +143,7 @@ The simulations are in gf180-tcad, on the branch ``hv/junction`` of
 record, and ``results/hv-junction/*.json`` are the records. Each record
 pins the commit and the container image of its run and holds every case
 with its bias points. The values on these pages come from the records at
-commit ``34858c5`` of that branch. The commands of this section and the
+commit ``6d32bef`` of that branch. The commands of this section and the
 next run from the root of a checkout of that commit. The structure list there,
 ``experiments/hv-junction/structures.json``, is a copy of
 ``silicon/hvtest/structures.json``, and ``cmp`` on the two prints nothing.
@@ -170,11 +170,8 @@ The 0.1 V was set after a first pass at 0.05 V, in which one case of the
 first record lay 0.067 V from its recorded value. The second pass, at
 0.1 V, compared the same results again and did not rerun them. A case
 recorded with the present sweep code reproduces its recorded value
-exactly. The cases of the first record were run with an earlier voltage
-ramp. Their straight sections repeat within 0.1 V, and their corner
-sections can differ by up to 1.2 V (:ref:`hv-test-predictions`). A
-mismatch of that size on a corner of the first record is that spread and
-not a fault of the rerun:
+exactly. The cases of the first record were run with another voltage
+ramp, and repeat within 0.1 V:
 
 .. code-block:: sh
 
@@ -200,18 +197,24 @@ Records to predictions
 
 ``import_predictions.py`` builds ``predictions.json`` from the prediction
 records, in the order main, rest, rest2, rest3, mem, gaps, sharp, rest5,
-ring128, big, bigx, big2, swap, family and family3. A later record replaces an
-earlier one case by case. With ``--p5`` it builds ``p5.json`` from the
+ring128, big, bigx, big2, swap, family, family3, annulus and annulus128. A
+later record replaces an earlier one case by case. Its first argument is the
+list of the present cases with their parameters, which ``predict.py`` of
+gf180-tcad writes. A row recorded with other parameters is left out, and the
+script names each one. With ``--p5`` it builds ``p5.json`` from the
 records p5, p5b, p5c, p5d and p5e, whose cases hold ring 1 at 0 V. A pass leaves both files unchanged:
 
 .. code-block:: sh
 
+   (cd GF180_TCAD && uv run --locked python \
+       experiments/hv-junction/predict.py WORKDIR/cases.json rest)
    R=GF180_TCAD/results/hv-junction
    uv run python docs/high-voltage/test-die/import_predictions.py \
-       $R/main.json $R/rest.json $R/rest2.json $R/rest3.json \
+       WORKDIR/cases.json $R/main.json $R/rest.json $R/rest2.json $R/rest3.json \
        $R/mem.json $R/gaps.json $R/sharp.json $R/rest5.json \
        $R/ring128.json $R/big.json $R/bigx.json $R/big2.json \
-       $R/swap.json $R/family.json $R/family3.json
+       $R/swap.json $R/family.json $R/family3.json \
+       $R/annulus.json $R/annulus128.json
    uv run python docs/high-voltage/test-die/import_predictions.py \
        --p5 $R/p5.json $R/p5b.json $R/p5c.json $R/p5d.json \
        $R/p5e.json

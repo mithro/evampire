@@ -26,12 +26,9 @@ import pred_data as pd
 
 # Stand-ins, tier by tier: the first tier with a measured member replaces
 # the reference, which is the mean of its copies (pred_data.REF_MEMBERS).
-# The copies of NT20 differ from it by up to 1.6 % in the simulation (NT20c
-# under BD), so a stand-in within 2 % differs no more than a copy does. A
-# copy is simulated with its original's section in a run of its own, and two
-# runs of one corner section differ by up to 1.2 V: 2.9 % at worst, for
-# DT20c under BD (predictions.rst gives the cause). A structure with no
-# prediction under any process is dropped from its tier.
+# A stand-in lies within 2 % under every process, far inside the 15 % of
+# "the same" (SAME). A structure with no prediction under any
+# process is dropped from its tier.
 SAME_PRED = 0.02
 # V: the last digit of a voltage in the report, see over_dies()
 RESOLVED = 0.1

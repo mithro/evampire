@@ -1,11 +1,11 @@
 Corner radius of the section (µm),Section and process,Corner breakdown (V)
-0.5,NC0 under BD,45.4
-1,NC0 under BD,46.0
-2,NC0 under BD,53.4
-4,NC0 under BD,59.8
-8,NC0 under BD,61.2
-0.5,NC0 under BL,45.4
-1,NC0 under BL,46.1
-2,NC0 under BL,53.7
-4,NC0 under BL,61.1
-8,NC0 under BL,67.0
+1,NC0 under BD,46.5
+2,NC2 under BD,53.5
+4,NC4 under BD,59.8
+8,NT20 under BD,62.9
+15,NC15 under BD,62.9
+1,NC0 under BL,46.5
+2,NC2 under BL,53.8
+4,NC4 under BL,61.2
+8,NT20 under BL,67.1
+15,NC15 under BL,70.6

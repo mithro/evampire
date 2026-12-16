@@ -45,9 +45,9 @@ Limits of the group
 -------------------
 
 Every uncovered strip is 0.6 µm wide, and a structure with more rings has
-more of them; the structures cannot tell which strip failed. One corner
-section of :ref:`NAR5_2 <hvt-s-nar5-2>` is not resolved, and the table of
-its entry marks it.
+more of them; the structures cannot tell which strip failed. The edge
+section of :ref:`NAR5_2 <hvt-s-nar5-2>` with oxide charge gave no result,
+and the table of its entry marks it.
 
 .. _hvt-s-nar1-2:
 
@@ -172,10 +172,10 @@ Limits
      - 1.34 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
-     - 0.99 of :ref:`NA0p6 <hvt-s-na0p6>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 94.0
      - 89.8
@@ -190,9 +190,9 @@ Limits
      - –
    * - BD
      - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nar3-2:
@@ -313,33 +313,33 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - AnL
      - 105.7
-     - 101.2
-     - 101.2 to 101.2
-     - 86.0 to 126.5
+     - 101.4
+     - 101.4 to 101.4
+     - 86.2 to 126.8
      - 1.51 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
-     - 60.1
-     - 60.1 to 60.1
-     - 51.1 to 75.1
-     - 0.97 of :ref:`NA0p6 <hvt-s-na0p6>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 105.7
-     - 101.2
-     - 101.2 to 102.6
-     - 86.0 to 128.2
+     - 101.4
+     - 101.4 to 102.8
+     - 86.2 to 128.5
      - 1.51 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 106.7
-     - 102.6
+     - 102.8
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 61.1
-     - 61.1 to 61.1
-     - 51.9 to 76.4
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nar1-3:
@@ -453,34 +453,34 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - AnL
      - 96.4
-     - 90.4
-     - 90.4 to 90.4
-     - 76.8 to 113.0
+     - 90.5
+     - 90.5 to 90.5
+     - 76.9 to 113.1
      - 1.35 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
-     - 61.1
-     - 61.1 to 61.1
-     - 51.9 to 76.4
-     - 0.99 of :ref:`NA0p6 <hvt-s-na0p6>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 96.4
-     - 90.3
-     - 90.3 to 91.8
-     - 76.8 to 114.8
+     - 90.5
+     - 90.5 to 92.0
+     - 76.9 to 115.0
      - 1.35 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 97.6
-     - 91.8
+     - 92.0
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 60.7
-     - 60.7 to 60.7
-     - 51.6 to 75.9
-     - 0.99 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nar2-2:
 
@@ -597,33 +597,33 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - AnL
      - 105.6
-     - 101.1
-     - 101.1 to 101.1
-     - 85.9 to 126.4
+     - 101.3
+     - 101.3 to 101.3
+     - 86.1 to 126.6
      - 1.51 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
-     - 0.99 of :ref:`NA0p6 <hvt-s-na0p6>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 105.6
-     - 101.1
-     - 101.1 to 102.4
-     - 85.9 to 128.0
+     - 101.3
+     - 101.3 to 102.6
+     - 86.1 to 128.2
      - 1.51 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 106.6
-     - 102.4
+     - 102.6
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nar5-2:
@@ -724,9 +724,8 @@ Predicted
 
 Limits
    Eleven uncovered strips lie beside the rings and the well, so it is the
-   structure most exposed to P-well in a narrow strip. Its corner section
-   under BL is not resolved, and its edge section with oxide charge gave no
-   result; the table marks both.
+   structure most exposed to P-well in a narrow strip. Its edge section with
+   oxide charge gave no result, and the table marks it.
 
 .. list-table:: NAR5_2: predicted breakdown voltage by process
    :name: tab-hvt-sp-nar5-2
@@ -747,33 +746,33 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - AnL
      - 105.7
-     - 101.2
-     - 101.2 to 101.2
-     - 86.0 to 126.5
+     - 101.4
+     - 101.4 to 101.4
+     - 86.2 to 126.8
      - 1.51 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
-     - 61.0
-     - 61.0 to 61.0
-     - 51.9 to 76.2
-     - 0.99 of :ref:`NA0p6 <hvt-s-na0p6>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 105.7
-     - > 38.4
-     - –
-     - –
-     - –
+     - 101.4
+     - 101.4 to 101.4
+     - 86.2 to 126.8
+     - 1.51 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - failed
-     - 102.6
+     - 102.8
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 61.0
-     - 61.0 to 61.0
-     - 51.9 to 76.2
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nar3m1:
@@ -895,33 +894,33 @@ Limits
      - 0.99 of :ref:`NW0 <hvt-s-nw0>`
    * - AnL
      - 107.2
-     - 103.4
-     - 103.4 to 103.4
-     - 87.9 to 129.2
+     - 103.6
+     - 103.6 to 103.6
+     - 88.1 to 129.5
      - 1.54 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
-     - 61.1
-     - 61.1 to 61.1
-     - 51.9 to 76.4
-     - 0.99 of :ref:`NA0p6 <hvt-s-na0p6>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 107.2
-     - 103.4
-     - 103.4 to 104.3
-     - 87.9 to 130.4
+     - 103.6
+     - 103.6 to 104.5
+     - 88.1 to 130.6
      - 1.54 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 108.0
-     - 104.3
+     - 104.5
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nar1-2b:
@@ -1035,10 +1034,10 @@ Limits
      - 1.34 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
-     - 0.99 of :ref:`NA0p6 <hvt-s-na0p6>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 94.0
      - 89.8
@@ -1053,9 +1052,9 @@ Limits
      - –
    * - BD
      - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nar3-2b:
@@ -1166,31 +1165,31 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - AnL
      - 105.7
-     - 101.2
-     - 101.2 to 101.2
-     - 86.0 to 126.5
+     - 101.4
+     - 101.4 to 101.4
+     - 86.2 to 126.8
      - 1.51 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
-     - 60.1
-     - 60.1 to 60.1
-     - 51.1 to 75.1
-     - 0.97 of :ref:`NA0p6 <hvt-s-na0p6>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 105.7
-     - 101.2
-     - 101.2 to 102.6
-     - 86.0 to 128.2
+     - 101.4
+     - 101.4 to 102.8
+     - 86.2 to 128.5
      - 1.51 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 106.7
-     - 102.6
+     - 102.8
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 61.1
-     - 61.1 to 61.1
-     - 51.9 to 76.4
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
