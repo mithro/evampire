@@ -87,13 +87,6 @@ def ordered():
     return [n for n in order if n in PRED["structures"]]
 
 
-def off_die():
-    """Structures in predictions.json that are no longer on the die; their
-    results are left out of every table and figure."""
-    order = {s["name"] for s in MAN["sites"]}
-    return sorted(set(PRED["structures"]) - order)
-
-
 def raw(name, proc):
     return PRED["structures"].get(name, {}).get(proc) or {}
 
@@ -348,10 +341,10 @@ def source_table():
     for k, v in src.items():
         if k != "records":
             rows.append([k.capitalize(), str(v)])
-    gone = set(off_die())       # the table covers the structures on the die
+    die = {s["name"] for s in MAN["sites"]}     # the table covers these
     for r in src.get("records", []):
         lost = [c for c in r.get("not_converged", [])
-                if c.split("|")[0].split("@")[0] not in gone]
+                if c.split("|")[0].split("@")[0] in die]
         rows.append([f"Record {r['record']}",
                      f"{r['cases']} cases, commit {r['commit'][:12]}; of "
                      f"the structures on the die, {len(lost)} cases gave no "
