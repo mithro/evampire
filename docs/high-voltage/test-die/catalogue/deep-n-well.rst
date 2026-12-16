@@ -110,7 +110,9 @@ DT20b
 Purpose
    Gives the spread across the die for a deep N-well: a second copy of
    :ref:`DT20 <hvt-s-dt20>`. :numref:`fig-hvt-s-dt20b` shows the structure
-   and :numref:`tab-hvt-s-dt20b` lists what is drawn.
+   and :numref:`tab-hvt-s-dt20b` lists what is drawn. Its layout is that of
+   :ref:`DT20 <hvt-s-dt20>`, shape for shape, shown in
+   :numref:`fig-hvt-l-dt20`.
 
 How it works
    The drawing is identical to :ref:`DT20 <hvt-s-dt20>`. A breakdown at the
@@ -195,6 +197,17 @@ DT2p6
 
    DT2p6 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-DT2p6.svg
+   :name: fig-hvt-l-dt2p6
+   :alt: Two views of DT2p6 from above, drawn from the submission
+         file. Silicon: a square deep N-well 30 µm across with a ring of N+
+         contacts inside its edge; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; the Metal5 lead
+         to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   DT2p6 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: DT2p6: drawn parameters and position
    :name: tab-hvt-s-dt2p6
    :header-rows: 1
@@ -228,7 +241,8 @@ DT2p6
 Purpose
    A deep N-well with its P+ ring as close as the rules allow, 2.6 µm.
    :numref:`fig-hvt-s-dt2p6` shows the structure and
-   :numref:`tab-hvt-s-dt2p6` lists what is drawn.
+   :numref:`tab-hvt-s-dt2p6` lists what is drawn. :numref:`fig-hvt-l-dt2p6`
+   shows it in the submitted layout.
 
 How it works
    At 2.6 µm the ring would cut the edge's depletion region short if the
@@ -312,6 +326,17 @@ DT20
 
    DT20 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-DT20.svg
+   :name: fig-hvt-l-dt20
+   :alt: Two views of DT20 from above, drawn from the submission file.
+         Silicon: a square deep N-well 30 µm across with a ring of N+
+         contacts inside its edge; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; the Metal5 lead
+         to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   DT20 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: DT20: drawn parameters and position
    :name: tab-hvt-s-dt20
    :header-rows: 1
@@ -345,7 +370,8 @@ DT20
 Purpose
    The reference deep N-well: default dimensions, nothing drawn round it.
    :numref:`fig-hvt-s-dt20` shows the structure and :numref:`tab-hvt-s-dt20`
-   lists what is drawn.
+   lists what is drawn. :numref:`fig-hvt-l-dt20` shows it in the submitted
+   layout.
 
 How it works
    The deep N-well is implanted deep, with its peak about 2.5 µm down, and
@@ -470,6 +496,17 @@ DC0
 
    DC0 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-DC0.svg
+   :name: fig-hvt-l-dc0
+   :alt: Two views of DC0 from above, drawn from the submission file.
+         Silicon: a square deep N-well 30 µm across with a ring of N+
+         contacts inside its edge; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; the Metal5 lead
+         to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   DC0 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: DC0: drawn parameters and position
    :name: tab-hvt-s-dc0
    :header-rows: 1
@@ -503,6 +540,7 @@ DC0
 Purpose
    A deep N-well with square corners. :numref:`fig-hvt-s-dc0` shows the
    structure and :numref:`tab-hvt-s-dc0` lists what is drawn.
+   :numref:`fig-hvt-l-dc0` shows it in the submitted layout.
 
 How it works
    A deep implant spreads sideways more than a shallow one, so its corners
@@ -590,6 +628,17 @@ DM1_6
 
    DM1_6 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-DM1_6.svg
+   :name: fig-hvt-l-dm1-6
+   :alt: Two views of DM1_6 from above, drawn from the submission
+         file. Silicon: a square deep N-well 30 µm across with a ring of N+
+         contacts inside its edge; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; Metal1 plate over
+         the well edge; the Metal5 lead to the east. A red line from the
+         centre to the east marks the cross-section.
+
+   DM1_6 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: DM1_6: drawn parameters and position
    :name: tab-hvt-s-dm1-6
    :header-rows: 1
@@ -626,7 +675,8 @@ Purpose
    A deep N-well with a Metal1 plate of 6 µm: the deep-well counterpart of
    the plate that every Metal1 structure on an N-well repeats.
    :numref:`fig-hvt-s-dm1-6` shows the structure and
-   :numref:`tab-hvt-s-dm1-6` lists what is drawn.
+   :numref:`tab-hvt-s-dm1-6` lists what is drawn. :numref:`fig-hvt-l-dm1-6`
+   shows it in the submitted layout.
 
 How it works
    If any plate could raise a deep N-well's breakdown, this one should. The
@@ -748,6 +798,17 @@ DAo1
 
    DAo1 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-DAo1.svg
+   :name: fig-hvt-l-dao1
+   :alt: Two views of DAo1 from above, drawn from the submission file.
+         Silicon: a square deep N-well 30 µm across with a ring of N+
+         contacts inside its edge; the dashed outline of the NAT layer; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; the Metal5 lead to the east. A red line from
+         the centre to the east marks the cross-section.
+
+   DAo1 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: DAo1: drawn parameters and position
    :name: tab-hvt-s-dao1
    :header-rows: 1
@@ -783,7 +844,8 @@ DAo1
 Purpose
    A deep N-well with NAT over its edge, so that no P-well can lie beside
    the junction. :numref:`fig-hvt-s-dao1` shows the structure and
-   :numref:`tab-hvt-s-dao1` lists what is drawn.
+   :numref:`tab-hvt-s-dao1` lists what is drawn. :numref:`fig-hvt-l-dao1`
+   shows it in the submitted layout.
 
 How it works
    NAT starts 1 µm inside the well edge and covers the whole termination
@@ -906,6 +968,18 @@ DAo1M1_6
 
    DAo1M1_6 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-DAo1M1_6.svg
+   :name: fig-hvt-l-dao1m1-6
+   :alt: Two views of DAo1M1_6 from above, drawn from the submission
+         file. Silicon: a square deep N-well 30 µm across with a ring of N+
+         contacts inside its edge; the dashed outline of the NAT layer; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; Metal1 plate over the well edge; the Metal5
+         lead to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   DAo1M1_6 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: DAo1M1_6: drawn parameters and position
    :name: tab-hvt-s-dao1m1-6
    :header-rows: 1
@@ -944,6 +1018,7 @@ Purpose
    A deep N-well with NAT over its edge and a Metal1 plate of 6 µm: both
    edge remedies of the group on one well. :numref:`fig-hvt-s-dao1m1-6`
    shows the structure and :numref:`tab-hvt-s-dao1m1-6` lists what is drawn.
+   :numref:`fig-hvt-l-dao1m1-6` shows it in the submitted layout.
 
 How it works
    NAT removes any P-well and the plate relieves the curved edge. If the
@@ -1025,6 +1100,17 @@ DW1p5
 
    DW1p5 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-DW1p5.svg
+   :name: fig-hvt-l-dw1p5
+   :alt: Two views of DW1p5 from above, drawn from the submission
+         file. Silicon: a square deep N-well 30 µm across with a ring of N+
+         contacts inside its edge; a drawn P-well outside it; and the P+
+         ring round all. Metal: Metal1 over the contacts of the well and of
+         the P+ ring; the Metal5 lead to the east. A red line from the
+         centre to the east marks the cross-section.
+
+   DW1p5 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: DW1p5: drawn parameters and position
    :name: tab-hvt-s-dw1p5
    :header-rows: 1
@@ -1062,6 +1148,7 @@ Purpose
    rule LPW.11 allows: the P-well that assumption A generates round every
    deep N-well, drawn on purpose. :numref:`fig-hvt-s-dw1p5` shows the
    structure and :numref:`tab-hvt-s-dw1p5` lists what is drawn.
+   :numref:`fig-hvt-l-dw1p5` shows it in the submitted layout.
 
 How it works
    The depletion region at the edge crosses the 1.5 µm of substrate at a low
@@ -1147,6 +1234,17 @@ DM1_10
 
    DM1_10 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-DM1_10.svg
+   :name: fig-hvt-l-dm1-10
+   :alt: Two views of DM1_10 from above, drawn from the submission
+         file. Silicon: a square deep N-well 30 µm across with a ring of N+
+         contacts inside its edge; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; Metal1 plate over
+         the well edge; the Metal5 lead to the east. A red line from the
+         centre to the east marks the cross-section.
+
+   DM1_10 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: DM1_10: drawn parameters and position
    :name: tab-hvt-s-dm1-10
    :header-rows: 1
@@ -1183,6 +1281,7 @@ Purpose
    A deep N-well with a Metal1 plate of 10 µm, beyond the 6 µm of
    :ref:`DM1_6 <hvt-s-dm1-6>`. :numref:`fig-hvt-s-dm1-10` shows the
    structure and :numref:`tab-hvt-s-dm1-10` lists what is drawn.
+   :numref:`fig-hvt-l-dm1-10` shows it in the submitted layout.
 
 How it works
    A longer plate depletes more surface at the edge, and moves its own end
@@ -1266,6 +1365,19 @@ DPM12
 
    DPM12 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-DPM12.svg
+   :name: fig-hvt-l-dpm12
+   :alt: Two views of DPM12 from above, drawn from the submission
+         file. Silicon: a square deep N-well 30 µm across with a ring of N+
+         contacts inside its edge; a polysilicon plate over its edge; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; Metal1 and Metal2 plate over the well edge,
+         with the Metal1 under the Metal2 as a dashed outline; the Metal5
+         lead to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   DPM12 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: DPM12: drawn parameters and position
    :name: tab-hvt-s-dpm12
    :header-rows: 1
@@ -1306,6 +1418,7 @@ Purpose
    A deep N-well with the stepped plate of three layers: polysilicon to 2
    µm, Metal1 to 5 µm and Metal2 to 9 µm. :numref:`fig-hvt-s-dpm12` shows
    the structure and :numref:`tab-hvt-s-dpm12` lists what is drawn.
+   :numref:`fig-hvt-l-dpm12` shows it in the submitted layout.
 
 How it works
    It is the strongest plate the die draws, repeated from :ref:`NPM12
@@ -1395,6 +1508,17 @@ DAo1C0
 
    DAo1C0 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-DAo1C0.svg
+   :name: fig-hvt-l-dao1c0
+   :alt: Two views of DAo1C0 from above, drawn from the submission
+         file. Silicon: a square deep N-well 30 µm across with a ring of N+
+         contacts inside its edge; the dashed outline of the NAT layer; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; the Metal5 lead to the east. A red line from
+         the centre to the east marks the cross-section.
+
+   DAo1C0 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: DAo1C0: drawn parameters and position
    :name: tab-hvt-s-dao1c0
    :header-rows: 1
@@ -1431,6 +1555,7 @@ Purpose
    A deep N-well with square corners and NAT over its edge: the vertex where
    no P-well can lie beside it. :numref:`fig-hvt-s-dao1c0` shows the
    structure and :numref:`tab-hvt-s-dao1c0` lists what is drawn.
+   :numref:`fig-hvt-l-dao1c0` shows it in the submitted layout.
 
 How it works
    NAT starts 1 µm inside the edge and follows the square outline, so the
@@ -1517,6 +1642,17 @@ DT5
 
    DT5 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-DT5.svg
+   :name: fig-hvt-l-dt5
+   :alt: Two views of DT5 from above, drawn from the submission file.
+         Silicon: a square deep N-well 30 µm across with a ring of N+
+         contacts inside its edge; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; the Metal5 lead
+         to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   DT5 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: DT5: drawn parameters and position
    :name: tab-hvt-s-dt5
    :header-rows: 1
@@ -1551,7 +1687,8 @@ Purpose
    A deep N-well with its P+ ring 5 µm away: the second step of the
    ring-distance series 2.6 µm, 5 µm, 10 µm and 20 µm.
    :numref:`fig-hvt-s-dt5` shows the structure and :numref:`tab-hvt-s-dt5`
-   lists what is drawn.
+   lists what is drawn. :numref:`fig-hvt-l-dt5` shows it in the submitted
+   layout.
 
 How it works
    If the edge held the voltage, its depletion region would spread several
@@ -1637,6 +1774,17 @@ DT10
 
    DT10 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-DT10.svg
+   :name: fig-hvt-l-dt10
+   :alt: Two views of DT10 from above, drawn from the submission file.
+         Silicon: a square deep N-well 30 µm across with a ring of N+
+         contacts inside its edge; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; the Metal5 lead
+         to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   DT10 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: DT10: drawn parameters and position
    :name: tab-hvt-s-dt10
    :header-rows: 1
@@ -1671,6 +1819,7 @@ Purpose
    A deep N-well with its P+ ring 10 µm away, between :ref:`DT5 <hvt-s-dt5>`
    and the reference :ref:`DT20 <hvt-s-dt20>`. :numref:`fig-hvt-s-dt10`
    shows the structure and :numref:`tab-hvt-s-dt10` lists what is drawn.
+   :numref:`fig-hvt-l-dt10` shows it in the submitted layout.
 
 How it works
    Ten micrometres is wider than the depletion region of an edge that fails
@@ -1790,6 +1939,8 @@ Purpose
    A third copy of the reference deep N-well, in the north half of the die,
    about 2.3 mm from :ref:`DT20 <hvt-s-dt20>`. :numref:`fig-hvt-s-dt20c`
    shows the structure and :numref:`tab-hvt-s-dt20c` lists what is drawn.
+   Its layout is that of :ref:`DT20 <hvt-s-dt20>`, shape for shape, shown in
+   :numref:`fig-hvt-l-dt20`.
 
 How it works
    The drawing is identical to :ref:`DT20 <hvt-s-dt20>`. The three copies
@@ -1912,7 +2063,9 @@ DM1_6b
 Purpose
    A second copy of :ref:`DM1_6 <hvt-s-dm1-6>`, far from the first: the
    spread of the deep N-well with a plate. :numref:`fig-hvt-s-dm1-6b` shows
-   the structure and :numref:`tab-hvt-s-dm1-6b` lists what is drawn.
+   the structure and :numref:`tab-hvt-s-dm1-6b` lists what is drawn. Its
+   layout is that of :ref:`DM1_6 <hvt-s-dm1-6>`, shape for shape, shown in
+   :numref:`fig-hvt-l-dm1-6`.
 
 How it works
    The drawing is identical to :ref:`DM1_6 <hvt-s-dm1-6>`. If the bottom
@@ -2032,7 +2185,9 @@ DAo1b
 Purpose
    A second copy of :ref:`DAo1 <hvt-s-dao1>`, far from the first: the spread
    of the deep N-well whose edge NAT clears. :numref:`fig-hvt-s-dao1b` shows
-   the structure and :numref:`tab-hvt-s-dao1b` lists what is drawn.
+   the structure and :numref:`tab-hvt-s-dao1b` lists what is drawn. Its
+   layout is that of :ref:`DAo1 <hvt-s-dao1>`, shape for shape, shown in
+   :numref:`fig-hvt-l-dao1`.
 
 How it works
    The drawing is identical to :ref:`DAo1 <hvt-s-dao1>`. NAT over the edge

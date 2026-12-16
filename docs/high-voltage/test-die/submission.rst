@@ -170,6 +170,46 @@ on the date shown. A release after that one can add checks.
    :header-rows: 1
    :widths: 45 55
 
+The flow of the precheck has 16 steps (:numref:`tab-hvt-precheck-steps`).
+Every check must pass but that of the design rules by Magic, which is
+advisory.
+
+.. list-table:: Steps of the precheck on the committed file, by release
+   :name: tab-hvt-precheck-steps
+   :header-rows: 1
+   :widths: 46 27 27
+
+   * - Step
+     - Release 1.8.1, on 30 November 2026
+     - Release 1.8.3, on 16 December 2026
+   * - Read the layout; check its top cell and size (3 steps)
+     - Passed
+     - Passed
+   * - Write the identification cells
+     - Passed
+     - Passed
+   * - Render the layout
+     - Passed
+     - Passed
+   * - Density (2 steps)
+     - Passed, 0 violations
+     - Passed, 0 violations
+   * - Polygons without area (2 steps)
+     - Passed
+     - Passed
+   * - Antenna rules (2 steps)
+     - Passed, 0 violations
+     - Passed, 0 violations
+   * - Magic design rules, advisory (2 steps)
+     - 0 errors
+     - 25 704 errors, all on probe pads
+   * - KLayout design rules (2 steps)
+     - Passed, 0 violations
+     - Passed, 0 violations
+   * - Write the layout
+     - Passed
+     - Passed
+
 The Magic step of the precheck also reports warnings about duplicate
 instances of fill cells. They are benign: they do not block the
 precheck, and the Magic DRC check of release 1.8.1 is clear.

@@ -66,6 +66,18 @@ NAM1_3
 
    NAM1_3 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NAM1_3.svg
+   :name: fig-hvt-l-nam1-3
+   :alt: Two views of NAM1_3 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; the dashed outline of the NAT layer; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; Metal1 plate over the well edge; the Metal5
+         lead to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   NAM1_3 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NAM1_3: drawn parameters and position
    :name: tab-hvt-s-nam1-3
    :header-rows: 1
@@ -104,6 +116,7 @@ Purpose
    The shortest Metal1 plate over NAT: 3 µm beyond the edge.
    :numref:`fig-hvt-s-nam1-3` shows the structure and
    :numref:`tab-hvt-s-nam1-3` lists what is drawn.
+   :numref:`fig-hvt-l-nam1-3` shows it in the submitted layout.
 
 How it works
    The plate crosses the 0.6 µm strip and 2.4 µm of NAT. It widens the
@@ -191,6 +204,18 @@ NAM1_6
 
    NAM1_6 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NAM1_6.svg
+   :name: fig-hvt-l-nam1-6
+   :alt: Two views of NAM1_6 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; the dashed outline of the NAT layer; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; Metal1 plate over the well edge; the Metal5
+         lead to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   NAM1_6 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NAM1_6: drawn parameters and position
    :name: tab-hvt-s-nam1-6
    :header-rows: 1
@@ -230,6 +255,7 @@ Purpose
    N-well edge, this is the termination a circuit would use.
    :numref:`fig-hvt-s-nam1-6` shows the structure and
    :numref:`tab-hvt-s-nam1-6` lists what is drawn.
+   :numref:`fig-hvt-l-nam1-6` shows it in the submitted layout.
 
 How it works
    The plate ends 6 µm out, a little beyond the unaided depletion width. The
@@ -360,6 +386,18 @@ NAM1_10
 
    NAM1_10 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NAM1_10.svg
+   :name: fig-hvt-l-nam1-10
+   :alt: Two views of NAM1_10 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; the dashed outline of the NAT layer; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; Metal1 plate over the well edge; the Metal5
+         lead to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   NAM1_10 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NAM1_10: drawn parameters and position
    :name: tab-hvt-s-nam1-10
    :header-rows: 1
@@ -398,6 +436,7 @@ Purpose
    A Metal1 plate of 10 µm over NAT, to see whether length beyond 6 µm adds
    anything. :numref:`fig-hvt-s-nam1-10` shows the structure and
    :numref:`tab-hvt-s-nam1-10` lists what is drawn.
+   :numref:`fig-hvt-l-nam1-10` shows it in the submitted layout.
 
 How it works
    Once the plate reaches past the depletion region it has nothing more to
@@ -486,6 +525,19 @@ NAM2_12
 
    NAM2_12 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NAM2_12.svg
+   :name: fig-hvt-l-nam2-12
+   :alt: Two views of NAM2_12 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; the dashed outline of the NAT layer; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; Metal2 plate over the well edge, with the
+         Metal1 under the Metal2 as a dashed outline; the Metal5 lead to the
+         east. A red line from the centre to the east marks the
+         cross-section.
+
+   NAM2_12 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NAM2_12: drawn parameters and position
    :name: tab-hvt-s-nam2-12
    :header-rows: 1
@@ -524,6 +576,7 @@ Purpose
    A Metal2 plate over NAT, 12 µm long: the longest of the Metal2 plates
    under NAT. :numref:`fig-hvt-s-nam2-12` shows the structure and
    :numref:`tab-hvt-s-nam2-12` lists what is drawn.
+   :numref:`fig-hvt-l-nam2-12` shows it in the submitted layout.
 
 How it works
    Metal2 lies over 2.33 µm of oxide, so it draws the depletion region out
@@ -614,6 +667,18 @@ NAM1_6C0
 
    NAM1_6C0 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NAM1_6C0.svg
+   :name: fig-hvt-l-nam1-6c0
+   :alt: Two views of NAM1_6C0 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; the dashed outline of the NAT layer; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; Metal1 plate over the well edge; the Metal5
+         lead to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   NAM1_6C0 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NAM1_6C0: drawn parameters and position
    :name: tab-hvt-s-nam1-6c0
    :header-rows: 1
@@ -653,6 +718,7 @@ Purpose
    of the corner question for a circuit that relies on NAT.
    :numref:`fig-hvt-s-nam1-6c0` shows the structure and
    :numref:`tab-hvt-s-nam1-6c0` lists what is drawn.
+   :numref:`fig-hvt-l-nam1-6c0` shows it in the submitted layout.
 
 How it works
    The Metal1 plate follows the square outline and extends 6 µm beyond each
@@ -745,6 +811,18 @@ NAM1_15
 
    NAM1_15 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NAM1_15.svg
+   :name: fig-hvt-l-nam1-15
+   :alt: Two views of NAM1_15 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; the dashed outline of the NAT layer; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; Metal1 plate over the well edge; the Metal5
+         lead to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   NAM1_15 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NAM1_15: drawn parameters and position
    :name: tab-hvt-s-nam1-15
    :header-rows: 1
@@ -783,6 +861,7 @@ Purpose
    The longest Metal1 plate under NAT, 15 µm: the end of the Metal1 length
    series under NAT. :numref:`fig-hvt-s-nam1-15` shows the structure and
    :numref:`tab-hvt-s-nam1-15` lists what is drawn.
+   :numref:`fig-hvt-l-nam1-15` shows it in the submitted layout.
 
 How it works
    The plate reaches well past the depletion region of the well, so it has
@@ -871,6 +950,19 @@ NAM2_6
 
    NAM2_6 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NAM2_6.svg
+   :name: fig-hvt-l-nam2-6
+   :alt: Two views of NAM2_6 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; the dashed outline of the NAT layer; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; Metal2 plate over the well edge, with the
+         Metal1 under the Metal2 as a dashed outline; the Metal5 lead to the
+         east. A red line from the centre to the east marks the
+         cross-section.
+
+   NAM2_6 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NAM2_6: drawn parameters and position
    :name: tab-hvt-s-nam2-6
    :header-rows: 1
@@ -909,6 +1001,7 @@ Purpose
    A Metal2 plate of 6 µm under NAT: the same length as :ref:`NAM1_6
    <hvt-s-nam1-6>` over twice the oxide. :numref:`fig-hvt-s-nam2-6` shows
    the structure and :numref:`tab-hvt-s-nam2-6` lists what is drawn.
+   :numref:`fig-hvt-l-nam2-6` shows it in the submitted layout.
 
 How it works
    The weaker coupling depletes the surface less than Metal1 does at the
@@ -998,6 +1091,19 @@ NAM12
 
    NAM12 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NAM12.svg
+   :name: fig-hvt-l-nam12
+   :alt: Two views of NAM12 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; the dashed outline of the NAT layer; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; Metal1 and Metal2 plate over the well edge,
+         with the Metal1 under the Metal2 as a dashed outline; the Metal5
+         lead to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   NAM12 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NAM12: drawn parameters and position
    :name: tab-hvt-s-nam12
    :header-rows: 1
@@ -1037,7 +1143,8 @@ NAM12
 Purpose
    A stepped plate under NAT: Metal1 to 5 µm and Metal2 to 9 µm, with no
    polysilicon step. :numref:`fig-hvt-s-nam12` shows the structure and
-   :numref:`tab-hvt-s-nam12` lists what is drawn.
+   :numref:`tab-hvt-s-nam12` lists what is drawn. :numref:`fig-hvt-l-nam12`
+   shows it in the submitted layout.
 
 How it works
    Each layer ends where the next, over thicker oxide, takes over, so the
@@ -1169,7 +1276,9 @@ Purpose
    A second copy of :ref:`NAM1_6 <hvt-s-nam1-6>`, about 2.7 mm north of it.
    Under An it is half of the breakdown ratio that bears on whether a deep P
    layer lies under N-wells. :numref:`fig-hvt-s-nam1-6b` shows the structure
-   and :numref:`tab-hvt-s-nam1-6b` lists what is drawn.
+   and :numref:`tab-hvt-s-nam1-6b` lists what is drawn. Its layout is that
+   of :ref:`NAM1_6 <hvt-s-nam1-6>`, shape for shape, shown in
+   :numref:`fig-hvt-l-nam1-6`.
 
 How it works
    The drawing is identical to :ref:`NAM1_6 <hvt-s-nam1-6>`. A plate raises
@@ -1300,7 +1409,9 @@ Purpose
    A second copy of :ref:`NAM2_12 <hvt-s-nam2-12>`, about 3.2 mm north of
    it: the spread of the longest Metal2 plate under NAT.
    :numref:`fig-hvt-s-nam2-12b` shows the structure and
-   :numref:`tab-hvt-s-nam2-12b` lists what is drawn.
+   :numref:`tab-hvt-s-nam2-12b` lists what is drawn. Its layout is that of
+   :ref:`NAM2_12 <hvt-s-nam2-12>`, shape for shape, shown in
+   :numref:`fig-hvt-l-nam2-12`.
 
 How it works
    The drawing is identical to :ref:`NAM2_12 <hvt-s-nam2-12>`. The thick

@@ -12,6 +12,9 @@ different edges and compares the results with device simulation.
    The questions the die answers, the anatomy of a structure, each group
    of structures with its dimensions, and the floor plan with pad
    positions.
+:doc:`test-die/layout`
+   Renders of the submitted layout: the whole die, its layers, the pads
+   by what they connect to, and where the area goes.
 :doc:`test-die/catalogue`
    One entry for every structure on the die: what it tests, how it works,
    what it is compared with, how it is measured and what is predicted.
@@ -33,6 +36,7 @@ different edges and compares the results with device simulation.
    :hidden:
 
    test-die/structures
+   test-die/layout
    test-die/catalogue
    test-die/method
    test-die/predictions

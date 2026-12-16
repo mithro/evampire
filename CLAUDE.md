@@ -245,7 +245,7 @@ uv run --with klayout python silicon/hvtest/check_id.py OUT.gds             # id
 uv run python silicon/hvtest/drc.py OUT.gds WORKDIR                         # KLayout DRC only
 uv run python silicon/hvtest/flow.py OUT.gds MANIFEST.json WORKDIR          # nets, seal ring, fill, precheck
 uv run --with klayout python silicon/hvtest/check_fill.py WORKDIR/filled.gds MANIFEST.json   # no dummy fill in a fill block or an ID cell (also on hvtest.oas)
-uv run --with klayout python silicon/hvtest/probe_view.py OUT.gds OUT.png 1400   # the three die-view figures (reproduction.rst)
+uv run --with klayout==0.30.14 --with pillow==13.0.0 python silicon/hvtest/dieviews.py   # the renders in docs/high-voltage/test-die/layout/, from hvtest.oas
 uv run --with klayout python silicon/hvtest/export.py silicon/hvtest/structures.json
 ```
 
@@ -274,6 +274,10 @@ uv run --with klayout python silicon/hvtest/export.py silicon/hvtest/structures.
   `generate_id.py` (cell names, bounding boxes, one instance each,
   positions) to the three cells, without Docker. Without `--cob` the
   precheck itself tests only the bounding box of a cell that is present.
+- `dieviews.py` (with `dieshapes.py`, `closeups.py` and `diestats.py`) draws
+  every picture of the layout in `docs/high-voltage/test-die/layout/` from the
+  committed `hvtest.oas`. Rerun it after replacing that file, then run
+  `figures.py`, which stops while the renders belong to another file.
 - `check_fill.py` takes a dummy shape to be one on datatype 4, or one on
   datatype 0 inside a fill cell (`COMP_FILL`, `POLY2_FILL`, `METALn_FILL`):
   the precheck's output holds dummy polysilicon and metal on datatype 0.

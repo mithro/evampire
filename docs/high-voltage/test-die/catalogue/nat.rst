@@ -73,6 +73,17 @@ NA0p6
 
    NA0p6 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NA0p6.svg
+   :name: fig-hvt-l-na0p6
+   :alt: Two views of NA0p6 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; the dashed outline of the NAT layer; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; the Metal5 lead to the east. A red line from
+         the centre to the east marks the cross-section.
+
+   NA0p6 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NA0p6: drawn parameters and position
    :name: tab-hvt-s-na0p6
    :header-rows: 1
@@ -108,7 +119,8 @@ NA0p6
 Purpose
    The main test of the NAT layer: NAT as close to an N-well as the rules
    allow. :numref:`fig-hvt-s-na0p6` shows the structure and
-   :numref:`tab-hvt-s-na0p6` lists what is drawn.
+   :numref:`tab-hvt-s-na0p6` lists what is drawn. :numref:`fig-hvt-l-na0p6`
+   shows it in the submitted layout.
 
 How it works
    NAT covers the termination zone from 0.6 µm outwards. If it blocks the
@@ -245,6 +257,17 @@ NA0p6T10
 
    NA0p6T10 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NA0p6T10.svg
+   :name: fig-hvt-l-na0p6t10
+   :alt: Two views of NA0p6T10 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; the dashed outline of the NAT layer; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; the Metal5 lead to the east. A red line from
+         the centre to the east marks the cross-section.
+
+   NA0p6T10 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NA0p6T10: drawn parameters and position
    :name: tab-hvt-s-na0p6t10
    :header-rows: 1
@@ -281,6 +304,7 @@ Purpose
    Repeats the ring-distance check under NAT with the P+ ring at 10 µm.
    :numref:`fig-hvt-s-na0p6t10` shows the structure and
    :numref:`tab-hvt-s-na0p6t10` lists what is drawn.
+   :numref:`fig-hvt-l-na0p6t10` shows it in the submitted layout.
 
 How it works
    NAT ends 0.5 µm short of the P+ ring, so here it is 8.9 µm wide. If NAT
@@ -370,6 +394,17 @@ NA0p6C0
 
    NA0p6C0 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NA0p6C0.svg
+   :name: fig-hvt-l-na0p6c0
+   :alt: Two views of NA0p6C0 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; the dashed outline of the NAT layer; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; the Metal5 lead to the east. A red line from
+         the centre to the east marks the cross-section.
+
+   NA0p6C0 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NA0p6C0: drawn parameters and position
    :name: tab-hvt-s-na0p6c0
    :header-rows: 1
@@ -406,6 +441,7 @@ Purpose
    Measures the cost of a square corner when NAT, not P-well, lies beside
    the well. :numref:`fig-hvt-s-na0p6c0` shows the structure and
    :numref:`tab-hvt-s-na0p6c0` lists what is drawn.
+   :numref:`fig-hvt-l-na0p6c0` shows it in the submitted layout.
 
 How it works
    The well has four 90° vertices and the NAT outline follows them at 0.6
@@ -533,7 +569,9 @@ NA0p6b
 Purpose
    Gives the spread across the die for a well under NAT: a second copy of
    :ref:`NA0p6 <hvt-s-na0p6>`. :numref:`fig-hvt-s-na0p6b` shows the
-   structure and :numref:`tab-hvt-s-na0p6b` lists what is drawn.
+   structure and :numref:`tab-hvt-s-na0p6b` lists what is drawn. Its layout
+   is that of :ref:`NA0p6 <hvt-s-na0p6>`, shape for shape, shown in
+   :numref:`fig-hvt-l-na0p6`.
 
 How it works
    The drawing is identical to :ref:`NA0p6 <hvt-s-na0p6>`. A well whose edge
@@ -623,6 +661,17 @@ NA2
 
    NA2 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NA2.svg
+   :name: fig-hvt-l-na2
+   :alt: Two views of NA2 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; the dashed outline of the NAT layer; and the P+
+         ring round all. Metal: Metal1 over the contacts of the well and of
+         the P+ ring; the Metal5 lead to the east. A red line from the
+         centre to the east marks the cross-section.
+
+   NA2 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NA2: drawn parameters and position
    :name: tab-hvt-s-na2
    :header-rows: 1
@@ -658,7 +707,8 @@ NA2
 Purpose
    An uncovered strip of 2 µm between the well and NAT: the middle of the
    strip-width series. :numref:`fig-hvt-s-na2` shows the structure and
-   :numref:`tab-hvt-s-na2` lists what is drawn.
+   :numref:`tab-hvt-s-na2` lists what is drawn. :numref:`fig-hvt-l-na2`
+   shows it in the submitted layout.
 
 How it works
    NAT covers the termination zone from 2 µm outwards. A strip this wide is
@@ -749,6 +799,17 @@ NA0p6C2
 
    NA0p6C2 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NA0p6C2.svg
+   :name: fig-hvt-l-na0p6c2
+   :alt: Two views of NA0p6C2 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; the dashed outline of the NAT layer; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; the Metal5 lead to the east. A red line from
+         the centre to the east marks the cross-section.
+
+   NA0p6C2 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NA0p6C2: drawn parameters and position
    :name: tab-hvt-s-na0p6c2
    :header-rows: 1
@@ -786,6 +847,7 @@ Purpose
    corner of :ref:`NA0p6C0 <hvt-s-na0p6c0>` in the corner series under NAT.
    :numref:`fig-hvt-s-na0p6c2` shows the structure and
    :numref:`tab-hvt-s-na0p6c2` lists what is drawn.
+   :numref:`fig-hvt-l-na0p6c2` shows it in the submitted layout.
 
 How it works
    The cut takes 1.2 µm off each side, so the eight 135° vertices stand
@@ -874,6 +936,17 @@ NA0p6C4
 
    NA0p6C4 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NA0p6C4.svg
+   :name: fig-hvt-l-na0p6c4
+   :alt: Two views of NA0p6C4 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; the dashed outline of the NAT layer; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; the Metal5 lead to the east. A red line from
+         the centre to the east marks the cross-section.
+
+   NA0p6C4 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NA0p6C4: drawn parameters and position
    :name: tab-hvt-s-na0p6c4
    :header-rows: 1
@@ -911,6 +984,7 @@ Purpose
    :ref:`NA0p6C0 <hvt-s-na0p6c0>` and the standard corner of :ref:`NA0p6
    <hvt-s-na0p6>`. :numref:`fig-hvt-s-na0p6c4` shows the structure and
    :numref:`tab-hvt-s-na0p6c4` lists what is drawn.
+   :numref:`fig-hvt-l-na0p6c4` shows it in the submitted layout.
 
 How it works
    The cut takes 2.3 µm off each side, so the eight 135° vertices stand
@@ -1003,6 +1077,17 @@ NA0p6T5
 
    NA0p6T5 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NA0p6T5.svg
+   :name: fig-hvt-l-na0p6t5
+   :alt: Two views of NA0p6T5 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; the dashed outline of the NAT layer; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; the Metal5 lead to the east. A red line from
+         the centre to the east marks the cross-section.
+
+   NA0p6T5 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NA0p6T5: drawn parameters and position
    :name: tab-hvt-s-na0p6t5
    :header-rows: 1
@@ -1040,6 +1125,7 @@ Purpose
    ring-distance series under NAT, with :ref:`NA0p6T10 <hvt-s-na0p6t10>` and
    :ref:`NA0p6 <hvt-s-na0p6>`. :numref:`fig-hvt-s-na0p6t5` shows the
    structure and :numref:`tab-hvt-s-na0p6t5` lists what is drawn.
+   :numref:`fig-hvt-l-na0p6t5` shows it in the submitted layout.
 
 How it works
    NAT runs from 0.6 µm to 0.5 µm short of the ring, 3.9 µm of silicon. If
@@ -1129,6 +1215,17 @@ NA1
 
    NA1 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NA1.svg
+   :name: fig-hvt-l-na1
+   :alt: Two views of NA1 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; the dashed outline of the NAT layer; and the P+
+         ring round all. Metal: Metal1 over the contacts of the well and of
+         the P+ ring; the Metal5 lead to the east. A red line from the
+         centre to the east marks the cross-section.
+
+   NA1 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NA1: drawn parameters and position
    :name: tab-hvt-s-na1
    :header-rows: 1
@@ -1165,6 +1262,7 @@ Purpose
    Widens the uncovered strip between the well and NAT to 1 µm: the first
    step of the strip-width series. :numref:`fig-hvt-s-na1` shows the
    structure and :numref:`tab-hvt-s-na1` lists what is drawn.
+   :numref:`fig-hvt-l-na1` shows it in the submitted layout.
 
 How it works
    NAT covers the termination zone from 1 µm outwards. If the foundry
@@ -1259,6 +1357,17 @@ NA4
 
    NA4 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NA4.svg
+   :name: fig-hvt-l-na4
+   :alt: Two views of NA4 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; the dashed outline of the NAT layer; and the P+
+         ring round all. Metal: Metal1 over the contacts of the well and of
+         the P+ ring; the Metal5 lead to the east. A red line from the
+         centre to the east marks the cross-section.
+
+   NA4 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NA4: drawn parameters and position
    :name: tab-hvt-s-na4
    :header-rows: 1
@@ -1294,7 +1403,8 @@ NA4
 Purpose
    The widest uncovered strip, 4 µm: the end of the strip-width series.
    :numref:`fig-hvt-s-na4` shows the structure and :numref:`tab-hvt-s-na4`
-   lists what is drawn.
+   lists what is drawn. :numref:`fig-hvt-l-na4` shows it in the submitted
+   layout.
 
 How it works
    NAT covers the termination zone from 4 µm outwards. Under assumption B
@@ -1390,6 +1500,17 @@ NA0p6L
 
    NA0p6L in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NA0p6L.svg
+   :name: fig-hvt-l-na0p6l
+   :alt: Two views of NA0p6L from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; the dashed outline of the NAT layer; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; the Metal5 lead to the east. A red line from
+         the centre to the east marks the cross-section.
+
+   NA0p6L in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NA0p6L: drawn parameters and position
    :name: tab-hvt-s-na0p6l
    :header-rows: 1
@@ -1426,6 +1547,7 @@ Purpose
    Shows whether the Metal5 lead changes a well under NAT, where no P-well
    shields the surface from it. :numref:`fig-hvt-s-na0p6l` shows the
    structure and :numref:`tab-hvt-s-na0p6l` lists what is drawn.
+   :numref:`fig-hvt-l-na0p6l` shows it in the submitted layout.
 
 How it works
    The lead is at the well's voltage, 5.76 µm above the silicon. Over bare
@@ -1552,7 +1674,9 @@ Purpose
    A third copy of :ref:`NA0p6 <hvt-s-na0p6>`, about 2.9 mm north of it, for
    the spread and any gradient along the die of a well under NAT.
    :numref:`fig-hvt-s-na0p6c` shows the structure and
-   :numref:`tab-hvt-s-na0p6c` lists what is drawn.
+   :numref:`tab-hvt-s-na0p6c` lists what is drawn. Its layout is that of
+   :ref:`NA0p6 <hvt-s-na0p6>`, shape for shape, shown in
+   :numref:`fig-hvt-l-na0p6`.
 
 How it works
    The drawing is identical to :ref:`NA0p6 <hvt-s-na0p6>`. Implant doses,
@@ -1684,6 +1808,8 @@ Purpose
    A second copy of :ref:`NA0p6C0 <hvt-s-na0p6c0>`, about 3 mm north of it:
    the spread of a square corner under NAT. :numref:`fig-hvt-s-na0p6c0b`
    shows the structure and :numref:`tab-hvt-s-na0p6c0b` lists what is drawn.
+   Its layout is that of :ref:`NA0p6C0 <hvt-s-na0p6c0>`, shape for shape,
+   shown in :numref:`fig-hvt-l-na0p6c0`.
 
 How it works
    The drawing is identical to :ref:`NA0p6C0 <hvt-s-na0p6c0>`. A vertex
