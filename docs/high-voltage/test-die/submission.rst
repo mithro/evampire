@@ -170,9 +170,9 @@ on the date shown. A release after that one can add checks.
    :header-rows: 1
    :widths: 45 55
 
-The flow of the precheck has 16 steps, of which the check of the design
-rules by KLayout decides whether the file is accepted
-(:numref:`tab-hvt-precheck-steps`).
+The flow of the precheck has 16 steps (:numref:`tab-hvt-precheck-steps`).
+Every check must pass but that of the design rules by Magic, which is
+advisory.
 
 .. list-table:: Steps of the precheck on the committed file, by release
    :name: tab-hvt-precheck-steps
@@ -180,8 +180,8 @@ rules by KLayout decides whether the file is accepted
    :widths: 46 27 27
 
    * - Step
-     - Release 1.8.1
-     - Release 1.8.3
+     - Release 1.8.1, on 30 November 2026
+     - Release 1.8.3, on 16 December 2026
    * - Read the layout; check its top cell and size (3 steps)
      - Passed
      - Passed

@@ -531,8 +531,9 @@ NAM2_12
          file. Silicon: a square N-well 30 µm across with a ring of N+
          contacts inside its edge; the dashed outline of the NAT layer; and
          the P+ ring round all. Metal: Metal1 over the contacts of the well
-         and of the P+ ring; Metal2 plate over the well edge; the Metal5
-         lead to the east. A red line from the centre to the east marks the
+         and of the P+ ring; Metal2 plate over the well edge, with the
+         Metal1 under the Metal2 as a dashed outline; the Metal5 lead to the
+         east. A red line from the centre to the east marks the
          cross-section.
 
    NAM2_12 in the submitted layout, with the line A to A′ of the cross-section.
@@ -955,8 +956,9 @@ NAM2_6
          file. Silicon: a square N-well 30 µm across with a ring of N+
          contacts inside its edge; the dashed outline of the NAT layer; and
          the P+ ring round all. Metal: Metal1 over the contacts of the well
-         and of the P+ ring; Metal2 plate over the well edge; the Metal5
-         lead to the east. A red line from the centre to the east marks the
+         and of the P+ ring; Metal2 plate over the well edge, with the
+         Metal1 under the Metal2 as a dashed outline; the Metal5 lead to the
+         east. A red line from the centre to the east marks the
          cross-section.
 
    NAM2_6 in the submitted layout, with the line A to A′ of the cross-section.
@@ -1095,9 +1097,10 @@ NAM12
          file. Silicon: a square N-well 30 µm across with a ring of N+
          contacts inside its edge; the dashed outline of the NAT layer; and
          the P+ ring round all. Metal: Metal1 over the contacts of the well
-         and of the P+ ring; Metal1 and Metal2 plate over the well edge; the
-         Metal5 lead to the east. A red line from the centre to the east
-         marks the cross-section.
+         and of the P+ ring; Metal1 and Metal2 plate over the well edge,
+         with the Metal1 under the Metal2 as a dashed outline; the Metal5
+         lead to the east. A red line from the centre to the east marks the
+         cross-section.
 
    NAM12 in the submitted layout, with the line A to A′ of the cross-section.
 

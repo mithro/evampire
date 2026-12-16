@@ -9,7 +9,7 @@
  *   + - 0 and arrows     zoom in, zoom out, whole diagram, pan
  *   Esc or the backdrop  close
  *
- * Each diagram is wrapped in a link to its SVG file, so it can be reached
+ * Each diagram is wrapped in a link to its image file, so it can be reached
  * with the keyboard, and a click with Ctrl, Shift or the middle button
  * still opens the file in a new tab.
  *

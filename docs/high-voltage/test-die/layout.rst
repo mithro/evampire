@@ -17,8 +17,10 @@ the foundry (:numref:`tab-hvt-l-facts`). North is up, as on the floor plan
    * - Property
      - Value
    * - File
-     - ``silicon/hvtest/hvtest.oas``, with the seal ring and the dummy
-       fill; its checksum is in :numref:`tab-hvt-precheck`
+     - `silicon/hvtest/hvtest.oas
+       <https://github.com/mithro/evampire/blob/main/silicon/hvtest/hvtest.oas>`__,
+       with the seal ring and the dummy fill; its checksum is in
+       :numref:`tab-hvt-precheck`
    * - Top cell
      - ``hvtest``
    * - Die
@@ -34,7 +36,8 @@ the foundry (:numref:`tab-hvt-l-facts`). North is up, as on the floor plan
    * - Packaging
      - Bare die, with no chip-on-board assembly
    * - Precheck
-     - Passed (:numref:`tab-hvt-precheck-steps`)
+     - Passed with release 1.8.3 on 16 December 2026
+       (:numref:`tab-hvt-precheck-steps`)
    * - Identification
      - The committed file reads G803HVT1 (:ref:`hvt-id-cells`)
    * - Licence
@@ -48,8 +51,9 @@ Whole die
 The number beside each structure in :numref:`fig-hvt-l-die` is that of its
 group in :numref:`tab-hvt-groups`. Each group has a page in the catalogue,
 with a render of every structure. The name above a pad is drawn in Metal5 on
-the die, in capitals. A second pad carries its structure's name with the
-suffix .R for a ring or .G for a gated plate.
+the die, in capitals (:ref:`hv-test-structures`). The 6 V area, the contacts
+and the vias are not drawn at this scale. The renders of the catalogue show
+them.
 
 .. figure:: layout/hvt-l-die.png
    :name: fig-hvt-l-die
@@ -65,8 +69,8 @@ suffix .R for a ring or .G for a gated plate.
          above it, turned to read downwards. The seal ring runs round the
          edge. A scale bar of 0.5 mm and a legend of the layers are below.
 
-   The die as drawn, without the dummy fill. The numbers are those of the
-   groups.
+   The wells, implants, polysilicon and metals of the die, without the dummy
+   fill. The numbers are those of the groups.
 
 .. csv-table:: Groups of structures on the die
    :name: tab-hvt-groups
@@ -80,10 +84,11 @@ Layers
 The silicon, the metal and the file as submitted are three views of the
 same die in :numref:`fig-hvt-l-layers`. The wells, the P+ rings round them
 and the NAT layer make up the silicon. The metal connects each P+ ring to
-the substrate bus and each well to its pad. Dummy fill covers the rest to
-the density that the process needs, and leaves a clear square round each
-standard structure (:ref:`hv-test-submission`). Seven of the large wells
-have no such square, and the fill runs over them.
+the substrate bus and each well to its pad. Dummy squares of active
+silicon, polysilicon and each metal cover the rest to the density that the
+process needs, and leave a clear square round each standard structure
+(:ref:`hv-test-submission`). Seven of the large wells have no such square,
+and the fill runs over them.
 
 .. figure:: layout/hvt-l-die-layers.png
    :name: fig-hvt-l-layers
@@ -101,14 +106,16 @@ have no such square, and the fill runs over them.
 
 The die uses no standard cell, memory or I/O cell. What each layer is drawn
 for, and the share of the die it covers, are in :numref:`tab-hvt-l-layers`.
-With the fill, the polysilicon and the metals cover the shares that the
-precheck measures (:numref:`tab-hvt-precheck`).
+The seal ring and the identification cells hold most of Metal2, Metal3,
+Metal4 and the P+ implant, so their share has a column of its own. With the
+fill, the active silicon, the polysilicon and the metals cover the shares
+that the precheck measures (:numref:`tab-hvt-precheck`).
 
 .. csv-table:: Use of the layers, measured on the submitted file
    :name: tab-hvt-l-layers
    :file: layout/hvt-l-layers.csv
    :header-rows: 1
-   :widths: 14 44 12 15 15
+   :widths: 14 36 11 12 15 12
 
 Probe pads
 ----------

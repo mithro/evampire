@@ -55,7 +55,10 @@ def alt(name):
     metal = ["Metal1 over the contacts of the well and of the P+ ring"]
     plates = [f"Metal{k[1]}" for k in ("m1", "m2") if k in p["plates"]]
     if plates:
-        metal.append(" and ".join(plates) + " plate over the well edge")
+        metal.append(" and ".join(plates) + " plate over the well edge"
+                     + (", with the Metal1 under the Metal2 as a dashed "
+                        "outline" if "m2" in p["plates"] and not p["gate"]
+                        else ""))
     if p["sense"] or p["gate"]:
         metal.append("a Metal2 lead to the north for the second pad")
     metal.append("the Metal5 lead to the east")
@@ -102,7 +105,8 @@ def group_table():
     for i, (key, _, _) in enumerate(tdkit.GROUPS, 1):
         page = "large" if key == "open" else key
         g = cat.GROUPS[page]
-        title = "Open references" if key == "open" else g["title"]
+        title = {"open": "Open references", "large": "Large wells"}.get(
+            key, g["title"])
         w.writerow([i, f":doc:`{title} <catalogue/{g['file']}>`",
                     len(tdkit.members(STRUCTS, MAN, key)), vary[key]])
     return f.getvalue()
