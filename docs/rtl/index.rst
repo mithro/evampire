@@ -7,7 +7,9 @@ The digital logic of evampire is written in Migen [RTL-MIGEN]_, a
 hardware description language embedded in Python, and assembled into a
 system on chip with LiteX [RTL-LITEX]_. The source is in the ``rtl/``
 folder of the repository. It holds the processor of
-:doc:`../architecture/index` with its memories and a UART. Every change is
+:doc:`../architecture/index` with its data memory, a UART, and the
+interface to the SPI flash that holds its program (:doc:`spi-flash`). Every
+change is
 simulated with Verilator [RTL-VERILATOR]_, which compiles the generated
 Verilog into a fast cycle-based simulation.
 
@@ -30,19 +32,33 @@ names.
      - The Python packages, each LiteX package pinned to one upstream
        commit.
    * - ``evampire_rtl/soc.py``
-     - ``EvampireSoC``: the processor, its memories and a UART, on any
-       LiteX platform.
+     - ``EvampireSoC``: the processor, its data memory, a UART and the SPI
+       flash interface, on any LiteX platform.
    * - ``evampire_rtl/sim.py``
-     - The Verilator target: builds the SoC as a simulation binary and runs
-       it until a given text appears on the UART.
+     - The Verilator target: builds the SoC as a simulation binary, with a
+       flash model holding the BIOS, and runs it until a given text appears
+       on the UART.
+   * - ``evampire_rtl/chip.py``
+     - The chip target: writes the SoC as plain Verilog with the chip's
+       pins, for the resource report.
+   * - ``evampire_rtl/resources.py``
+     - The resource report: memories and logic on gf180mcu
+       (:doc:`resources`).
+   * - ``evampire_rtl/pdk.py``
+     - Downloads the gf180mcu PDK libraries into ``build/pdk``.
    * - ``evampire_rtl/deps.py``
-     - Fetches the C library source (picolibc [RTL-PICOLIBC]_) that the
-       pinned LiteX package does not carry, into ``build/deps``.
+     - Downloads the pinned RISC-V GCC [RTL-XPACK-GCC]_, the OSS CAD Suite
+       with the Yosys that the resource report runs [RTL-YOSYS]_, and the C
+       library source (picolibc [RTL-PICOLIBC]_) that the pinned LiteX
+       package does not carry, into ``build/deps``.
+   * - ``budgets.toml``
+     - The most memory and logic allowed for each core.
    * - ``tests/``
      - The tests, run with ``pytest``.
    * - ``Makefile``
      - ``make test`` runs every test; ``make sim CPU=<core>`` builds one
-       core and runs it to the BIOS prompt.
+       core and runs it to the BIOS prompt; ``make resources`` measures
+       every core against its budget.
 
 LiteX is pinned to source archives of single commits, taken from the head
 of each upstream repository, because its releases on the Python package
@@ -54,25 +70,30 @@ Build and simulation flow
 
 :numref:`fig-rtl-flow` shows how one simulation is built. LiteX turns the
 Migen description into Verilog and compiles the LiteX BIOS, a small monitor
-program, with a RISC-V GCC. The BIOS image becomes the initial
-contents of the ROM in the Verilog. Verilator compiles the Verilog into one
-binary, whose UART is connected to its standard input and output.
+program, with a RISC-V GCC. The BIOS image becomes the contents of the SPI
+flash model in the Verilog, so the build runs twice: first to compile the
+BIOS, then to build the simulation around it. Verilator compiles the
+Verilog into one binary, whose UART is connected to its standard input and
+output.
 
 .. graphviz:: flow.dot
    :name: fig-rtl-flow
    :caption: From the Migen description and the BIOS to the boot test.
    :alt: Flow diagram. EvampireSoC, written in Migen in Python, goes to the
          LiteX builder. The builder writes sim.v in Verilog and compiles the
-         BIOS and picolibc with RISC-V GCC. The BIOS becomes the ROM
-         contents, the initial values in sim.v. Verilator turns sim.v into
+         BIOS and picolibc with RISC-V GCC. The BIOS becomes the contents
+         of the flash model, the initial values in sim.v. Verilator turns
+         sim.v into
          the Vsim simulation binary, and the boot test reads its UART output
          and waits for the litex> prompt.
 
 The boot test passes when the BIOS reaches its ``litex>`` prompt, which
-needs the processor, the ROM, the SRAM, the UART and the bus between them
-to work. The BIOS also checks its ROM image against a checksum
-(:wikipedia:`CRC <Cyclic_redundancy_check>`), and prints the processor
-it runs on, which the test compares with the one it built. The simulation
+needs the processor, the SPI flash interface, the SRAM, the UART and the
+bus between them to work. The BIOS runs from the flash model, checks its
+own image there against a checksum
+(:wikipedia:`CRC <Cyclic_redundancy_check>`), measures the flash's read
+speed, and prints the processor it runs on, which the test compares with
+the one it built. The simulation
 skips the BIOS's wait for a program over the UART, which would take
 minutes to simulate.
 
@@ -88,48 +109,56 @@ free of anything specific to one core.
 .. list-table:: Processor cores tested with every change
    :name: tab-rtl-cores
    :header-rows: 1
-   :widths: 20 25 25 30
+   :widths: 22 16 18 20 24
 
    * - Core
+     - LiteX variant
      - Instruction set
      - BIOS image (bytes)
      - Boot test, build included (s)
    * - VexRiscv [RTL-VEXRISCV]_ (default)
-     - RV32IM
-     - 23 052
-     - 15
-   * - SERV [RTL-SERV]_
+     - ``minimal``
      - RV32I
-     - 23 196
-     - 33
+     - 24 628
+     - 64
+   * - SERV [RTL-SERV]_
+     - ``standard``
+     - RV32I
+     - 23 532
+     - 56
    * - PicoRV32 [RTL-PICORV32]_
+     - ``standard``
      - RV32IM
-     - 23 540
-     - 16
+     - 23 876
+     - 56
 
 The instruction set is the one LiteX compiles the BIOS for (``-march``),
-and the image size is that of ``bios.bin``. The times were measured on
+and the image size is that of ``bios.bin``. None of the three variants has
+a cache: the ``minimal`` VexRiscv leaves out the caches of LiteX's default
+VexRiscv, whose cost :doc:`resources` gives. The times were measured on
 one workstation and show only how long the test takes. SERV processes one
-bit at a time, so it needs many more clock cycles per instruction than the
-other two.
+bit at a time, so it needs more clock cycles per instruction than the other
+two, but every core spends most of its time fetching instructions from the
+SPI flash (:doc:`spi-flash`), so the three boot in similar times.
 
 Memories
 --------
 
-``EvampireSoC`` has a ROM for the program and an SRAM for data, both sized
-by parameters, because every bit of memory takes die area on gf180mcu.
-The defaults are 32 KiB of ROM and 4 KiB of SRAM. LiteX shrinks the ROM to
-the size of the image it holds, about 23 KiB for the BIOS. The BIOS uses
-under 2.2 KiB of the SRAM (``.data`` and ``.bss``) on all three cores, the
-rest being stack. 4 KiB is the smallest power of two with which the boot
-test passes on all three.
+``EvampireSoC`` has an SRAM for data, sized by a parameter, because every
+bit of memory takes die area on gf180mcu. Its program is in the SPI flash
+(:doc:`spi-flash`), so it has no program memory. The default SRAM is
+4 KiB. The BIOS uses under 2.2 KiB of it (``.data`` and ``.bss``) on all
+three cores, the rest being stack. 4 KiB is the smallest power of two with which the boot
+test passes on all three. :doc:`resources` gives the area of every memory
+and of the logic for each core.
 
 Running the tests
 -----------------
 
-The tests need ``uv``, Verilator, a ``riscv64-unknown-elf`` GCC, and the
-libevent, json-c and zlib development headers that LiteX's simulation
-modules use. From the repository root:
+The tests need ``uv``, Verilator, and the libevent, json-c and zlib
+development headers that LiteX's simulation modules use. The build
+downloads a pinned RISC-V GCC, so that the BIOS is
+the same on every machine. From the repository root:
 
 .. code-block:: sh
 
@@ -137,16 +166,18 @@ modules use. From the repository root:
    make -C rtl sim CPU=serv        # one core, to the BIOS prompt
 
 The ``RTL`` workflow on GitHub runs the boot test for each core as a
-separate job on every pull request.
+separate job on every pull request, and a further job that measures the
+resources (:doc:`resources`).
 
 Open questions
 --------------
 
 * Which processor core the chip uses.
-* The sizes of the program and data memories, and how the program memory
-  is loaded on the chip.
+* The size of the data memory.
 
 .. toctree::
    :hidden:
 
+   spi-flash
+   resources
    references

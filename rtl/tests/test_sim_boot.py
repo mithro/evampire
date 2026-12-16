@@ -1,7 +1,9 @@
 """The SoC boots the LiteX BIOS in Verilator with every candidate CPU.
 
-The BIOS checks its own ROM image (CRC) and prints the SoC it finds, so
-reaching its prompt shows that the CPU, ROM, SRAM, UART and bus all work.
+The BIOS runs from the SPI flash, checks its own image there (CRC), prints
+the SoC it finds and tests the flash's read speed, so reaching its prompt
+shows that the CPU, the SPI flash path from the pins up, the SRAM, the UART
+and the bus all work.
 
 SPDX-License-Identifier: Apache-2.0
 """
@@ -23,9 +25,9 @@ BANNER_NAMES = {
 }
 
 # Seconds for the simulation to reach the prompt, not counting the build. On
-# a workstation each test, build included, takes 20 to 40 s, so these leave a
-# wide margin for slower CI machines. SERV is bit-serial and takes about 32
-# cycles per instruction, so it gets longer.
+# a workstation each test, build included, takes about a minute, nearly all
+# of it fetching instructions from the SPI flash, so these leave a wide
+# margin for slower CI machines. SERV, being bit-serial, gets longer.
 TIMEOUTS = {
     "vexriscv": 300,
     "serv": 600,

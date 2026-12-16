@@ -19,14 +19,17 @@ import subprocess
 import time
 
 from litex.build.generic_platform import Pins, Subsignal
+from litex.build.io import CRG
 from litex.build.sim import SimPlatform
 from litex.build.sim import verilator as litex_verilator
 from litex.build.sim.config import SimConfig
-from litex.build.io import CRG
 from litex.soc.integration.builder import Builder
+from litespi.flash_model import LiteSPINORFlashModel
+from migen import Module, Record
 
 from evampire_rtl import deps
-from evampire_rtl.soc import CPU_TYPES, EvampireSoC
+from evampire_rtl.soc import (CPU_TYPES, PROGRAM_OFFSET, PROGRAM_SIZE,
+                              SPIFLASH_MODULE, EvampireSoC)
 
 # Colour and cursor codes, such as the ones around the BIOS prompt.
 _ANSI_ESCAPE = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
@@ -48,26 +51,84 @@ _IO = [
 ]
 
 
-def build(build_dir, cpu_type=CPU_TYPES[0], jobs=os.cpu_count()):
-    """Build the simulation and return the path of its binary."""
-    build_dir = pathlib.Path(build_dir).resolve()
-    deps.ensure_picolibc()
+class _FlashChip(Module):
+    """The SPI flash chip on the simulated board: LiteSPI's pin-level model.
+
+    A plain Migen module, so that LiteX does not look inside it for
+    registers. LiteX gives the model's memory a register window otherwise,
+    which moves every register after it, so the BIOS compiled for one build
+    would not match another.
+    """
+
+    def __init__(self, pads, init):
+        self.submodules.model = LiteSPINORFlashModel(pads, SPIFLASH_MODULE, init=init)
+
+
+def _soc(cpu_type, flash_init, trace=False):
+    """The SoC on the simulation platform, with a flash model on its SPI
+    flash pins that holds ``flash_init``."""
     platform = SimPlatform("SIM", _IO)
+    # The SPI flash pins stay inside the simulation: the flash model drives
+    # MISO, so they are not ports of the simulated top.
+    pads = Record([("cs_n", 1), ("clk", 1), ("mosi", 1), ("miso", 1)])
     soc = EvampireSoC(platform,
-        crg          = CRG(platform.request("sys_clk")),
-        sys_clk_freq = SYS_CLK_FREQ,
-        cpu_type     = cpu_type,
-        uart_name    = "sim")
+        crg           = CRG(platform.request("sys_clk")),
+        sys_clk_freq  = SYS_CLK_FREQ,
+        cpu_type      = cpu_type,
+        uart_name     = "sim",
+        spiflash_pads = pads)
+    soc.flash = _FlashChip(pads, flash_init)
+    if trace:
+        # LiteX writes the waveform only while this sim_trace signal is set.
+        platform.add_debug(soc, reset=1)
     # Without a boot medium the BIOS waits seconds of simulated time for a
     # serial upload, which takes minutes to simulate. Go straight to the
-    # prompt, keeping the ROM checksum test.
+    # prompt, keeping the BIOS's checksum test.
     soc.add_config("BIOS_NO_BOOT")
     soc.add_config("BIOS_NO_DELAYS")
+    return soc
+
+
+def build(build_dir, cpu_type=CPU_TYPES[0], jobs=os.cpu_count(), trace_cycles=0,
+          trace_from=0):
+    """Build the simulation and return the path of its binary.
+
+    The flash model holds the BIOS, which is compiled by the build itself, so
+    the build runs twice: first to compile the BIOS, then to build the
+    simulation with the flash model holding it. The BIOS is the same both
+    times (``deps.make_reproducible``).
+    """
+    build_dir = pathlib.Path(build_dir).resolve()
+    deps.ensure_all()
+    trace = bool(trace_cycles)
+    bios_bin = build_dir / "software" / "bios" / "bios.bin"
+    # Both passes build the same SoC, so that the BIOS in the flash matches
+    # the registers of the simulated one.
+    Builder(_soc(cpu_type, flash_init=[], trace=trace), output_dir=str(build_dir),
+            compile_gateware=False).build(run=False, build=False)
+    bios = bios_bin.read_bytes()
+    if len(bios) > PROGRAM_SIZE:
+        raise RuntimeError(f"the BIOS is {len(bios)} bytes, more than the "
+                           f"{PROGRAM_SIZE} bytes set aside in the flash")
+    soc = _soc(cpu_type, flash_init=bytes(PROGRAM_OFFSET) + bios, trace=trace)
     sim_config = SimConfig()
     sim_config.add_clocker("sys_clk", freq_hz=SYS_CLK_FREQ)
     sim_config.add_module("serial2console", "serial")
     builder = Builder(soc, output_dir=str(build_dir), compile_gateware=True)
-    builder.build(sim_config=sim_config, run=False, jobs=jobs)
+    trace_args = {}
+    if trace_cycles:
+        # A VCD of trace_cycles system clock cycles from cycle trace_from
+        # (LiteX takes picoseconds).
+        ps = 1e12 / SYS_CLK_FREQ
+        trace_args = dict(trace=True, trace_start=int(trace_from * ps),
+                          trace_end=int((trace_from + trace_cycles) * ps))
+    # LiteX compiles the model with -O0 by default; -O3 runs it several times
+    # faster, which the slow fetches from the flash need.
+    builder.build(sim_config=sim_config, run=False, jobs=jobs, opt_level="O3",
+                  **trace_args)
+    if bios_bin.read_bytes() != bios:
+        raise RuntimeError("the BIOS of the second build pass differs from the one "
+                           "in the flash model")
     gateware = pathlib.Path(builder.gateware_dir)
     # LiteX compiles the Verilated model only when it also runs it, so
     # compile it here and run it separately.

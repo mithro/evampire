@@ -199,7 +199,8 @@ Preamble and checksum generator
 .. _arch-microcontroller:
 
 Microcontroller
-   A :wikipedia:`RISC-V` core with its own program and data memory. It
+   A :wikipedia:`RISC-V` core with its own data memory, which runs its
+   program from an external SPI flash chip (:ref:`req-processor`). It
    reads frames from the receive buffer, writes frames to the transmit
    buffer, sets the address filter, and handles any higher-level network
    protocol in software. Its network traffic is below 1 Mbit/s.
