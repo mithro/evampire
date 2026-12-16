@@ -1,0 +1,187 @@
+"""Place and route the chip's RTL on gf180mcu with LibreLane.
+
+The flow runs inside wafer.space's ``gf180mcu-precheck`` image, pinned by its
+digest, which holds LibreLane, its tools and the gf180mcuD PDK. ``build``
+writes the chip's Verilog (``evampire_rtl.chip``) and a LibreLane
+configuration into ``build/asic/<cpu>``; ``run`` runs LibreLane's classic
+flow there: synthesis, floorplan, placement, clock tree, routing and the
+sign-off checks (DRC, LVS, timing).
+
+The result is a hard block, not yet a chip: its pins are LibreLane's I/O
+pins, not pads, and the Ethernet and power blocks are not in it.
+
+The data SRAM is eight ``gf180mcu_fd_ip_sram__sram512x8m8wm1`` macros
+(``evampire_rtl.sram``), placed by this module in two rows of four along the
+bottom of the block.
+
+Usage: uv run python -m evampire_rtl.asic [--cpu-type TYPE]
+
+SPDX-License-Identifier: Apache-2.0
+"""
+
+import argparse
+import json
+import os
+import pathlib
+import re
+import shutil
+import subprocess
+
+from evampire_rtl import chip
+from evampire_rtl.soc import CPU_TYPES
+from evampire_rtl.sram import MACRO
+
+IMAGE = ("ghcr.io/wafer-space/gf180mcu-precheck@sha256:"
+         "f5b6e2c3c8e307b7aa99b7d4fc8011455fb08390fa61a16033424b3f0671d063")
+PDK = "gf180mcuD"
+PDK_ROOT = "/workspace/gf180mcu"  # inside the image
+
+BUILD_DIR = pathlib.Path(__file__).resolve().parent.parent / "build" / "asic"
+DATA_DIR = pathlib.Path(__file__).resolve().parent / "asic_data"
+
+# The clock period, in ns: the 50 MHz that chip.py builds the BIOS for.
+CLOCK_PERIOD_NS = 1e9 / chip.SYS_CLK_FREQ
+
+# The block, in µm. The macros are 431.86 µm by 484.88 µm (their LEF).
+DIE = (2000, 1500)
+MACRO_SIZE = (431.86, 484.88)
+MACRO_ORIGIN = (60, 60)
+MACRO_GAP = (40, 40)
+# Routing keeps this far, in µm, from each macro on Metal3: the macros'
+# wide Metal3 power shapes need more space than the router gives an
+# ordinary edge (rule M3.2b). Their signal pins are on Metal2.
+MACRO_KEEPOUT = 2.0
+
+# The timing corners of the PDK's LibreLane configuration, by the Liberty
+# file of the macro that each uses.
+MACRO_LIB_CORNERS = {
+    "*_tt_025C_5v00": "tt_025C_5v00",
+    "*_ss_125C_4v50": "ss_125C_4v50",
+    "*_ff_n40C_5v50": "ff_n40C_5v50",
+}
+
+
+def _macro_instances(names):
+    """Place the macros named ``sram_r<row>_b<lane>`` in rows of lanes."""
+    instances = {}
+    for name in names:
+        row, lane = map(int, re.fullmatch(r"sram_r(\d+)_b(\d+)", name).groups())
+        x = MACRO_ORIGIN[0] + lane * (MACRO_SIZE[0] + MACRO_GAP[0])
+        y = MACRO_ORIGIN[1] + row * (MACRO_SIZE[1] + MACRO_GAP[1])
+        instances[name] = {"location": [round(x, 2), round(y, 2)],
+                           "orientation": "N"}
+    return instances
+
+
+def _keepouts(instances):
+    """Metal3 routing obstructions round the macros."""
+    k = MACRO_KEEPOUT
+    return [["Metal3", round(x - k, 2), round(y - k, 2),
+             round(x + MACRO_SIZE[0] + k, 2), round(y + MACRO_SIZE[1] + k, 2)]
+            for x, y in (i["location"] for i in instances.values())]
+
+
+def config(top, sources, macro_names):
+    """The LibreLane configuration, as a dict."""
+    ref = f"pdk_dir::libs.ref/gf180mcu_fd_ip_sram"
+    instances = _macro_instances(macro_names)
+    return {
+        "DESIGN_NAME": top,
+        "VERILOG_FILES": [f"dir::src/{s}" for s in sources],
+        "CLOCK_PORT": "clk",
+        "CLOCK_PERIOD": round(CLOCK_PERIOD_NS, 3),
+        "FP_SIZING": "absolute",
+        "DIE_AREA": [0, 0, DIE[0], DIE[1]],
+        "PL_TARGET_DENSITY_PCT": 40,
+        "MACROS": {
+            MACRO: {
+                "gds": [f"{ref}/gds/{MACRO}.gds"],
+                "lef": [f"{ref}/lef/{MACRO}.lef"],
+                # Its ports, so that lint and synthesis know the module.
+                "vh": [f"{ref}/verilog/{MACRO}__blackbox.v"],
+                "lib": {corner: [f"{ref}/lib/{MACRO}__{lib}.lib"]
+                        for corner, lib in MACRO_LIB_CORNERS.items()},
+                "instances": instances,
+            },
+        },
+        "PDN_MACRO_CONNECTIONS": ["sram_r.* VDD VSS VDD VSS"],
+        # LibreLane's grid script, which also connects Metal4 straps to the
+        # macros' Metal3 power pins (asic_data/pdn_cfg.tcl).
+        "PDN_CFG": "dir::pdn_cfg.tcl",
+        # Magic's stream-out of the SRAM macros leaves dozens of their
+        # internal cells as extra top cells; KLayout's is one clean cell.
+        "PRIMARY_GDSII_STREAMOUT_TOOL": "klayout",
+        "ROUTING_OBSTRUCTIONS": _keepouts(instances),
+        # Repair antennas to 20 % below the limit, not 10 %, in up to five
+        # passes: with the defaults one net was left 0.05 % over.
+        "GRT_ANTENNA_REPAIR_MARGIN": 20,
+        "GRT_ANTENNA_REPAIR_ITERS": 5,
+        # Sign-off DRC is KLayout's, the deck the wafer.space precheck runs.
+        # Magic's deck flags about 20 000 shapes inside the foundry's SRAM
+        # macros that KLayout's passes, and takes 12 minutes to do so.
+        "RUN_MAGIC_DRC": False,
+        "meta": {"version": 2},
+    }
+
+
+def build(cpu_type=CPU_TYPES[0], build_dir=BUILD_DIR):
+    """Write the chip's Verilog and the LibreLane configuration. Returns the
+    work directory."""
+    work = pathlib.Path(build_dir).resolve() / cpu_type
+    built = chip.build(work / "chip", cpu_type)
+    src = work / "src"
+    shutil.rmtree(src, ignore_errors=True)
+    src.mkdir(parents=True)
+    for name in built.sources:
+        text = (built.gateware_dir / name).read_text()
+        # Memory contents are loaded by file name, from the directory Yosys
+        # runs in, which LibreLane chooses; name them by their path in the
+        # container instead.
+        text = re.sub(r'\$readmemh\("([^"/]+)"',
+                      lambda m: f'$readmemh("/work/src/{m.group(1)}"', text)
+        (src / name).write_text(text)
+    for init in built.gateware_dir.glob("*.init"):
+        shutil.copyfile(init, src / init.name)
+    top_text = (src / built.sources[-1]).read_text()
+    macro_names = sorted(re.findall(rf"\b{MACRO}\s+(sram_r\d+_b\d+)\s*\(", top_text))
+    if not macro_names:
+        raise RuntimeError("no SRAM macros found in the chip's Verilog")
+    shutil.copyfile(DATA_DIR / "pdn_cfg.tcl", work / "pdn_cfg.tcl")
+    (work / "config.json").write_text(
+        json.dumps(config(built.top, built.sources, macro_names), indent=2) + "\n")
+    return work
+
+
+def run(work, log):
+    """Run LibreLane's classic flow on ``work`` in the pinned image."""
+    # The image's tools need root (its Nix store is root's), so the flow runs
+    # as root, with no network, and hands its files back afterwards, as
+    # silicon/hvtest/flow.py does. It runs from the image's own directory,
+    # where the wrapper of its tools finds the Nix flake that sets them up.
+    flow = (f"librelane --manual-pdk --pdk-root {PDK_ROOT} --pdk {PDK} "
+            f"--run-tag flow --overwrite /work/config.json")
+    own = f"chown -R {os.getuid()}:{os.getgid()} /work"
+    cmd = ["docker", "run", "--rm", "--network=none",
+           "-v", f"{work}:/work", IMAGE,
+           "sh", "-c", f"({flow}); rc=$?; {own}; exit $rc"]
+    with open(log, "w") as out:
+        return subprocess.run(cmd, stdout=out, stderr=subprocess.STDOUT).returncode
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--cpu-type", default=CPU_TYPES[0], choices=CPU_TYPES)
+    parser.add_argument("--config-only", action="store_true",
+                        help="write the configuration without running the flow")
+    args = parser.parse_args()
+    work = build(args.cpu_type)
+    print(f"configuration in {work / 'config.json'}")
+    if not args.config_only:
+        log = work / "flow.log"
+        code = run(work, log)
+        print(f"LibreLane exited with {code}; log in {log}")
+        raise SystemExit(code)
+
+
+if __name__ == "__main__":
+    main()
