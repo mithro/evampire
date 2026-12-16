@@ -65,6 +65,12 @@ def cell_liberty(variant):
             / f"{CELL_LIBRARY}__{CORNER}.lib")
 
 
+def sram_blackbox(variant, macro):
+    """The Verilog black box of a macro: its ports, without its behaviour."""
+    return (pathlib.Path(variant) / "libs.ref" / SRAM_LIBRARY / "verilog"
+            / f"{macro}__blackbox.v")
+
+
 def sram_macro_sizes(variant):
     """Return {macro name: (depth, width_um, height_um)} from the macros' LEF."""
     sizes = {}

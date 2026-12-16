@@ -1,0 +1,23 @@
+// The power grid of the block, layer by layer, and where the SRAM macros
+// and the standard cells join it. The dashed connection is the one that
+// asic_data/pdn_cfg.tcl adds to LibreLane's grid.
+digraph asic_power {
+    layout=neato
+    splines=false
+    node [shape=box, style="rounded,filled", fillcolor="#ffffff", fontname="sans-serif", fontsize=11, width=2.4, height=0.55]
+    edge [fontname="sans-serif", fontsize=10]
+
+    m5    [label="Metal5: horizontal straps,\n1.6 µm every 153 µm", pos="1.6,6!", fillcolor="#e8f0fe"]
+    m4    [label="Metal4: vertical straps,\n1.6 µm every 154 µm", pos="1.6,4.5!", fillcolor="#e8f0fe"]
+    rails [label="Metal1: cell rails,\n0.6 µm, every row", pos="0,3!"]
+    macro [label="SRAM macro: VDD, VSS\npins on Metal3", pos="3.6,3!", fillcolor="#fdebd0"]
+    cells [label="Standard cells", pos="0,1.5!"]
+
+    m5 -> m4 [dir=both, label="  vias"]
+    m4 -> rails [dir=both, xlabel="via stack  "]
+    m4 -> macro [dir=both, style=dashed]
+    // The dashed edge's label, as a node beside it so that it never
+    // overlaps the line.
+    vialabel [shape=plaintext, style="", label="Metal3–Metal4 vias", fontsize=10, width=1.4, height=0.3, pos="3.7,3.85!"]
+    rails -> cells [dir=both]
+}

@@ -1,0 +1,33 @@
+// How the RTL is placed and routed: chip.py writes the Verilog, asic.py the
+// LibreLane configuration, and the flow runs in the pinned precheck image.
+// Two columns, so the text stays readable on a narrow screen.
+digraph asic_flow {
+    layout=neato
+    splines=false
+    node [shape=box, style="rounded,filled", fillcolor="#ffffff", fontname="sans-serif", fontsize=11, width=2.2, height=0.55]
+    edge [fontname="sans-serif", fontsize=10]
+
+    chip    [label="chip.py: evampire.v,\ncore, ROM contents", pos="0,9!"]
+    config  [label="asic.py: config.json,\nmacro places, keep-outs", pos="3.2,9!"]
+    synth   [label="Synthesis\n(Yosys)", pos="0,7.5!", fillcolor="#e8f0fe"]
+    floor   [label="Floorplan, macros,\npower grid (OpenROAD)", pos="3.2,7.5!", fillcolor="#e8f0fe"]
+    place   [label="Placement and\nclock tree (OpenROAD)", pos="3.2,6!", fillcolor="#e8f0fe"]
+    route   [label="Routing\n(OpenROAD)", pos="0,6!", fillcolor="#e8f0fe"]
+    gds     [label="GDS\n(KLayout)", pos="0,4.5!", fillcolor="#e8f0fe"]
+    drc     [label="DRC\n(KLayout)", pos="0,3!", fillcolor="#e6f4ea"]
+    lvs     [label="LVS\n(Netgen)", pos="3.2,4.5!", fillcolor="#e6f4ea"]
+    sta     [label="Timing, 9 corners\n(OpenROAD)", pos="3.2,3!", fillcolor="#e6f4ea"]
+    report  [label="asic_report.py: results.csv,\nfloorplan.svg, timing.svg", pos="1.6,1.5!"]
+
+    chip -> synth
+    config -> floor
+    synth -> floor
+    floor -> place
+    place -> route
+    route -> gds
+    gds -> drc
+    route -> lvs
+    route -> sta
+    drc -> report
+    sta -> report
+}

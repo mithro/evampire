@@ -1,0 +1,72 @@
+name: RTL ASIC flow
+
+# Places and routes the default core with LibreLane in wafer.space's
+# precheck image, and fails if a sign-off check (DRC, LVS, antenna) fails
+# (evampire_rtl.asic.check_run), if setup timing fails at the typical
+# corner or hold timing at any corner; setup at ss and ff is reported only.
+# The image is about 11 GB and the flow takes an hour or more, so this
+# runs only when the RTL changes. `make -C rtl asic` runs every core.
+
+on:
+  push:
+    branches: [main]
+    paths: [rtl/**, .github/workflows/rtl-asic.yml]
+  pull_request:
+    paths: [rtl/**, .github/workflows/rtl-asic.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  asic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      # The runner's preinstalled toolchains that the flow does not use, to
+      # make room for the image.
+      - name: Free disk space
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+            /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          sudo docker image prune --all --force
+          df -h /
+
+      - uses: actions/checkout@v5
+
+      - uses: astral-sh/setup-uv@v6
+
+      # The pinned RISC-V GCC and picolibc, shared with the RTL workflow.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            rtl/build/deps/*
+            !rtl/build/deps/oss-cad-suite-*
+          key: rtl-deps-${{ hashFiles('rtl/evampire_rtl/deps.py', 'rtl/uv.lock') }}
+
+      - name: Pull the precheck image
+        working-directory: rtl
+        run: docker pull "$(uv run python -m evampire_rtl.asic --print-image)"
+
+      - name: Place and route the default core
+        working-directory: rtl
+        run: uv run python -m evampire_rtl.asic
+
+      - name: Results
+        if: always()
+        working-directory: rtl
+        run: |
+          uv run python -m evampire_rtl.asic_report --cpu-type vexriscv build/asic/report
+          cat build/asic/report/results.csv
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: asic-vexriscv
+          path: |
+            rtl/build/asic/vexriscv/flow.log
+            rtl/build/asic/vexriscv/config.json
+            rtl/build/asic/vexriscv/runs/flow/final/metrics.json
+            rtl/build/asic/vexriscv/runs/flow/*/reports
+            rtl/build/asic/report
