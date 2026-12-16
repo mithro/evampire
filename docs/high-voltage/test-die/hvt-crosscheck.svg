@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="634" viewBox="0 0 640 634" font-family="sans-serif" font-size="13">
+<rect width="640" height="634" fill="white"/>
+<text x="20" y="24" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">Second simulator minus first, by case</text>
+<rect x="250" y="50" width="360" height="484" rx="0" fill="none" stroke="#222222"/>
+<line x1="250.0" y1="50" x2="250.0" y2="534" stroke="#dddddd" stroke-width="1"/>
+<text x="250.0" y="551" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">-1</text>
+<line x1="310.0" y1="50" x2="310.0" y2="534" stroke="#dddddd" stroke-width="1"/>
+<text x="310.0" y="551" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">0</text>
+<line x1="370.0" y1="50" x2="370.0" y2="534" stroke="#dddddd" stroke-width="1"/>
+<text x="370.0" y="551" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">+1</text>
+<line x1="430.0" y1="50" x2="430.0" y2="534" stroke="#dddddd" stroke-width="1"/>
+<text x="430.0" y="551" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">+2</text>
+<line x1="490.0" y1="50" x2="490.0" y2="534" stroke="#dddddd" stroke-width="1"/>
+<text x="490.0" y="551" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">+3</text>
+<line x1="550.0" y1="50" x2="550.0" y2="534" stroke="#dddddd" stroke-width="1"/>
+<text x="550.0" y="551" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">+4</text>
+<line x1="610.0" y1="50" x2="610.0" y2="534" stroke="#dddddd" stroke-width="1"/>
+<text x="610.0" y="551" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">+5</text>
+<text x="430.0" y="572" text-anchor="middle" font-size="13" font-weight="normal" fill="#222222">Charon minus DEVSIM (V)</text>
+<text x="200" y="292.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#222222" transform="rotate(-90 200 292.0)"></text>
+<line x1="310.0" y1="50" x2="310.0" y2="534" stroke="#222222" stroke-width="1.2"/>
+<text x="242" y="70.0" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">Diode strip, 1e17</text>
+<text x="242" y="85.0" text-anchor="end" font-size="11" font-weight="normal" fill="#666666">DEVSIM 14.89 V</text>
+<circle cx="310.1" cy="72.0" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<rect x="268.5" y="68.8" width="6.4" height="6.4" rx="0" fill="white" stroke="#c0392b"/>
+<text x="242" y="114.0" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">Diode strip, 1e16</text>
+<text x="242" y="129.0" text-anchor="end" font-size="11" font-weight="normal" fill="#666666">DEVSIM 55.34 V</text>
+<circle cx="310.2" cy="116.0" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<rect x="301.2" y="112.8" width="6.4" height="6.4" rx="0" fill="white" stroke="#c0392b"/>
+<text x="242" y="158.0" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">Bare N-well edge</text>
+<text x="242" y="173.0" text-anchor="end" font-size="11" font-weight="normal" fill="#666666">DEVSIM 77.44 V</text>
+<circle cx="316.6" cy="160.0" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<rect x="356.6" y="156.8" width="6.4" height="6.4" rx="0" fill="white" stroke="#c0392b"/>
+<text x="242" y="202.0" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">NT20, P-well at the edge</text>
+<text x="242" y="217.0" text-anchor="end" font-size="11" font-weight="normal" fill="#666666">DEVSIM 18.07 V</text>
+<circle cx="335.8" cy="204.0" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<rect x="314.0" y="200.8" width="6.4" height="6.4" rx="0" fill="white" stroke="#c0392b"/>
+<text x="242" y="246.0" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">NT20, bare substrate</text>
+<text x="242" y="261.0" text-anchor="end" font-size="11" font-weight="normal" fill="#666666">DEVSIM 67.56 V</text>
+<circle cx="353.8" cy="248.0" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<rect x="378.8" y="244.8" width="6.4" height="6.4" rx="0" fill="white" stroke="#c0392b"/>
+<text x="242" y="290.0" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">NM1_6, Metal1 plate</text>
+<text x="242" y="305.0" text-anchor="end" font-size="11" font-weight="normal" fill="#666666">DEVSIM 92.23 V</text>
+<circle cx="331.6" cy="292.0" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<rect x="398.0" y="288.8" width="6.4" height="6.4" rx="0" fill="white" stroke="#c0392b"/>
+<text x="242" y="334.0" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">NR1_2, one ring</text>
+<text x="242" y="349.0" text-anchor="end" font-size="11" font-weight="normal" fill="#666666">DEVSIM 98.74 V</text>
+<circle cx="448.6" cy="336.0" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<rect x="551.6" y="332.8" width="6.4" height="6.4" rx="0" fill="white" stroke="#c0392b"/>
+<text x="242" y="378.0" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">DT20, deep N-well</text>
+<text x="242" y="393.0" text-anchor="end" font-size="11" font-weight="normal" fill="#666666">DEVSIM 94.25 V</text>
+<circle cx="314.8" cy="380.0" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<rect x="348.2" y="376.8" width="6.4" height="6.4" rx="0" fill="white" stroke="#c0392b"/>
+<text x="242" y="422.0" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">NW1p5, drawn P-well</text>
+<text x="242" y="437.0" text-anchor="end" font-size="11" font-weight="normal" fill="#666666">DEVSIM 51.88 V</text>
+<circle cx="326.8" cy="424.0" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<rect x="352.4" y="420.8" width="6.4" height="6.4" rx="0" fill="white" stroke="#c0392b"/>
+<text x="242" y="466.0" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">NP4, polysilicon plate (present model)</text>
+<text x="242" y="481.0" text-anchor="end" font-size="11" font-weight="normal" fill="#666666">DEVSIM 94.40 V</text>
+<circle cx="317.2" cy="468.0" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<rect x="373.4" y="464.8" width="6.4" height="6.4" rx="0" fill="white" stroke="#c0392b"/>
+<text x="242" y="510.0" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">NT20 under BD (present model)</text>
+<text x="242" y="525.0" text-anchor="end" font-size="11" font-weight="normal" fill="#666666">DEVSIM 62.85 V</text>
+<circle cx="310.6" cy="512.0" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<rect x="282.2" y="508.8" width="6.4" height="6.4" rx="0" fill="white" stroke="#c0392b"/>
+<circle cx="26.0" cy="590.0" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<text x="36" y="594" text-anchor="start" font-size="12" font-weight="normal" fill="#222222">ionisation integral on Charon's potential</text>
+<rect x="22.8" y="606.8" width="6.4" height="6.4" rx="0" fill="white" stroke="#c0392b"/>
+<text x="36" y="614" text-anchor="start" font-size="12" font-weight="normal" fill="#222222">Charon's own avalanche current</text>
+</svg>

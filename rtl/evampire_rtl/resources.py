@@ -104,7 +104,10 @@ def _yosys(script, cwd, log):
     env = dict(os.environ, TMPDIR=str(cwd))
     yosys = deps.ensure_oss_cad_suite() / "yosys"
     with open(log, "w") as out:
-        result = subprocess.run([str(yosys), "-q", "-s", str(script)], cwd=cwd,
+        # The script is named relative to cwd: its path, too, changes the
+        # result.
+        result = subprocess.run([str(yosys), "-q", "-s", pathlib.Path(script).name],
+                                cwd=cwd,
                                 env=env, stdout=out, stderr=subprocess.STDOUT)
     if result.returncode != 0:
         raise RuntimeError(f"Yosys failed with {result.returncode}; see {log}")
