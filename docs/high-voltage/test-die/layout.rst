@@ -201,6 +201,6 @@ through a Metal1 strap each.
          the green NAT layer round it, and part of CVNb. In the lower band
          stand CVN, the deep N-well CVD, and CVN2. Each has a Metal5 lead
          east to its pad and a Metal1 strap south to the bus of its band.
-         The first row of standard structures shows at the bottom.
+         The names of the first row of standard sites show at the bottom.
 
    The north-west corner: the two bands of large wells.
