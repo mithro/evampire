@@ -196,14 +196,16 @@ def _std_label(target):
 # :cell:`bi_t <gf180mcu_fd_io__bi_t>`.
 #
 # The I/O library documents its cells by type, so each I/O cell is listed
-# here with the page for its type. The standard cell libraries have one page
-# per cell, at an address made from the cell's name.
+# here with the page for its type. Each SRAM macro is listed with its own
+# page. The standard cell libraries have one page per cell, at an address
+# made from the cell's name.
 #
 # A cell that is neither listed nor in a standard cell library is a build
 # error, so add it to _CELL_PAGES first. A mistyped standard cell still builds,
 # to an address that does not exist; the link checker reports it.
 _PDK_DOCS = "https://gf180mcu-pdk.readthedocs.io/en/latest/"
 _IO_DOCS = f"{_PDK_DOCS}IPs/IO/gf180mcu_fd_io/"
+_SRAM_DOCS = f"{_PDK_DOCS}IPs/SRAM/gf180mcu_fd_ip_sram/"
 # The wafer.space identification cells, at the commit that
 # silicon/hvtest/ip/SOURCE.md records.
 _WS_CELLS = ("https://github.com/wafer-space/gf180mcu-project-template/tree/"
@@ -216,6 +218,12 @@ _CELL_PAGES = {
     "gf180mcu_fd_io__asig_5p0": f"{_IO_DOCS}analog.html",
     "gf180mcu_fd_io__dvdd": f"{_IO_DOCS}power.html",
     "gf180mcu_fd_io__dvss": f"{_IO_DOCS}power.html",
+    **{cell: f"{_SRAM_DOCS}cells/{cell}/{cell}.html" for cell in (
+        "gf180mcu_fd_ip_sram__sram64x8m8wm1",
+        "gf180mcu_fd_ip_sram__sram128x8m8wm1",
+        "gf180mcu_fd_ip_sram__sram256x8m8wm1",
+        "gf180mcu_fd_ip_sram__sram512x8m8wm1",
+    )},
     **{cell: f"{_WS_CELLS}{cell}" for cell in (
         "gf180mcu_ws_ip__marker",
         "gf180mcu_ws_ip__project_id",
@@ -251,6 +259,7 @@ def _cell_url(cell):
 _OSU_CELLS = "https://github.com/stineje/globalfoundries-pdk-libs-gf180mcu_osu_sc"
 _LIBRARY_PAGES = {
     "gf180mcu_fd_io": f"{_PDK_DOCS}IPs/IO/gf180mcu_fd_io/index.html",
+    "gf180mcu_fd_ip_sram": f"{_SRAM_DOCS}index.html",
     "gf180mcu_fd_sc_mcu7t5v0":
         f"{_PDK_DOCS}digital/standard_cells/gf180mcu_fd_sc_mcu7t5v0/index.html",
     "gf180mcu_fd_sc_mcu9t5v0":

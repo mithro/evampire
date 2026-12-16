@@ -358,11 +358,11 @@ uv run --with klayout python silicon/hvtest/export.py silicon/hvtest/structures.
 Every gf180mcu cell name uses `:cell:`, and `check_source.py` fails on one
 written as plain text. File names such as `gf180mcu_fd_io__bi_t.cdl` are
 not cell names. The PDK documents I/O cells by type, so `_CELL_PAGES` in
-`conf.py` names the page for each I/O cell, and the folder in the project
-template for each wafer.space identification cell. A cell missing from it is
-a build error. Standard cells need no entry: their address is made from the
-name. The build cannot tell a mistyped standard cell, which only
-`make linkcheck` reports.
+`conf.py` names the page for each I/O cell and each SRAM macro, and the
+folder in the project template for each wafer.space identification cell. A
+cell missing from it is a build error. Standard cells need no entry: their
+address is made from the name. The build cannot tell a mistyped standard
+cell, which only `make linkcheck` reports.
 
 Every gf180mcu library name uses `:library:` in the same way. `_LIBRARY_PAGES`
 in `conf.py` names the page for each library. A library that the PDK
