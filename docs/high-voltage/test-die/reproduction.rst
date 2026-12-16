@@ -170,7 +170,10 @@ first record lay 0.067 V from its recorded value. The second pass, at
 0.1 V, compared the same results again and did not rerun them. A case
 recorded with the present sweep code reproduces its recorded value
 exactly. The cases of the first record were run with an earlier voltage
-ramp, and differed by up to 0.07 V in the nine tried:
+ramp. Their straight sections repeat within 0.1 V, and their corner
+sections can differ by up to 1.2 V (:ref:`hv-test-predictions`). A
+mismatch of that size on a corner of the first record is that spread and
+not a fault of the rerun:
 
 .. code-block:: sh
 

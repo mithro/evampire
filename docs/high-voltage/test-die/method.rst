@@ -2388,9 +2388,9 @@ leaves the mean of the others. A reference all of whose copies break down
 on no die, for instance because they are shorted, is replaced by
 structures whose prediction equals its own within 2 % under every
 simulated process (:numref:`tab-hvt-stand-ins`). The copies of NT20 differ
-from it by up to 1.6 % in the simulation (NT20c under BD), which is the
-spread of the corner sections (:ref:`hv-test-predictions`), so a stand-in
-differs no more than a copy does.
+from it by up to 1.6 % in the simulation (NT20c under BD), within the
+spread of repeated corner sections (:ref:`hv-test-predictions`), so a
+stand-in differs no more than a copy does.
 
 The first row of stand-ins with a measured member is used, and the report
 names it. The decision of :numref:`tab-hvt-decision`

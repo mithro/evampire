@@ -510,13 +510,19 @@ structures is not a prediction.
 
 The corners differ because of an error in their simulation. DEVSIM's
 cylindrical node volumes are too large near the axis, which puts too much
-charge there and makes the field too high. Every corner value on these
-pages carries the error. The straight sections do not use those volumes.
-The branch ``hv/junction`` of gf180-tcad has a correction that uses the
-exact volumes, and no value on these pages comes from it. Trial runs of
-nine corners with the exact volumes are not in its records. In them the
+charge there and makes the field too high. Near the axis the ionisation
+integral then jumps from one bias point to the next, so two runs that step
+the voltage differently reach 1 at different voltages. Every corner value
+on these pages carries the error. The straight sections do not use those
+volumes.
+
+A correction with the exact volumes is in preparation in gf180-tcad, and no
+value on these pages comes from it. Trial runs of nine corners, NT20, NC0,
+NM1_6, DT20 and DC0 under BL and NT20, NC4, NW3 and DT20 under BD, are not
+in its records. In them the
 N-well corners under BL rise by less than 0.5 V. The corners of NT20 and
-NW3 under BD rise by up to 2 V, to the value of their straight edge. Those
+NW3 under BD rise by up to 2 V, to the value of their straight edge, and
+that of NC4 does not move. Those
 of the deep N-wells rise by 1 V for DT20 and 3 V for DC0. The agreement
 range of 15 % down and 25 % up is wider than each of these.
 
@@ -531,8 +537,8 @@ ring 1 is the current that P5 measures, and the well voltage at which it
 reaches 1 nA is the predicted punch-through voltage
 (:numref:`tab-hvt-p5`, :numref:`fig-hvt-p5`). The second value of each
 cell is the breakdown voltage with the ring grounded, where avalanche
-sets in. It is not a voltage the gap holds: at the narrow gaps the ring
-draws far more than 10 µA before it (:ref:`hv-test-method`). Where the first
+sets in. At the gaps up to 5 µm it is not a voltage the gap holds: the ring
+draws more than 10 µA before it (:ref:`hv-test-method`). Where the first
 value is above the second, or is a lower bound, the junction breaks down
 before the ring draws 1 nA. For the six structures under NAT, the values
 under AnL and AnD equal those under BL and BD, and
