@@ -98,8 +98,16 @@ def test_reads_wrong_at_divisor_2():
     """At divisor 2 the model's answer meets the PHY's sampling edge, which
     is why ``SPIFLASH_MIN_DIVISOR`` is 4. If this starts reading correctly,
     the limit can come down."""
-    addresses = [0, 1]
-    assert _read_words(2, addresses) != [_expected(a) for a in addresses]
+    for adr, word in zip([0, 1, 5], _read_words(2, [0, 1, 5])):
+        got = [(word >> (8 * i)) & 0xff for i in range(4)]
+        sent = INIT[adr * 4:adr * 4 + 4]
+        # The flash sends each byte most significant bit first. Read one bit
+        # late, every byte's lower 7 bits are the 7 bits the flash sent first,
+        # and its top bit is the last bit of the byte before.
+        for i in range(4):
+            assert got[i] & 0x7f == sent[i] >> 1
+            if i:
+                assert got[i] >> 7 == sent[i - 1] & 1
 
 
 @pytest.mark.parametrize("sys_clk_freq, divisor", [

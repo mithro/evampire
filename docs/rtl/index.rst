@@ -137,8 +137,9 @@ and the image size is that of ``bios.bin``. None of the three variants has
 a cache: the ``minimal`` VexRiscv leaves out the caches of LiteX's default
 VexRiscv, whose cost :doc:`resources` gives. The times were measured on
 one workstation and show only how long the test takes. SERV processes one
-bit at a time, so it needs many more clock cycles per instruction than the
-other two.
+bit at a time, so it needs more clock cycles per instruction than the other
+two, but every core spends most of its time fetching instructions from the
+SPI flash (:doc:`spi-flash`), so the three boot in similar times.
 
 Memories
 --------

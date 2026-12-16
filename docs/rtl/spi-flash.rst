@@ -41,9 +41,11 @@ LiteSPI describes it. The design uses only the plain read command,
      - Data from the flash
 
 :numref:`fig-rtl-spi-flash-read` shows one read. With chip select low, the
-chip sends the command byte and a 24-bit address, both on the rising
-edges of the clock. The flash then returns data from that address, one bit
-per clock, for as long as chip select stays low.
+chip sends the command byte and then a 24-bit address on MOSI, changing it
+on each falling edge of the clock, and the flash samples it on the rising
+edges. The flash then sends the data from that address on MISO in the same
+way, changed on falling edges and sampled by the chip on rising edges, for
+as long as chip select stays low.
 
 .. wavedrom::
    :name: fig-rtl-spi-flash-read
@@ -57,7 +59,7 @@ per clock, for as long as chip select stays low.
 
    { "signal": [
        { "name": "cs_n", "wave": "10.................1" },
-       { "name": "clk",  "wave": "0p.................l" },
+       { "name": "clk",  "wave": "0n.................l" },
        { "name": "mosi", "wave": "x3....4.......x....x",
          "data": ["command 0x03", "address, 24 bits"] },
        { "name": "miso", "wave": "z.............5....z",
@@ -75,7 +77,41 @@ cycles for one 32-bit read, measured in the read tests
 (``rtl/tests/test_spiflash.py``, which checks them). A read at the address
 after the last one
 continues the same command with 32 more clocks. A read anywhere else
-starts a new command, which first sends 32 bits of command and address.
+starts a new command, which first sends 32 bits of command and address
+(:numref:`fig-rtl-spi-flash-burst`). LiteSPI holds chip select low for up
+to 256 system clock cycles after a read, waiting for the next address; a
+read that comes later also starts a new command. The processors here ask
+for their next word well within that time.
+
+.. wavedrom::
+   :name: fig-rtl-spi-flash-burst
+   :caption: Two reads in a row: at the next address the flash carries on
+             sending (top); at any other address the chip starts a new
+             command (bottom). Lengths are not to scale.
+   :alt: Two timing diagrams. In the top one, chip select stays low and
+         MISO carries word n and then word n+1 straight after it. In the
+         bottom one, chip select goes high after word n and low again, MOSI
+         sends the command 0x03 and a new address, and only then does MISO
+         carry word m.
+
+   { "signal": [
+       ["Next address",
+         { "name": "cs_n", "wave": "0..............." },
+         { "name": "mosi", "wave": "x..............." },
+         { "name": "miso", "wave": "5...5...z.......",
+           "data": ["word n", "word n+1"] }
+       ],
+       {},
+       ["Other address",
+         { "name": "cs_n", "wave": "0...10.........." },
+         { "name": "mosi", "wave": "x....3.4...x...." ,
+           "data": ["0x03", "address m"] },
+         { "name": "miso", "wave": "5...z......5...z",
+           "data": ["word n", "word m"] }
+       ]
+     ],
+     "config": { "hscale": 1 }
+   }
 
 .. list-table:: System clock cycles for one 32-bit read from the flash
    :name: tab-rtl-spi-flash-cycles
@@ -156,11 +192,13 @@ passes give the same BIOS.
 Alternatives
 ------------
 
-* **A ROM on the chip.** Built from flip-flops, a ROM of the BIOS's size
-  takes about 12 mm² (:doc:`resources`). It needs no flash chip and runs at
-  the full clock, but it fixes the program at manufacture.
-* **SRAM loaded from the flash at power-up.** The BIOS's 23 KiB in the
-  foundry's SRAM macros take about 9.8 mm², plus a small boot loader. The
+* **A ROM on the chip.** The BIOS is 23.0 to 24.1 KiB, depending on the
+  core. Built from flip-flops at 63.66 µm² a bit (:ref:`rtl-sram-macros`),
+  a ROM of that size takes 12.0 to 12.5 mm². It needs no flash chip and
+  runs at the full clock, but it fixes the program at manufacture.
+* **SRAM loaded from the flash at power-up.** The same BIOS in the
+  foundry's SRAM macros takes 48 to 52 macros, tiled as the resource report
+  tiles a memory, or 9.8 to 10.5 mm², plus a small boot loader. The
   program then runs at the full clock.
 * **Four data lines (quad SPI).** Reading four bits per clock cuts the
   time per word about fourfold, for two more pins.

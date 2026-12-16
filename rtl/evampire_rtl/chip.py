@@ -95,7 +95,7 @@ class ChipPlatform(GenericPlatform):
 
 
 def build(build_dir, cpu_type=CPU_TYPES[0]):
-    """Build the chip's Verilog and the BIOS in its ROM.
+    """Build the chip's Verilog and the BIOS it runs from the SPI flash.
 
     Returns a ``ChipBuild``: the top module's name, every Verilog file (the
     processor core's sources, then the generated top) as names relative to

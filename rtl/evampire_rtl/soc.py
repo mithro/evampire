@@ -15,7 +15,7 @@ SPDX-License-Identifier: Apache-2.0
 
 import math
 
-from litex.soc.integration.soc import SoCRegion
+from litex.soc.integration.soc import SoCConstant, SoCRegion
 from litex.soc.integration.soc_core import SoCCore
 from litespi.modules import W25Q128JV
 from litespi.opcodes import SpiNorFlashOpCodes
@@ -97,11 +97,16 @@ class EvampireSoC(SoCCore):
         if spiflash_pads is None:
             spiflash_pads = platform.request("spiflash")
         self.mem_map["spiflash"] = SPIFLASH_ORIGIN
+        divisor = spiflash_divisor(sys_clk_freq)
         phy = LiteSPIPHY(spiflash_pads, SPIFLASH_MODULE,
                          device          = platform.device,
-                         default_divisor = spiflash_divisor(sys_clk_freq))
+                         default_divisor = divisor)
+        # add_spi_flash works out the clock it tells the software from
+        # clk_freq, with its own rounding; giving it the clock the PHY runs
+        # at keeps the two the same.
         self.add_spi_flash(mode="1x", module=SPIFLASH_MODULE, phy=phy,
-                           clk_freq=SPIFLASH_CLK_FREQ, with_master=False)
+                           clk_freq=sys_clk_freq / divisor, with_master=False)
+        self.constants["SPIFLASH_PHY_MIN_DIVISOR"] = SoCConstant(SPIFLASH_MIN_DIVISOR)
         # The BIOS lowers the SPI clock divisor at start-up until reads from
         # the flash fail. The processor runs from that flash, so its own
         # instruction fetches would fail first: keep the divisor set here.
