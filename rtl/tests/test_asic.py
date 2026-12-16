@@ -77,3 +77,66 @@ def test_summary_takes_the_worst_extraction_corner():
 def test_summary_clock_is_the_target_when_timing_is_met():
     row = asic_report.summary("serv", metrics())
     assert row["Clock at ss (MHz)"] == "50.0"
+
+
+SYNTH_LOG = """\
+20. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+
+21. Executing CHECK pass (checking for obvious problems).
+Checking module VexRiscv...
+{first}
+Found and reported {n_first} problems.
+
+181. Executing CHECK pass (checking for obvious problems).
+{later}
+Found and reported {n_later} problems.
+"""
+
+UNDRIVEN = [r"Warning: Wire VexRiscv.\IBusSimplePlugin_rspJoin_fetchRsp_isRvc"
+            " is used but has no driver.",
+            r"Warning: Wire VexRiscv.\CsrPlugin_mtvec_mode [1] is used but"
+            " has no driver."]
+
+
+def write_log(tmp_path, first=(), later=(), n_first=None, n_later=None):
+    path = tmp_path / "yosys-synthesis.log"
+    path.write_text(SYNTH_LOG.format(
+        first="\n".join(first), later="\n".join(later),
+        n_first=len(first) if n_first is None else n_first,
+        n_later=len(later) if n_later is None else n_later))
+    return path
+
+
+def test_check_allows_known_undriven_wires_of_that_core_only(tmp_path):
+    log = write_log(tmp_path, first=UNDRIVEN)
+    assert asic.check_synthesis(log, "vexriscv") == []
+    assert asic.check_synthesis(log, "serv") == UNDRIVEN
+
+
+def test_check_rejects_other_problems(tmp_path):
+    loop = "Warning: found logic loop in module VexRiscv:"
+    log = write_log(tmp_path, first=UNDRIVEN + [loop])
+    assert asic.check_synthesis(log, "vexriscv") == [loop]
+
+
+def test_check_rejects_any_problem_after_synthesis(tmp_path):
+    log = write_log(tmp_path, later=UNDRIVEN[:1])
+    assert asic.check_synthesis(log, "vexriscv") == UNDRIVEN[:1]
+
+
+def test_check_rejects_problems_it_cannot_see(tmp_path):
+    # A problem that Yosys counts but does not print as a warning.
+    log = write_log(tmp_path, n_later=1)
+    assert len(asic.check_synthesis(log, "serv")) == 1
+
+
+def test_check_needs_a_check_pass(tmp_path):
+    path = tmp_path / "yosys-synthesis.log"
+    path.write_text("1. Executing Verilog frontend.\n")
+    assert asic.check_synthesis(path, "serv") != []
+
+
+def test_only_cores_with_known_wires_skip_librelanes_check():
+    for cpu in ("vexriscv", "serv", "picorv32"):
+        cfg = asic.config("evampire", ["evampire.v"], NAMES, cpu)
+        assert cfg["ERROR_ON_SYNTH_CHECKS"] is (cpu not in asic.KNOWN_UNDRIVEN)

@@ -81,7 +81,43 @@ def _keepouts(instances):
             for x, y in (i["location"] for i in instances.values())]
 
 
-def config(top, sources, macro_names):
+# Wires that a core's upstream Verilog uses but never drives. Yosys's first
+# check, on the design as read, reports them; optimisation removes them and
+# the logic that reads them, and the checks after synthesis find nothing.
+# LibreLane can only stop on every check problem or on none, so for these
+# cores it is told not to, and check_synthesis() allows only these.
+KNOWN_UNDRIVEN = {
+    # VexRiscv_Min.v: the compressed-instruction flag of a core without
+    # compressed instructions, and the vectored-interrupt mode of mtvec.
+    "vexriscv": (r"VexRiscv\.\\IBusSimplePlugin_rspJoin_fetchRsp_isRvc",
+                 r"VexRiscv\.\\CsrPlugin_mtvec_mode \[[01]\]"),
+}
+
+
+def check_synthesis(log_path, cpu_type):
+    """Return the synthesis check problems that are not allowed: every
+    problem of the checks after the first, and those of the first that
+    KNOWN_UNDRIVEN does not name."""
+    allowed = [re.compile(rf"Warning: Wire {w} is used but has no driver\.")
+               for w in KNOWN_UNDRIVEN.get(cpu_type, ())]
+    passes = re.split(r"\n[\d.]+ Executing CHECK pass[^\n]*\n",
+                      pathlib.Path(log_path).read_text())[1:]
+    if not passes:
+        return ["no CHECK pass in the synthesis log"]
+    bad = []
+    for i, text in enumerate(passes):
+        found = re.search(r"Found and reported (\d+) problems", text)
+        warnings = re.findall(r"^Warning: .*$", text[:found.start()], re.M)
+        if len(warnings) != int(found.group(1)):
+            bad.append(f"check pass {i + 1}: {found.group(0)}, but "
+                       f"{len(warnings)} warnings")
+        for line in warnings:
+            if i > 0 or not any(a.fullmatch(line) for a in allowed):
+                bad.append(line)
+    return bad
+
+
+def config(top, sources, macro_names, cpu_type=None):
     """The LibreLane configuration, as a dict."""
     ref = f"pdk_dir::libs.ref/gf180mcu_fd_ip_sram"
     instances = _macro_instances(macro_names)
@@ -120,6 +156,8 @@ def config(top, sources, macro_names):
         # Magic's deck flags about 20 000 shapes inside the foundry's SRAM
         # macros that KLayout's passes, and takes 12 minutes to do so.
         "RUN_MAGIC_DRC": False,
+        # check_synthesis() checks the synthesis instead, for these cores.
+        "ERROR_ON_SYNTH_CHECKS": cpu_type not in KNOWN_UNDRIVEN,
         "meta": {"version": 2},
     }
 
@@ -148,7 +186,7 @@ def build(cpu_type=CPU_TYPES[0], build_dir=BUILD_DIR):
         raise RuntimeError("no SRAM macros found in the chip's Verilog")
     shutil.copyfile(DATA_DIR / "pdn_cfg.tcl", work / "pdn_cfg.tcl")
     (work / "config.json").write_text(
-        json.dumps(config(built.top, built.sources, macro_names), indent=2) + "\n")
+        json.dumps(config(built.top, built.sources, macro_names, cpu_type), indent=2) + "\n")
     return work
 
 
@@ -184,6 +222,14 @@ def main():
     if not args.config_only:
         log = work / "flow.log"
         code = run(work, log)
+        synth_log = (work / "runs" / "flow" / "06-yosys-synthesis"
+                     / "yosys-synthesis.log")
+        if synth_log.exists():
+            bad = check_synthesis(synth_log, args.cpu_type)
+            for line in bad:
+                print(f"synthesis check: {line}")
+            if bad and code == 0:
+                code = 1
         print(f"LibreLane exited with {code}; log in {log}")
         raise SystemExit(code)
 
