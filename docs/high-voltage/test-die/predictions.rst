@@ -673,6 +673,29 @@ no record holds one below 1 µm.
    :header-rows: 1
    :widths: 30 40 30
 
+An independent check solved the field of the drawn outline itself in three
+dimensions, with its own program, under BL (:numref:`tab-hvt-mc-outline`).
+At the middle of a straight side it gives 76.3 V for NT20, against 76.0 V
+for the edge section. At the corners it differs from the corner sections:
+
+* A cut corner of a plain well holds 4 V to 7 V less than its arc, and under
+  a Metal1 plate about the same.
+* A square corner holds about 9 V more than its section, and about 16 V
+  more under a Metal1 plate.
+* NT20 and NC15 hold the same on the coarser mesh, so the breakdown voltage may stop rising at
+  a cut shorter than the sections suggest.
+
+These values are estimates to about 5 %. They fall by 2 V to 3 V from the
+coarser mesh to the finer one, the N+ ring is left out and the oxide is
+simplified. No value of the prediction tables comes from them.
+
+.. csv-table:: Corner breakdown of the drawn outline in three dimensions
+               against the corner section, under BL
+   :name: tab-hvt-mc-outline
+   :file: hvt-tab-mc-outline.csv
+   :header-rows: 1
+   :widths: 14 32 18 18 18
+
 A few cases have no result: their runs failed or stopped short of breakdown,
 and the tables mark them (:numref:`tab-hvt-pred-source`). The structures
 with three or more rings took hours each, because the solver needs small
@@ -779,7 +802,8 @@ silicon. These limits bound what it can say:
   stands in for a 90° vertex and is probably pessimistic, and the 135°
   vertices of every other structure are not simulated at all, which makes
   their predictions optimistic. The design rules allow only 45° edges on a
-  well, so a product would have the same vertices.
+  well, so a product would have the same vertices. Estimates on the drawn
+  outline give the size of both errors (:numref:`tab-hvt-mc-outline`).
 * A floating ring is simulated with the ionisation path ending at the
   ring.
 * The Metal5 lead and the leads to second pads are left out. They cross the
@@ -820,7 +844,9 @@ Open questions
   layer.
 * What does a vertex of 90° or 135° hold against the smooth arc of a
   corner section? The section of 1 µm radius is a probably pessimistic
-  stand-in for the first, and nothing represents the second.
+  stand-in for the first, and nothing in the prediction tables represents
+  the second. The estimates of :numref:`tab-hvt-mc-outline` cover both under
+  BL alone.
 * How large is the model's error in each regime on this process? The
   one-sided junctions of :numref:`tab-hvt-mc-onesided` give its sign and
   size against a closed form, not against silicon.

@@ -4,7 +4,7 @@ hvt-tab-p5.csv        punch-through to a grounded ring, from p5.json if
                       import_predictions.py --p5 has written it; "not yet
                       simulated" otherwise.
 hvt-tab-mc-cap.csv, -corner.csv, -ceiling.csv, -source.csv,
--onesided.csv, -radius.csv   the values of model_checks.json, which is
+-onesided.csv, -outline.csv, -radius.csv   the values of model_checks.json, which is
                       edited by hand: the numbers of the reviews, with the
                       record each comes from or the statement that none
                       holds it (its key "source"). -radius.csv holds the corner
@@ -97,6 +97,7 @@ SHARP = 1.0                    # um, the radius that stands in for a square corn
 TITLES = {"capacitance": "Capacitance (tab-hvt-mc-cap)",
           "ceiling": "Ceiling under D (tab-hvt-cap-sens)",
           "corner": "Sharp corner (tab-hvt-mc-corner)",
+          "outline": "Drawn outline (tab-hvt-mc-outline)",
           "one_sided": "One-sided junctions (tab-hvt-mc-onesided)"}
 
 
@@ -131,9 +132,20 @@ def radius_table():
     return tb.write(rows)
 
 
+def outline_table():
+    rows = [["Structure", "Corner", "Corner section (V)",
+             "Drawn outline, 0.2 µm mesh (V)",
+             "Drawn outline, 0.12 µm mesh (V)"]]
+    for name, what, coarse, fine in CHECKS["outline"]["rows"]:
+        rows.append([name, what, corner_now(name, "BL").removesuffix(" V"),
+                     f"{coarse:.1f}", "–" if fine is None else f"{fine:.1f}"])
+    return tb.write(rows)
+
+
 def tables():
     out = check_tables()
     out["hvt-tab-mc-onesided.csv"] = onesided_table()
     out["hvt-tab-mc-radius.csv"] = radius_table()
+    out["hvt-tab-mc-outline.csv"] = outline_table()
     out["hvt-tab-p5.csv"] = p5_table()
     return out

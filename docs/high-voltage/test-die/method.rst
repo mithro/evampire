@@ -2480,7 +2480,17 @@ simulated as a cylinder of 1 µm radius,
 far smaller than the depletion region of 4 µm to 6 µm at breakdown. The
 section is a thin post whose field converges from all round, while a 90°
 vertex is a wedge, so its prediction is probably pessimistic: a measured
-value above it is expected. :numref:`tab-hvt-mc-radius` gives the
+value above it is expected.
+
+Under BL the difference can exceed the 15 % of "the same". By the estimates
+on the drawn outline (:numref:`tab-hvt-mc-outline`), the ratio of NC0 to
+NT20 would be about 0.9, where the sections predict 0.69. That of NM1_6C0
+would be about 1.3, where they predict 0.96. A ratio of a square corner
+that "disagrees" upwards by this much is therefore no evidence against the
+process assumption. No square corner takes part in the decision on the deep
+layer.
+
+:numref:`tab-hvt-mc-radius` gives the
 corner section at radii of 1 µm, 2 µm, 4 µm, 8 µm and 15 µm. The corner
 series NC0, NC2, NC4, NT20 and NC15 is read against it by hand, each
 measured value beside the simulated section of the same nominal radius,

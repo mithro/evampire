@@ -3,3 +3,4 @@ Capacitance (tab-hvt-mc-cap),"mithro/gf180-tcad, results/hv-junction/capacitance
 Ceiling under D (tab-hvt-cap-sens),"estimate with no committed record: the same script, with the depth of the deep P layer and deep N-well changed"
 Sharp corner (tab-hvt-mc-corner),"last point: mithro/gf180-tcad, results/hv-junction/main.json, case NC0|BL|corner, reached_v 36.34 V; integral, slope and extrapolation: estimate with no committed record; converged value: predictions.json (record annulus128.json)"
 One-sided junctions (tab-hvt-mc-onesided),"integral at 1e15, 1e16 and 1e17 cm⁻³: mithro/gf180-tcad, results/hv-junction/diodes.json (commit a44971fc57c3), keys 1e+15, 1e+16 and 1e+17, bv_v; at 3.56e15 cm⁻³: estimate with no committed record; closed form: computed by pred_extra.py"
+Drawn outline (tab-hvt-mc-outline),"estimate with no committed record: the independent check's own three-dimensional solver, 16 December 2026, under BL, without the N+ ring and with a simplified oxide"
