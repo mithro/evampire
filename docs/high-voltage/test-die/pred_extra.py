@@ -7,12 +7,9 @@ hvt-tab-mc-cap.csv, -corner.csv, -ceiling.csv, -source.csv,
 -onesided.csv, -radius.csv   the values of model_checks.json, which is
                       edited by hand: the numbers of the reviews, with the
                       record each comes from or the statement that none
-                      holds it (its key "source"). Its key "corner_radius" is written once
-                      the radius sensitivity runs end, as {"note": text,
-                      "cases": [{"structure": NAME, "process": PROCESS,
-                      "radius_um": number, "volts": number or null}]};
-                      while it is absent the table reads "not yet
-                      simulated".
+                      holds it (its key "source"). -radius.csv holds the corner
+                      predictions of the plain wells in the order of
+                      their radius, from predictions.json.
 
 figures.py calls this module; it writes no files itself.
 
@@ -95,12 +92,12 @@ def check_tables():
             "hvt-tab-mc-source.csv": tb.write(src)}
 
 
-RADII = (0.5, 1.0, 2.0, 4.0)   # radii of the sensitivity run
+RADII = ("NC0", "NC2", "NC4", "NT20", "NC15")   # the plain well at each corner radius
+SHARP = 1.0                    # um, the radius that stands in for a square corner
 TITLES = {"capacitance": "Capacitance (tab-hvt-mc-cap)",
           "ceiling": "Ceiling under D (tab-hvt-cap-sens)",
           "corner": "Sharp corner (tab-hvt-mc-corner)",
-          "one_sided": "One-sided junctions (tab-hvt-mc-onesided)",
-          "corner_radius": "Corner radius (tab-hvt-mc-radius)"}
+          "one_sided": "One-sided junctions (tab-hvt-mc-onesided)"}
 
 
 def closed_form(n):
@@ -126,16 +123,11 @@ def onesided_table():
 def radius_table():
     rows = [["Corner radius of the section (µm)", "Section and process",
              "Corner breakdown (V)"]]
-    cases = CHECKS.get("corner_radius", {}).get("cases")
-    if not cases:
-        return tb.write(rows + [[f"{r:g}", "–", "not yet simulated"]
-                                for r in RADII])
-    for c in sorted(cases, key=lambda c: (c["structure"], c["process"],
-                                          c["radius_um"])):
-        v = c.get("volts")
-        rows.append([f"{c['radius_um']:g}",
-                     f"{c['structure']} under {c['process']}",
-                     "no result" if v is None else f"{v:.1f}"])
+    for proc in ("BD", "BL"):
+        for name in RADII:
+            rows.append([f"{STRUCTS[name]['corner'] or SHARP:g}",
+                         f"{name} under {proc}",
+                         corner_now(name, proc).removesuffix(" V")])
     return tb.write(rows)
 
 

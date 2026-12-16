@@ -341,11 +341,6 @@ def test_model_check_records():
         if r["record"]:
             key = r["record"].split("key ")[1]
             assert round(diodes[key]["bv_v"], 2) == r["integral_v"]
-    radius = json.loads((rec / "radius.json").read_text())["cases"]
-    for c in px.CHECKS["corner_radius"]["cases"]:
-        if c["radius_um"] < 8:
-            case = f"NC0r{c['radius_um']:.1f}|{c['process']}|corner"
-            assert round(radius[case]["bv_v"], 1) == c["volts"], case
     cap = json.loads((rec / "capacitance.json").read_text())
     mc = px.CHECKS["capacitance"]
     assert mc["volts"] == cap["bias_v"]

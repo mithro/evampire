@@ -2,9 +2,8 @@
  "source": {
   "capacitance": "mithro/gf180-tcad, results/hv-junction/capacitance.json, read at commit 1d88f7c59496 (branch hv/junction), written by experiments/hv-junction/capacitance.py: keys bias_v, L.over_model and D.over_model",
   "ceiling": "estimate with no committed record: the same script, with the depth of the deep P layer and deep N-well changed",
-  "corner": "last point: mithro/gf180-tcad, results/hv-junction/main.json, case NC0|BL|corner, reached_v 36.34 V; integral, slope and extrapolation: estimate with no committed record; converged value: predictions.json (record sharp.json)",
-  "one_sided": "integral at 1e15, 1e16 and 1e17 cm\u207b\u00b3: mithro/gf180-tcad, results/hv-junction/diodes.json (commit a44971fc57c3), keys 1e+15, 1e+16 and 1e+17, bv_v; at 3.56e15 cm\u207b\u00b3: estimate with no committed record; closed form: computed by pred_extra.py",
-  "corner_radius": "mithro/gf180-tcad, results/hv-junction/radius.json (commit a44971fc57c3), cases NC0r0.5 to NC0r4.0, bv_v; 8 \u00b5m: predictions.json, NT20 corner"
+  "corner": "last point: mithro/gf180-tcad, results/hv-junction/main.json, case NC0|BL|corner, reached_v 36.34 V; integral, slope and extrapolation: estimate with no committed record; converged value: predictions.json (record annulus128.json)",
+  "one_sided": "integral at 1e15, 1e16 and 1e17 cm\u207b\u00b3: mithro/gf180-tcad, results/hv-junction/diodes.json (commit a44971fc57c3), keys 1e+15, 1e+16 and 1e+17, bv_v; at 3.56e15 cm\u207b\u00b3: estimate with no committed record; closed form: computed by pred_extra.py"
  },
  "capacitance": {
   "note": "N-well capacitance per area, simulated over the published model, without the deep P layer under the N-well (L) and with it (D); depletion approximation of profile1d.py on the fitted doping family",
@@ -103,71 +102,6 @@
     "integral_v": 265.08,
     "record": "diodes.json, key 1e+15",
     "review_estimate_v": 265.0
-   }
-  ]
- },
- "corner_radius": {
-  "note": "Cylindrical sections of the plain N-well at several radii, 128-bit; the 8 um row is the corner section of NT20. gf180-tcad record radius.json (0.5 to 4 um, cases NC0r0.5 to NC0r4.0) and predictions.json (8 um).",
-  "cases": [
-   {
-    "structure": "NC0",
-    "process": "BD",
-    "radius_um": 0.5,
-    "volts": 45.4
-   },
-   {
-    "structure": "NC0",
-    "process": "BD",
-    "radius_um": 1.0,
-    "volts": 46.0
-   },
-   {
-    "structure": "NC0",
-    "process": "BD",
-    "radius_um": 2.0,
-    "volts": 53.4
-   },
-   {
-    "structure": "NC0",
-    "process": "BD",
-    "radius_um": 4.0,
-    "volts": 59.8
-   },
-   {
-    "structure": "NC0",
-    "process": "BD",
-    "radius_um": 8.0,
-    "volts": 61.2
-   },
-   {
-    "structure": "NC0",
-    "process": "BL",
-    "radius_um": 0.5,
-    "volts": 45.4
-   },
-   {
-    "structure": "NC0",
-    "process": "BL",
-    "radius_um": 1.0,
-    "volts": 46.1
-   },
-   {
-    "structure": "NC0",
-    "process": "BL",
-    "radius_um": 2.0,
-    "volts": 53.7
-   },
-   {
-    "structure": "NC0",
-    "process": "BL",
-    "radius_um": 4.0,
-    "volts": 61.1
-   },
-   {
-    "structure": "NC0",
-    "process": "BL",
-    "radius_um": 8.0,
-    "volts": 67.0
    }
   ]
  }
