@@ -6,7 +6,8 @@ directory given:
 - ``results.csv``: logic, timing at each process corner, and the sign-off
   checks, one row per core;
 - ``floorplan.svg``: each core's block, with the SRAM macros and the
-  density of its logic cells.
+  density of its logic cells;
+- ``timing.svg``: the setup slack of each core at each process corner.
 
 The flow is not run by CI, so these files are written by hand after a run
 of every core, as ``make -C rtl asic`` does.
@@ -35,6 +36,8 @@ LOGIC_CLASSES = ("multi_input_combinational_cell", "sequential_cell",
 # Process corners, and the names LibreLane gives them for each extraction
 # corner (min_, nom_ and max_ wiring).
 CORNERS = {"tt": "tt_025C_5v00", "ss": "ss_125C_4v50", "ff": "ff_n40C_5v50"}
+CORNER_NAMES = {"tt": "tt, 25 °C, 5.0 V", "ss": "ss, 125 °C, 4.5 V",
+                "ff": "ff, −40 °C, 5.5 V"}
 
 # Cells that are not logic, by name, for the density map.
 NOT_LOGIC = re.compile(r"__(fill|filltie|endcap|tap|antenna)|"
@@ -77,6 +80,9 @@ def summary(cpu, metrics):
         "DRC errors": metrics["klayout__drc_error__count"],
         "LVS errors": lvs,
         "Antenna nets": metrics["antenna__violating__nets"],
+        # Over every corner; warnings, not sign-off failures.
+        "Max cap pins": metrics["design__max_cap_violation__count"],
+        "Max slew pins": metrics["design__max_slew_violation__count"],
     }
 
 
@@ -144,6 +150,44 @@ def floorplan_svg(panels):
     return "\n".join(out) + "\n"
 
 
+def timing_svg(rows):
+    """Setup slack at each process corner, a group of bars per core."""
+    lo = min(-4.0, min(float(r[f"Setup slack {c} (ns)"]) for r in rows for c in CORNERS))
+    hi = max(14.0, max(float(r[f"Setup slack {c} (ns)"]) for r in rows for c in CORNERS))
+    left, top, plot_h, bar, group_gap = 60, 20, 260, 34, 40
+    colours = {"tt": "#1f6fb4", "ss": "#c0392b", "ff": "#2e8b57"}
+    group_w = bar * len(CORNERS)
+    width = left + len(rows) * (group_w + group_gap) + 10
+    height = top + plot_h + 40 + 24 * len(CORNERS)
+
+    def y(v):
+        return top + (hi - v) / (hi - lo) * plot_h
+
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
+           f'width="{width}" height="{height}" font-family="sans-serif" font-size="14">']
+    for v in range(int(lo // 2 * 2), int(hi) + 1, 2):
+        out.append(f'<line x1="{left}" y1="{y(v):.1f}" x2="{width - 10}" y2="{y(v):.1f}" '
+                   f'stroke="{"#000000" if v == 0 else "#dddddd"}"/>')
+        out.append(f'<text x="{left - 6}" y="{y(v) + 5:.1f}" text-anchor="end">{v}</text>')
+    out.append(f'<text x="14" y="{top + plot_h / 2:.0f}" text-anchor="middle" '
+               f'transform="rotate(-90 14 {top + plot_h / 2:.0f})">setup slack (ns)</text>')
+    for i, r in enumerate(rows):
+        x0 = left + group_gap / 2 + i * (group_w + group_gap)
+        for j, c in enumerate(CORNERS):
+            v = float(r[f"Setup slack {c} (ns)"])
+            y0, y1 = sorted((y(0), y(v)))
+            out.append(f'<rect x="{x0 + j * bar + 2:.1f}" y="{y0:.1f}" width="{bar - 4}" '
+                       f'height="{y1 - y0:.1f}" fill="{colours[c]}"/>')
+        out.append(f'<text x="{x0 + group_w / 2:.1f}" y="{top + plot_h + 22}" '
+                   f'text-anchor="middle" font-weight="bold">{r["Core"]}</text>')
+    for j, c in enumerate(CORNERS):
+        ly = top + plot_h + 50 + 24 * j
+        out.append(f'<rect x="{left}" y="{ly - 12}" width="16" height="16" fill="{colours[c]}"/>')
+        out.append(f'<text x="{left + 22}" y="{ly + 1}">{CORNER_NAMES[c]}</text>')
+    out.append("</svg>")
+    return "\n".join(out) + "\n"
+
+
 def report(docs_dir, cpus=CPU_TYPES, build_dir=asic.BUILD_DIR):
     docs_dir = pathlib.Path(docs_dir)
     docs_dir.mkdir(parents=True, exist_ok=True)
@@ -161,6 +205,7 @@ def report(docs_dir, cpus=CPU_TYPES, build_dir=asic.BUILD_DIR):
         writer.writeheader()
         writer.writerows(rows)
     (docs_dir / "floorplan.svg").write_text(floorplan_svg(panels))
+    (docs_dir / "timing.svg").write_text(timing_svg(rows))
 
 
 def main():

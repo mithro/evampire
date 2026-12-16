@@ -55,7 +55,9 @@ def metrics(**override):
             for corner, lib in asic_report.CORNERS.items():
                 m[f"{name}__corner:{x}_{lib}"] = 5.0
     m.update({"design__lvs_error__count": 0, "klayout__drc_error__count": 0,
-              "antenna__violating__nets": 0})
+              "antenna__violating__nets": 0,
+              "design__max_cap_violation__count": 0,
+              "design__max_slew_violation__count": 0})
     m.update(override)
     return m
 
