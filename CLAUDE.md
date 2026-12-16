@@ -60,12 +60,15 @@ must stop the push.
 
 ### RTL
 
-`rtl/` is a `uv` project. It needs Verilator, a `riscv64-unknown-elf` GCC
-and the libevent, json-c and zlib development headers.
+`rtl/` is a `uv` project. It needs Verilator and the libevent, json-c and
+zlib development headers. It downloads the rest into `rtl/build`: a pinned
+RISC-V GCC (xPack `riscv-none-elf-gcc`), picolibc, and the gf180mcu PDK
+libraries (about 2 GB, for `make resources`).
 
 ```sh
 make -C rtl test            # every test, including a BIOS boot per CPU
 make -C rtl sim CPU=serv    # build one CPU and run it to the BIOS prompt
+make -C rtl resources       # memory and logic on gf180mcu, against budgets
 ```
 
 - Every LiteX package is pinned in `rtl/pyproject.toml` to a source
@@ -74,6 +77,10 @@ make -C rtl sim CPU=serv    # build one CPU and run it to the BIOS prompt
 - The processor core is a parameter: every change must pass with all of
   `CPU_TYPES` in `rtl/evampire_rtl/soc.py`.
 - Every memory costs gf180mcu die area: keep memory sizes as parameters.
+  `make -C rtl resources` measures every CPU, fails if one is over its
+  budget in `rtl/budgets.toml`, and rewrites the tables in
+  `docs/rtl/resources/`. Commit those tables; CI fails if they are stale.
+  A change that needs a higher budget raises it in the same pull request.
 - `docs/rtl/` documents the RTL. A change to the RTL updates its page in
   the same pull request.
 

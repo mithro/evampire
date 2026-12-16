@@ -1,0 +1,14 @@
+Memory,Words × bits,Bits,"Ports (read, write)",As flip-flops (mm²),As SRAM macros (mm²)
+rom,5839 × 32,186848,"1, 0",11.895,—
+VexRiscv.IBusCachedPlugin_cache.banks_0,1024 × 32,32768,"1, 1",2.086,1.675
+sram,1024 × 32,32768,"1, 1",2.086,1.675
+VexRiscv.dataCache_1.ways_0_data_symbol0,1024 × 8,8192,"1, 1",0.522,0.419
+VexRiscv.dataCache_1.ways_0_data_symbol1,1024 × 8,8192,"1, 1",0.522,0.419
+VexRiscv.dataCache_1.ways_0_data_symbol2,1024 × 8,8192,"1, 1",0.522,0.419
+VexRiscv.dataCache_1.ways_0_data_symbol3,1024 × 8,8192,"1, 1",0.522,0.419
+VexRiscv.IBusCachedPlugin_cache.ways_0_tags,128 × 22,2816,"1, 1",0.179,0.348
+VexRiscv.dataCache_1.ways_0_tags,128 × 22,2816,"1, 1",0.179,0.348
+VexRiscv.RegFilePlugin_regFile,32 × 32,1024,"2, 1",0.065,—
+storage,16 × 10,160,"1, 1",0.010,0.201
+storage_1,16 × 10,160,"1, 1",0.010,0.201
+mem,9 × 7,63,"1, 0",0.004,—
