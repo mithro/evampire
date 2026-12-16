@@ -5,8 +5,9 @@
 Reads silicon/hvtest/hvtest.oas and manifest.json and writes into OUTDIR, by default
 docs/high-voltage/test-die/layout/:
 
-  hvt-l-die.png         every drawn layer of the die without the dummy fill, with the number of its
-                        group at each structure
+  hvt-l-die.png         the wells, implants, polysilicon and metals of the die without the dummy
+                        fill, with the number of its group at each structure; the 6 V area, the
+                        contacts and the vias are in the close-ups alone
   hvt-l-die-layers.png  three views of the die: silicon, metal, and the file with its dummy fill
   hvt-l-corner-sw.png   the south-west corner: contacted rings, second pads, identification cells
   hvt-l-corner-nw.png   the north-west corner: the large wells
@@ -17,6 +18,7 @@ docs/high-voltage/test-die/layout/:
   hvt-l-source.txt      the checksum of the file read, which figures.py compares
   hvt-l-NAME.svg        one close-up per structure, copies excepted (closeups.py)
 
+A close-up or table of an earlier run that is not written again is removed from OUTDIR.
 The same file gives the same output on every run. The font is the one built into Pillow.
 
 SPDX-License-Identifier: Apache-2.0
@@ -138,7 +140,7 @@ def save(img, path):
 
 
 def numbered(die, man, groups):
-    """die.png: all drawn layers, and the group number beside each structure."""
+    """die.png: the layers of ALL, and the group number beside each structure."""
     scale = 1.0
     v = View(die, (0, 0, *man["die"]), scale)
     v.layers(ALL)
@@ -160,11 +162,11 @@ def three(die, man):
     scale, parts = 0.38, []
     for title, names, fill in (("Silicon and polysilicon", ds.SILICON, False),
                                ("Metal and pad openings", ds.METALS, False),
-                               ("As submitted, with dummy fill", ALL, True)):
+                               ("As submitted, with dummy fill", ds.FILLED, True)):
         v = View(die, (0, 0, *man["die"]), scale)
         v.layers(names, fill)
         parts.append((title, v.done()))
-    return framed(parts, ALL + ("pad",), 500, scale, size=22)
+    return framed(parts, ds.FILLED + ("pad",), 500, scale, size=22)
 
 
 def corner(die, box, scale):
@@ -186,7 +188,8 @@ def main(argv):
     texts["hvt-l-source.txt"] = "hvtest.oas sha256 " + hashlib.sha256(
         (HERE / "hvtest.oas").read_bytes()).hexdigest() + "\n"
     for old in out.iterdir():
-        if old.suffix in (".svg", ".csv") and old.name not in texts:
+        if old.name.startswith("hvt-l-") and old.suffix in (".svg", ".csv") \
+                and old.name not in texts:     # a structure no longer on the die
             old.unlink()
     for name, text in sorted(texts.items()):
         (out / name).write_text(text, encoding="utf-8")

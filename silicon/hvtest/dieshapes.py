@@ -19,6 +19,7 @@ STYLES = {
     "nat": ("#2c5c46", "#2e8b57", "NAT layer"),
     "nplus": ("#ff8f2e", "#f5b46e", "N+ contact"),
     "pplus": ("#a9d0ff", "#7fa7d6", "P+ ring"),
+    "dummy": ("#8d95a3", "#b3b9c0", "dummy active silicon"),
     "poly": ("#d66bf0", "#c9a0dc", "polysilicon"),
     "dualgate": ("#d8d8d8", "#8a8a8a", "6 V area"),
     "contact": ("#333333", "#333333", "contact"),
@@ -36,6 +37,7 @@ DRAWN = {"dnwell": L.DNWELL, "nwell": L.NWELL, "pwell": L.LVPWELL, "nat": L.NAT,
          "pad": L.PAD}
 SILICON = ("dnwell", "nwell", "pwell", "nat", "pplus", "nplus", "poly")
 METALS = ("metal1", "metal2", "metal3", "metal4", "metal5")
+FILLED = SILICON[:-1] + ("dummy",) + SILICON[-1:] + METALS    # with the dummy fill
 
 
 class Die:
@@ -75,6 +77,11 @@ class Die:
         if name in ("nplus", "pplus"):
             comp = self.layer(cell, L.COMP)
             return (comp & self.layer(cell, L.NPLUS if name == "nplus" else L.PPLUS)).merged()
+        if name == "dummy":
+            return self.fill(L.COMP).merged()
+        if name == "active":
+            got = self.layer(cell, L.COMP)
+            return (got + self.fill(L.COMP) if fill else got).merged()
         if name == "via":
             got = kdb.Region()
             for v in L.VIAS:

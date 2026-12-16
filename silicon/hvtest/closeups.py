@@ -21,6 +21,7 @@ import tdkit  # noqa: E402  (the groups of the structures page)
 
 INK, GREY, PAPER = "#222222", "#666666", "#f7f9fb"
 SIDE, GAP, LEFT, TOP = 306, 12, 8, 46
+UNDER = "#1f3fa8"
 BARS = (2, 5, 10, 20, 50, 100)
 
 
@@ -119,11 +120,11 @@ def text(x, y, s, size=12, anchor="start", fill=INK, weight="", halo=False):
 def legend(items, y):
     out, x = [], LEFT
     for key in items:
-        _, colour, name = ds.STYLES[key]
+        _, colour, name = ds.STYLES.get(key, ("", UNDER, "Metal1 under Metal2"))
         wide = 22 + len(name) * 6.6 + 16
         if x + wide > 2 * SIDE + GAP + 2 * LEFT:
             x, y = LEFT, y + 20
-        if key in ("nat", "dualgate"):
+        if key in ("nat", "dualgate", "under"):
             box = f'fill="none" stroke="{colour}" stroke-width="1.4" stroke-dasharray="4 2"'
         else:
             box = f'fill="{colour}" stroke="{GREY}" stroke-width="0.8"'
@@ -172,6 +173,13 @@ def closeup(die, site):
         if got and die.um2(seen) > 0.5:
             body.append(got)
             used.append(key)
+    under = b.region("metal1")      # a plate or contact ring that a Metal2 plate covers
+    under = kdb.Region([x for x in under.each() if 2 * (
+        kdb.Region(x) & b.region("metal2")).area() > x.area()])
+    if not under.is_empty() and "m2" in p["plates"]:
+        body.append(f'<path d="{b.path(under)}" fill="none" stroke="{UNDER}" '
+                    'stroke-width="1.5" stroke-dasharray="4 2.5"/>')
+        used.append("under")
     got = b.dots("via")
     if got:
         body.append(got)

@@ -46,8 +46,8 @@ def pads(die, man):
     for poly in die.region("pad").each():
         b = poly.bbox()
         if b.width() * k < 200:     # the seal ring has an opening round the whole die
-            found[(round(b.center().x * k), round(b.center().y * k))] = b.width() * k
-    want = {(round(x), round(y)) for _, _, x, y in out}
+            found[(round(b.center().x * k, 2), round(b.center().y * k, 2))] = b.width() * k
+    want = {(round(x, 2), round(y, 2)) for _, _, x, y in out}
     if set(found) != want:
         raise SystemExit(f"pad openings and manifest differ: {sorted(set(found) ^ want)[:4]}")
     return out, sorted(set(found.values()))
@@ -130,15 +130,21 @@ def areas(die, man, rows):
              ("Standard structures", outline([s for s in real if s not in big]), "#fbd9b5"),
              ("Identification cells", ids, "#8e44ad"),
              ("Leads, labels and substrate bus", metal, "#7f97d8")]
+    known = {"Probe pads": len(rows) * 100.0 ** 2,
+             "Identification cells": sum((c["bbox"][2] - c["bbox"][0])
+                                         * (c["bbox"][3] - c["bbox"][1])
+                                         for c in man["id_cells"])}
     left, out = whole, []
     for name, region, colour in parts:
         got = left & region
+        # only the metal may lie over another part; the rest must be whole and on the die
+        full = known.get(name, die.um2(region.merged()))
+        if region is not metal and abs(die.um2(got) - full) > 1:
+            raise SystemExit(f"{name}: {die.um2(got):.0f} um2 of {full:.0f} um2 lie on the "
+                             "die and clear of the other parts")
         out.append((name, die.um2(got), colour))
         left = left - region
     out.append(("Spacing, with dummy fill", die.um2(left), "#e3e8ed"))
-    total = sum(a for _, a, _ in out)
-    if abs(total - w * h) > 1:
-        raise SystemExit(f"the parts add up to {total} um2, the die has {w * h}")
     return out
 
 
@@ -169,23 +175,37 @@ def layer_rows(die, man):
     """Use of each layer: shapes and share of the die drawn, and the share with the fill."""
     use = {"dnwell": "Deep N-well structures and two large wells",
            "nwell": "Wells, floating rings, and the contact band of a deep N-well",
-           "pwell": "The drawn P-well series",
+           "pwell": "The drawn P-well series, NW0V and DW1p5",
            "nat": "Silicon kept free of P-well",
-           "dualgate": "Thick-oxide area of the 6 V group",
+           "dualgate": "Thick-oxide area of the 6 V group and CVNV",
            "nplus": "Contact of each well", "pplus": "Substrate ring of each structure",
            "poly": "Field plates and the gate of NGP4",
            "contact": "Silicon and polysilicon to Metal1",
            "metal1": "Plates, rings, substrate bus", "metal2": "Plates and second-pad leads",
-           "metal3": "Via stacks", "metal4": "Via stacks", "metal5": "Pads and well leads"}
+           "metal3": "Via stacks of the pads and leads",
+           "metal4": "Via stacks of the pads and leads",
+           "metal5": "Pads, names and well leads"}
+    use = {"active": "N+ contacts, P+ rings and the taps of contacted rings", **use}
+    frame = [c for c in die.ly.each_cell()
+             if c.name == "sealring" or c.name.startswith("gf180mcu_ws_ip__")]
+    if len(frame) != 1 + len(man["id_cells"]):
+        raise SystemExit(f"seal ring and identification cells: found {len(frame)}")
     whole = man["die"][0] * man["die"][1]
-    rows = [["Layer", "Drawn for", "Shapes", "Drawn (% of the die)", "With dummy fill (%)"]]
+    rows = [["Layer", "Drawn for, in the structures", "Shapes", "Drawn (% of the die)",
+             "Of it in the seal ring and ID cells (%)", "With dummy fill (%)"]]
     for key, what in use.items():
         r = die.region(key)
-        filled = key in ds.METALS + ("poly",)
+        filled = key in ds.METALS + ("poly", "active")
         full = die.um2(die.region(key, fill=True)) if filled else None
-        name = ds.STYLES[key][2]
+        name = "active silicon" if key == "active" else ds.STYLES[key][2]
+        edge = kdb.Region()
+        for c in frame:
+            for i in die.top.each_inst():
+                if i.cell.name == c.name:
+                    edge += die.region(key, c).transformed(i.cplx_trans)
         rows.append([name[0].upper() + name[1:], what, f"{r.count():,}".replace(",", " "),
                      f"{100 * die.um2(r) / whole:.2f}",
+                     f"{100 * die.um2(edge.merged()) / whole:.2f}",
                      "–" if full is None else f"{100 * full / whole:.1f}"])
     return rows
 
