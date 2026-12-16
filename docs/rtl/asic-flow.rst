@@ -21,7 +21,8 @@ writes the chip's Verilog, as for :doc:`resources`, and
 ``evampire_rtl/asic.py`` writes the LibreLane configuration: the clock,
 the block size, where each SRAM macro goes, and the settings of
 :numref:`tab-rtl-asic-settings`. LibreLane's classic flow then synthesises
-the design to the 7-track 5 V standard cells, places the macros and the
+the design to the 7-track 5 V standard cells
+(:library:`gf180mcu_fd_sc_mcu7t5v0`), places the macros and the
 cells, builds the clock tree and routes with OpenROAD [RTL-OPENROAD]_,
 writes the GDS and checks its design rules with KLayout [RTL-KLAYOUT]_,
 compares it with the netlist with Netgen [RTL-NETGEN]_, and checks the
@@ -87,8 +88,10 @@ Floorplan
 :numref:`fig-rtl-asic-floorplan` shows the block for each core. The eight
 macros sit in two rows of four, 60 µm from the bottom and left edges and
 40 µm apart, and the logic fills the strip above them and the channels
-between them. Each macro is 431.86 µm by 484.88 µm (its LEF), and has all
-its signal pins on Metal2 along its bottom edge.
+between them. Each macro,
+:cell:`sram512x8m8wm1 <gf180mcu_fd_ip_sram__sram512x8m8wm1>`, is
+431.86 µm by 484.88 µm (its LEF), and has all its signal pins on Metal2
+along its bottom edge.
 
 .. figure:: asic/floorplan.svg
    :name: fig-rtl-asic-floorplan
@@ -273,7 +276,8 @@ The counts of pins over their capacitance and slew limits in
 LibreLane's configuration for gf180mcuD limits every net to 0.2 pF, but
 the clock pin of each macro alone is 0.298 pF (its Liberty file), so the
 clock nets to the macros exceed it whatever drives them. The clock buffers
-that drive them, ``clkbuf_16``, are rated to 3.8 pF.
+that drive them, :cell:`clkbuf_16 <gf180mcu_fd_sc_mcu7t5v0__clkbuf_16>`,
+are rated to 3.8 pF.
 
 Alternatives
 ------------
