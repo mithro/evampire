@@ -1520,7 +1520,7 @@ The 90 % is closer to breakdown than the 80 % of P2, because the sweep
 also ends on the substrate current, at a tenth of the level that defines
 breakdown. A punch-through voltage above the limit is not read in this
 sweep: under BD that is the 58.6 V of the gap of 5 µm, against a limit
-near 55 V (:numref:`tab-hvt-p5`). The report then gives "none" up to the
+near 57 V (:numref:`tab-hvt-p5`). The report then gives "none" up to the
 end of the sweep, and the last sweep of the procedure reads it. Where the
 current goes names the
 mechanism: punch-through current leaves by the ring pad, and avalanche
@@ -2160,11 +2160,8 @@ within 15 % of 1, the ratio of a plate or ring that adds nothing. The
 plate of the first row is predicted at 1.27 under L, so a measured ratio
 from 1.08 to 1.15 lies within 15 % of 1.27 and of 1.
 
-The D prediction of a design can lie a little below 1, down to 0.95. A
-ratio of 1.13 then exceeds by the first test where the prediction is 0.97,
-since it lies more than 15 % above that, and still fits D through the
-comparison with 1. The reason therefore states what was compared and leaves
-the count out. When every measured design
+The reason then states what was compared and leaves the count of designs
+that exceed out. When every measured design
 fits both, the breakdown voltages show nothing. One plate in the first
 pass can do so. The capacitance call beside it then does not decide
 alone.
@@ -2215,10 +2212,10 @@ if that plate exceeds. Whether a structure lies above the agreement range of its
 prediction in volts is reported beside the ratios, without deciding.
 
 As a worked example, take process BD with every N-well that is not capped
-reading 0.8 times its prediction. The plain wells then stand near 49 V
-and the capped designs near 61 V. All 33 designs exceed, at ratios near
-1.2. The highest third over the lowest third is 1.0, the ratios lie
-within a few per cent of each other, and 61 V is the predicted cap, so
+reading 0.8 times its prediction. The plain wells then stand near 50 V
+and the capped designs near 63 V. All 33 designs exceed, at ratios near
+1.25. The highest third over the lowest third is 1.0, the ratios lie
+within a few per cent of each other, and 63 V is the predicted cap, so
 the breakdown voltages point to D. Alone they leave the deep layer
 undecided. A capacitance ratio of 1.0 at 10 V lies above the threshold of
 0.925 (:numref:`tab-hvt-layer-rule`) and calls D, and the result is then
@@ -2241,9 +2238,8 @@ reference. The simulation records no place of breakdown, so that
 voltage test stands in for a well that D limits at its bottom. Some
 wells that pass it have a corner predicted at nearly the same voltage
 under L and may show the edge under D; light at their edge is not
-counted. A well near the 5 % line, such as NW2 just outside it, falls on
-either side within the 1.6 % by which copies of one layout differ in
-the simulation. The wells that pass include every capped design and,
+counted. A well near the 5 % line, such as NC4 just inside it, would fall
+on the other side with a small change of the model. The wells that pass include every capped design and,
 under B, the plain reference and the corner of 15 µm among the
 photographed copies. Light
 at the edge or at the corner vertices of a capped design selects L: the
@@ -2258,7 +2254,7 @@ and under D alike, and under An so does the surface of a well outside NAT
 An on NT20c or NR3_2b, therefore contradicts the simulation under both
 assumptions. The reason names the structure and says that the record is
 not counted. If the layer caps the wells well below the simulated
-61 V, the bottom can limit such a well too; the note then questions a
+63 V, the bottom can limit such a well too; the note then questions a
 true photograph, and the photograph of the ring design still decides.
 A record of ``bottom`` on a well without a simulated
 prediction is named and not counted either. The deep N-well DT20c shows
@@ -2394,16 +2390,16 @@ about 1 % of the mean of the copies' predictions. A copy lost on a die
 leaves the mean of the others. A reference all of whose copies break down
 on no die, for instance because they are shorted, is replaced by
 structures whose prediction equals its own within 2 % under every
-simulated process (:numref:`tab-hvt-stand-ins`). The copies of NT20 differ
-from it by up to 1.6 % in the simulation (NT20c under BD), within the
-spread of repeated corner sections (:ref:`hv-test-predictions`), so a
-stand-in differs no more than a copy does.
+simulated process (:numref:`tab-hvt-stand-ins`). The 2 % is
+far inside the 15 % of "the same", so a stand-in cannot change a verdict
+by itself.
 
 The first row of stand-ins with a measured member is used, and the report
 names it. The decision of :numref:`tab-hvt-decision`
-uses the same stand-ins for the values of groups 1 and 4. NT1, NA0p6C0
-and DC0 are not stand-ins: their predictions differ, by 40 %, 31 % and
-3.5 % under BL.
+uses the same stand-ins for the values of groups 1 and 4. NT1 and NA0p6C0
+are not stand-ins: their predictions differ, by 40 % and 31 % under BL. DC0
+is not one either, although its prediction equals that of DT20: its square
+corners have vertices that the simulation does not hold.
 
 .. list-table:: Stand-ins for a reference that breaks down on no die
    :name: tab-hvt-stand-ins
@@ -2590,7 +2586,7 @@ script can be tried without silicon. Those files are not measurements.
 Each breakdown sweep is an ideal diode at the predicted voltage with a
 spread of 3 % between dies. A structure without a value under the family
 takes that of the structure whose section it shares: a copy its
-original's, NH10 and NH35 that of NT20, and NAR5_2 that of NR5_2. A large
+original's, and NH10 and NH35 that of NT20. A large
 well takes the value of the smallest well of its kind, CVN3 or CVNA3, and
 a deep N-well that of DT5. In the oxide sweep of the example the
 polysilicon plate conducts at 140 V and the metal plates hold 150 V;

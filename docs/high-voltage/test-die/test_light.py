@@ -246,7 +246,7 @@ def test_ratio_that_fits_both_shows_nothing():
     """One plate in the first pass at 1.10 or 1.13 lies within 15 % of 1
     and of the 1.27 of L: no pointer, and a capacitance call beside it
     does not decide. The reason names what was compared, and no count of
-    designs that exceed, as 1.13 does a D prediction of 0.97.
+    designs that exceed.
     At 1.0 it points to D and at 1.3 to L."""
     class One:
         notes = []

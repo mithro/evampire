@@ -535,7 +535,8 @@ check".
    * - Fourth
      - The square-corner section is a thin post, probably pessimistic,
        while the 135° vertices are not modelled at all
-     - The direction stated for each kind of corner; a radius sweep added
+     - The direction stated for each kind of corner; the corner section at
+       several radii
        (:numref:`tab-hvt-mc-radius`)
    * - Fourth
      - The oxide under a polysilicon plate tied to the well may see up to
@@ -769,8 +770,8 @@ check".
    * - Light check
      - The page equated a D prediction within 5 % of the plain
        reference's with a well that D limits at its bottom; the
-       predictions hold no place of breakdown, and NW2 lies 0.04 V
-       outside the line
+       predictions hold no place of breakdown, and a well can lie close
+       to the line
      - Stated as a voltage test that stands in for the place, with
        its edge cases (:ref:`hv-test-method`)
 

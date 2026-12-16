@@ -437,7 +437,8 @@ as well.
          values are those of the prediction tables.
 
    Predicted breakdown voltage of the plain, corner, drawn P-well, NAT and
-   6 V structures.
+   6 V structures. Where edge and corner coincide, the square covers the
+   circle.
 
 .. figure:: hvt-pred-bv2.svg
    :name: fig-hvt-pred-bv2
@@ -447,7 +448,8 @@ as well.
          process, a bar for the band of each family, and an open triangle
          where a sweep ended without breakdown.
 
-   Predicted breakdown voltage of the plates, rings and gated diodes.
+   Predicted breakdown voltage of the plates, rings and gated diodes. Where
+   edge and corner coincide, the square covers the circle.
 
 .. figure:: hvt-pred-bv3.svg
    :name: fig-hvt-pred-bv3
@@ -516,7 +518,8 @@ measures on single sections. Halving the spacing from 0.1 µm lowers the
 corner of NT20 under BL from 67.1 V to 66.2 V, or 1.2 %. A mesh of 0.02 µm
 at the junction under the well lowers its edge under BD from 62.9 V to
 62.6 V, or 0.5 %. The deep N-wells use the mesh of 0.02 µm, and one of
-0.01 µm moves DT20 by less than 0.1 V. The agreement range of 15 % down and
+0.01 µm moves DT20 by less than 0.1 V. No check covers the corners of
+1 µm and 2 µm radius. The agreement range of 15 % down and
 25 % up is wider than each of these.
 
 For the contacted rings, the structures with a pad on ring 1, the
@@ -629,7 +632,7 @@ Only under BL do the terminations differ, in ways the die can test:
 * A gated plate held at 0 V lowers the breakdown voltage below that of
   the plain well.
 * Oxide charge of 10\ :sup:`11` cm\ :sup:`-2` moves the breakdown voltages
-  by 7 V at most. It moves the onset of a floating ring 5 µm from the well
+  by 9 V at most. It moves the onset of a floating ring 5 µm from the well
   much further, from 58.8 V to 34.3 V (:numref:`tab-hvt-pt-range`).
 
 Sharp corners are the exception to these results
@@ -816,8 +819,7 @@ Open questions
   layer.
 * What does a vertex of 90° or 135° hold against the smooth arc of a
   corner section? The section of 1 µm radius is a probably pessimistic
-  stand-in for the first, and nothing represents the second. The radius
-  run of :numref:`tab-hvt-mc-radius` bounds the first.
+  stand-in for the first, and nothing represents the second.
 * How large is the model's error in each regime on this process? The
   one-sided junctions of :numref:`tab-hvt-mc-onesided` give its sign and
   size against a closed form, not against silicon.

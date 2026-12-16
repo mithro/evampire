@@ -45,9 +45,9 @@ Limits of the group
 -------------------
 
 Every uncovered strip is 0.6 µm wide, and a structure with more rings has
-more of them; the structures cannot tell which strip failed. One corner
-section of :ref:`NAR5_2 <hvt-s-nar5-2>` is not resolved, and the table of
-its entry marks it.
+more of them; the structures cannot tell which strip failed. The edge
+section of :ref:`NAR5_2 <hvt-s-nar5-2>` with oxide charge gave no result,
+and the table of its entry marks it.
 
 .. _hvt-s-nar1-2:
 
@@ -724,9 +724,8 @@ Predicted
 
 Limits
    Eleven uncovered strips lie beside the rings and the well, so it is the
-   structure most exposed to P-well in a narrow strip. Its corner section
-   under BL is not resolved, and its edge section with oxide charge gave no
-   result; the table marks both.
+   structure most exposed to P-well in a narrow strip. Its edge section with
+   oxide charge gave no result, and the table marks it.
 
 .. list-table:: NAR5_2: predicted breakdown voltage by process
    :name: tab-hvt-sp-nar5-2
