@@ -142,3 +142,57 @@ def test_only_cores_with_known_wires_skip_librelanes_check():
     for cpu in ("vexriscv", "serv", "picorv32"):
         cfg = asic.config("evampire", ["evampire.v"], NAMES, cpu)
         assert cfg["ERROR_ON_SYNTH_CHECKS"] is (cpu not in asic.KNOWN_UNDRIVEN)
+
+
+def test_check_reports_a_pass_without_a_count(tmp_path):
+    path = tmp_path / "yosys-synthesis.log"
+    path.write_text("21. Executing CHECK pass (checking for obvious problems).\n"
+                    "Checking module VexRiscv...\n")
+    assert asic.check_synthesis(path, "vexriscv") == [
+        "check pass 1 has no count of problems"]
+
+
+def test_signoff_fails_on_any_violation_or_missing_metric():
+    clean = {name: 0 for name in asic.SIGNOFF_METRICS}
+    assert asic.check_signoff(clean) == []
+    assert asic.check_signoff({**clean, "antenna__violating__nets": 1}) == [
+        "antenna__violating__nets = 1"]
+    missing = dict(clean)
+    del missing["design__lvs_error__count"]
+    assert asic.check_signoff(missing) == ["design__lvs_error__count = missing"]
+
+
+def write_run(work, synth_log=True, metrics=None):
+    import json
+    flow = work / "runs" / "flow"
+    if synth_log:
+        d = flow / "07-yosys-synthesis"
+        d.mkdir(parents=True)
+        (d / "yosys-synthesis.log").write_text(
+            SYNTH_LOG.format(first="", later="", n_first=0, n_later=0))
+    if metrics is not None:
+        (flow / "final").mkdir(parents=True)
+        (flow / "final" / "metrics.json").write_text(json.dumps(metrics))
+
+
+def test_run_check_finds_the_synthesis_log_at_any_step(tmp_path):
+    write_run(tmp_path, metrics={name: 0 for name in asic.SIGNOFF_METRICS})
+    assert asic.check_run(tmp_path, "vexriscv") == []
+
+
+def test_run_check_fails_without_its_inputs(tmp_path):
+    problems = asic.check_run(tmp_path, "vexriscv")
+    assert "no synthesis log in the run" in problems
+    assert "no final metrics.json in the run" in problems
+
+
+def test_run_check_fails_on_an_antenna_violation(tmp_path):
+    write_run(tmp_path, metrics={**{n: 0 for n in asic.SIGNOFF_METRICS},
+                                 "antenna__violating__pins": 2})
+    assert asic.check_run(tmp_path, "serv") == [
+        "sign-off: antenna__violating__pins = 2"]
+
+
+def test_macros_that_do_not_fit_are_an_error():
+    with pytest.raises(ValueError):
+        asic._macro_instances([f"sram_r{r}_b0" for r in range(4)])

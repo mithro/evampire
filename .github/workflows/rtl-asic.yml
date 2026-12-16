@@ -1,7 +1,8 @@
 name: RTL ASIC flow
 
 # Places and routes the default core with LibreLane in wafer.space's
-# precheck image, and fails if a sign-off check (DRC, LVS, antenna) fails.
+# precheck image, and fails if a sign-off check (DRC, LVS, antenna) fails
+# (evampire_rtl.asic.check_run). Timing is reported, not checked.
 # The image is about 11 GB and the flow takes an hour or more, so this
 # runs only when the RTL changes. `make -C rtl asic` runs every core.
 
@@ -12,6 +13,9 @@ on:
   pull_request:
     paths: [rtl/**, .github/workflows/rtl-asic.yml]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   asic:

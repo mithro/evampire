@@ -22,11 +22,10 @@ writes the chip's Verilog, as for :doc:`resources`, and
 the block size, where each SRAM macro goes, and the settings of
 :numref:`tab-rtl-asic-settings`. LibreLane's classic flow then synthesises
 the design to the 7-track 5 V standard cells
-(:library:`gf180mcu_fd_sc_mcu7t5v0`), places the macros and the
-cells, builds the clock tree and routes with OpenROAD [RTL-OPENROAD]_,
-writes the GDS and checks its design rules with KLayout [RTL-KLAYOUT]_,
-compares it with the netlist with Netgen [RTL-NETGEN]_, and checks the
-timing.
+(:library:`gf180mcu_fd_sc_mcu7t5v0`). OpenROAD [RTL-OPENROAD]_ places the
+macros and the cells, builds the clock tree, routes and checks the timing.
+KLayout [RTL-KLAYOUT]_ writes the GDS and checks its design rules, and
+Netgen [RTL-NETGEN]_ compares it with the netlist.
 
 .. graphviz:: asic-flow.dot
    :name: fig-rtl-asic-flow
@@ -43,13 +42,15 @@ timing.
 
    make -C rtl asic      # every core, then the results in docs/rtl/asic
 
-``make -C rtl asic`` needs Docker, downloads the image (about 11 GB) the
-first time. On a workstation with 88 threads each core took between half
-an hour (SERV) and an hour (VexRiscv), of which 15 to 22 minutes was the
-design-rule check of the eight macros and up to 35 minutes the timing
-repair after the clock tree. The ``RTL
-ASIC flow`` workflow on GitHub places and routes the default core on every
-pull request that changes the RTL, and fails if a sign-off check fails.
+``make -C rtl asic`` needs Docker, and downloads the image (about 11 GB)
+the first time. On a workstation with 88 threads, running two cores at
+once, each core took between half an hour (SERV) and an hour (VexRiscv).
+Of that, 15 to 22 minutes is the design-rule check of the eight macros,
+and up to half an hour the timing repair after the clock tree.
+``asic.py`` fails the run if a sign-off check of
+:ref:`rtl-asic-signoff` fails; it reports the timing but does not fail on
+it. The ``RTL ASIC flow`` workflow on GitHub runs it for the default core on
+every pull request that changes the RTL.
 
 .. list-table:: Settings that differ from LibreLane's defaults for gf180mcuD
    :name: tab-rtl-asic-settings
@@ -76,8 +77,9 @@ pull request that changes the RTL, and fails if a sign-off check fails.
    * - ``RUN_MAGIC_DRC``: off
      - The design-rule check is KLayout's (:ref:`rtl-asic-signoff`).
    * - ``GRT_ANTENNA_REPAIR_MARGIN`` 20 %, ``GRT_ANTENNA_REPAIR_ITERS`` 5
-     - With the defaults (10 %, three passes) one net was left 0.05 % over
-       its antenna limit.
+     - Antenna repair aims further below the limit, in more passes, than
+       the defaults (10 %, three passes), which can leave a net just over
+       its limit.
    * - ``ERROR_ON_SYNTH_CHECKS``: off for VexRiscv
      - Three wires in its Verilog are never driven; ``asic.py`` checks the
        synthesis instead (:ref:`rtl-asic-signoff`).
@@ -148,12 +150,15 @@ byte-select lines drive ``WEN``, so a byte write costs nothing extra.
 ``CEN`` stays low for the whole request, ``ack`` cycle included: the macro
 samples its inputs a little after the clock edge, so an enable that rose at
 the edge would cut the access short. Repeating the same read or write in
-the ``ack`` cycle changes nothing. ``CEN`` is high whenever no request is
-under way, reset included, because the macro only starts working after
-``CEN`` has once fallen from high. ``rtl/tests/test_sram_macros.py``
-simulates the wrapper with Icarus Verilog [RTL-ICARUS]_ against the PDK's
-own model of the macro, which checks its setup, hold and cycle times, and
-writes and reads back words and single bytes.
+the ``ack`` cycle changes nothing. ``CEN`` is high whenever the bus has no
+request, as in reset, when the processor makes none; this matters because
+the macro only starts working after ``CEN`` has once fallen from high.
+``rtl/tests/test_sram_macros.py`` simulates the wrapper with Icarus Verilog
+[RTL-ICARUS]_ against the PDK's model of the macro, and writes and reads
+back words and single bytes. Icarus Verilog ignores the model's timing
+checks (its ``specify`` block), so the simulation checks the data and the
+byte lanes, and the static timing analysis of :ref:`rtl-asic-timing` checks
+the timing.
 
 .. _rtl-asic-power:
 
@@ -164,11 +169,12 @@ Power grid
 macros. LibreLane's grid for gf180mcuD has vertical straps on Metal4 and
 horizontal straps on Metal5, and joins the Metal4 straps through stacks of
 vias to the Metal1 rail along each row of cells. Over a macro it joins
-only Metal4 to Metal5, but the macro's ``VDD`` and ``VSS`` pins are on
-Metal3 (and a little Metal2), so with that grid every macro was left
-unpowered. ``rtl/evampire_rtl/asic_data/pdn_cfg.tcl`` is LibreLane's
-script with one addition: vias from each Metal4 strap that crosses a
-macro down to the macro's Metal3 power shapes.
+only Metal4 to Metal5, but the macro's ``VDD`` and ``VSS`` pins are
+mostly on Metal3, with a few shapes on Metal1 and Metal2 and none on
+Metal4, so that grid alone leaves every macro unpowered.
+``rtl/evampire_rtl/asic_data/pdn_cfg.tcl`` is LibreLane's script with one
+addition: vias from each Metal4 strap that crosses a macro down to the
+macro's Metal3 power shapes.
 
 .. graphviz:: asic-power.dot
    :name: fig-rtl-asic-power
@@ -187,7 +193,8 @@ Sign-off checks
 
 :numref:`tab-rtl-asic-results` gives the results of each core. The block
 passes the design-rule check, the comparison of layout and netlist (LVS)
-and the antenna check for all three cores.
+and the antenna check for all three cores. ``asic.py`` fails a run in
+which any of these counts is not 0.
 
 .. csv-table:: Results after routing, by processor core
    :name: tab-rtl-asic-results
@@ -195,9 +202,9 @@ and the antenna check for all three cores.
    :header-rows: 1
 
 The logic cells and area count every cell that is not fill, a tap, an end
-cap or a macro: the core and the rest of the system on chip, the memories
-that stay as flip-flops (:doc:`resources`), such as SERV's register file,
-and the buffers that placement, timing repair and the clock tree add. So
+cap or a macro. That includes the memories that stay as flip-flops
+(:doc:`resources`), such as SERV's register file, and the buffers that
+placement, timing repair and the clock tree add. So
 they are larger than the logic of :numref:`tab-rtl-resources-summary`,
 which leaves every memory out. The setup slack at each process corner is
 the worst over the three wiring extractions (minimum, nominal and maximum
@@ -205,11 +212,12 @@ parasitics), and the hold slack is the worst over all nine corners.
 
 The design-rule check is KLayout's run of the PDK's rule deck, the check
 that wafer.space's precheck runs. Magic's design-rule check, which
-LibreLane also runs by default, reports about twenty thousand errors inside the
-foundry's SRAM macros, where KLayout's deck reports none, and takes about
-12 minutes for it, so it is turned off. Outside the macros the two checks
-found the same one error, a routed Metal3 wire 0.3 µm from a macro's edge,
-which the 2 µm keep-out of :numref:`tab-rtl-asic-settings` removed.
+LibreLane also runs by default, reports about twenty thousand errors
+inside the foundry's SRAM macros, where KLayout's deck reports none, and
+takes about 12 minutes for it, so it is turned off. Outside the macros, a
+routed Metal3 wire must keep further from a macro's wide Metal3 shapes than
+from an ordinary edge (rule M3.2b), which the 2 µm keep-out of
+:numref:`tab-rtl-asic-settings` ensures.
 
 VexRiscv's Verilog, as LiteX's ``pythondata-cpu-vexriscv`` ships it, uses
 three wires that nothing drives: a flag for compressed instructions, which

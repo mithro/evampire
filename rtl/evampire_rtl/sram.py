@@ -39,10 +39,12 @@ class Gf180Sram(Module):
 
     def __init__(self, size):
         words = size // LANES
-        if words % MACRO_WORDS or words < MACRO_WORDS:
-            raise ValueError(f"the SRAM must be a multiple of "
-                             f"{MACRO_WORDS * LANES} bytes, not {size}")
         rows = words // MACRO_WORDS
+        # Whole rows of macros, and a power of two of them, so that the
+        # row is a field of the word address.
+        if size % LANES or words % MACRO_WORDS or rows < 1 or rows & (rows - 1):
+            raise ValueError(f"the SRAM must be {MACRO_WORDS * LANES} bytes "
+                             f"times a power of two, not {size}")
         self.bus = bus = wishbone.Interface(data_width=32,
                                             adr_width=log2_int(words))
         self.macros = rows * LANES

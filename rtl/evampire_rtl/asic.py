@@ -68,6 +68,10 @@ def _macro_instances(names):
         row, lane = map(int, re.fullmatch(r"sram_r(\d+)_b(\d+)", name).groups())
         x = MACRO_ORIGIN[0] + lane * (MACRO_SIZE[0] + MACRO_GAP[0])
         y = MACRO_ORIGIN[1] + row * (MACRO_SIZE[1] + MACRO_GAP[1])
+        if (x + MACRO_SIZE[0] + MACRO_KEEPOUT > DIE[0]
+                or y + MACRO_SIZE[1] + MACRO_KEEPOUT > DIE[1]):
+            raise ValueError(f"{name} does not fit the {DIE[0]} by {DIE[1]} µm "
+                             f"block; make DIE larger for this SRAM size")
         instances[name] = {"location": [round(x, 2), round(y, 2)],
                            "orientation": "N"}
     return instances
@@ -100,13 +104,16 @@ def check_synthesis(log_path, cpu_type):
     KNOWN_UNDRIVEN does not name."""
     allowed = [re.compile(rf"Warning: Wire {w} is used but has no driver\.")
                for w in KNOWN_UNDRIVEN.get(cpu_type, ())]
-    passes = re.split(r"\n[\d.]+ Executing CHECK pass[^\n]*\n",
-                      pathlib.Path(log_path).read_text())[1:]
+    passes = re.split(r"^[\d.]+ Executing CHECK pass[^\n]*\n",
+                      pathlib.Path(log_path).read_text(), flags=re.M)[1:]
     if not passes:
         return ["no CHECK pass in the synthesis log"]
     bad = []
     for i, text in enumerate(passes):
         found = re.search(r"Found and reported (\d+) problems", text)
+        if found is None:
+            bad.append(f"check pass {i + 1} has no count of problems")
+            continue
         warnings = re.findall(r"^Warning: .*$", text[:found.start()], re.M)
         if len(warnings) != int(found.group(1)):
             bad.append(f"check pass {i + 1}: {found.group(0)}, but "
@@ -115,6 +122,43 @@ def check_synthesis(log_path, cpu_type):
             if i > 0 or not any(a.fullmatch(line) for a in allowed):
                 bad.append(line)
     return bad
+
+
+# The sign-off metrics of LibreLane's final metrics.json that must be 0.
+# LibreLane itself stops on DRC and LVS errors, but only reports antenna
+# violations.
+SIGNOFF_METRICS = (
+    "klayout__drc_error__count",
+    "design__lvs_error__count",
+    "route__drc_errors",
+    "antenna__violating__nets",
+    "antenna__violating__pins",
+)
+
+
+def check_signoff(metrics):
+    """Return the sign-off metrics that are missing or not 0."""
+    return [f"{name} = {metrics.get(name, 'missing')}"
+            for name in SIGNOFF_METRICS if metrics.get(name) != 0]
+
+
+def check_run(work, cpu_type):
+    """Return the problems of a finished run that LibreLane does not stop
+    on: the synthesis checks (check_synthesis) and the sign-off metrics."""
+    flow = pathlib.Path(work) / "runs" / "flow"
+    problems = []
+    logs = sorted(flow.glob("*-yosys-synthesis/yosys-synthesis.log"))
+    if not logs:
+        problems.append("no synthesis log in the run")
+    for log in logs:
+        problems += [f"synthesis check: {p}" for p in check_synthesis(log, cpu_type)]
+    metrics = flow / "final" / "metrics.json"
+    if not metrics.exists():
+        problems.append("no final metrics.json in the run")
+    else:
+        problems += [f"sign-off: {p}" for p in
+                     check_signoff(json.loads(metrics.read_text()))]
+    return problems
 
 
 def config(top, sources, macro_names, cpu_type=None):
@@ -222,14 +266,11 @@ def main():
     if not args.config_only:
         log = work / "flow.log"
         code = run(work, log)
-        synth_log = (work / "runs" / "flow" / "06-yosys-synthesis"
-                     / "yosys-synthesis.log")
-        if synth_log.exists():
-            bad = check_synthesis(synth_log, args.cpu_type)
-            for line in bad:
-                print(f"synthesis check: {line}")
-            if bad and code == 0:
-                code = 1
+        problems = check_run(work, args.cpu_type)
+        for line in problems:
+            print(line)
+        if problems and code == 0:
+            code = 1
         print(f"LibreLane exited with {code}; log in {log}")
         raise SystemExit(code)
 

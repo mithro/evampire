@@ -9,8 +9,9 @@ directory given:
   density of its logic cells;
 - ``timing.svg``: the setup slack of each core at each process corner.
 
-The flow is not run by CI, so these files are written by hand after a run
-of every core, as ``make -C rtl asic`` does.
+CI runs the flow for the default core only and does not compare these
+files, so they are rewritten by hand after a run of every core, as
+``make -C rtl asic`` does.
 
 Usage: uv run python -m evampire_rtl.asic_report [--cpu-type TYPE] DOCS_DIR
 
@@ -40,7 +41,7 @@ CORNER_NAMES = {"tt": "tt, 25 °C, 5.0 V", "ss": "ss, 125 °C, 4.5 V",
                 "ff": "ff, −40 °C, 5.5 V"}
 
 # Cells that are not logic, by name, for the density map.
-NOT_LOGIC = re.compile(r"__(fill|filltie|endcap|tap|antenna)|"
+NOT_LOGIC = re.compile(r"__(fill|filltie|endcap|tap)|"
                        + re.escape(asic.MACRO))
 
 BIN_UM = 50  # the density map's squares

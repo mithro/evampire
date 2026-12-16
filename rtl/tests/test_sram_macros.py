@@ -2,9 +2,12 @@
 simulation model of the macro.
 
 The wrapper's Verilog is simulated with Icarus Verilog together with the
-PDK's model of ``gf180mcu_fd_ip_sram__sram512x8m8wm1``, which checks setup,
-hold and clock times as well as the data. A testbench writes words over
-Wishbone, some with only some byte lanes enabled, and reads them back.
+PDK's model of ``gf180mcu_fd_ip_sram__sram512x8m8wm1``. A testbench writes
+words over Wishbone, some with only some byte lanes enabled, and reads them
+back. This tests the data and the byte lanes only: the model's timing
+checks (setup, hold, cycle time) are in a ``specify`` block, which Icarus
+Verilog ignores, so the timing is checked by the static timing analysis of
+the place and route (``evampire_rtl.asic``) instead.
 
 Needs Icarus Verilog and the PDK libraries (``evampire_rtl.pdk``).
 
@@ -23,8 +26,8 @@ from evampire_rtl.sram import MACRO, Gf180Sram
 
 BUILD = pathlib.Path(__file__).resolve().parent.parent / "build" / "tests" / "sram"
 
-# The clock period, 100 ns, is longer than the 55.6 ns minimum that the
-# macro's model checks (its Tcyc).
+# The clock period, 100 ns, is longer than the macro's 55.6 ns minimum
+# cycle (its Tcyc), although the simulation does not check it.
 TESTBENCH = """\
 `timescale 1ns / 1ps
 module tb;
@@ -110,4 +113,3 @@ def test_sram_against_the_pdk_model():
                          check=True)
     (BUILD / "tb.log").write_text(run.stdout)
     assert "SRAM PASS" in run.stdout, run.stdout
-    assert "ERROR" not in run.stdout, run.stdout
