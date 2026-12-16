@@ -44,9 +44,10 @@ names.
    * - ``evampire_rtl/pdk.py``
      - Downloads the gf180mcu PDK libraries into ``build/pdk``.
    * - ``evampire_rtl/deps.py``
-     - Downloads the pinned RISC-V GCC [RTL-XPACK-GCC]_ and the C library
-       source (picolibc [RTL-PICOLIBC]_) that the pinned LiteX package does
-       not carry, into ``build/deps``.
+     - Downloads the pinned RISC-V GCC [RTL-XPACK-GCC]_, the OSS CAD Suite
+       with the Yosys that the resource report runs [RTL-YOSYS]_, and the C
+       library source (picolibc [RTL-PICOLIBC]_) that the pinned LiteX
+       package does not carry, into ``build/deps``.
    * - ``budgets.toml``
      - The most memory and logic allowed for each core.
    * - ``tests/``
@@ -100,27 +101,33 @@ free of anything specific to one core.
 .. list-table:: Processor cores tested with every change
    :name: tab-rtl-cores
    :header-rows: 1
-   :widths: 20 25 25 30
+   :widths: 22 16 18 20 24
 
    * - Core
+     - LiteX variant
      - Instruction set
      - BIOS image (bytes)
      - Boot test, build included (s)
    * - VexRiscv [RTL-VEXRISCV]_ (default)
-     - RV32IM
-     - 23 116
-     - 14
+     - ``minimal``
+     - RV32I
+     - 24 340
+     - 24
    * - SERV [RTL-SERV]_
+     - ``standard``
      - RV32I
      - 23 228
      - 45
    * - PicoRV32 [RTL-PICORV32]_
+     - ``standard``
      - RV32IM
      - 23 596
-     - 24
+     - 33
 
 The instruction set is the one LiteX compiles the BIOS for (``-march``),
-and the image size is that of ``bios.bin``. The times were measured on
+and the image size is that of ``bios.bin``. None of the three variants has
+a cache: the ``minimal`` VexRiscv leaves out the caches of LiteX's default
+VexRiscv, whose cost :doc:`resources` gives. The times were measured on
 one workstation and show only how long the test takes. SERV processes one
 bit at a time, so it needs many more clock cycles per instruction than the
 other two.

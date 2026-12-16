@@ -62,8 +62,9 @@ must stop the push.
 
 `rtl/` is a `uv` project. It needs Verilator and the libevent, json-c and
 zlib development headers. It downloads the rest into `rtl/build`: a pinned
-RISC-V GCC (xPack `riscv-none-elf-gcc`), picolibc, and the gf180mcu PDK
-libraries (about 2 GB, for `make resources`).
+RISC-V GCC (xPack `riscv-none-elf-gcc`), picolibc, the OSS CAD Suite (Yosys
+for `make resources`, about 0.7 GB) and the gf180mcu PDK libraries (about
+2 GB, for `make resources`).
 
 ```sh
 make -C rtl test            # every test, including a BIOS boot per CPU

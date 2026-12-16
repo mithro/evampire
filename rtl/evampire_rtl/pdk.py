@@ -37,15 +37,27 @@ def ensure_pdk(pdk_root=PDK_ROOT):
     """Download the PDK libraries once and return the variant's directory."""
     pdk_root = pathlib.Path(pdk_root).resolve()
     variant = pdk_root / PDK_VARIANT
-    if not cell_liberty(variant).is_file():
+    if _missing(variant):
         cmd = [sys.executable, "-m", "ciel", "enable",
                "--pdk-family", "gf180mcu", "--pdk-root", str(pdk_root)]
         for library in LIBRARIES:
             cmd += ["-l", library]
         subprocess.run(cmd + [PDK_COMMIT], check=True)
-    if not cell_liberty(variant).is_file():
-        raise RuntimeError(f"ciel did not install {cell_liberty(variant)}")
+    missing = _missing(variant)
+    if missing:
+        raise RuntimeError(f"ciel did not install {', '.join(map(str, missing))}")
     return variant
+
+
+def _missing(variant):
+    """The files this module reads that are not there yet."""
+    needed = [cell_liberty(variant)] + [_sram_lef(variant, m) for m in SRAM_MACROS]
+    return [f for f in needed if not f.is_file()]
+
+
+def _sram_lef(variant, macro):
+    return (pathlib.Path(variant) / "libs.ref" / SRAM_LIBRARY / "lef"
+            / f"{SRAM_LIBRARY}__{macro}.lef")
 
 
 def cell_liberty(variant):
@@ -56,9 +68,8 @@ def cell_liberty(variant):
 def sram_macro_sizes(variant):
     """Return {macro name: (depth, width_um, height_um)} from the macros' LEF."""
     sizes = {}
-    lef_dir = pathlib.Path(variant) / "libs.ref" / SRAM_LIBRARY / "lef"
     for macro in SRAM_MACROS:
-        lef = (lef_dir / f"{SRAM_LIBRARY}__{macro}.lef").read_text()
+        lef = _sram_lef(variant, macro).read_text()
         match = re.search(r"^\s*SIZE\s+([0-9.]+)\s+BY\s+([0-9.]+)\s*;", lef, re.M)
         if not match:
             raise RuntimeError(f"no SIZE in the LEF of {macro}")

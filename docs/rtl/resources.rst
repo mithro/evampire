@@ -3,11 +3,12 @@
 Resources on gf180mcu
 =====================
 
-The die area of the RTL is mostly memory: the program ROM alone takes about
-12 mm² when built from flip-flops, against under 0.4 mm² for all the logic
+The die area of the RTL is mostly memory. The ROM that holds the test
+program, the LiteX BIOS, takes about 12 mm² when built from flip-flops, and
+the 4 KiB data SRAM about 1.7 mm², against under 0.25 mm² for all the logic
 of the system on chip. ``make -C rtl resources`` measures every memory and
 the logic for each processor core, checks them against budgets, and writes
-the tables and the chart on this page.
+the tables and the chart that follow.
 
 How it is measured
 ------------------
@@ -28,9 +29,9 @@ Verilog for each core and reads it with Yosys [RTL-YOSYS]_:
 The cell areas come from the Liberty files at the PDK commit that
 wafer.space's flow uses, which ``ciel`` [RTL-CIEL]_ downloads. A cell has
 the same area at every corner. The ROM holds the BIOS compiled by a pinned
-RISC-V GCC (xPack ``riscv-none-elf-gcc`` 15.2.0 [RTL-XPACK-GCC]_), so the
-ROM's size is the
-same on every machine.
+RISC-V GCC (xPack ``riscv-none-elf-gcc`` 15.2.0 [RTL-XPACK-GCC]_), built
+without the date or a git revision in it, so the ROM is the same on every
+machine.
 
 Totals
 ------
@@ -49,16 +50,21 @@ prices and the ROM as flip-flops.
 .. figure:: resources/area.svg
    :name: fig-rtl-resources-area
    :alt: Horizontal bar chart of area in square millimetres for each core.
-         VexRiscv totals 17.8: about 0.4 of logic, 5.5 of RAM and 11.9 of
-         ROM. SERV totals 13.8 and PicoRV32 14.1, each with under 0.3 of
-         logic, 1.8 of RAM and about 12 of ROM.
+         VexRiscv totals 14.5, SERV 13.8 and PicoRV32 14.1. In each, the
+         logic is under 0.25, the RAM about 1.8 and the ROM 12.0 to 12.5.
 
    Area of the logic, the RAM and the ROM for each core.
 
-The ROM is nearly the same size for every core, because it holds the same BIOS, of
-about 23 KiB. The RAM differs: VexRiscv, in the configuration LiteX uses by
-default, has a 4 KiB instruction cache and a 4 KiB data cache, which take
-more area than the 4 KiB data SRAM itself.
+The ROM is nearly the same size for every core, because it holds the same
+BIOS, of about 23 to 24 KiB compiled for each core's instruction set. The
+chip keeps its program in an external SPI flash chip
+(:ref:`req-processor`), so this ROM measures the test program, not the
+chip.
+
+The ``minimal`` VexRiscv has no instruction or data cache. LiteX's default
+VexRiscv has a 4 KiB instruction cache and a 4 KiB data cache, which would
+add 71 168 bits of RAM, about 3.7 mm² in SRAM macros, more than twice the
+data SRAM.
 
 Memories by core
 ----------------
@@ -68,8 +74,8 @@ Memories by core
 program and ``sram`` the data. ``storage`` and ``storage_1`` are the UART's
 transmit and receive buffers, and ``mem`` holds the system on chip's
 identifier, the string "evampire". The other memories belong to the
-processor core. A dash
-means the memory cannot use the SRAM macros as they are.
+processor core. A dash means the memory cannot use the SRAM macros as they
+are.
 
 .. csv-table:: Memories with VexRiscv
    :name: tab-rtl-resources-vexriscv
@@ -130,34 +136,33 @@ heights in :numref:`tab-rtl-sram-macros` come from their LEF files.
      - 51
 
 A flip-flop costs 63.66 µm² per bit before any address decoding, so only
-the 256- and 512-word macros store a bit in less area, and a memory of a few
-hundred bits is cheaper in flip-flops. The report tiles each memory with
-whole 512-word macros, then the smallest macro that holds the remaining
-words, one column of macros per 8 bits of width.
+the 512-word macro stores a bit in less area. The 256-word macro, at
+72 µm² per bit, can still be smaller than flip-flops once their address
+decoding is counted, and a memory of a few hundred bits is cheaper in
+flip-flops. The report tiles each memory with whole 512-word macros, then
+the smallest macro that holds the remaining words, one column of macros per
+8 bits of width.
 
-Only a memory with one read and one write port is priced in macros, and
-then its read and write must never fall in the same cycle, since the macro
-has one port. A ROM gets no macro price, because a macro starts empty and
-would need its contents loaded at power-up.
+Only a memory with one read and one write port, read on a clock edge as the
+macros are, is priced in macros. Its read and write must then never fall in
+the same cycle, since the macro has one port. A ROM gets no macro price,
+because a macro starts empty and would need its contents loaded at
+power-up.
 
 Budgets
 -------
 
 ``rtl/budgets.toml`` holds, for each core, the most RAM bits, ROM bits,
 logic flip-flops and logic area allowed. The ``RTL`` workflow fails a pull
-request that goes over any of them, or whose tables on this page are out of
+request that goes over any of them, or whose committed tables are out of
 date. Raising a budget is a change to that file, in the same pull request,
 so that its review sees the cost.
 
 Open questions
 --------------
 
-* How the program is stored on the chip. Built from flip-flops, a ROM of
-  the BIOS's size takes about 12 mm². SRAM macros loaded at power-up from
-  an external flash chip would take about 9.8 mm² for the same 23 KiB, and
-  a smaller program would shrink either.
-* Whether the processor needs caches. With no memory outside the chip, a
-  cache in front of an on-chip SRAM of the same speed adds area without
-  shortening any access.
-* Whether the 64- and 128-word SRAM macros are worth using, or small
-  memories should stay in flip-flops.
+* Whether the processor needs a small instruction cache in front of the
+  SPI flash, from which it fetches every instruction.
+* Whether the 256-word SRAM macro, or flip-flops, is the cheaper way to
+  build memories of a few thousand bits, once the decoding around the
+  flip-flops is counted.

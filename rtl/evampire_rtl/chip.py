@@ -99,7 +99,13 @@ def build(build_dir, cpu_type=CPU_TYPES[0]):
         cpu_type     = cpu_type)
     builder = Builder(soc, output_dir=str(pathlib.Path(build_dir).resolve()))
     builder.build(build_name=TOP_NAME, run=False)
-    sources = [pathlib.Path(f).resolve() for f, *_ in platform.sources]
+    # Some cores add their sources with os.walk, whose order depends on the
+    # filesystem, and synthesis results change with the order in which Yosys
+    # reads the files. Sort them, with the generated top last.
+    top_file = (pathlib.Path(builder.gateware_dir) / f"{TOP_NAME}.v").resolve()
+    sources = sorted(pathlib.Path(f).resolve() for f, *_ in platform.sources)
+    sources.remove(top_file)
+    sources.append(top_file)
     return ChipBuild(TOP_NAME, sources, pathlib.Path(builder.gateware_dir).resolve())
 
 

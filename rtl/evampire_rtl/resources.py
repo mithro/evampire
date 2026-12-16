@@ -31,11 +31,12 @@ import json
 import math
 import os
 import pathlib
+import re
 import subprocess
 import sys
 import tomllib
 
-from evampire_rtl import chip, pdk
+from evampire_rtl import chip, deps, pdk
 from evampire_rtl.soc import CPU_TYPES
 
 RTL_DIR = pathlib.Path(__file__).resolve().parent.parent
@@ -53,6 +54,7 @@ class Memory:
     width: int
     read_ports: int
     write_ports: int
+    clocked_read: bool
 
     @property
     def bits(self):
@@ -65,8 +67,10 @@ class Memory:
     @property
     def macro_candidate(self):
         """One read and one write port: the macros' single port could serve
-        both if they never fall in the same cycle."""
-        return self.read_ports == 1 and self.write_ports == 1
+        both if they never fall in the same cycle. The macros read on a clock
+        edge, so the memory must as well."""
+        return (self.read_ports == 1 and self.write_ports == 1
+                and self.clocked_read)
 
 
 def sram_tiling(depth, width, macros):
@@ -91,14 +95,14 @@ def sram_tiling(depth, width, macros):
 
 
 def _yosys(script, cwd, log):
-    """Run Yosys from YoWASP on a script, in ``cwd``, logging to ``log``.
+    """Run the pinned Yosys on a script, in ``cwd``, logging to ``log``.
 
     The ROM contents are ``.init`` files that the Verilog names without a
-    directory, so Yosys must run in the directory that holds them. YoWASP
-    makes a scratch directory in TMPDIR; it goes in the build directory.
+    directory, so Yosys must run in the directory that holds them. ABC's
+    scratch files go in TMPDIR, which is set to the build directory.
     """
     env = dict(os.environ, TMPDIR=str(cwd))
-    yosys = pathlib.Path(sys.executable).parent / "yowasp-yosys"
+    yosys = deps.ensure_oss_cad_suite() / "yosys"
     with open(log, "w") as out:
         result = subprocess.run([str(yosys), "-q", "-s", str(script)], cwd=cwd,
                                 env=env, stdout=out, stderr=subprocess.STDOUT)
@@ -107,23 +111,39 @@ def _yosys(script, cwd, log):
 
 
 _SCRIPT = """\
+# The cell library, as black boxes with port directions, so that "check"
+# sees which nets the mapped cells drive.
+read_liberty -lib {liberty}
 read_verilog -sv {sources}
 hierarchy -top {top}
 proc
 flatten
 opt -purge
 memory -nomap
-opt_clean
+# memory_dff moves a read's output register into the memory but can leave
+# the register's cell behind with its outputs cut; opt removes those bits,
+# which would otherwise read undriven nets and fail the checks below.
+opt -purge
 write_json memories.json
+# A net driven partly by a memory and partly by constants would become an
+# inout port of the black box below, leaving its users undriven. Split nets
+# so that each part has a single driver.
+splitnets -driver
 setattr -set submod "memories" t:$mem_v2
 submod
+check -assert
 blackbox {top}_memories
 synth -top {top} -flatten
 dfflibmap -liberty {liberty}
 abc -liberty {liberty}
 opt_clean
+check -assert
 tee -q -o logic.json stat -json -liberty {liberty}
 """
+
+# Flip-flop and latch cells of the gf180mcu library: dffq, dffrnq, sdffq,
+# latq and their variants.
+_STORAGE_CELL = re.compile(r"__(s?dff|lat)[a-z]*_\d+$")
 
 
 def _memories(netlist):
@@ -138,16 +158,20 @@ def _memories(netlist):
                 depth       = int(p["SIZE"], 2),
                 width       = int(p["WIDTH"], 2),
                 read_ports  = int(p["RD_PORTS"], 2),
-                write_ports = int(p["WR_PORTS"], 2)))
+                write_ports = int(p["WR_PORTS"], 2),
+                # One bit per read port, set for a port read on a clock edge.
+                clocked_read = "0" not in p["RD_CLK_ENABLE"][-int(p["RD_PORTS"], 2):]))
     return sorted(memories, key=lambda m: (-m.bits, m.name))
 
 
 def _cell_area(liberty, cell):
     """Return the area of one cell, in square micrometres, from a Liberty file."""
     text = pathlib.Path(liberty).read_text()
-    start = text.index(f"cell({cell})")
-    area = text.index("area", start)
-    return float(text[area:text.index(";", area)].split(":")[1])
+    match = re.search(r'\bcell\s*\(\s*"?' + re.escape(cell)
+                      + r'"?\s*\)\s*\{[^{}]*?\barea\s*:\s*([0-9.eE+-]+)\s*;', text)
+    if not match:
+        raise RuntimeError(f"no area for {cell} in {liberty}")
+    return float(match.group(1))
 
 
 def measure(cpu_type, build_dir=BUILD_DIR):
@@ -169,7 +193,7 @@ def measure(cpu_type, build_dir=BUILD_DIR):
     flop_area = _cell_area(liberty, FLOP_CELL)
     top = stat["modules"][f"\\{built.top}"]
     flops = sum(n for t, n in top["num_cells_by_type"].items()
-                if "dff" in t or "latch" in t)
+                if _STORAGE_CELL.search(t))
 
     memories = []
     for m in _memories(netlist):

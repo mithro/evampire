@@ -16,8 +16,6 @@ dependencies = [
     "pythondata-misc-tapcfg",
     "meson",
     "ninja",
-    # Synthesis for the resource report, the same Yosys build on every machine.
-    "yowasp-yosys==0.71.0.0.post1285",
     # Fetches the gf180mcu PDK libraries.
     "ciel==3.3.0",
 ]

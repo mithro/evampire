@@ -10,19 +10,19 @@
 #   logic_area_um2  standard-cell area outside the memories, in µm²
 
 [vexriscv]
-ram_bits = 105280
-rom_bits = 186911
-logic_flops = 1877
-logic_area_um2 = 382377
+ram_bits = 34112
+rom_bits = 196767
+logic_flops = 1242
+logic_area_um2 = 163145
 
 [serv]
 ram_bits = 34240
 rom_bits = 187871
 logic_flops = 607
-logic_area_um2 = 76255
+logic_area_um2 = 76639
 
 [picorv32]
 ram_bits = 34240
 rom_bits = 190751
 logic_flops = 1555
-logic_area_um2 = 230015
+logic_area_um2 = 229936

@@ -20,9 +20,10 @@ Languages and tools
    and project manager.
 
 .. [RTL-YOSYS] YosysHQ, `Yosys <https://github.com/YosysHQ/yosys>`__, an
-   open-source synthesis suite, run as the
-   `YoWASP <https://yowasp.org/>`__ build so that every machine runs the
-   same version.
+   open-source synthesis suite, with the ABC logic optimiser, run from a
+   dated build of the
+   `OSS CAD Suite <https://github.com/YosysHQ/oss-cad-suite-build>`__ so
+   that every machine runs the same version.
 
 .. [RTL-CIEL] FOSSi Foundation, `ciel <https://github.com/fossi-foundation/ciel>`__,
    a tool that downloads and selects versions of open-source PDKs.

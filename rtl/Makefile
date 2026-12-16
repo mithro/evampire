@@ -1,7 +1,7 @@
 # Build and test the evampire RTL. Needs uv, Verilator, and the libevent,
 # json-c and zlib development headers for LiteX's simulation modules. The
-# RISC-V GCC, picolibc and the gf180mcu PDK libraries are downloaded into
-# build/ (see evampire_rtl/deps.py and evampire_rtl/pdk.py).
+# RISC-V GCC, picolibc, the OSS CAD Suite and the gf180mcu PDK libraries are
+# downloaded into build/ (see evampire_rtl/deps.py and evampire_rtl/pdk.py).
 
 CPU ?= vexriscv
 
