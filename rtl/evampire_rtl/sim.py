@@ -51,7 +51,7 @@ _IO = [
 def build(build_dir, cpu_type=CPU_TYPES[0], jobs=os.cpu_count()):
     """Build the simulation and return the path of its binary."""
     build_dir = pathlib.Path(build_dir).resolve()
-    deps.ensure_picolibc()
+    deps.ensure_all()
     platform = SimPlatform("SIM", _IO)
     soc = EvampireSoC(platform,
         crg          = CRG(platform.request("sys_clk")),
