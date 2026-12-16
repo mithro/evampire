@@ -69,27 +69,31 @@ def describe(proc):
     raise KeyError(proc)
 
 
-def present(cases, path):
-    """The rows of cases run with the parameters of the case file at path."""
+def present(records, path):
+    """The rows of the records ({case: row}, a later one first in force) run with the
+    parameters of the case file at path."""
     now = {c: hashlib.sha256(json.dumps(p, sort_keys=True).encode()).hexdigest()
            for c, p in json.loads(pathlib.Path(path).read_text()).items()}
-    got = {c: r for c, r in cases.items() if r["params_sha256"] == now.get(c)}
+    got, seen = {}, set()
+    for rows in records:
+        seen |= set(rows)
+        got.update({c: r for c, r in rows.items() if r["params_sha256"] == now.get(c)})
     if not got:
         raise SystemExit(f"{path}: no record row has the parameters of this case file")
-    print(f"left out as superseded: {sorted(set(cases) - set(got))}")
+    print(f"left out as superseded: {sorted(seen - set(got))}")
     print(f"present cases without a row: {sorted(set(now) - set(got))}")
     return got
 
 
 def main(current, *paths):
-    cases, pins = {}, []
+    records, pins = [], []
     for path in paths:
         rec = json.loads(pathlib.Path(path).read_text())
-        cases.update(rec["cases"])
+        records.append(rec["cases"])
         pins.append({"record": pathlib.Path(path).name, "commit": (rec["pins"].get("commit") or ", ".join(c[:12] for c in rec["pins"]["commits"])),
                      "image": rec["pins"]["image"], "cases": len(rec["cases"]),
                      "not_converged": rec.get("not_converged", [])})
-    cases = present(cases, current)
+    cases = present(records, current)
     structures, used = {}, set()
     for name, c in sorted(cases.items()):
         st, proc, shape = name.split("|")

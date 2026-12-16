@@ -391,9 +391,12 @@ def test_import_leaves_out_superseded_rows(tmp_path, capsys):
         return {"params_sha256": hashlib.sha256(text.encode()).hexdigest()}
     rows = {"X|BL|edge": row({"fine": 0.1}), "Y|BL|edge": row({"fine": 0.2}),
             "OLD|BL|edge": row({"fine": 0.1})}
-    assert list(ip.present(rows, tmp_path / "cases.json")) == ["X|BL|edge"]
+    # a superseded row of a later record does not hide a present one
+    later = {"X|BL|edge": row({"fine": 0.3})}
+    assert ip.present([rows, later], tmp_path / "cases.json") \
+        == {"X|BL|edge": rows["X|BL|edge"]}
     out = capsys.readouterr().out
     assert "superseded: ['OLD|BL|edge', 'Y|BL|edge']" in out
     assert "without a row: ['Y|BL|edge', 'Z|BL|edge']" in out
     with pytest.raises(SystemExit):
-        ip.present({"Y|BL|edge": rows["Y|BL|edge"]}, tmp_path / "cases.json")
+        ip.present([{"Y|BL|edge": rows["Y|BL|edge"]}], tmp_path / "cases.json")
