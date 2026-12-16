@@ -231,9 +231,9 @@ conditions:
 
    * - Library
      - Area (µm²)
-   * - fd_sc 7-track (``nand2_1``)
+   * - fd_sc 7-track (:cell:`nand2_1 <gf180mcu_fd_sc_mcu7t5v0__nand2_1>`)
      - 10.976
-   * - fd_sc 9-track (``nand2_1``)
+   * - fd_sc 9-track (:cell:`nand2_1 <gf180mcu_fd_sc_mcu9t5v0__nand2_1>`)
      - 14.112
    * - OSU 9-track (``nand2_1``)
      - 20.79
@@ -257,8 +257,8 @@ and discharge therefore takes
 from the supply (see :wikipedia:`CMOS`, power).
 Take the switched capacitance of one gate as three times the input
 capacitance of a 2-input NAND gate: its own output and wiring, plus two
-inputs that it drives (an assumption). With the fd_sc 7-track ``nand2_1``
-input capacitance of 4.70 fF at 3.3 V and 4.275 fF at 1.8 V
+inputs that it drives (an assumption). With the fd_sc 7-track
+:cell:`nand2_1 <gf180mcu_fd_sc_mcu7t5v0__nand2_1>` input capacitance of 4.70 fF at 3.3 V and 4.275 fF at 1.8 V
 ([PHY-GF180SC]_):
 
 .. math::
