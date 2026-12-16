@@ -63,7 +63,8 @@ chip.
 
 The ``minimal`` VexRiscv has no instruction or data cache. LiteX's default
 VexRiscv has a 4 KiB instruction cache and a 4 KiB data cache, which would
-add 71 168 bits of RAM, about 3.7 mm² in SRAM macros, more than twice the
+add 71 168 bits of RAM, about 3.7 mm² with each memory at the cheaper of
+its two prices, more than twice the
 data SRAM.
 
 Memories by core
@@ -153,10 +154,18 @@ Budgets
 -------
 
 ``rtl/budgets.toml`` holds, for each core, the most RAM bits, ROM bits,
-logic flip-flops and logic area allowed. The ``RTL`` workflow fails a pull
-request that goes over any of them, or whose committed tables are out of
-date. Raising a budget is a change to that file, in the same pull request,
-so that its review sees the cost.
+logic flip-flops and logic area allowed. The memory budgets are the
+measured bits. The logic budgets are 3 % above the measured values, because
+synthesis moves them by up to about 1 % when only the order or the names of
+a core's source files change. The ``RTL`` workflow fails a pull request
+that goes over any budget, or whose committed tables are out of date.
+Raising a budget is a change to that file, in the same pull request, so
+that its review sees the cost.
+
+The report gives Yosys every file by a name relative to the build
+directory, and the core's files in sorted order, because both the paths and
+the order change the synthesis result. The same commit then gives the same
+tables on any machine and in any directory.
 
 Open questions
 --------------

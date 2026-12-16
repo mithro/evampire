@@ -13,6 +13,7 @@ import argparse
 import dataclasses
 import os
 import pathlib
+import shutil
 
 from litex.build.generic_platform import GenericPlatform, Pins, Subsignal
 from litex.build.io import CRG
@@ -88,8 +89,15 @@ def build(build_dir, cpu_type=CPU_TYPES[0]):
     """Build the chip's Verilog and the BIOS in its ROM.
 
     Returns a ``ChipBuild``: the top module's name, every Verilog file (the
-    generated top and the processor core's sources) and the directory that
-    holds the top and its ``.init`` files, which tools must run in.
+    processor core's sources, then the generated top) as names relative to
+    the directory that holds them, and that directory, which tools must run
+    in.
+
+    Synthesis results depend on the names Yosys gives to cells, which
+    include the paths of the source files, and on the order in which it
+    reads them. So the core's sources are copied next to the top and read by
+    file name alone, in sorted order: the result is then the same in any
+    checkout, on any machine.
     """
     deps.ensure_all()
     platform = ChipPlatform()
@@ -99,14 +107,19 @@ def build(build_dir, cpu_type=CPU_TYPES[0]):
         cpu_type     = cpu_type)
     builder = Builder(soc, output_dir=str(pathlib.Path(build_dir).resolve()))
     builder.build(build_name=TOP_NAME, run=False)
+    gateware = pathlib.Path(builder.gateware_dir).resolve()
+    top_file = gateware / f"{TOP_NAME}.v"
     # Some cores add their sources with os.walk, whose order depends on the
-    # filesystem, and synthesis results change with the order in which Yosys
-    # reads the files. Sort them, with the generated top last.
-    top_file = (pathlib.Path(builder.gateware_dir) / f"{TOP_NAME}.v").resolve()
-    sources = sorted(pathlib.Path(f).resolve() for f, *_ in platform.sources)
-    sources.remove(top_file)
-    sources.append(top_file)
-    return ChipBuild(TOP_NAME, sources, pathlib.Path(builder.gateware_dir).resolve())
+    # filesystem; sort them by name.
+    core_files = sorted((pathlib.Path(f).resolve() for f, *_ in platform.sources
+                         if pathlib.Path(f).resolve() != top_file),
+                        key=lambda p: p.name)
+    names = [p.name for p in core_files]
+    if len(set(names)) != len(names) or top_file.name in names:
+        raise RuntimeError(f"two source files share a name: {sorted(names)}")
+    for source in core_files:
+        shutil.copyfile(source, gateware / source.name)
+    return ChipBuild(TOP_NAME, names + [top_file.name], gateware)
 
 
 def main():

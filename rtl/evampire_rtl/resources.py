@@ -181,11 +181,17 @@ def measure(cpu_type, build_dir=BUILD_DIR):
     macros = pdk.sram_macro_sizes(variant)
     built = chip.build(pathlib.Path(build_dir) / "chip" / cpu_type, cpu_type)
     work = built.gateware_dir
+    # Yosys's results depend on the paths it is given, so every file is
+    # named relative to the work directory: the sources are copied there by
+    # chip.build, and the cell library is linked there.
+    cells = work / "cells.lib"
+    cells.unlink(missing_ok=True)
+    cells.symlink_to(liberty)
     script = work / "resources.ys"
     script.write_text(_SCRIPT.format(
         sources = " ".join(str(s) for s in built.sources),
         top     = built.top,
-        liberty = liberty))
+        liberty = cells.name))
     _yosys(script, work, work / "resources.log")
 
     netlist = json.loads((work / "memories.json").read_text())

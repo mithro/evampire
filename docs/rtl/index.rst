@@ -135,10 +135,12 @@ other two.
 Memories
 --------
 
-``EvampireSoC`` has a ROM for the program and an SRAM for data, both sized
-by parameters, because every bit of memory takes die area on gf180mcu.
-The defaults are 32 KiB of ROM and 4 KiB of SRAM. LiteX shrinks the ROM to
-the size of the image it holds, about 23 KiB for the BIOS. The BIOS uses
+``EvampireSoC`` has a ROM for the test program and an SRAM for data, both
+sized by parameters, because every bit of memory takes die area on
+gf180mcu. The chip itself keeps its program in an external SPI flash
+(:ref:`req-processor`). The defaults are 32 KiB of ROM and 4 KiB of SRAM.
+LiteX shrinks the ROM to the size of the image it holds, 23 to 24 KiB for
+the BIOS. The BIOS uses
 under 2.2 KiB of the SRAM (``.data`` and ``.bss``) on all three cores, the
 rest being stack. 4 KiB is the smallest power of two with which the boot
 test passes on all three. :doc:`resources` gives the area of every memory
@@ -165,8 +167,9 @@ Open questions
 --------------
 
 * Which processor core the chip uses.
-* The sizes of the program and data memories, and how the program memory
-  is loaded on the chip.
+* The size of the data memory.
+* How many pins the SPI flash takes, and whether they fit beside the
+  Ethernet pins (:doc:`../ethernet/rgmii/io-cells`).
 
 .. toctree::
    :hidden:

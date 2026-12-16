@@ -66,7 +66,7 @@ _PICOLIBC_MARKER = "libc/stdio/printf.c"
 _GCC_MARKER = f"bin/{GCC_TRIPLE}-gcc"
 
 
-def _fetch(url, deps, top, marker, sha256=None, name=None, extract_filter="data"):
+def _fetch(url, deps, top, marker, sha256=None, name=None):
     """Download ``url``, a .tar.gz whose top directory is ``top``, into
     ``deps/name`` (``name`` defaults to ``top``), unless the marker file is
     already there."""
@@ -87,7 +87,7 @@ def _fetch(url, deps, top, marker, sha256=None, name=None, extract_filter="data"
             raise RuntimeError(f"{url} has SHA-256 {digest.hexdigest()}, "
                                f"expected {sha256}")
         with tarfile.open(archive) as tar:
-            tar.extractall(scratch, filter=extract_filter)
+            tar.extractall(scratch, filter="data")
         unpacked = scratch / top
         if not (unpacked / marker).is_file():
             raise RuntimeError(f"the archive {url} did not contain {top}/{marker}")
@@ -142,11 +142,9 @@ def ensure_oss_cad_suite(deps_dir=DEPS_DIR):
     """Download the pinned OSS CAD Suite once and return its ``bin``
     directory. Its programs are wrappers that set up their own libraries,
     so they are run by path, without changing PATH."""
-    # The archive holds symbolic links between its own files, which the
-    # "data" filter refuses; "tar" still keeps every file inside the target.
     target = _fetch(OSS_CAD_SUITE_URL, pathlib.Path(deps_dir).resolve(),
                     "oss-cad-suite", "bin/yosys", sha256=OSS_CAD_SUITE_SHA256,
-                    name=f"oss-cad-suite-{OSS_CAD_SUITE_DATE}", extract_filter="tar")
+                    name=f"oss-cad-suite-{OSS_CAD_SUITE_DATE}")
     return target / "bin"
 
 

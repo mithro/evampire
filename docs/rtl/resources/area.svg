@@ -27,7 +27,7 @@
 <rect x="80.0" y="72" width="1.4" height="26" fill="#4e79a7"/>
 <rect x="81.4" y="72" width="33.2" height="26" fill="#f28e2b"/>
 <rect x="114.6" y="72" width="224.3" height="26" fill="#bab0ac"/>
-<text x="344.9" y="89.0">13.8</text>
+<text x="344.8" y="89.0">13.8</text>
 <text x="72" y="131.0" text-anchor="end">picorv32</text>
 <rect x="80.0" y="114" width="4.3" height="26" fill="#4e79a7"/>
 <rect x="84.3" y="114" width="33.2" height="26" fill="#f28e2b"/>
