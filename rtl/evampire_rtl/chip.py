@@ -113,7 +113,8 @@ def build(build_dir, cpu_type=CPU_TYPES[0]):
     soc = EvampireSoC(platform,
         crg          = CRG(platform.request("clk"), platform.request("rst")),
         sys_clk_freq = SYS_CLK_FREQ,
-        cpu_type     = cpu_type)
+        cpu_type     = cpu_type,
+        sram_macros  = True)
     builder = Builder(soc, output_dir=str(pathlib.Path(build_dir).resolve()))
     builder.build(build_name=TOP_NAME, run=False)
     gateware = pathlib.Path(builder.gateware_dir).resolve()

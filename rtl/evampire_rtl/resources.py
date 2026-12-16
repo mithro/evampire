@@ -32,11 +32,13 @@ import math
 import os
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import tomllib
 
 from evampire_rtl import chip, deps, pdk
+from evampire_rtl.sram import MACRO
 from evampire_rtl.soc import CPU_TYPES
 
 RTL_DIR = pathlib.Path(__file__).resolve().parent.parent
@@ -117,6 +119,7 @@ _SCRIPT = """\
 # The cell library, as black boxes with port directions, so that "check"
 # sees which nets the mapped cells drive.
 read_liberty -lib {liberty}
+read_verilog -lib {macro_blackbox}
 read_verilog -sv {sources}
 hierarchy -top {top}
 proc
@@ -190,11 +193,15 @@ def measure(cpu_type, build_dir=BUILD_DIR):
     cells = work / "cells.lib"
     cells.unlink(missing_ok=True)
     cells.symlink_to(liberty)
+    # The SRAM macros are black boxes: their ports, for synthesis.
+    blackbox = work / "sram_macro_blackbox.v"
+    shutil.copyfile(pdk.sram_blackbox(variant, MACRO), blackbox)
     script = work / "resources.ys"
     script.write_text(_SCRIPT.format(
-        sources = " ".join(str(s) for s in built.sources),
-        top     = built.top,
-        liberty = cells.name))
+        sources        = " ".join(str(s) for s in built.sources),
+        top            = built.top,
+        liberty        = cells.name,
+        macro_blackbox = blackbox.name))
     _yosys(script, work, work / "resources.log")
 
     netlist = json.loads((work / "memories.json").read_text())
@@ -203,6 +210,9 @@ def measure(cpu_type, build_dir=BUILD_DIR):
     top = stat["modules"][f"\\{built.top}"]
     flops = sum(n for t, n in top["num_cells_by_type"].items()
                 if _STORAGE_CELL.search(t))
+    # SRAM macros instantiated by the RTL (evampire_rtl.sram) are cells of
+    # the synthesised design, not logic.
+    macro_count = top["num_cells_by_type"].get(MACRO, 0)
 
     memories = []
     for m in _memories(netlist):
@@ -217,12 +227,22 @@ def measure(cpu_type, build_dir=BUILD_DIR):
             entry["sram_macros"] = counts
             entry["sram_area_um2"] = round(area)
         memories.append(entry)
+    if macro_count:
+        depth, width_um, height_um = macros[MACRO.split("__")[1]]
+        bits = macro_count * depth * 8
+        memories.append({
+            "name": f"sram ({macro_count} macros)", "depth": bits // 32,
+            "width": 32, "bits": bits, "read_ports": 1, "write_ports": 1,
+            "rom": False, "flop_area_um2": round(bits * flop_area),
+            "sram_macros": {MACRO.split("__")[1]: macro_count},
+            "sram_area_um2": round(macro_count * width_um * height_um)})
+        memories.sort(key=lambda m: (-m["bits"], m["name"]))
     return {
         "cpu_type": cpu_type,
         "pdk_commit": pdk.PDK_COMMIT,
         "liberty": liberty.name,
         "flop_cell_area_um2": flop_area,
-        "logic": {"cells": top["num_cells"], "flops": flops,
+        "logic": {"cells": top["num_cells"] - macro_count, "flops": flops,
                   "area_um2": round(float(top["area"]))},
         "memories": memories,
         "ram_bits": sum(m["bits"] for m in memories if not m["rom"]),

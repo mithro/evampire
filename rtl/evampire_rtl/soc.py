@@ -21,6 +21,8 @@ from litespi.modules import W25Q128JV
 from litespi.opcodes import SpiNorFlashOpCodes
 from litespi.phy.generic import LiteSPIPHY
 
+from evampire_rtl.sram import Gf180Sram
+
 # The cores built and tested by CI. The first is the default.
 CPU_TYPES = ("vexriscv", "serv", "picorv32")
 
@@ -74,6 +76,10 @@ class EvampireSoC(SoCCore):
     so that this class has no target-specific code. ``spiflash_pads`` are
     the SPI flash pins; by default they are the platform's ``spiflash`` pins,
     and a simulation passes its own, connected to a flash model.
+
+    With ``sram_macros``, the data SRAM is built from the foundry's SRAM
+    macros (``evampire_rtl.sram``), as on the chip; otherwise it is LiteX's
+    SRAM, which every simulator and FPGA can run.
     """
 
     def __init__(self, platform, crg, sys_clk_freq,
@@ -81,6 +87,7 @@ class EvampireSoC(SoCCore):
                  sram_size=SRAM_SIZE,
                  uart_name="serial",
                  spiflash_pads=None,
+                 sram_macros=False,
                  **kwargs):
         self.crg = crg
         SoCCore.__init__(self, platform,
@@ -90,9 +97,16 @@ class EvampireSoC(SoCCore):
             cpu_variant          = CPU_VARIANTS[cpu_type],
             cpu_reset_address    = SPIFLASH_ORIGIN + PROGRAM_OFFSET,
             integrated_rom_size  = 0,
-            integrated_sram_size = sram_size,
+            integrated_sram_size = 0 if sram_macros else sram_size,
             uart_name            = uart_name,
             **kwargs)
+
+        if sram_macros:
+            self.sram = Gf180Sram(sram_size)
+            self.bus.add_slave("sram", self.sram.bus, SoCRegion(
+                origin = self.mem_map["sram"],
+                size   = sram_size,
+                mode   = "rwx"))
 
         if spiflash_pads is None:
             spiflash_pads = platform.request("spiflash")
