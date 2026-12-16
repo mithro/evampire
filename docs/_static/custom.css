@@ -109,6 +109,18 @@ div.citation {
   overflow-wrap: anywhere;
 }
 
+/* Tables whose first column holds long unbroken names, such as the RTL
+ * memory names "VexRiscv.IBusCachedPlugin_cache.banks_0", have the
+ * "wrap-anywhere" class: those names break anywhere, so the numbers beside
+ * them stay in view on a narrow screen, and the numbers never break. */
+table.wrap-anywhere td:first-child {
+  overflow-wrap: anywhere;
+}
+
+table.wrap-anywhere td:not(:first-child) {
+  white-space: nowrap;
+}
+
 /* Diagram viewer (diagram-viewer.js). Every diagram is wrapped in a link
  * that opens it over the whole window. A Graphviz diagram is an <object>,
  * which keeps clicks to itself, so it passes them on to the link. */

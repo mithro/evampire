@@ -16,6 +16,8 @@ dependencies = [
     "pythondata-misc-tapcfg",
     "meson",
     "ninja",
+    # Fetches the gf180mcu PDK libraries.
+    "ciel==3.3.0",
 ]
 
 [dependency-groups]

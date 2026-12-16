@@ -19,6 +19,19 @@ Languages and tools
 .. [RTL-UV] Astral, `uv <https://docs.astral.sh/uv/>`__, a Python package
    and project manager.
 
+.. [RTL-YOSYS] YosysHQ, `Yosys <https://github.com/YosysHQ/yosys>`__, an
+   open-source synthesis suite, with the ABC logic optimiser, run from a
+   dated build of the
+   `OSS CAD Suite <https://github.com/YosysHQ/oss-cad-suite-build>`__ so
+   that every machine runs the same version.
+
+.. [RTL-CIEL] FOSSi Foundation, `ciel <https://github.com/fossi-foundation/ciel>`__,
+   a tool that downloads and selects versions of open-source PDKs.
+
+.. [RTL-XPACK-GCC] xPack, `GNU RISC-V Embedded GCC
+   <https://github.com/xpack-dev-tools/riscv-none-elf-gcc-xpack>`__, the
+   ``riscv-none-elf-gcc`` that compiles the BIOS.
+
 .. [RTL-PICOLIBC] `picolibc <https://github.com/picolibc/picolibc>`__, a C
    library for small embedded systems, in the
    `LiteX fork <https://github.com/litex-hub/picolibc>`__ that the BIOS is
