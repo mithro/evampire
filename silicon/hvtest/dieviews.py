@@ -54,8 +54,8 @@ def font(px):
 class View:
     """A box of the die drawn to an image at `scale` pixels per micrometre."""
 
-    def __init__(self, die, box, scale):
-        self.die, self.box, self.s = die, box, scale * OVER
+    def __init__(self, die, box, scale, over=OVER):
+        self.die, self.box, self.s, self.over = die, box, scale * over, over
         self.w = round((box[2] - box[0]) * self.s)
         self.h = round((box[3] - box[1]) * self.s)
         self.img = Image.new("RGB", (self.w, self.h), BACK)
@@ -75,7 +75,7 @@ class View:
         k = self.die.dbu
         for poly in region.each():
             pts = [self.xy(p.x * k, p.y * k) for p in poly.each_point_hull()]
-            self.d.line(pts + pts[:2], fill=colour, width=width * OVER, joint="curve")
+            self.d.line(pts + pts[:2], fill=colour, width=width * self.over, joint="curve")
 
     def layers(self, names, fill=False):
         for n in names:
@@ -84,7 +84,7 @@ class View:
             self.outline(self.die.region("pad"), ds.STYLES["pad"][0], 1)
 
     def done(self):
-        return self.img.resize((self.w // OVER, self.h // OVER), Image.LANCZOS)
+        return self.img.resize((self.w // self.over, self.h // self.over), Image.LANCZOS)
 
 
 def scale_bar(d, x, y, um, scale, size):
@@ -163,7 +163,8 @@ def three(die, man):
     for title, names, fill in (("Silicon and polysilicon", ds.SILICON, False),
                                ("Metal and pad openings", ds.METALS, False),
                                ("As submitted, with dummy fill", ds.FILLED, True)):
-        v = View(die, (0, 0, *man["die"]), scale)
+        # the dummy squares are 1 to 5 um wide, and a drawn edge adds up to one pixel
+        v = View(die, (0, 0, *man["die"]), scale, 8 if fill else OVER)
         v.layers(names, fill)
         parts.append((title, v.done()))
     return framed(parts, ds.FILLED + ("pad",), 500, scale, size=22)

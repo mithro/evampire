@@ -134,6 +134,9 @@ def areas(die, man, rows):
              "Identification cells": sum((c["bbox"][2] - c["bbox"][0])
                                          * (c["bbox"][3] - c["bbox"][1])
                                          for c in man["id_cells"])}
+    for part, sites in (("Large capacitance wells", big),
+                        ("Standard structures", [s for s in real if s not in big])):
+        known[part] = sum(die.um2(outline([s])) for s in sites)    # one by one: no overlap
     left, out = whole, []
     for name, region, colour in parts:
         got = left & region
@@ -192,7 +195,7 @@ def layer_rows(die, man):
         raise SystemExit(f"seal ring and identification cells: found {len(frame)}")
     whole = man["die"][0] * man["die"][1]
     rows = [["Layer", "Drawn for, in the structures", "Shapes", "Drawn (% of the die)",
-             "Of it in the seal ring and ID cells (%)", "With dummy fill (%)"]]
+             "In the seal ring and ID cells (% of the die)", "With dummy fill (%)"]]
     for key, what in use.items():
         r = die.region(key)
         filled = key in ds.METALS + ("poly", "active")
