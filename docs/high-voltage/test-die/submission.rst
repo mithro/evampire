@@ -284,8 +284,8 @@ An order for the die states the items of :numref:`tab-hvt-order-list`.
        named there, run without ``--cob``
 
 Four cells of the wafer.space library belong to the identification of a
-die: ``gf180mcu_ws_ip__qrcode_id``, ``gf180mcu_ws_ip__shuttle_id``,
-``gf180mcu_ws_ip__project_id`` and ``gf180mcu_ws_ip__marker``. The
+die: :cell:`gf180mcu_ws_ip__qrcode_id`, :cell:`gf180mcu_ws_ip__shuttle_id`,
+:cell:`gf180mcu_ws_ip__project_id` and :cell:`gf180mcu_ws_ip__marker`. The
 layout that the generator builds holds the first three, at the positions
 of the project template, and no marker and no pad ring
 (:ref:`hvt-id-cells`). Neither the precheck nor the platform, as

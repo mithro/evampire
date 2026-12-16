@@ -200,25 +200,39 @@ def _std_label(target):
 # per cell, at an address made from the cell's name.
 #
 # A cell that is neither listed nor in a standard cell library is a build
-# error, so add it to _IO_CELL_PAGES first.
+# error, so add it to _CELL_PAGES first. A mistyped standard cell still builds,
+# to an address that does not exist; the link checker reports it.
 _PDK_DOCS = "https://gf180mcu-pdk.readthedocs.io/en/latest/"
-_IO_CELL_PAGES = {
-    "gf180mcu_fd_io__bi_t": "tri_state_1.html",
-    "gf180mcu_fd_io__bi_24t": "tri_state_2.html",
-    "gf180mcu_fd_io__in_c": "input_only.html",
-    "gf180mcu_fd_io__in_s": "input_only.html",
-    "gf180mcu_fd_io__asig_5p0": "analog.html",
-    "gf180mcu_fd_io__dvdd": "power.html",
-    "gf180mcu_fd_io__dvss": "power.html",
+_IO_DOCS = f"{_PDK_DOCS}IPs/IO/gf180mcu_fd_io/"
+# The wafer.space identification cells, at the commit that
+# silicon/hvtest/ip/SOURCE.md records.
+_WS_CELLS = ("https://github.com/wafer-space/gf180mcu-project-template/tree/"
+             "01a69b1d2581e11bb1fa3cdd433ccd70d85929be/ip/")
+_CELL_PAGES = {
+    "gf180mcu_fd_io__bi_t": f"{_IO_DOCS}tri_state_1.html",
+    "gf180mcu_fd_io__bi_24t": f"{_IO_DOCS}tri_state_2.html",
+    "gf180mcu_fd_io__in_c": f"{_IO_DOCS}input_only.html",
+    "gf180mcu_fd_io__in_s": f"{_IO_DOCS}input_only.html",
+    "gf180mcu_fd_io__asig_5p0": f"{_IO_DOCS}analog.html",
+    "gf180mcu_fd_io__dvdd": f"{_IO_DOCS}power.html",
+    "gf180mcu_fd_io__dvss": f"{_IO_DOCS}power.html",
+    **{cell: f"{_WS_CELLS}{cell}" for cell in (
+        "gf180mcu_ws_ip__marker",
+        "gf180mcu_ws_ip__project_id",
+        "gf180mcu_ws_ip__qrcode_id",
+        "gf180mcu_ws_ip__shuttle_id",
+    )},
 }
+# The drive strength at the end is optional: "nand2_1" has one, "tieh" has
+# none.
 _STANDARD_CELL = re.compile(
-    r"(gf180mcu_fd_sc_mcu[79]t5v0)__([a-z0-9_]+?)_[0-9]+")
+    r"(gf180mcu_fd_sc_mcu[79]t5v0)__([a-z0-9_]+?)(?:_[0-9]+)?")
 
 
 def _cell_url(cell):
-    """Return the PDK documentation address of a cell, or None."""
-    if cell in _IO_CELL_PAGES:
-        return f"{_PDK_DOCS}IPs/IO/gf180mcu_fd_io/{_IO_CELL_PAGES[cell]}"
+    """Return the address that describes a cell, or None."""
+    if cell in _CELL_PAGES:
+        return _CELL_PAGES[cell]
     match = _STANDARD_CELL.fullmatch(cell)
     if match:
         library, family = match.groups()
@@ -268,7 +282,7 @@ def _make_name_role(kind, url_of, table):
 
 def setup(app):
     app.add_role("cell", _make_name_role(
-        "cell", _cell_url, "_IO_CELL_PAGES"))
+        "cell", _cell_url, "_CELL_PAGES"))
     app.add_role("library", _make_name_role(
         "library", _LIBRARY_PAGES.get, "_LIBRARY_PAGES"))
     app.add_role("clause", _make_standard_role(
