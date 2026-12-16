@@ -29,16 +29,38 @@ class _Dut(Module):
         self.submodules.flash = LiteSPINORFlashModel(pads, SPIFLASH_MODULE, init=INIT)
 
 
-def _read_words(divisor, addresses):
+def _read_timed(divisor, addresses):
+    """Read the words at ``addresses`` over the flash's bus, and return
+    ``(values, cycles)``: the data, and the system clock cycles from each
+    request to its acknowledge."""
     dut = _Dut(divisor)
-    got = []
+    bus = dut.spi.bus
+    values, cycles = [], []
 
-    def bus():
+    def reader():
         for adr in addresses:
-            got.append((yield from dut.spi.bus.read(adr)))
+            yield bus.adr.eq(adr)
+            yield bus.sel.eq(0xf)
+            yield bus.we.eq(0)
+            yield bus.cyc.eq(1)
+            yield bus.stb.eq(1)
+            yield
+            n = 1
+            while not (yield bus.ack):
+                yield
+                n += 1
+            values.append((yield bus.dat_r))
+            cycles.append(n)
+            yield bus.cyc.eq(0)
+            yield bus.stb.eq(0)
+            yield
 
-    run_simulation(dut, bus(), vcd_name=None)
-    return got
+    run_simulation(dut, reader(), vcd_name=None)
+    return values, cycles
+
+
+def _read_words(divisor, addresses):
+    return _read_timed(divisor, addresses)[0]
 
 
 def _expected(adr):
@@ -56,6 +78,20 @@ def test_reads_words_in_order(divisor):
 def test_reads_words_out_of_order(divisor):
     addresses = [5, 0, 9, 1]
     assert _read_words(divisor, addresses) == [_expected(a) for a in addresses]
+
+
+@pytest.mark.parametrize("divisor, next_word, other_word", [
+    (4, 131, 274),
+    (8, 259, 530),
+])
+def test_cycles_per_word(divisor, next_word, other_word):
+    """System clock cycles from request to acknowledge for one 32-bit read,
+    as docs/rtl/spi-flash.rst gives them. A read at the next address
+    continues the command; any other address starts a new one."""
+    _, cycles = _read_timed(divisor, [0, 1, 2])
+    assert cycles[1:] == [next_word, next_word]
+    _, cycles = _read_timed(divisor, [0, 9, 3])
+    assert cycles[1:] == [other_word, other_word]
 
 
 def test_reads_wrong_at_divisor_2():
