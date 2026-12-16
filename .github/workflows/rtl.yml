@@ -15,13 +15,66 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Install Verilator, the RISC-V compiler and the simulation libraries
+      - name: Install Verilator and the simulation libraries
         run: >
           sudo apt-get update && sudo apt-get install -y
-          verilator gcc-riscv64-unknown-elf libevent-dev libjson-c-dev zlib1g-dev
+          verilator libevent-dev libjson-c-dev zlib1g-dev
 
       - uses: astral-sh/setup-uv@v6
+
+      # The pinned RISC-V GCC and picolibc (evampire_rtl/deps.py). The OSS
+      # CAD Suite, which only the resources job needs, has its own cache.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            rtl/build/deps/*
+            !rtl/build/deps/oss-cad-suite-*
+          key: rtl-deps-${{ hashFiles('rtl/evampire_rtl/deps.py', 'rtl/uv.lock') }}
 
       - name: Boot the BIOS in Verilator
         working-directory: rtl
         run: uv run pytest -v -k "${{ matrix.cpu }}"
+
+  resources:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: astral-sh/setup-uv@v6
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            rtl/build/deps/*
+            !rtl/build/deps/oss-cad-suite-*
+          key: rtl-deps-${{ hashFiles('rtl/evampire_rtl/deps.py', 'rtl/uv.lock') }}
+
+      # About 0.7 GB: the Yosys and ABC that the report synthesises with.
+      - uses: actions/cache@v4
+        with:
+          path: rtl/build/deps/oss-cad-suite-*
+          key: rtl-oss-cad-suite-${{ hashFiles('rtl/evampire_rtl/deps.py') }}
+
+      # About 2 GB of gf180mcu libraries, fetched by ciel at the commit in
+      # evampire_rtl/pdk.py.
+      - uses: actions/cache@v4
+        with:
+          path: rtl/build/pdk
+          key: rtl-pdk-${{ hashFiles('rtl/evampire_rtl/pdk.py') }}
+
+      - name: Unit tests
+        working-directory: rtl
+        run: uv run pytest -v tests/test_resources.py
+
+      - name: Measure memory and logic, and check the budgets
+        working-directory: rtl
+        run: make resources
+
+      - name: Check that the committed resource tables are up to date
+        run: git diff --exit-code docs/rtl/resources
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resources
+          path: rtl/build/resources

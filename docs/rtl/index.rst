@@ -35,14 +35,27 @@ names.
    * - ``evampire_rtl/sim.py``
      - The Verilator target: builds the SoC as a simulation binary and runs
        it until a given text appears on the UART.
+   * - ``evampire_rtl/chip.py``
+     - The chip target: writes the SoC as plain Verilog with the chip's
+       pins, for the resource report.
+   * - ``evampire_rtl/resources.py``
+     - The resource report: memories and logic on gf180mcu
+       (:doc:`resources`).
+   * - ``evampire_rtl/pdk.py``
+     - Downloads the gf180mcu PDK libraries into ``build/pdk``.
    * - ``evampire_rtl/deps.py``
-     - Fetches the C library source (picolibc [RTL-PICOLIBC]_) that the
-       pinned LiteX package does not carry, into ``build/deps``.
+     - Downloads the pinned RISC-V GCC [RTL-XPACK-GCC]_, the OSS CAD Suite
+       with the Yosys that the resource report runs [RTL-YOSYS]_, and the C
+       library source (picolibc [RTL-PICOLIBC]_) that the pinned LiteX
+       package does not carry, into ``build/deps``.
+   * - ``budgets.toml``
+     - The most memory and logic allowed for each core.
    * - ``tests/``
      - The tests, run with ``pytest``.
    * - ``Makefile``
      - ``make test`` runs every test; ``make sim CPU=<core>`` builds one
-       core and runs it to the BIOS prompt.
+       core and runs it to the BIOS prompt; ``make resources`` measures
+       every core against its budget.
 
 LiteX is pinned to source archives of single commits, taken from the head
 of each upstream repository, because its releases on the Python package
@@ -88,27 +101,33 @@ free of anything specific to one core.
 .. list-table:: Processor cores tested with every change
    :name: tab-rtl-cores
    :header-rows: 1
-   :widths: 20 25 25 30
+   :widths: 22 16 18 20 24
 
    * - Core
+     - LiteX variant
      - Instruction set
      - BIOS image (bytes)
      - Boot test, build included (s)
    * - VexRiscv [RTL-VEXRISCV]_ (default)
-     - RV32IM
-     - 23 052
-     - 15
-   * - SERV [RTL-SERV]_
+     - ``minimal``
      - RV32I
-     - 23 196
-     - 33
+     - 24 340
+     - 24
+   * - SERV [RTL-SERV]_
+     - ``standard``
+     - RV32I
+     - 23 228
+     - 45
    * - PicoRV32 [RTL-PICORV32]_
+     - ``standard``
      - RV32IM
-     - 23 540
-     - 16
+     - 23 596
+     - 33
 
 The instruction set is the one LiteX compiles the BIOS for (``-march``),
-and the image size is that of ``bios.bin``. The times were measured on
+and the image size is that of ``bios.bin``. None of the three variants has
+a cache: the ``minimal`` VexRiscv leaves out the caches of LiteX's default
+VexRiscv, whose cost :doc:`resources` gives. The times were measured on
 one workstation and show only how long the test takes. SERV processes one
 bit at a time, so it needs many more clock cycles per instruction than the
 other two.
@@ -116,20 +135,24 @@ other two.
 Memories
 --------
 
-``EvampireSoC`` has a ROM for the program and an SRAM for data, both sized
-by parameters, because every bit of memory takes die area on gf180mcu.
-The defaults are 32 KiB of ROM and 4 KiB of SRAM. LiteX shrinks the ROM to
-the size of the image it holds, about 23 KiB for the BIOS. The BIOS uses
+``EvampireSoC`` has a ROM for the test program and an SRAM for data, both
+sized by parameters, because every bit of memory takes die area on
+gf180mcu. The chip itself keeps its program in an external SPI flash
+(:ref:`req-processor`). The defaults are 32 KiB of ROM and 4 KiB of SRAM.
+LiteX shrinks the ROM to the size of the image it holds, 23 to 24 KiB for
+the BIOS. The BIOS uses
 under 2.2 KiB of the SRAM (``.data`` and ``.bss``) on all three cores, the
 rest being stack. 4 KiB is the smallest power of two with which the boot
-test passes on all three.
+test passes on all three. :doc:`resources` gives the area of every memory
+and of the logic for each core.
 
 Running the tests
 -----------------
 
-The tests need ``uv``, Verilator, a ``riscv64-unknown-elf`` GCC, and the
-libevent, json-c and zlib development headers that LiteX's simulation
-modules use. From the repository root:
+The tests need ``uv``, Verilator, and the libevent, json-c and zlib
+development headers that LiteX's simulation modules use. The build
+downloads a pinned RISC-V GCC, so that the BIOS, and with it the ROM, is
+the same on every machine. From the repository root:
 
 .. code-block:: sh
 
@@ -137,16 +160,19 @@ modules use. From the repository root:
    make -C rtl sim CPU=serv        # one core, to the BIOS prompt
 
 The ``RTL`` workflow on GitHub runs the boot test for each core as a
-separate job on every pull request.
+separate job on every pull request, and a further job that measures the
+resources (:doc:`resources`).
 
 Open questions
 --------------
 
 * Which processor core the chip uses.
-* The sizes of the program and data memories, and how the program memory
-  is loaded on the chip.
+* The size of the data memory.
+* How many pins the SPI flash takes, and whether they fit beside the
+  Ethernet pins (:doc:`../ethernet/rgmii/io-cells`).
 
 .. toctree::
    :hidden:
 
+   resources
    references

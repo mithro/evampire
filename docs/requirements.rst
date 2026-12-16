@@ -165,8 +165,11 @@ Frame storage
 RISC-V processor
 ----------------
 
-* The processor is a :wikipedia:`RISC-V` core with on-chip program and data
-  memory (:std:`RISC-V ISA <riscv-unpriv>`).
+* The processor is a :wikipedia:`RISC-V` core with on-chip data memory
+  (:std:`RISC-V ISA <riscv-unpriv>`).
+* The processor's program is held in an external
+  :wikipedia:`SPI <Serial_Peripheral_Interface>` flash chip, not on the
+  chip, because on-chip memory takes die area (:doc:`rtl/resources`).
 * The processor's network traffic is below 1 Mbit/s. The processor does not
   need to keep up with gigabit traffic.
 * Each page states only what it needs from the processor, such as
