@@ -1124,7 +1124,7 @@ inconclusive.
 
 A predicted onset can lie above the breakdown voltage of the same
 structure. For NR1S5 under BD the onset is 63.5 V, and the structure
-breaks down at 60.7 V (:numref:`tab-hvt-pred-b`). The sweep of P3
+breaks down at 62.9 V (:numref:`tab-hvt-pred-b`). The sweep of P3
 ends at the breakdown voltage, so that onset cannot be observed. The report
 then gives "inconclusive", with the voltage at which the sweep ended.
 
@@ -1889,8 +1889,8 @@ it is at least twice as large.
 
 The factor of 2 follows from the predictions. In every family the
 reference wells of the decision break down at 17.8 V or less where a heavy
-surface limits them, and at 61.2 V or more where the light substrate does,
-a factor of 3.44
+surface limits them, and at 62.9 V or more where the light substrate does,
+a factor of 3.53
 (:download:`calc.py <calc.py>`, section 5). Two is about the geometric
 mean of that factor and the 1.15 of "the same", so it lies as far, in
 ratio, from either.
@@ -2045,7 +2045,7 @@ the measured designs to do so, the share that it allows to exceed. With
 more, the designs fit neither the pattern of L nor the predicted cap, and the
 breakdown voltages show nothing. Under B that is the case with plates at
 84 V, 1.25 times the plain well, beside rings that add nothing: 18 of 33
-designs then stand clearly above 61.1 V.
+designs then stand clearly above 62.9 V.
 
 The designs stop at one voltage when the quotient lies within 0.075 of 1
 and their ratios lie within 15 % of each other from the 10th to the 90th
@@ -2160,10 +2160,11 @@ within 15 % of 1, the ratio of a plate or ring that adds nothing. The
 plate of the first row is predicted at 1.27 under L, so a measured ratio
 from 1.08 to 1.15 lies within 15 % of 1.27 and of 1.
 
-Under B the D prediction of that plate is 0.97. A ratio of 1.13 then
-exceeds by the first test, since it lies more than 15 % above 0.97, and
-still fits D through the comparison with 1. The reason therefore states
-what was compared and leaves the count out. When every measured design
+The D prediction of a design can lie a little below 1, down to 0.95. A
+ratio of 1.13 then exceeds by the first test where the prediction is 0.97,
+since it lies more than 15 % above that, and still fits D through the
+comparison with 1. The reason therefore states what was compared and leaves
+the count out. When every measured design
 fits both, the breakdown voltages show nothing. One plate in the first
 pass can do so. The capacitance call beside it then does not decide
 alone.
@@ -2171,7 +2172,7 @@ alone.
 The reason also states the voltage of the designs beside the predicted
 cap. Plates and rings that add nothing stand at the plain well's voltage
 under L too. With every structure at 84 V against a predicted cap of
-61.1 V, the ratios are those of D and the voltage is not. The cap is an
+62.9 V, the ratios are those of D and the voltage is not. The cap is an
 absolute voltage, so a model that reads more than 15 % high or low for
 every structure gives the same reason.
 
@@ -2186,12 +2187,12 @@ The deep layer is then undecided, and the comparison runs under both
 families of the surface P-well, whose decision is unaffected.
 
 The predicted cap is the median of the D predictions of the measured
-designs, 61.1 V under BD (:numref:`tab-hvt-pred-band`). The voltage found
+designs, 62.9 V under BD (:numref:`tab-hvt-pred-band`). The voltage found
 is the median of the designs that broke down. A common voltage that is
 "the same" as the predicted cap is the simulated deep layer. Any other
 common voltage is a limit that no simulated process holds, such as a
 layer at another depth. The reason then reads "a common limit at 85.0 V,
-not at the predicted cap of 61.1 V", and still points to D.
+not at the predicted cap of 62.9 V", and still points to D.
 
 The two flat rows of :numref:`tab-hvt-deep-rule` treat a voltage above
 the predicted cap differently. Designs that all stop at one voltage show
@@ -2483,7 +2484,7 @@ far smaller than the depletion region of 4 µm to 6 µm at breakdown. The
 section is a thin post whose field converges from all round, while a 90°
 vertex is a wedge, so its prediction is probably pessimistic: a measured
 value above it is expected. :numref:`tab-hvt-mc-radius` gives the
-corner section at radii of 0.5 µm, 1 µm, 2 µm, 4 µm and 8 µm. The corner
+corner section at radii of 1 µm, 2 µm, 4 µm, 8 µm and 15 µm. The corner
 series NC0, NC2, NC4, NT20 and NC15 is read against it by hand, each
 measured value beside the simulated section of the same nominal radius,
 1 µm for the square corner. The report gives these structures the same

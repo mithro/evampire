@@ -187,9 +187,9 @@ Limits
      - –
    * - BD
      - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. figure:: hvt-s-NR1S2-ring.svg
@@ -316,21 +316,21 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 96.4
-     - 90.3
-     - 90.3 to 91.9
-     - 76.8 to 114.9
+     - 90.5
+     - 90.5 to 92.0
+     - 76.9 to 115.0
      - 1.35 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 97.7
-     - 91.9
+     - 92.0
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 61.1
-     - 61.1 to 61.1
-     - 51.9 to 76.4
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. figure:: hvt-s-NR1S3-ring.svg
@@ -463,21 +463,21 @@ Limits
      - 1.02 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 109.7
-     - 106.3
-     - 106.3 to 107.4
-     - 90.4 to 134.2
+     - 106.5
+     - 106.5 to 107.6
+     - 90.5 to 134.5
      - 1.59 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 110.5
-     - 107.4
+     - 107.6
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 61.1
-     - 61.1 to 61.1
-     - 51.9 to 76.4
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. figure:: hvt-s-NR4S-ring.svg
@@ -612,21 +612,21 @@ Limits
    * - BL
      - 77.9
      - 67.1
-     - 67.1 to 71.7
-     - 57.0 to 89.6
+     - 67.1 to 71.8
+     - 57.0 to 89.8
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 85.1
-     - 71.7
+     - 71.8
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 60.7
-     - 60.7 to 60.7
-     - 51.6 to 75.9
-     - 0.99 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. figure:: hvt-s-NR1S5-ring.svg
    :name: fig-hvt-sr-nr1s5
@@ -752,9 +752,9 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.3
-     - 56.9 to 87.9
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.8
@@ -764,10 +764,10 @@ Limits
      - –
    * - BD
      - 62.9
-     - 62.2
-     - 62.2 to 62.2
-     - 52.9 to 77.8
-     - 1.02 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nr1s4:
 
@@ -866,7 +866,7 @@ Predicted
    simulation predicts ring current from 29.5 V under BL, between the 13.2 V
    of :ref:`NR1S3 <hvt-s-nr1s3>` and the 55.1 V of :ref:`NR1S5
    <hvt-s-nr1s5>`: a neighbour 4 µm away is safe to about half the working
-   voltage. With the ring floating it predicts 89.6 V at the edge and 74.7 V
+   voltage. With the ring floating it predicts 89.6 V at the edge and 74.8 V
    at the corner section, below :ref:`NR1S3 <hvt-s-nr1s3>`, so the best gap
    of a single ring lies under 4 µm. The prediction with ring 1 held at 0 V,
    as in :ref:`P5 <hvt-p5>`, is in :numref:`tab-hvt-p5`.
@@ -896,21 +896,21 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 89.6
-     - 74.7
-     - 74.7 to 83.4
-     - 63.5 to 104.2
+     - 74.8
+     - 74.8 to 83.5
+     - 63.6 to 104.4
      - 1.11 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 91.2
-     - 83.4
+     - 83.5
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 61.0
-     - 61.0 to 61.0
-     - 51.9 to 76.2
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. figure:: hvt-s-NR1S4-ring.svg
@@ -1042,34 +1042,34 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - AnL
      - 96.4
-     - 90.4
-     - 90.4 to 90.4
-     - 76.8 to 113.0
+     - 90.5
+     - 90.5 to 90.5
+     - 76.9 to 113.1
      - 1.35 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
-     - 61.1
-     - 61.1 to 61.1
-     - 51.9 to 76.4
-     - 0.99 of :ref:`NA0p6 <hvt-s-na0p6>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 96.4
-     - 90.3
-     - 90.3 to 91.8
-     - 76.8 to 114.8
+     - 90.5
+     - 90.5 to 92.0
+     - 76.9 to 115.0
      - 1.35 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 97.6
-     - 91.8
+     - 92.0
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 60.7
-     - 60.7 to 60.7
-     - 51.6 to 75.9
-     - 0.99 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. figure:: hvt-s-NAR1S3-ring.svg
    :name: fig-hvt-sr-nar1s3
@@ -1201,21 +1201,21 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - AnL
      - 76.0
-     - 67.0
-     - 67.0 to 67.0
-     - 56.9 to 83.8
+     - 67.1
+     - 67.1 to 67.1
+     - 57.0 to 83.9
      - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
-     - 62.2
-     - 62.2 to 62.2
-     - 52.9 to 77.8
-     - 1.01 of :ref:`NA0p6 <hvt-s-na0p6>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.3
-     - 56.9 to 87.9
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.8
@@ -1225,10 +1225,10 @@ Limits
      - –
    * - BD
      - 62.9
-     - 62.2
-     - 62.2 to 62.2
-     - 52.9 to 77.8
-     - 1.02 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nar1s2:
 
@@ -1357,10 +1357,10 @@ Limits
      - 1.34 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
-     - 0.99 of :ref:`NA0p6 <hvt-s-na0p6>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 94.0
      - 89.8
@@ -1375,9 +1375,9 @@ Limits
      - –
    * - BD
      - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. figure:: hvt-s-NAR1S2-ring.svg
@@ -1515,28 +1515,28 @@ Limits
      - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
-     - 62.2
-     - 62.2 to 62.2
-     - 52.9 to 77.8
-     - 1.01 of :ref:`NA0p6 <hvt-s-na0p6>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 77.9
      - 67.1
-     - 67.1 to 71.7
-     - 57.0 to 89.6
+     - 67.1 to 71.8
+     - 57.0 to 89.8
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 85.1
-     - 71.7
+     - 71.8
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 60.7
-     - 60.7 to 60.7
-     - 51.6 to 75.9
-     - 0.99 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. figure:: hvt-s-NAR1S5-ring.svg
    :name: fig-hvt-sr-nar1s5
@@ -1673,33 +1673,33 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - AnL
      - 89.6
-     - 74.7
-     - 74.7 to 74.7
-     - 63.5 to 93.4
+     - 74.8
+     - 74.8 to 74.8
+     - 63.6 to 93.5
      - 1.11 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
-     - 61.9
-     - 61.9 to 61.9
-     - 52.6 to 77.4
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 89.6
-     - 74.7
-     - 74.7 to 83.4
-     - 63.5 to 104.2
+     - 74.8
+     - 74.8 to 83.5
+     - 63.6 to 104.4
      - 1.11 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 91.2
-     - 83.4
+     - 83.5
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 61.0
-     - 61.0 to 61.0
-     - 51.9 to 76.2
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. figure:: hvt-s-NAR1S4-ring.svg
@@ -1831,9 +1831,9 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.3
-     - 56.9 to 87.9
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.9
@@ -1843,10 +1843,10 @@ Limits
      - –
    * - BD
      - 62.9
-     - 61.7
-     - 61.7 to 61.7
-     - 52.4 to 77.1
-     - 1.01 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nr1s5b:
 
@@ -1956,21 +1956,21 @@ Limits
    * - BL
      - 77.9
      - 67.1
-     - 67.1 to 71.7
-     - 57.0 to 89.6
+     - 67.1 to 71.8
+     - 57.0 to 89.8
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 85.1
-     - 71.7
+     - 71.8
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 60.7
-     - 60.7 to 60.7
-     - 51.6 to 75.9
-     - 0.99 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. figure:: hvt-s-NR1S5b-ring.svg
    :name: fig-hvt-sr-nr1s5b
@@ -2100,21 +2100,21 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - AnL
      - 75.9
-     - 67.0
-     - 67.0 to 67.0
-     - 56.9 to 83.8
+     - 67.1
+     - 67.1 to 67.1
+     - 57.0 to 83.9
      - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
-     - 59.6
-     - 59.6 to 59.6
-     - 50.7 to 74.5
-     - 0.97 of :ref:`NA0p6 <hvt-s-na0p6>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.3
-     - 56.9 to 87.9
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.9
@@ -2124,7 +2124,7 @@ Limits
      - –
    * - BD
      - 62.9
-     - 61.7
-     - 61.7 to 61.7
-     - 52.4 to 77.1
-     - 1.01 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`

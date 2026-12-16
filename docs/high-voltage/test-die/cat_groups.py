@@ -62,8 +62,8 @@ GROUPS = {
                "A square corner is simulated as a cylinder of 1 µm radius, "
                "a thin post far smaller than the depletion region, so its "
                "prediction is probably pessimistic. The sections of "
-               ":numref:`tab-hvt-mc-radius` at 2 µm and 4 µm are the corner "
-               "predictions of {NC2} and {NC4} themselves. The simulation "
+               ":numref:`tab-hvt-mc-radius` are the corner predictions of "
+               "{NC0}, {NC2}, {NC4}, {NT20} and {NC15} themselves. The simulation "
                "has one section for every size of well, so {NH10} and "
                "{NH35} share the prediction of {NT20}."),
     "pwell": dict(

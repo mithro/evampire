@@ -263,7 +263,7 @@ E["NR1S4"] = dict(
     r="The simulation predicts ring current from 29.5 V under BL, "
       "between the 13.2 V of {NR1S3} and the 55.1 V of {NR1S5}: a "
       "neighbour 4 µm away is safe to about half the working voltage. "
-      "With the ring floating it predicts 89.6 V at the edge and 74.7 V "
+      "With the ring floating it predicts 89.6 V at the edge and 74.8 V "
       "at the corner section, below {NR1S3}, so the best gap of a single "
       "ring lies under 4 µm.",
     l="As for {NR1S5}. As a floating ring it carries the capacitance and "
