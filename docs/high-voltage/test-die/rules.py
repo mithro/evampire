@@ -240,14 +240,31 @@ def pt_range(name, fam, which, f=1.0):
     return text, widen_gap(lo, k, -1), (widen_gap(hi, k, 1) if hi else None)
 
 
-def pt_verdict(name, fam, which, measured, top, f=1.0):
+def between(low, high):
+    """What is known of a median that a die without a value sets."""
+    return (f"the median, {low:.1f} V, is a lower bound" if high is None
+            else f"the median lies between {low:.1f} V and {high:.1f} V")
+
+
+def pt_verdict(name, fam, which, measured, top, f=1.0, mixed=False,
+               high=None):
     """Verdict on a measured punch-through voltage (None: none up to the
-    highest well voltage `top`) at doping factor f (None: unknown)."""
+    highest well voltage `top`) at doping factor f (None: unknown). With
+    mixed some dies did show it: the median lies between top and high, or
+    has no upper end when high is None."""
     rng, fit = pt_range(name, fam, which, f), gap_fit(fam, which)
     if rng is None:
         return "no prediction"
     _, lo, hi = rng
     k = fit[0]
+    if measured is None and mixed:
+        what = between(top, high)
+        if top >= lo and (hi is None or (high is not None and high <= hi)):
+            return f"agrees: {what}"
+        if high is not None and high < lo:
+            return f"disagrees: {what}, below the range"
+        return (f"inconclusive: {what}" if hi is None or top <= hi
+                else f"disagrees: {what}, above the range")
     if measured is None:
         if hi is None or top <= hi:
             return ("agrees: none up to the end of the sweep" if hi is None
