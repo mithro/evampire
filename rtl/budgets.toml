@@ -1,0 +1,28 @@
+# Resource budgets for the chip's RTL, per CPU. `make resources` measures
+# each CPU (evampire_rtl/resources.py) and fails if any value is over its
+# budget. Memory is the expensive resource on gf180mcu, so a change that
+# needs a higher budget raises it here, in the same pull request, where the
+# review sees it.
+#
+#   ram_bits        bits in every memory that can be written
+#   rom_bits        bits in every read-only memory (the program)
+#   logic_flops     flip-flops outside the memories
+#   logic_area_um2  standard-cell area outside the memories, in µm²
+
+[vexriscv]
+ram_bits = 105280
+rom_bits = 186911
+logic_flops = 1877
+logic_area_um2 = 382377
+
+[serv]
+ram_bits = 34240
+rom_bits = 187871
+logic_flops = 607
+logic_area_um2 = 76255
+
+[picorv32]
+ram_bits = 34240
+rom_bits = 190751
+logic_flops = 1555
+logic_area_um2 = 230015
