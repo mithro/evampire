@@ -1,11 +1,14 @@
 """Build predictions.json from the records of mithro/gf180-tcad.
 
-    uv run python docs/high-voltage/test-die/import_predictions.py RECORD.json [RECORD.json ...]
+    uv run python docs/high-voltage/test-die/import_predictions.py CASES.json RECORD.json [RECORD.json ...]
 
 The records are results/hv-junction/*.json of mithro/gf180-tcad (written by its
 experiments/hv-junction/record.py). A case is named STRUCTURE|PROCESS|edge or corner; a
 gated structure has @gw (plate tied to the well) or @g0 (plate held at 0 V) after its name.
-Later records override earlier ones case by case. In predictions.json a gated structure's
+Later records override earlier ones case by case. CASES.json holds the parameters of every
+present case, from predict.py CASES.json rest in the same experiment. A row whose
+params_sha256 is not the hash of those parameters was superseded and is left out, so a case
+never shows the value of an earlier section. In predictions.json a gated structure's
 @gw cases are filed under the process itself and its @g0 cases under "G" + process.
 A case that reached the end of its sweep or stopped converging without breakdown has a
 null voltage and its last converged voltage under "reached".
@@ -28,6 +31,7 @@ logarithm of the current between the two bias points either side of the criterio
 null, with the last voltage under "reached", if the current never gets there.
 """
 
+import hashlib
 import json
 import math
 import pathlib
@@ -65,7 +69,19 @@ def describe(proc):
     raise KeyError(proc)
 
 
-def main(paths):
+def present(cases, path):
+    """The rows of cases run with the parameters of the case file at path."""
+    now = {c: hashlib.sha256(json.dumps(p, sort_keys=True).encode()).hexdigest()
+           for c, p in json.loads(pathlib.Path(path).read_text()).items()}
+    got = {c: r for c, r in cases.items() if r["params_sha256"] == now.get(c)}
+    if not got:
+        raise SystemExit(f"{path}: no record row has the parameters of this case file")
+    print(f"left out as superseded: {sorted(set(cases) - set(got))}")
+    print(f"present cases without a row: {sorted(set(now) - set(got))}")
+    return got
+
+
+def main(current, *paths):
     cases, pins = {}, []
     for path in paths:
         rec = json.loads(pathlib.Path(path).read_text())
@@ -73,6 +89,7 @@ def main(paths):
         pins.append({"record": pathlib.Path(path).name, "commit": (rec["pins"].get("commit") or ", ".join(c[:12] for c in rec["pins"]["commits"])),
                      "image": rec["pins"]["image"], "cases": len(rec["cases"]),
                      "not_converged": rec.get("not_converged", [])})
+    cases = present(cases, current)
     structures, used = {}, set()
     for name, c in sorted(cases.items()):
         st, proc, shape = name.split("|")
@@ -128,7 +145,7 @@ def crossing(volts, amps, level):
     return None
 
 
-def main_p5(paths):
+def main_p5(*paths):
     structs = json.loads((HERE.parents[2] / "silicon" / "hvtest" / "structures.json").read_text())
     cases, pins = {}, []
     for path in paths:
@@ -158,6 +175,6 @@ def main_p5(paths):
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--p5"]:
-        main_p5(sys.argv[2:])
+        main_p5(*sys.argv[2:])
     else:
-        main(sys.argv[1:])
+        main(*sys.argv[1:])
