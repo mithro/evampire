@@ -678,16 +678,20 @@ dimensions, with its own program, under BL (:numref:`tab-hvt-mc-outline`).
 At the middle of a straight side it gives 76.3 V for NT20, against 76.0 V
 for the edge section. At the corners it differs from the corner sections:
 
-* A cut corner of a plain well holds 4 V to 7 V less than its arc, and under
-  a Metal1 plate about the same.
-* A square corner holds about 9 V more than its section, and about 16 V
-  more under a Metal1 plate.
-* NT20 and NC15 hold the same on the coarser mesh, so the breakdown voltage may stop rising at
-  a cut shorter than the sections suggest.
+* A cut corner of a plain well holds about 7 V less than its arc on the
+  finer mesh (NT20). Under a Metal1 plate it holds about as much as its arc.
+* A square corner holds about 9 V more than its section on the finer mesh
+  (NC0), and roughly 15 V more under a Metal1 plate, from the coarser mesh
+  alone.
+* NT20 and NC15 hold the same on the coarser mesh, so the breakdown voltage
+  may stop rising at a cut shorter than the sections suggest.
 
-These values are estimates to about 5 %. They fall by 2 V to 3 V from the
-coarser mesh to the finer one, the N+ ring is left out and the oxide is
-simplified. No value of the prediction tables comes from them.
+These values are estimates to about 5 % to 10 %. They fall by 2 V to 3 V
+from the coarser mesh to the finer one, and the finer mesh is not shown to
+be converged at the vertices. The N+ ring is left out and the oxide is
+simplified. Its own two-dimensional program, on a finer mesh than the
+records, gives NT20 under BL about 0.6 V below them. No value of the
+prediction tables comes from these estimates.
 
 .. csv-table:: Corner breakdown of the drawn outline in three dimensions
                against the corner section, under BL

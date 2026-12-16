@@ -2490,6 +2490,13 @@ that "disagrees" upwards by this much is therefore no evidence against the
 process assumption. No square corner takes part in the decision on the deep
 layer.
 
+The reference NT20 is itself a cut corner, which the estimates put about
+10 % below its section. For a structure limited by an equal cut corner this
+cancels in the ratio. A plate barely moves its corner, so its ratio rises:
+NM1_6 over NT20 would be about 1.33, against 1.27 predicted. That widens
+the separation of L from D in the decision on the deep layer, and puts no
+decision at risk.
+
 :numref:`tab-hvt-mc-radius` gives the
 corner section at radii of 1 µm, 2 µm, 4 µm, 8 µm and 15 µm. The corner
 series NC0, NC2, NC4, NT20 and NC15 is read against it by hand, each

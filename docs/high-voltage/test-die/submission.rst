@@ -788,7 +788,7 @@ extraction found no open or short between the pads and the structures, and
 found each of three faults planted to test it. It reran 18 recorded
 simulations, which agree within 0.06 V, and its own two-dimensional program
 gave six of them within 0.2 V. It advised submitting the file as it is. Its
-estimates are in :numref:`tab-hvt-confidence-independent`.
+estimates, given in its report and held in no file, are in :numref:`tab-hvt-confidence-independent`.
 
 .. list-table:: Confidence stated by the independent check
    :name: tab-hvt-confidence-independent
@@ -808,8 +808,8 @@ estimates are in :numref:`tab-hvt-confidence-independent`.
 
 The last figure rests on the process and not on the die: the check expects
 the foundry to generate P-well beside N-wells more often than not. The die
-then shows that junction isolation does not reach 57 V, which is a result
-too.
+then shows that an N-well beside generated P-well does not reach 57 V, which
+is a result too.
 
 The final review also put numbers on its confidence three times: for the
 die and method as it found them, after the corrections of the rows marked
