@@ -98,9 +98,9 @@ and the fill runs over them.
          thin P+ rings, in a grid with nothing between them. The second
          shows the Metal5 pads with their names and leads, and the Metal1
          buses and rings. The third is covered by a fine pattern of dummy
-         fill, with a dark square left clear round each standard structure
-         and a dark strip round each name. A scale bar of 0.5 mm and a
-         legend are below.
+         fill, with a dark square left clear round each standard structure.
+         Round each name and under the QR code only grey squares of dummy
+         active silicon show. A scale bar of 0.5 mm and a legend are below.
 
    Silicon, metal, and the file as submitted with its dummy fill.
 

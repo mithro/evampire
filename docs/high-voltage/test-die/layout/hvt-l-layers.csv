@@ -1,4 +1,4 @@
-Layer,"Drawn for, in the structures",Shapes,Drawn (% of the die),Of it in the seal ring and ID cells (%),With dummy fill (%)
+Layer,"Drawn for, in the structures",Shapes,Drawn (% of the die),In the seal ring and ID cells (% of the die),With dummy fill (%)
 Active silicon,"N+ contacts, P+ rings and the taps of contacted rings",325,3.50,2.27,27.3
 Deep N-well,Deep N-well structures and two large wells,19,0.65,0.00,–
 N-well,"Wells, floating rings, and the contact band of a deep N-well",229,3.15,0.00,–
