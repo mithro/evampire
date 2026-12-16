@@ -1,5 +1,4 @@
 Memory,Words × bits,Bits,"Ports (read, write)",As flip-flops (mm²),As SRAM macros (mm²)
-rom,5869 × 32,187808,"1, 0",11.956,—
 sram,1024 × 32,32768,"1, 1",2.086,1.675
 serv_rf_top.rf_ram.memory,576 × 2,1152,"1, 1",0.073,0.310
 storage,16 × 10,160,"1, 1",0.010,0.201

@@ -3,10 +3,10 @@
 Resources on gf180mcu
 =====================
 
-The die area of the RTL is mostly memory. The ROM that holds the test
-program, the LiteX BIOS, takes about 12 mm² when built from flip-flops, and
-the 4 KiB data SRAM about 1.7 mm², against under 0.25 mm² for all the logic
-of the system on chip. ``make -C rtl resources`` measures every memory and
+The die area of the RTL is mostly memory. The 4 KiB data SRAM takes about
+1.7 mm², against under 0.3 mm² for all the logic of the system on chip,
+which comes to about 2 mm² in all. The program is in an external SPI flash
+(:doc:`spi-flash`), so the chip has no program memory. ``make -C rtl resources`` measures every memory and
 the logic for each processor core, checks them against budgets, and writes
 the tables and the chart that follow.
 
@@ -28,10 +28,7 @@ Verilog for each core and reads it with Yosys [RTL-YOSYS]_:
 
 The cell areas come from the Liberty files at the PDK commit that
 wafer.space's flow uses, which ``ciel`` [RTL-CIEL]_ downloads. A cell has
-the same area at every corner. The ROM holds the BIOS compiled by a pinned
-RISC-V GCC (xPack ``riscv-none-elf-gcc`` 15.2.0 [RTL-XPACK-GCC]_), built
-without the date or a git revision in it, so the ROM is the same on every
-machine.
+the same area at every corner.
 
 Totals
 ------
@@ -50,16 +47,15 @@ prices and the ROM as flip-flops.
 .. figure:: resources/area.svg
    :name: fig-rtl-resources-area
    :alt: Horizontal bar chart of area in square millimetres for each core.
-         VexRiscv totals 14.5, SERV 13.8 and PicoRV32 14.1. In each, the
-         logic is under 0.25, the RAM about 1.8 and the ROM 12.0 to 12.5.
+         VexRiscv totals 2.0, SERV 1.9 and PicoRV32 2.0. In each, the
+         RAM is about 1.8 and the logic 0.1 to 0.3; the ROM is too small to
+         see.
 
    Area of the logic, the RAM and the ROM for each core.
 
-The ROM is nearly the same size for every core, because it holds the same
-BIOS, of about 23 to 24 KiB compiled for each core's instruction set. The
-chip keeps its program in an external SPI flash chip
-(:ref:`req-processor`), so this ROM measures the test program, not the
-chip.
+The only ROM is the 63-bit identifier string. The logic differs most
+between the cores, from about 0.1 mm² for SERV to about 0.26 mm² for
+PicoRV32, and includes the SPI flash interface.
 
 The ``minimal`` VexRiscv has no instruction or data cache. LiteX's default
 VexRiscv has a 4 KiB instruction cache and a 4 KiB data cache, which would
@@ -71,8 +67,8 @@ Memories by core
 ----------------
 
 :numref:`tab-rtl-resources-vexriscv`, :numref:`tab-rtl-resources-serv` and
-:numref:`tab-rtl-resources-picorv32` list every memory. ``rom`` holds the
-program and ``sram`` the data. ``storage`` and ``storage_1`` are the UART's
+:numref:`tab-rtl-resources-picorv32` list every memory.
+``sram`` holds the data. ``storage`` and ``storage_1`` are the UART's
 transmit and receive buffers, and ``mem`` holds the system on chip's
 identifier, the string "evampire". The other memories belong to the
 processor core. A dash means the memory cannot use the SRAM macros as they
@@ -170,8 +166,6 @@ tables on any machine and in any directory.
 Open questions
 --------------
 
-* Whether the processor needs a small instruction cache in front of the
-  SPI flash, from which it fetches every instruction.
 * Whether the 256-word SRAM macro, or flip-flops, is the cheaper way to
   build memories of a few thousand bits, once the decoding around the
   flip-flops is counted.

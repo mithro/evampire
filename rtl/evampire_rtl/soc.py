@@ -4,49 +4,83 @@ The processor core is not decided (see ``docs/requirements.rst``), so the
 core is a parameter. ``CPU_TYPES`` lists the cores that every change is built
 and tested with.
 
-The memory sizes are parameters as well, because on gf180mcu every byte of
-memory costs die area. The program in the ROM is the LiteX BIOS.
+The program is held in an external SPI flash chip, not on the chip
+(``docs/requirements.rst``), because on gf180mcu every byte of memory costs
+die area. The processor runs it in place: LiteSPI maps the flash into the
+address space and reads it a word at a time. The program is the LiteX BIOS
+for now. The data SRAM is on the chip, and its size is a parameter.
 
 SPDX-License-Identifier: Apache-2.0
 """
 
+import math
+
+from litex.soc.integration.soc import SoCConstant, SoCRegion
 from litex.soc.integration.soc_core import SoCCore
+from litespi.modules import W25Q128JV
+from litespi.opcodes import SpiNorFlashOpCodes
+from litespi.phy.generic import LiteSPIPHY
 
 # The cores built and tested by CI. The first is the default.
 CPU_TYPES = ("vexriscv", "serv", "picorv32")
 
 # The LiteX variant of each core. VexRiscv's "minimal" variant has no
-# instruction or data cache: every memory the processor reads is on the
-# chip or behind the SPI flash, and LiteX's default VexRiscv caches would
-# cost about 3.7 mm² of SRAM (docs/rtl/resources.rst). SERV and PicoRV32
-# use LiteX's default variant, "standard", which has no cache either.
+# instruction or data cache, which LiteX's default VexRiscv has and which
+# would cost about 3.7 mm² of SRAM (docs/rtl/resources.rst). SERV and
+# PicoRV32 use LiteX's default variant, "standard", which has no cache
+# either.
 CPU_VARIANTS = {
     "vexriscv": "minimal",
     "serv": "standard",
     "picorv32": "standard",
 }
 
-# Default memory sizes in bytes. The ROM size is an upper limit: LiteX
-# shrinks the ROM to the program it holds (about 23 KiB for the BIOS).
-# The BIOS needs at most 2144 bytes of SRAM for its data on any of the
-# cores; 4 KiB leaves the rest for the stack, and is the smallest power of
-# two with which the boot test passes on all of them.
-ROM_SIZE = 0x8000
+# The data SRAM, in bytes. The BIOS needs at most 2144 bytes for its data on
+# any of the cores; 4 KiB leaves the rest for the stack, and is the smallest
+# power of two with which the boot test passes on all of them.
 SRAM_SIZE = 0x1000
+
+# The SPI flash. The part is a reference example of a common 16 MiB SPI NOR
+# flash; the design uses only the plain read command (0x03), with one data
+# line each way, which every SPI NOR flash has.
+SPIFLASH_MODULE = W25Q128JV(SpiNorFlashOpCodes.READ_1_1_1)
+SPIFLASH_ORIGIN = 0x20000000
+# The highest SPI clock asked for, in Hz: LiteX's default for a SPI flash.
+# The SPI clock is the system clock divided by an even number, at least 4.
+# At 2, the pin-level flash model's answer, which comes one system clock
+# after the SPI clock's falling edge, arrives on the edge where the PHY
+# samples it, and reads come back one bit late (tests/test_spiflash.py).
+SPIFLASH_CLK_FREQ = 20e6
+SPIFLASH_MIN_DIVISOR = 4
+
+# Where the program sits in the flash, and the most it may take.
+PROGRAM_OFFSET = 0
+PROGRAM_SIZE = 0x10000
+
+
+def spiflash_divisor(sys_clk_freq, clk_freq=SPIFLASH_CLK_FREQ):
+    """The even divisor of the system clock, at least
+    ``SPIFLASH_MIN_DIVISOR``, that gives an SPI clock of at most
+    ``clk_freq``."""
+    divisor = max(SPIFLASH_MIN_DIVISOR, math.ceil(sys_clk_freq / clk_freq))
+    return divisor + divisor % 2
 
 
 class EvampireSoC(SoCCore):
-    """The processor, its memories and a UART, on any LiteX platform.
+    """The processor, its SRAM, a UART and the SPI flash, on any LiteX
+    platform.
 
     ``platform`` and ``crg`` come from the target (simulation, ASIC or FPGA),
-    so that this class has no target-specific code.
+    so that this class has no target-specific code. ``spiflash_pads`` are
+    the SPI flash pins; by default they are the platform's ``spiflash`` pins,
+    and a simulation passes its own, connected to a flash model.
     """
 
     def __init__(self, platform, crg, sys_clk_freq,
                  cpu_type=CPU_TYPES[0],
-                 rom_size=ROM_SIZE,
                  sram_size=SRAM_SIZE,
                  uart_name="serial",
+                 spiflash_pads=None,
                  **kwargs):
         self.crg = crg
         SoCCore.__init__(self, platform,
@@ -54,7 +88,31 @@ class EvampireSoC(SoCCore):
             ident                = "evampire",
             cpu_type             = cpu_type,
             cpu_variant          = CPU_VARIANTS[cpu_type],
-            integrated_rom_size  = rom_size,
+            cpu_reset_address    = SPIFLASH_ORIGIN + PROGRAM_OFFSET,
+            integrated_rom_size  = 0,
             integrated_sram_size = sram_size,
             uart_name            = uart_name,
             **kwargs)
+
+        if spiflash_pads is None:
+            spiflash_pads = platform.request("spiflash")
+        self.mem_map["spiflash"] = SPIFLASH_ORIGIN
+        divisor = spiflash_divisor(sys_clk_freq)
+        phy = LiteSPIPHY(spiflash_pads, SPIFLASH_MODULE,
+                         device          = platform.device,
+                         default_divisor = divisor)
+        # add_spi_flash works out the clock it tells the software from
+        # clk_freq, with its own rounding; giving it the clock the PHY runs
+        # at keeps the two the same.
+        self.add_spi_flash(mode="1x", module=SPIFLASH_MODULE, phy=phy,
+                           clk_freq=sys_clk_freq / divisor, with_master=False)
+        self.constants["SPIFLASH_PHY_MIN_DIVISOR"] = SoCConstant(SPIFLASH_MIN_DIVISOR)
+        # The BIOS lowers the SPI clock divisor at start-up until reads from
+        # the flash fail. The processor runs from that flash, so its own
+        # instruction fetches would fail first: keep the divisor set here.
+        self.add_constant("SPIFLASH_SKIP_FREQ_INIT")
+        # The BIOS is linked to run from the flash.
+        self.bus.add_region("rom", SoCRegion(
+            origin = SPIFLASH_ORIGIN + PROGRAM_OFFSET,
+            size   = PROGRAM_SIZE,
+            linker = True))

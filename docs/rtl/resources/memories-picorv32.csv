@@ -1,5 +1,4 @@
 Memory,Words × bits,Bits,"Ports (read, write)",As flip-flops (mm²),As SRAM macros (mm²)
-rom,5959 × 32,190688,"1, 0",12.139,—
 sram,1024 × 32,32768,"1, 1",2.086,1.675
 picorv32.cpuregs,36 × 32,1152,"2, 1",0.073,—
 storage,16 × 10,160,"1, 1",0.010,0.201

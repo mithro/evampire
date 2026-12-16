@@ -32,6 +32,10 @@ Languages and tools
    <https://github.com/xpack-dev-tools/riscv-none-elf-gcc-xpack>`__, the
    ``riscv-none-elf-gcc`` that compiles the BIOS.
 
+.. [RTL-LITESPI] `LiteSPI <https://github.com/litex-hub/litespi>`__, the
+   LiteX cores for SPI flash: the interface the processor reads its program
+   through, and the pin-level flash model the simulation uses.
+
 .. [RTL-PICOLIBC] `picolibc <https://github.com/picolibc/picolibc>`__, a C
    library for small embedded systems, in the
    `LiteX fork <https://github.com/litex-hub/picolibc>`__ that the BIOS is

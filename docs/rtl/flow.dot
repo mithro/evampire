@@ -10,7 +10,7 @@ digraph flow {
     soc       [label="EvampireSoC\n(Migen, Python)", pos="0,6!"]
     litex     [label="LiteX builder", pos="0,4.5!", fillcolor="#e8f0fe"]
     bios      [label="BIOS and picolibc\n(C, RISC-V GCC)", pos="3,4.5!", fillcolor="#e8f0fe"]
-    rom       [label="ROM contents\n(initial values)", pos="3,3!"]
+    rom       [label="Flash model contents\n(initial values)", pos="3,3!"]
     verilog   [label="sim.v\n(Verilog)", pos="0,3!"]
     verilator [label="Verilator", pos="0,1.5!", fillcolor="#e8f0fe"]
     binary    [label="Vsim\n(simulation binary)", pos="0,0!"]
