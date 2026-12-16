@@ -16,14 +16,15 @@ The name of one of the cell's files, such as gf180mcu_fd_io__bi_t.cdl, is
 not a cell name. The name of a gf180mcu library, such as gf180mcu_fd_io,
 must use the ``:library:`` role in the same way.
 
-Roles do not work in the ``:alt:`` text of a figure, so no cell or library
-pattern is applied there. A library name in a citation entry is the text of
-the link to the cited document, so no library pattern is applied there
-either.
+Roles do not work in the ``:alt:`` text of a figure: the reader gets their
+markup. No cell or library pattern is applied there, and a role written
+there is a problem.
 
 The title of a cited document in a citation entry (a ``.. [KEY]`` block)
-names the standard by design, so no pattern is applied
-there.
+names the standard by design, so no standard pattern is applied there. A
+library name in a citation entry is the text of the link to the cited
+document, so the library pattern is not applied there either. The cell
+pattern is.
 
 Usage: python check_source.py <docs-source-directory>
 
@@ -36,6 +37,8 @@ import sys
 
 # Uses of the roles, removed before searching for plain-text references.
 ROLE = re.compile(r":(clause|pd|typec|std|cell|library):`[^`]*`")
+# The start of any role, which must not appear in ":alt:" text.
+ANY_ROLE = re.compile(r":[a-z][a-z0-9:+._-]*:`")
 # "Clause 40", "clauses 24", "Clause 40.8.3.1", "subclause 25.4.5", and
 # USB specification references such as "PD Table 5.10" or
 # "Type-C Sections 4.5.2.2". IEEE 802.3 tables, figures and annexes use the
@@ -96,8 +99,12 @@ def main(argv):
             continue
         in_citation = False
         alt_indent = None
-        for lineno, line in enumerate(path.read_text(encoding="utf-8")
-                                      .splitlines(), start=1):
+        text = path.read_text(encoding="utf-8")
+        # A role can run over a line break. Keep its line breaks, so that
+        # the line numbers stay right.
+        without_roles = ROLE.sub(lambda m: "\n" * m.group(0).count("\n"), text)
+        lines = zip(text.split("\n"), without_roles.split("\n"), strict=True)
+        for lineno, (line, stripped) in enumerate(lines, start=1):
             # A citation entry runs from its ".. [KEY]" line to the next
             # line that is neither blank nor indented.
             if CITATION.match(line):
@@ -112,7 +119,12 @@ def main(argv):
             elif alt_indent is not None and not (
                     line.strip() and line[:alt_indent + 1].isspace()):
                 alt_indent = None
-            stripped = ROLE.sub("", line)
+            if alt_indent is not None:
+                for match in ANY_ROLE.finditer(line):
+                    problems += 1
+                    print(f"{path.relative_to(root)}:{lineno}: role "
+                          f"'{line[match.start():][:40]}' in :alt: text, "
+                          f"where roles do not work; write plain text")
             found = []
             if not in_citation:
                 found += [(m, ":clause:, :pd: or :typec:")
