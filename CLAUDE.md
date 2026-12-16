@@ -359,11 +359,13 @@ name. The build cannot tell a mistyped standard cell, which only
 Every gf180mcu library name uses `:library:` in the same way. `_LIBRARY_PAGES`
 in `conf.py` names the page for each library. A library that the PDK
 documentation does not describe, such as `gf180mcu_ocd_io`, links to its
-repository. A library name that is the link text of a citation entry stays
-as it is.
+repository. `check_source.py` does not look for library names in a citation
+entry, where a library name is usually the link text of the cited
+repository.
 
-No role works in `:alt:` text, and `check_source.py` fails on one there:
-write the plain name.
+No role works in `:alt:` text, and `check_source.py` fails on one there.
+Write standards, cells and libraries there in plain words; the check looks
+for none of them there.
 
 A `:clause:` or `:std:` target with no entry in `docs/standards.rst` is a
 build error, so add the entry first:

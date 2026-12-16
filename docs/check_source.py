@@ -17,8 +17,8 @@ not a cell name. The name of a gf180mcu library, such as gf180mcu_fd_io,
 must use the ``:library:`` role in the same way.
 
 Roles do not work in the ``:alt:`` text of a figure: the reader gets their
-markup. No cell or library pattern is applied there, and a role written
-there is a problem.
+markup. A role written there is a problem, and no other pattern is applied
+there, so the text names standards, cells and libraries in plain words.
 
 The title of a cited document in a citation entry (a ``.. [KEY]`` block)
 names the standard by design, so no standard pattern is applied there. A
@@ -126,7 +126,7 @@ def main(argv):
                           f"'{line[match.start():][:40]}' in :alt: text, "
                           f"where roles do not work; write plain text")
             found = []
-            if not in_citation:
+            if not in_citation and alt_indent is None:
                 found += [(m, ":clause:, :pd: or :typec:")
                           for m in PLAIN.finditer(stripped)]
                 found += [(m, ":std:") for m in PLAIN_STD.finditer(stripped)]
