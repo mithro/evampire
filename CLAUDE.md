@@ -62,7 +62,8 @@ must stop the push.
 ### RTL
 
 `rtl/` is a `uv` project. It needs Verilator and the libevent, json-c and
-zlib development headers. It downloads the rest into `rtl/build`: a pinned
+zlib development headers; the SRAM test needs Icarus Verilog (it is skipped
+without it), and `make asic` needs Docker. It downloads the rest into `rtl/build`: a pinned
 RISC-V GCC (xPack `riscv-none-elf-gcc`), picolibc, the OSS CAD Suite (Yosys
 for `make resources`, about 0.7 GB) and the gf180mcu PDK libraries (about
 2 GB, for `make resources`).
@@ -71,6 +72,7 @@ for `make resources`, about 0.7 GB) and the gf180mcu PDK libraries (about
 make -C rtl test            # every test, including a BIOS boot per CPU
 make -C rtl sim CPU=serv    # build one CPU and run it to the BIOS prompt
 make -C rtl resources       # memory and logic on gf180mcu, against budgets
+make -C rtl asic            # place and route every CPU with LibreLane (~30 min each)
 ```
 
 - Every LiteX package is pinned in `rtl/pyproject.toml` to a source
@@ -83,6 +85,11 @@ make -C rtl resources       # memory and logic on gf180mcu, against budgets
   budget in `rtl/budgets.toml`, and rewrites the tables in
   `docs/rtl/resources/`. Commit those tables; CI fails if they are stale.
   A change that needs a higher budget raises it in the same pull request.
+- `make -C rtl asic` runs LibreLane in the pinned
+  `ghcr.io/wafer-space/gf180mcu-precheck` image (about 11 GB) and rewrites
+  `docs/rtl/asic/`. CI runs the flow for the default core only and does
+  not compare the tables, so rerun `make -C rtl asic` and commit
+  `docs/rtl/asic/` after a change that affects the logic or the layout.
 - `docs/rtl/` documents the RTL. A change to the RTL updates its page in
   the same pull request.
 

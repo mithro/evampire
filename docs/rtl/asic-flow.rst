@@ -1,0 +1,304 @@
+.. _rtl-asic-flow:
+
+Place and route on gf180mcu
+===========================
+
+The RTL is placed and routed on gf180mcuD as a hard block of 2.0 mm by
+1.5 mm, with its 4 KiB data SRAM built from eight of the foundry's SRAM
+macros. LibreLane [RTL-LIBRELANE]_ runs the whole flow, from Yosys
+synthesis to the sign-off checks, inside wafer.space's precheck image
+[RTL-WS-PRECHECK]_, pinned by its digest, so that the tools and the PDK are
+the versions that wafer.space checks a design with. The block has no pads
+and none of the Ethernet or power blocks yet; it shows that the system on
+chip of :doc:`index` can be built, and measures its timing and area after
+routing for each processor core.
+
+The flow
+--------
+
+:numref:`fig-rtl-asic-flow` shows the steps. ``evampire_rtl/chip.py``
+writes the chip's Verilog, as for :doc:`resources`, and
+``evampire_rtl/asic.py`` writes the LibreLane configuration: the clock,
+the block size, where each SRAM macro goes, and the settings of
+:numref:`tab-rtl-asic-settings`. LibreLane's classic flow then synthesises
+the design to the 7-track 5 V standard cells, places the macros and the
+cells, builds the clock tree and routes with OpenROAD [RTL-OPENROAD]_,
+writes the GDS and checks its design rules with KLayout [RTL-KLAYOUT]_,
+compares it with the netlist with Netgen [RTL-NETGEN]_, and checks the
+timing.
+
+.. graphviz:: asic-flow.dot
+   :name: fig-rtl-asic-flow
+   :caption: From the chip's Verilog to the checked layout and the results.
+   :alt: Flow diagram. chip.py writes the Verilog and asic.py the
+         configuration. Yosys synthesises the Verilog; OpenROAD makes the
+         floorplan, places the macros and builds the power grid, then
+         places the cells, builds the clock tree and routes. KLayout writes
+         the GDS and checks its design rules; Netgen compares layout and
+         netlist; OpenROAD checks the timing at nine corners. asic_report.py
+         writes the results.
+
+.. code-block:: sh
+
+   make -C rtl asic      # every core, then the results in docs/rtl/asic
+
+``make -C rtl asic`` needs Docker, downloads the image (about 11 GB) the
+first time, and takes about half an hour for each core, of which about a
+quarter of an hour is the design-rule check of the eight macros. The ``RTL
+ASIC flow`` workflow on GitHub places and routes the default core on every
+pull request that changes the RTL, and fails if a sign-off check fails.
+
+.. list-table:: Settings that differ from LibreLane's defaults for gf180mcuD
+   :name: tab-rtl-asic-settings
+   :header-rows: 1
+   :widths: 32 68
+
+   * - Setting
+     - Why
+   * - Block 2.0 mm × 1.5 mm, placement density 40 %
+     - Room for the eight macros (1.675 mm²) and the logic; not yet made
+       as small as it could be.
+   * - Clock period 20 ns
+     - The 50 MHz that the BIOS is built for; the clock of the chip is not
+       chosen yet (:ref:`rtl-asic-timing`).
+   * - ``PDN_CFG``: LibreLane's power grid script with one connection added
+     - The macros' power pins are on Metal3, which the default grid does
+       not reach (:ref:`rtl-asic-power`).
+   * - ``ROUTING_OBSTRUCTIONS``: Metal3, 2 µm round each macro
+     - Keeps routed wires from the macros' wide Metal3 power shapes
+       (rule M3.2b).
+   * - ``PRIMARY_GDSII_STREAMOUT_TOOL``: KLayout
+     - Magic's GDS of the macros has dozens of their inner cells as extra
+       top cells, which LibreLane's render of the layout rejects.
+   * - ``RUN_MAGIC_DRC``: off
+     - The design-rule check is KLayout's (:ref:`rtl-asic-signoff`).
+   * - ``GRT_ANTENNA_REPAIR_MARGIN`` 20 %, ``GRT_ANTENNA_REPAIR_ITERS`` 5
+     - With the defaults (10 %, three passes) one net was left 0.05 % over
+       its antenna limit.
+   * - ``ERROR_ON_SYNTH_CHECKS``: off for VexRiscv
+     - Three wires in its Verilog are never driven; ``asic.py`` checks the
+       synthesis instead (:ref:`rtl-asic-signoff`).
+
+Floorplan
+---------
+
+:numref:`fig-rtl-asic-floorplan` shows the block for each core. The eight
+macros sit in two rows of four, 60 µm from the bottom and left edges and
+40 µm apart, and the logic fills the strip above them and the channels
+between them. Each macro is 431.86 µm by 484.88 µm (its LEF), and has all
+its signal pins on Metal2 along its bottom edge.
+
+.. figure:: asic/floorplan.svg
+   :name: fig-rtl-asic-floorplan
+   :alt: Three rectangles of 2.0 by 1.5 millimetres, one per core:
+         VexRiscv, SERV and PicoRV32. In each, eight orange SRAM macros fill
+         the lower two thirds in two rows of four. Blue squares, darker where
+         there are more logic cells, cover the strip above the macros and
+         the narrow channels between and round them.
+
+   The block of each core: the SRAM macros, and the logic cells in each
+   50 µm square.
+
+``Gf180Sram`` (``evampire_rtl/sram.py``) turns the macros into one 32-bit
+memory on the processor's Wishbone bus. Each macro holds 512 words of 8
+bits, so a row of four macros, one per byte lane, holds 512 32-bit words,
+and the second row the next 512. The resource report gives the area of
+these and of the other ways to build the memory (:ref:`rtl-sram-macros`).
+
+Access to the SRAM
+------------------
+
+The macros are synchronous: at the rising edge of their clock, with chip
+enable ``CEN`` low, they read the word at ``A`` onto ``Q``, or, with
+``GWEN`` low, write ``D`` into it, only in the bits whose ``WEN`` is low.
+:numref:`fig-rtl-asic-sram-access` shows a write and a read through the
+wrapper. A request is sampled at one edge, which starts the macro access,
+and ``ack`` follows in the next cycle, when read data is on ``Q``. The
+byte-select lines drive ``WEN``, so a byte write costs nothing extra.
+
+.. wavedrom::
+   :name: fig-rtl-asic-sram-access
+   :caption: A write and then a read through the SRAM wrapper. Each takes
+             two clock cycles; the macro samples at the first edge.
+   :alt: Timing diagram. During the write, cyc and stb are high, we is
+         high, CEN and GWEN are low, the address is A1 and the data D1;
+         ack goes high in the second cycle. During the read, cyc and stb are
+         high, we is low, CEN is low and GWEN high, the address is A2; Q
+         shows the word at A2 from the second cycle, with ack high.
+
+   { "signal": [
+       { "name": "clk",     "wave": "p......" },
+       { "name": "cyc, stb", "wave": "01.01.0" },
+       { "name": "we",      "wave": "x1.x0.x" },
+       { "name": "adr",     "wave": "x3.x4.x", "data": ["A1", "A2"] },
+       { "name": "dat_w",   "wave": "x3.x...", "data": ["D1"] },
+       { "name": "CEN",     "wave": "10.10.1" },
+       { "name": "GWEN",    "wave": "x0.x1.x" },
+       { "name": "Q",       "wave": "x....5.", "data": ["word at A2"] },
+       { "name": "ack",     "wave": "0.10.10" }
+     ],
+     "config": { "hscale": 1 }
+   }
+
+``CEN`` stays low for the whole request, ``ack`` cycle included: the macro
+samples its inputs a little after the clock edge, so an enable that rose at
+the edge would cut the access short. Repeating the same read or write in
+the ``ack`` cycle changes nothing. ``CEN`` is high whenever no request is
+under way, reset included, because the macro only starts working after
+``CEN`` has once fallen from high. ``rtl/tests/test_sram_macros.py``
+simulates the wrapper with Icarus Verilog [RTL-ICARUS]_ against the PDK's
+own model of the macro, which checks its setup, hold and cycle times, and
+writes and reads back words and single bytes.
+
+.. _rtl-asic-power:
+
+Power grid
+----------
+
+:numref:`fig-rtl-asic-power` shows how power reaches the cells and the
+macros. LibreLane's grid for gf180mcuD has vertical straps on Metal4 and
+horizontal straps on Metal5, and joins the Metal4 straps through stacks of
+vias to the Metal1 rail along each row of cells. Over a macro it joins
+only Metal4 to Metal5, but the macro's ``VDD`` and ``VSS`` pins are on
+Metal3 (and a little Metal2), so with that grid every macro was left
+unpowered. ``rtl/evampire_rtl/asic_data/pdn_cfg.tcl`` is LibreLane's
+script with one addition: vias from each Metal4 strap that crosses a
+macro down to the macro's Metal3 power shapes.
+
+.. graphviz:: asic-power.dot
+   :name: fig-rtl-asic-power
+   :caption: The power grid, and where the cells and the SRAM macros join
+             it. The dashed connection is the one added to LibreLane's grid.
+   :alt: Diagram of layers. Metal5 horizontal straps connect through vias
+         to Metal4 vertical straps. Metal4 connects through a via stack to
+         the Metal1 cell rails, which feed the standard cells. A dashed
+         connection of Metal3 to Metal4 vias joins Metal4 to the SRAM
+         macro's VDD and VSS pins on Metal3.
+
+.. _rtl-asic-signoff:
+
+Sign-off checks
+---------------
+
+:numref:`tab-rtl-asic-results` gives the results of each core. The block
+passes the design-rule check, the comparison of layout and netlist (LVS)
+and the antenna check for all three cores.
+
+.. csv-table:: Results after routing, by processor core
+   :name: tab-rtl-asic-results
+   :file: asic/results.csv
+   :class: wrap-anywhere
+   :header-rows: 1
+
+The logic cells and area count every cell that is not fill, a tap, an end
+cap or a macro: the core and the rest of the system on chip, the memories
+that stay as flip-flops (:doc:`resources`), such as SERV's register file,
+and the buffers that placement, timing repair and the clock tree add. So
+they are larger than the logic of :numref:`tab-rtl-resources-summary`,
+which leaves every memory out. The setup slack at each process corner is
+the worst over the three wiring extractions (minimum, nominal and maximum
+parasitics), and the hold slack is the worst over all nine corners.
+
+The design-rule check is KLayout's run of the PDK's rule deck, the check
+that wafer.space's precheck runs. Magic's design-rule check, which
+LibreLane also runs by default, reports about 20 000 errors inside the
+foundry's SRAM macros, where KLayout's deck reports none, and takes about
+12 minutes for it, so it is turned off. Outside the macros the two checks
+found the same one error, a routed Metal3 wire 0.3 µm from a macro's edge,
+which the 2 µm keep-out of :numref:`tab-rtl-asic-settings` removed.
+
+VexRiscv's Verilog, as LiteX's ``pythondata-cpu-vexriscv`` ships it, uses
+three wires that nothing drives: a flag for compressed instructions, which
+the ``minimal`` variant does not have, and the two bits of the vectored
+interrupt mode of ``mtvec``. Yosys's first check, on the design as read,
+reports them; optimisation removes them with the logic that reads them,
+and Yosys's checks after synthesis report nothing. LibreLane can only stop
+on every problem of the first check or on none, so for VexRiscv
+``asic.py`` stops on any problem other than these three wires, and on any
+problem after synthesis, instead.
+
+.. _rtl-asic-timing:
+
+Timing
+------
+
+OpenROAD checks the timing at the nine corners of
+:numref:`tab-rtl-asic-corners`: three process, temperature and voltage
+corners of the standard cells and the macros, each with three extractions
+of the wiring. :numref:`fig-rtl-asic-timing` shows the setup slack at
+each process corner for a 20 ns clock.
+
+.. list-table:: The timing corners of LibreLane for gf180mcuD
+   :name: tab-rtl-asic-corners
+   :header-rows: 1
+   :widths: 20 25 20 35
+
+   * - Corner
+     - Process
+     - Temperature
+     - Supply
+   * - tt
+     - typical
+     - 25 °C
+     - 5.0 V
+   * - ss
+     - slow
+     - 125 °C
+     - 4.5 V
+   * - ff
+     - fast
+     - −40 °C
+     - 5.5 V
+
+.. figure:: asic/timing.svg
+   :name: fig-rtl-asic-timing
+   :alt: Bar chart of setup slack in nanoseconds for VexRiscv, SERV and
+         PicoRV32 at three corners. At the typical and fast corners every
+         core has positive slack; at the slow corner the bars fall below
+         zero.
+
+   Setup slack of each core at each process corner, for a 20 ns clock.
+
+A negative slack means the path is too slow for that clock. A
+single-cycle path that misses by its slack meets a period longer by the
+same amount, so the ``Clock at ss`` column of
+:numref:`tab-rtl-asic-results` is the fastest clock that the slow corner
+allows. Hold slack is positive at every corner. The macros themselves are
+not the limit: their Liberty files give a shortest cycle of 6.6 ns at the
+typical corner and 11.9 ns at the slow one.
+
+The counts of pins over their capacitance and slew limits in
+:numref:`tab-rtl-asic-results` are warnings, not sign-off failures.
+LibreLane's configuration for gf180mcuD limits every net to 0.2 pF, but
+the clock pin of each macro alone is 0.298 pF (its Liberty file), so the
+clock nets to the macros exceed it whatever drives them. The clock buffers
+that drive them, ``clkbuf_16``, are rated to 3.8 pF.
+
+Alternatives
+------------
+
+* **LibreLane installed directly, or OpenLane 2.** Either runs the same
+  steps, but the tool and PDK versions would then be chosen here rather
+  than by the image that wafer.space checks designs with.
+* **Flip-flops for the data SRAM.** No macros, so no power-grid or
+  routing changes, but 2.086 mm² of flip-flops alone against 1.675 mm² of
+  macros (:doc:`resources`), before the multiplexers that read them.
+* **Smaller macros.** The 64, 128 and 256-word macros
+  (:numref:`tab-rtl-sram-macros`) store a bit in more area than the
+  512-word one, so eight 512-word macros are the cheapest 4 KiB.
+* **Magic as the design-rule check.** It disagrees with KLayout's deck
+  inside the foundry's own macros, and wafer.space's precheck uses
+  KLayout.
+
+Open questions
+--------------
+
+* The clock of the chip. At 20 ns the typical and fast corners pass and
+  the slow corner, at 125 °C, does not; whether the chip must meet timing
+  at 125 °C depends on where it is used.
+* The core voltage. The flow uses the 5 V standard cells and macros; the
+  3.3 V ones are slower (the macros' shortest cycle is 9.2 ns at the
+  typical 3.3 V corner).
+* Whether the 0.2 pF limit should apply to the clock nets of the macros,
+  whose pins alone exceed it.
+* The size of the block, which is not yet the smallest that routes.

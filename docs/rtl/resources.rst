@@ -68,7 +68,8 @@ Memories by core
 
 :numref:`tab-rtl-resources-vexriscv`, :numref:`tab-rtl-resources-serv` and
 :numref:`tab-rtl-resources-picorv32` list every memory.
-``sram`` holds the data. ``storage`` and ``storage_1`` are the UART's
+``sram`` holds the data; on the chip it is eight SRAM macros
+(:doc:`asic-flow`), which the report counts as such. ``storage`` and ``storage_1`` are the UART's
 transmit and receive buffers, and ``mem`` holds the system on chip's
 identifier, the string "evampire". The other memories belong to the
 processor core. A dash means the memory cannot use the SRAM macros as they

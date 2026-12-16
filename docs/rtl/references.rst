@@ -41,6 +41,36 @@ Languages and tools
    `LiteX fork <https://github.com/litex-hub/picolibc>`__ that the BIOS is
    built with.
 
+.. [RTL-ICARUS] Stephen Williams, `Icarus Verilog
+   <https://github.com/steveicarus/iverilog>`__, an event-driven Verilog
+   simulator, which runs the PDK's model of the SRAM macro.
+
+Place and route
+---------------
+
+These run inside the precheck image, at the versions it holds.
+
+.. [RTL-WS-PRECHECK] wafer.space, `gf180mcu-precheck
+   <https://github.com/wafer-space/gf180mcu-precheck>`__, the checks a
+   design must pass for a wafer.space shuttle, with the container image that
+   holds LibreLane, its tools and the gf180mcuD PDK.
+
+.. [RTL-LIBRELANE] FOSSi Foundation, `LibreLane
+   <https://github.com/librelane/librelane>`__, an ASIC flow from RTL to
+   GDS built on open-source tools, the successor of OpenLane 2.
+
+.. [RTL-OPENROAD] The OpenROAD Project, `OpenROAD
+   <https://github.com/The-OpenROAD-Project/OpenROAD>`__, which floorplans,
+   places, builds clock trees, routes and checks timing.
+
+.. [RTL-KLAYOUT] Matthias Köfferlein, `KLayout <https://www.klayout.de/>`__,
+   a layout viewer and editor that writes the GDS and runs the PDK's
+   design-rule deck.
+
+.. [RTL-NETGEN] Tim Edwards, `Netgen <https://github.com/RTimothyEdwards/netgen>`__,
+   which compares the netlist extracted from the layout with the design's
+   (LVS).
+
 Processor cores
 ---------------
 

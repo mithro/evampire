@@ -11,7 +11,8 @@ folder of the repository. It holds the processor of
 interface to the SPI flash that holds its program (:doc:`spi-flash`). Every
 change is
 simulated with Verilator [RTL-VERILATOR]_, which compiles the generated
-Verilog into a fast cycle-based simulation.
+Verilog into a fast cycle-based simulation, and placed and routed on
+gf180mcu (:doc:`asic-flow`).
 
 Source tree
 -----------
@@ -40,7 +41,16 @@ names.
        on the UART.
    * - ``evampire_rtl/chip.py``
      - The chip target: writes the SoC as plain Verilog with the chip's
-       pins, for the resource report.
+       pins, for the resource report and the place and route, with the
+       data SRAM built from the foundry's SRAM macros.
+   * - ``evampire_rtl/sram.py``
+     - ``Gf180Sram``: the data SRAM as eight SRAM macros behind a Wishbone
+       slave (:doc:`asic-flow`).
+   * - ``evampire_rtl/asic.py``, ``asic_data/pdn_cfg.tcl``
+     - The place and route: the LibreLane configuration and its power grid
+       script, run in wafer.space's precheck image (:doc:`asic-flow`).
+   * - ``evampire_rtl/asic_report.py``
+     - The results of the place and route, for ``docs/rtl/asic``.
    * - ``evampire_rtl/resources.py``
      - The resource report: memories and logic on gf180mcu
        (:doc:`resources`).
@@ -58,7 +68,8 @@ names.
    * - ``Makefile``
      - ``make test`` runs every test; ``make sim CPU=<core>`` builds one
        core and runs it to the BIOS prompt; ``make resources`` measures
-       every core against its budget.
+       every core against its budget; ``make asic`` places and routes
+       every core.
 
 LiteX is pinned to source archives of single commits, taken from the head
 of each upstream repository, because its releases on the Python package
@@ -156,7 +167,8 @@ Running the tests
 -----------------
 
 The tests need ``uv``, Verilator, and the libevent, json-c and zlib
-development headers that LiteX's simulation modules use. The build
+development headers that LiteX's simulation modules use. The test of the
+SRAM wrapper needs Icarus Verilog [RTL-ICARUS]_, and is skipped without it. The build
 downloads a pinned RISC-V GCC, so that the BIOS is
 the same on every machine. From the repository root:
 
@@ -167,7 +179,9 @@ the same on every machine. From the repository root:
 
 The ``RTL`` workflow on GitHub runs the boot test for each core as a
 separate job on every pull request, and a further job that measures the
-resources (:doc:`resources`).
+resources (:doc:`resources`) and runs the tests of the SRAM wrapper and
+the place and route. The ``RTL ASIC flow`` workflow places and routes the
+default core (:doc:`asic-flow`).
 
 Open questions
 --------------
@@ -180,4 +194,5 @@ Open questions
 
    spi-flash
    resources
+   asic-flow
    references
