@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" font-family="sans-serif" font-size="13">
+<rect width="640" height="400" fill="white"/>
+<text x="20" y="24" text-anchor="start" font-size="13" font-weight="bold" fill="#222222">Plates under NAT: breakdown against plate length</text>
+<rect x="80" y="44" width="400" height="270" rx="0" fill="none" stroke="#222222"/>
+<line x1="107.6" y1="44" x2="107.6" y2="314" stroke="#dddddd" stroke-width="1"/>
+<text x="107.6" y="331" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">3</text>
+<line x1="193.8" y1="44" x2="193.8" y2="314" stroke="#dddddd" stroke-width="1"/>
+<text x="193.8" y="331" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">6</text>
+<line x1="308.7" y1="44" x2="308.7" y2="314" stroke="#dddddd" stroke-width="1"/>
+<text x="308.7" y="331" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">10</text>
+<line x1="366.2" y1="44" x2="366.2" y2="314" stroke="#dddddd" stroke-width="1"/>
+<text x="366.2" y="331" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">12</text>
+<line x1="452.4" y1="44" x2="452.4" y2="314" stroke="#dddddd" stroke-width="1"/>
+<text x="452.4" y="331" text-anchor="middle" font-size="12" font-weight="normal" fill="#222222">15</text>
+<line x1="80" y1="314.0" x2="480" y2="314.0" stroke="#dddddd" stroke-width="1"/>
+<text x="74" y="318.0" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">0</text>
+<line x1="80" y1="260.0" x2="480" y2="260.0" stroke="#dddddd" stroke-width="1"/>
+<text x="74" y="264.0" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">20</text>
+<line x1="80" y1="206.0" x2="480" y2="206.0" stroke="#dddddd" stroke-width="1"/>
+<text x="74" y="210.0" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">40</text>
+<line x1="80" y1="152.0" x2="480" y2="152.0" stroke="#dddddd" stroke-width="1"/>
+<text x="74" y="156.0" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">60</text>
+<line x1="80" y1="98.0" x2="480" y2="98.0" stroke="#dddddd" stroke-width="1"/>
+<text x="74" y="102.0" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">80</text>
+<line x1="80" y1="44.0" x2="480" y2="44.0" stroke="#dddddd" stroke-width="1"/>
+<text x="74" y="48.0" text-anchor="end" font-size="12" font-weight="normal" fill="#222222">100</text>
+<text x="280.0" y="352" text-anchor="middle" font-size="13" font-weight="normal" fill="#222222">length of the plate beyond the well edge (µm)</text>
+<text x="30" y="179.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#222222" transform="rotate(-90 30 179.0)">predicted breakdown (V)</text>
+<line x1="80" y1="276.2" x2="480" y2="276.2" stroke="#666666" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="80" y1="160.1" x2="480" y2="160.1" stroke="#666666" stroke-width="1" stroke-dasharray="5 4"/>
+<polyline points="107.6,89.4 193.8,85.0 308.7,84.0 452.4,83.7" stroke="#2e8b57" stroke-width="1.6" fill="none"/>
+<circle cx="107.6" cy="89.4" r="3.6" fill="#2e8b57" stroke="#222222" stroke-width="0.6"/>
+<circle cx="193.8" cy="85.0" r="3.6" fill="#2e8b57" stroke="#222222" stroke-width="0.6"/>
+<circle cx="308.7" cy="84.0" r="3.6" fill="#2e8b57" stroke="#222222" stroke-width="0.6"/>
+<circle cx="452.4" cy="83.7" r="3.6" fill="#2e8b57" stroke="#222222" stroke-width="0.6"/>
+<circle cx="496.0" cy="54.0" r="3.6" fill="#2e8b57" stroke="#222222" stroke-width="0.6"/>
+<text x="506" y="58" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">Metal1, AnL</text>
+<polyline points="193.8,92.3 366.2,91.8" stroke="#16a085" stroke-width="1.6" fill="none"/>
+<circle cx="193.8" cy="92.3" r="3.6" fill="#16a085" stroke="#222222" stroke-width="0.6"/>
+<circle cx="366.2" cy="91.8" r="3.6" fill="#16a085" stroke="#222222" stroke-width="0.6"/>
+<circle cx="496.0" cy="72.0" r="3.6" fill="#16a085" stroke="#222222" stroke-width="0.6"/>
+<text x="506" y="76" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">Metal2, AnL</text>
+<polyline points="107.6,89.4 193.8,85.0 193.8,92.3 308.7,84.0 366.2,91.8 452.4,83.7" stroke="#2e86de" stroke-width="1.6" fill="none"/>
+<circle cx="107.6" cy="89.4" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<circle cx="193.8" cy="85.0" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<circle cx="193.8" cy="92.3" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<circle cx="308.7" cy="84.0" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<circle cx="366.2" cy="91.8" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<circle cx="452.4" cy="83.7" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<circle cx="496.0" cy="90.0" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<text x="506" y="94" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">all, BL</text>
+<polyline points="107.6,266.8 193.8,266.8 193.8,266.5 308.7,266.8 366.2,266.5 452.4,266.8" stroke="#c0392b" stroke-width="1.6" fill="none"/>
+<circle cx="107.6" cy="266.8" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
+<circle cx="193.8" cy="266.8" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
+<circle cx="193.8" cy="266.5" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
+<circle cx="308.7" cy="266.8" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
+<circle cx="366.2" cy="266.5" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
+<circle cx="452.4" cy="266.8" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
+<circle cx="496.0" cy="108.0" r="3.6" fill="#c0392b" stroke="#222222" stroke-width="0.6"/>
+<text x="506" y="112" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">all, AL</text>
+<text x="476.0" y="287.2" text-anchor="end" font-size="10" font-weight="normal" fill="#666666">published 14 V</text>
+<text x="476.0" y="156.1" text-anchor="end" font-size="10" font-weight="normal" fill="#666666">57 V</text>
+<text x="20" y="372" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">Each point: the lower of the straight-edge and corner values. Open triangle: a lower bound.</text>
+<text x="20" y="388" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">The stepped plate NAM12 is in the table of its entry.</text>
+</svg>
