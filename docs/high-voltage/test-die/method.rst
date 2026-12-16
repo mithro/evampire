@@ -2391,15 +2391,16 @@ leaves the mean of the others. A reference all of whose copies break down
 on no die, for instance because they are shorted, is replaced by
 structures whose prediction equals its own within 2 % under every
 simulated process (:numref:`tab-hvt-stand-ins`). The 2 % is
-far inside the 15 % of "the same", so a stand-in cannot change a verdict
-by itself.
+far inside the 15 % of "the same", so a stand-in changes a
+verdict only where the ratio already lies within 2 % of a limit.
 
 The first row of stand-ins with a measured member is used, and the report
 names it. The decision of :numref:`tab-hvt-decision`
 uses the same stand-ins for the values of groups 1 and 4. NT1 and NA0p6C0
 are not stand-ins: their predictions differ, by 40 % and 31 % under BL. DC0
-is not one either, although its prediction equals that of DT20: its square
-corners have vertices that the simulation does not hold.
+is not one either, although its prediction equals that of DT20: it has
+four vertices of 90° in place of eight of 135°, and the simulation holds
+neither kind.
 
 .. list-table:: Stand-ins for a reference that breaks down on no die
    :name: tab-hvt-stand-ins

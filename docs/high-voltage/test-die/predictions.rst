@@ -457,7 +457,8 @@ as well.
          every family lies in one narrow column a little above 30 V,
          between the published 14 V and the 57 V of an Ethernet cable.
 
-   Predicted breakdown voltage of the deep N-well structures.
+   Predicted breakdown voltage of the deep N-well structures. Where edge and
+   corner coincide, the square covers the circle.
 
 .. csv-table:: Predicted breakdown under assumptions A and An
    :name: tab-hvt-pred-a

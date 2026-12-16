@@ -27,7 +27,7 @@ import pred_data as pd
 # Stand-ins, tier by tier: the first tier with a measured member replaces
 # the reference, which is the mean of its copies (pred_data.REF_MEMBERS).
 # A stand-in lies within 2 % under every process, far inside the 15 % of
-# "the same" (pred_data.RATIO). A structure with no prediction under any
+# "the same" (SAME). A structure with no prediction under any
 # process is dropped from its tier.
 SAME_PRED = 0.02
 # V: the last digit of a voltage in the report, see over_dies()
