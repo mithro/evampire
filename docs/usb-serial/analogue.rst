@@ -355,13 +355,13 @@ product also faces the stronger system-level discharge test, which
 gf180mcu standard I/O cells
 ---------------------------
 
-The ``gf180mcu_fd_io`` library has a bidirectional pad ``bi_t`` with 4, 8,
-12 or 16 mA drive and fast or slow slew, and a 24 mA version ``bi_24t``. It
-also has CMOS and Schmitt input pads ``in_c`` and ``in_s``, and an analogue
-pad ``asig_5p0`` with two protection diodes rated for 10 mA DC
+The :library:`gf180mcu_fd_io` library has a bidirectional pad :cell:`bi_t <gf180mcu_fd_io__bi_t>` with 4, 8,
+12 or 16 mA drive and fast or slow slew, and a 24 mA version :cell:`bi_24t <gf180mcu_fd_io__bi_24t>`. It
+also has CMOS and Schmitt input pads :cell:`in_c <gf180mcu_fd_io__in_c>` and :cell:`in_s <gf180mcu_fd_io__in_s>`, and an analogue
+pad :cell:`asig_5p0 <gf180mcu_fd_io__asig_5p0>` with two protection diodes rated for 10 mA DC
 ([USBSER-GF180-IO]_, cell list). :numref:`tab-usbser-gf180-io` compares them with the requirements.
 
-.. list-table:: gf180mcu_fd_io cells against the full-speed requirements
+.. list-table:: :library:`gf180mcu_fd_io` cells against the full-speed requirements
    :name: tab-usbser-gf180-io
    :header-rows: 1
    :widths: 26 37 37
@@ -370,7 +370,7 @@ pad ``asig_5p0`` with two protection diodes rated for 10 mA DC
      - Standard cell
      - Notes
    * - Output high 2.8 V to 3.6 V
-     - ``bi_t`` outputs swing to its I/O supply DVDD; the datasheet tables
+     - :cell:`bi_t <gf180mcu_fd_io__bi_t>` outputs swing to its I/O supply DVDD; the datasheet tables
        are for DVDD 4.5 V to 5.5 V
      - Needs the USB pads on a 3.3 V DVDD; liberty timing exists at 3.3 V
        ([USBSER-GF180-IO-LIB]_)
@@ -383,10 +383,10 @@ pad ``asig_5p0`` with two protection diodes rated for 10 mA DC
      - Set by simulation, with an external series resistor
    * - Differential receiver, 200 mV over 0.8 V to 2.5 V
      - No differential input in the library
-     - Custom comparator behind ``asig_5p0`` pads, or single-ended inputs
+     - Custom comparator behind :cell:`asig_5p0 <gf180mcu_fd_io__asig_5p0>` pads, or single-ended inputs
        only
    * - Single-ended threshold 0.8 V to 2.0 V
-     - ``in_c``, ``in_s``: VIL 0.8 V, VIH 2.0 V, hysteresis 0.4 V to 0.6 V
+     - :cell:`in_c <gf180mcu_fd_io__in_c>`, :cell:`in_s <gf180mcu_fd_io__in_s>`: VIL 0.8 V, VIH 2.0 V, hysteresis 0.4 V to 0.6 V
        at DVDD 4.5 V to 5.5 V
      - Thresholds at 3.3 V DVDD set by simulation
    * - Switchable 1.5 kΩ pull-up
@@ -394,19 +394,19 @@ pad ``asig_5p0`` with two protection diodes rated for 10 mA DC
      - External resistor switched from a pad, or a custom poly resistor and
        switch
    * - Short to 5.25 V for 24 hours
-     - ``asig_5p0`` diodes: 10 mA DC
+     - :cell:`asig_5p0 <gf180mcu_fd_io__asig_5p0>` diodes: 10 mA DC
      - 31 mA to 48 mA with the driver off; up to 188 mA while
        transmitting (see above)
 
 The library's control pins forbid enabling input and output together on
-``bi_t`` ([USBSER-GF180-IO]_, control pins page), which suits USB, where a
+:cell:`bi_t <gf180mcu_fd_io__bi_t>` ([USBSER-GF180-IO]_, control pins page), which suits USB, where a
 device only receives while it is not transmitting.
 
 :numref:`tab-usbser-gf180-edges` gives the output transition times of
-``bi_t`` from its typical-corner liberty file at 3.3 V and 25 °C, at the
+:cell:`bi_t <gf180mcu_fd_io__bi_t>` from its typical-corner liberty file at 3.3 V and 25 °C, at the
 largest load in the table, 30 pF plus the pad's own 2.98 pF.
 
-.. list-table:: Output transitions of gf180mcu_fd_io__bi_t, typical corner,
+.. list-table:: Output transitions of :cell:`gf180mcu_fd_io__bi_t`, typical corner,
    3.3 V, 33 pF ([USBSER-GF180-IO-LIB]_)
    :name: tab-usbser-gf180-edges
    :header-rows: 1
@@ -516,12 +516,12 @@ Where the standard cells fall short, the process allows custom circuits:
 Open questions
 --------------
 
-* Standard ``bi_t`` pads on a 3.3 V I/O supply, or a custom I/O cell, for
+* Standard :cell:`bi_t <gf180mcu_fd_io__bi_t>` pads on a 3.3 V I/O supply, or a custom I/O cell, for
   the driver.
 * The driver's output impedance and edges at the 50 pF test load, by
   simulation with the PDK models.
 * The receiver: a custom differential receiver, or single-ended inputs only,
-  and the thresholds of ``in_c`` and ``in_s`` at 3.3 V.
+  and the thresholds of :cell:`in_c <gf180mcu_fd_io__in_c>` and :cell:`in_s <gf180mcu_fd_io__in_s>` at 3.3 V.
 * The pull-up: external resistor driven from a pad, or on chip, and how its
   ± 5 % tolerance is met.
 * The protection: how the pad survives a 24-hour short to 5.25 V, whether to
