@@ -47,10 +47,11 @@ the first time. On a workstation with 88 threads, running two cores at
 once, each core took between half an hour (SERV) and an hour (VexRiscv).
 Of that, 15 to 22 minutes is the design-rule check of the eight macros,
 and up to half an hour the timing repair after the clock tree.
-``asic.py`` fails the run if a sign-off check of
-:ref:`rtl-asic-signoff` fails; it reports the timing but does not fail on
-it. The ``RTL ASIC flow`` workflow on GitHub runs it for the default core on
-every pull request that changes the RTL.
+The run fails if a sign-off check of :ref:`rtl-asic-signoff` fails, if
+setup timing fails at the typical corner, or if hold timing fails at any
+corner (LibreLane's defaults); setup at the slow and fast corners is only
+reported. The ``RTL ASIC flow`` workflow on GitHub runs it for the default
+core on every pull request that changes the RTL.
 
 .. list-table:: Settings that differ from LibreLane's defaults for gf180mcuD
    :name: tab-rtl-asic-settings
