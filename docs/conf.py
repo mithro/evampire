@@ -190,7 +190,110 @@ def _std_label(target):
     return f"std-{slug}"
 
 
+# :cell:`gf180mcu_fd_io__bi_t` shows the name of a gf180mcu library cell in
+# a fixed-width font and links it to the part of the PDK documentation that
+# describes the cell. An explicit title gives the link text, as in
+# :cell:`bi_t <gf180mcu_fd_io__bi_t>`.
+#
+# The I/O library documents its cells by type, so each I/O cell is listed
+# here with the page for its type. Each SRAM macro is listed with its own
+# page. The standard cell libraries have one page per cell, at an address
+# made from the cell's name.
+#
+# A cell that is neither listed nor in a standard cell library is a build
+# error, so add it to _CELL_PAGES first. A mistyped standard cell still builds,
+# to an address that does not exist; the link checker reports it.
+_PDK_DOCS = "https://gf180mcu-pdk.readthedocs.io/en/latest/"
+_IO_DOCS = f"{_PDK_DOCS}IPs/IO/gf180mcu_fd_io/"
+_SRAM_DOCS = f"{_PDK_DOCS}IPs/SRAM/gf180mcu_fd_ip_sram/"
+# The wafer.space identification cells, at the commit that
+# silicon/hvtest/ip/SOURCE.md records.
+_WS_CELLS = ("https://github.com/wafer-space/gf180mcu-project-template/tree/"
+             "01a69b1d2581e11bb1fa3cdd433ccd70d85929be/ip/")
+_CELL_PAGES = {
+    "gf180mcu_fd_io__bi_t": f"{_IO_DOCS}tri_state_1.html",
+    "gf180mcu_fd_io__bi_24t": f"{_IO_DOCS}tri_state_2.html",
+    "gf180mcu_fd_io__in_c": f"{_IO_DOCS}input_only.html",
+    "gf180mcu_fd_io__in_s": f"{_IO_DOCS}input_only.html",
+    "gf180mcu_fd_io__asig_5p0": f"{_IO_DOCS}analog.html",
+    "gf180mcu_fd_io__dvdd": f"{_IO_DOCS}power.html",
+    "gf180mcu_fd_io__dvss": f"{_IO_DOCS}power.html",
+    **{cell: f"{_SRAM_DOCS}cells/{cell}/{cell}.html" for cell in (
+        "gf180mcu_fd_ip_sram__sram64x8m8wm1",
+        "gf180mcu_fd_ip_sram__sram128x8m8wm1",
+        "gf180mcu_fd_ip_sram__sram256x8m8wm1",
+        "gf180mcu_fd_ip_sram__sram512x8m8wm1",
+    )},
+    **{cell: f"{_WS_CELLS}{cell}" for cell in (
+        "gf180mcu_ws_ip__marker",
+        "gf180mcu_ws_ip__project_id",
+        "gf180mcu_ws_ip__qrcode_id",
+        "gf180mcu_ws_ip__shuttle_id",
+    )},
+}
+# The drive strength at the end is optional: "nand2_1" has one, "tieh" has
+# none.
+_STANDARD_CELL = re.compile(
+    r"(gf180mcu_fd_sc_mcu[79]t5v0)__([a-z0-9_]+?)(?:_[0-9]+)?")
+
+
+def _cell_url(cell):
+    """Return the address that describes a cell, or None."""
+    if cell in _CELL_PAGES:
+        return _CELL_PAGES[cell]
+    match = _STANDARD_CELL.fullmatch(cell)
+    if match:
+        library, family = match.groups()
+        return (f"{_PDK_DOCS}digital/standard_cells/{library}/cells/"
+                f"{family}/{cell}.html")
+    return None
+
+
+# :library:`gf180mcu_fd_io` does the same for the name of a gf180mcu library.
+# A library that the PDK documentation describes links to its first page
+# there. The PDK documentation has no page for the other libraries, so each
+# of those links to the repository that holds it.
+#
+# A library that is not listed is a build error, so add it to
+# _LIBRARY_PAGES first.
+_OSU_CELLS = "https://github.com/stineje/globalfoundries-pdk-libs-gf180mcu_osu_sc"
+_LIBRARY_PAGES = {
+    "gf180mcu_fd_io": f"{_PDK_DOCS}IPs/IO/gf180mcu_fd_io/index.html",
+    "gf180mcu_fd_ip_sram": f"{_SRAM_DOCS}index.html",
+    "gf180mcu_fd_sc_mcu7t5v0":
+        f"{_PDK_DOCS}digital/standard_cells/gf180mcu_fd_sc_mcu7t5v0/index.html",
+    "gf180mcu_fd_sc_mcu9t5v0":
+        f"{_PDK_DOCS}digital/standard_cells/gf180mcu_fd_sc_mcu9t5v0/index.html",
+    "gf180mcu_osu_sc_gp9t3v3": _OSU_CELLS,
+    "gf180mcu_osu_sc_gp12t3v3": _OSU_CELLS,
+    "gf180mcu_ocd_io": "https://github.com/RTimothyEdwards/gf180mcu_ocd_io",
+}
+
+
+def _make_name_role(kind, url_of, table):
+    """Return a role that links a name, shown in a fixed-width font."""
+    def role(name, rawtext, text, lineno, inliner, options=None,
+             content=None):
+        has_title, title, target = split_explicit_title(text)
+        target = target.strip()
+        url = url_of(target)
+        if url is None:
+            message = inliner.reporter.error(
+                f"unknown gf180mcu {kind} '{target}' in the :{kind}: role; "
+                f"add it to {table} in conf.py", line=lineno)
+            problem = inliner.problematic(rawtext, rawtext, message)
+            return [problem], [message]
+        node = nodes.reference(rawtext, "", refuri=url)
+        node += nodes.literal(title, title)
+        return [node], []
+    return role
+
+
 def setup(app):
+    app.add_role("cell", _make_name_role(
+        "cell", _cell_url, "_CELL_PAGES"))
+    app.add_role("library", _make_name_role(
+        "library", _LIBRARY_PAGES.get, "_LIBRARY_PAGES"))
     app.add_role("clause", _make_standard_role(
         "Clause", lambda n: f"ieee8023-clause-{n.split('.')[0]}"))
     app.add_role("pd", _make_standard_role(

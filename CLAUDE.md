@@ -34,7 +34,10 @@ uv run python docs/check_source.py docs   # fast: source-only check, no build
    - IEEE table, figure and annex numbers such as "Table 145-24" or
      "Annex 33A";
    - named standards such as IEEE 802.1AB or IEC 61000-4-2, which need
-     `:std:`.
+     `:std:`;
+   - gf180mcu cell names such as `gf180mcu_fd_io__bi_t`, which need
+     `:cell:`, and library names such as `gf180mcu_fd_io`, which need
+     `:library:`.
 
    `docs/standards.rst` is exempt.
 2. `sphinx-build -W --keep-going` turns every warning into an error. Common
@@ -356,6 +359,28 @@ uv run --with klayout python silicon/hvtest/export.py silicon/hvtest/structures.
 | `:typec:` | `` :typec:`Section 4.5.2.2` `` | USB Type-C specification |
 | `:std:` | `` :std:`802.1AB` ``, `` :std:`IEC 61000-4-2` `` | label `std-<slug>` on the standards page |
 | `:wikipedia:` | `` :wikipedia:`frames <Ethernet_frame>` `` | English Wikipedia |
+| `:cell:` | `` :cell:`gf180mcu_fd_io__bi_t` ``, `` :cell:`bi_t <gf180mcu_fd_io__bi_t>` `` | the cell in the gf180mcu PDK documentation, or its repository |
+| `:library:` | `` :library:`gf180mcu_fd_io` `` | the library in the gf180mcu PDK documentation, or its repository |
+
+Every gf180mcu cell name uses `:cell:`, and `check_source.py` fails on one
+written as plain text. File names such as `gf180mcu_fd_io__bi_t.cdl` are
+not cell names. The PDK documents I/O cells by type, so `_CELL_PAGES` in
+`conf.py` names the page for each I/O cell and each SRAM macro, and the
+folder in the project template for each wafer.space identification cell. A
+cell missing from it is a build error. Standard cells need no entry: their
+address is made from the name. The build cannot tell a mistyped standard
+cell, which only `make linkcheck` reports.
+
+Every gf180mcu library name uses `:library:` in the same way. `_LIBRARY_PAGES`
+in `conf.py` names the page for each library. A library that the PDK
+documentation does not describe, such as `gf180mcu_ocd_io`, links to its
+repository. `check_source.py` does not look for library names in a citation
+entry, where a library name is usually the link text of the cited
+repository.
+
+No role works in `:alt:` text, and `check_source.py` fails on one there.
+Write standards, cells and libraries there in plain words; the check looks
+for none of them there.
 
 A `:clause:` or `:std:` target with no entry in `docs/standards.rst` is a
 build error, so add the entry first:
@@ -369,7 +394,8 @@ build error, so add the entry first:
   `` :std:`IEEE 802.1AB` `` links to `std-802-1ab`. The comment in
   `conf.py` gives the details.
 
-Titles in `.. [KEY]` citation blocks are exempt from `check_source.py`.
+`check_source.py` does not look for standards and library names in
+`.. [KEY]` citation blocks. It does look for cell names there.
 
 IEEE 802.3-2022 and the USB specifications are copyrighted. Never commit or
 publish copies of them, or quote from them at length.

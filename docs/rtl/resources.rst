@@ -18,11 +18,11 @@ Verilog for each core and reads it with Yosys [RTL-YOSYS]_:
 
 * Every memory is listed with its words, width and ports, and priced two
   ways. As flip-flops, its bits times the area of the smallest flip-flop,
-  ``dffq_1`` at 63.66 µm²; this counts the storage only, not the address
+  :cell:`dffq_1 <gf180mcu_fd_sc_mcu7t5v0__dffq_1>` at 63.66 µm²; this counts the storage only, not the address
   decoding around it, so it is a lower limit. As the foundry's SRAM
   macros, tiled to its depth and width (:ref:`rtl-sram-macros`).
 * Everything else is synthesised to the gf180mcu 7-track 5 V standard cells
-  (``gf180mcu_fd_sc_mcu7t5v0``), the cells LibreLane uses for gf180mcuD by
+  (:library:`gf180mcu_fd_sc_mcu7t5v0`), the cells LibreLane uses for gf180mcuD by
   default, with every memory left out as a black box. This gives the
   logic's cells, flip-flops and area.
 
@@ -98,7 +98,7 @@ are.
 SRAM macros
 -----------
 
-The PDK's SRAM macros (``gf180mcu_fd_ip_sram``) hold 64, 128, 256 or 512
+The PDK's SRAM macros (:library:`gf180mcu_fd_ip_sram`) hold 64, 128, 256 or 512
 words of 8 bits, with one port that either reads or writes in a cycle and a
 mask for writing single bits. All four are 431.86 µm wide, and their
 heights in :numref:`tab-rtl-sram-macros` come from their LEF files.
@@ -112,22 +112,22 @@ heights in :numref:`tab-rtl-sram-macros` come from their LEF files.
      - Size (µm)
      - Area (mm²)
      - Area per bit (µm²)
-   * - ``sram64x8m8wm1``
+   * - :cell:`sram64x8m8wm1 <gf180mcu_fd_ip_sram__sram64x8m8wm1>`
      - 512
      - 431.86 × 232.88
      - 0.101
      - 196
-   * - ``sram128x8m8wm1``
+   * - :cell:`sram128x8m8wm1 <gf180mcu_fd_ip_sram__sram128x8m8wm1>`
      - 1 024
      - 431.86 × 268.88
      - 0.116
      - 113
-   * - ``sram256x8m8wm1``
+   * - :cell:`sram256x8m8wm1 <gf180mcu_fd_ip_sram__sram256x8m8wm1>`
      - 2 048
      - 431.86 × 340.88
      - 0.147
      - 72
-   * - ``sram512x8m8wm1``
+   * - :cell:`sram512x8m8wm1 <gf180mcu_fd_ip_sram__sram512x8m8wm1>`
      - 4 096
      - 431.86 × 484.88
      - 0.209

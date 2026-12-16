@@ -860,9 +860,9 @@ Identification cells
 
 Three cells of the wafer.space library in the south-west corner of the
 die carry the eight-character ID of the project
-(:numref:`fig-hvt-id-cells`). ``gf180mcu_ws_ip__qrcode_id`` is a QR code
-of the ID. ``gf180mcu_ws_ip__shuttle_id`` and
-``gf180mcu_ws_ip__project_id`` are its first and last four characters as
+(:numref:`fig-hvt-id-cells`). :cell:`gf180mcu_ws_ip__qrcode_id` is a QR code
+of the ID. :cell:`gf180mcu_ws_ip__shuttle_id` and
+:cell:`gf180mcu_ws_ip__project_id` are its first and last four characters as
 text, which name the run and the project. The precheck of wafer.space
 clears each cell and writes the ID into it on Metal1 to Metal5
 (:ref:`hv-test-submission`). The layout that the generator writes
@@ -974,7 +974,7 @@ fill block. In this strip it accepts squares of active silicon only
 outside the P+ ring and 3.5 µm or more from drawn active silicon, and
 reports them (:ref:`hv-test-reproduction`).
 
-The library has a fourth cell, ``gf180mcu_ws_ip__marker``: an alignment
+The library has a fourth cell, :cell:`gf180mcu_ws_ip__marker`: an alignment
 mark 245 µm square for chip-on-board assembly, placed 36 µm in from the
 north-east corner. On this die its box runs from 1655 µm to 1900 µm in x
 and from 4841 µm to 5086 µm in y. The pad of the large well CVNAb covers

@@ -341,7 +341,7 @@ The sampling logic runs at 48 MHz or more in the oversampling case. On
 gf180mcu, a D flip-flop of the 7-track standard cell library has a
 clock-to-output delay of 0.676 ns and a setup time of 0.229 ns, at the
 typical corner, 5 V and 25 °C ([USBSER-GF180-SC]_, cell
-``gf180mcu_fd_sc_mcu7t5v0__dffq_1``). Together they take a small part of the
+:cell:`gf180mcu_fd_sc_mcu7t5v0__dffq_1`). Together they take a small part of the
 20.8 ns period of 48 MHz. Custom fast cells, for example
 :wikipedia:`current-mode logic <Current-mode_logic>`, are an option for a
 higher oversampling rate.

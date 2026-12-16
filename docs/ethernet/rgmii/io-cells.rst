@@ -81,12 +81,12 @@ limit of a 5 V supply.
 The I/O supply affects the core supply only through the choice of pad
 library:
 
-gf180mcu_fd_io, the foundry library
+:library:`gf180mcu_fd_io`, the foundry library
    Offered by the wafer.space project template at 5 V or 3.3 V. Its I/O
    supply and core supply are connected together [RGMII-WAFERSPACE]_. The
-   timing files of gf180mcu_fd_io__bi_t also cover a 2.5 V supply, in the
+   timing files of :cell:`gf180mcu_fd_io__bi_t` also cover a 2.5 V supply, in the
    2v25, 2v50 and 2v75 corners [RGMII-GF180IO]_.
-gf180mcu_ocd_io, a community library
+:library:`gf180mcu_ocd_io`, a community library
    Keeps the I/O supply and the core supply separate, with the I/O supply
    at least as high as the core supply [RGMII-WAFERSPACE]_
    [RGMII-OCDIO]_.
@@ -105,7 +105,7 @@ A custom I/O cell
          ratings.
    :align: center
 
-The gf180mcu_fd_io datasheet gives input thresholds of 0.8 V low and
+The :library:`gf180mcu_fd_io` datasheet gives input thresholds of 0.8 V low and
 2.0 V high, and output currents, for a 4.5 V to 5.5 V supply
 ([RGMII-GF180IO]_ "Electrical Characteristics"). The thresholds at 3.3 V
 are listed under :ref:`rgmii-io-open-questions`.
@@ -122,7 +122,7 @@ range of input edges and loads. Each file is for one
 supply voltage, cold), TT (typical) or SS (slow transistors, low supply
 voltage, hot).
 
-.. list-table:: gf180mcu_fd_io__bi_t at 3.3 V, 16 mA, fast slew (ns)
+.. list-table:: :cell:`gf180mcu_fd_io__bi_t` at 3.3 V, 16 mA, fast slew (ns)
    :name: tab-gf180-pad-speed
    :header-rows: 1
    :widths: 40 20 20 20
@@ -258,7 +258,7 @@ RGMII allows at most 0.75 ns from 20 % to 80 % of each edge (see
 100 Mbit/s are not affected.
 
 evampire runs its RGMII ports at up to 1000 Mbit/s (see :ref:`the transceiver requirements <req-transceivers>`).
-These limits belong to the standard gf180mcu_fd_io cells, which are
+These limits belong to the standard :library:`gf180mcu_fd_io` cells, which are
 general-purpose 5 V pads, not to the gf180mcu process.
 
 :numref:`fig-rgmii-pad-edges` compares the edges with the limit.
@@ -294,7 +294,7 @@ transceiver input, and :wikipedia:`static timing analysis
 * positive setup and hold margins for the receive flip-flops, with data
   valid only 1.0 ns before and after each RXC edge (TsetupR, TholdR).
 
-The standard cell gf180mcu_fd_io__bi_t is characterised and supported by
+The standard cell :cell:`gf180mcu_fd_io__bi_t` is characterised and supported by
 the wafer.space template. At 1000 Mbit/s its edge times and rise and fall
 imbalance, in :numref:`tab-gf180-pad-speed`, leave little margin, so the
 checks above decide whether it is enough.
@@ -313,10 +313,10 @@ edge rate at the expected load, and protection against
 the standard pads. It also needs Liberty timing and a board-level model at
 all corners. Open designs that a custom cell can start from:
 
-* gf180mcu_ocd_io, a community pad library that wafer.space lists as
+* :library:`gf180mcu_ocd_io`, a community pad library that wafer.space lists as
   silicon-verified [RGMII-WAFERSPACE]_ [RGMII-OCDIO]_, used in an open
   padframe design [RGMII-OCDPADFRAME]_;
-* schematics of the gf180mcu_fd_io__bi_24t pad, reverse-engineered from its
+* schematics of the :cell:`gf180mcu_fd_io__bi_24t` pad, reverse-engineered from its
   layout, which their author notes may contain errors [RGMII-IORE]_.
 
 .. _rgmii-gmii-alternative:
@@ -362,12 +362,12 @@ package [RGMII-DP83867]_ section 3.
 Open questions
 --------------
 
-* The input thresholds of gf180mcu_fd_io__bi_t at a 3.3 V supply, to compare
+* The input thresholds of :cell:`gf180mcu_fd_io__bi_t` at a 3.3 V supply, to compare
   with the transceiver's output levels in :numref:`tab-rgmii-phy-levels`.
-* The output resistance of gf180mcu_fd_io__bi_t, which sets the series
+* The output resistance of :cell:`gf180mcu_fd_io__bi_t`, which sets the series
   resistor on the board.
 * The thresholds at which the Liberty files measure edge times.
-* Whether the RGMII pins use gf180mcu_fd_io__bi_t or a custom I/O cell,
+* Whether the RGMII pins use :cell:`gf180mcu_fd_io__bi_t` or a custom I/O cell,
   decided by the checks in :ref:`rgmii-custom-io`.
 * Whether the first board configuration uses GMII instead of RGMII, which
   depends on evampire's pin budget.
