@@ -200,6 +200,7 @@ source = { editable = "." }
 dependencies = [
     { name = "ciel" },
     { name = "liteeth" },
+    { name = "litespi" },
     { name = "litex" },
     { name = "meson" },
     { name = "migen" },
@@ -221,6 +222,7 @@ dev = [
 requires-dist = [
     { name = "ciel", specifier = "==3.3.0" },
     { name = "liteeth", url = "https://github.com/enjoy-digital/liteeth/archive/2530a2e31fcf79269d2abed1b3888d3ab5413b3a.tar.gz" },
+    { name = "litespi", url = "https://github.com/litex-hub/litespi/archive/195be99b09bb9bf9fbadc49c899cd12762a770ec.tar.gz" },
     { name = "litex", url = "https://github.com/enjoy-digital/litex/archive/0795032fce382837c6c8b27ab08e0ea2bf26ecea.tar.gz" },
     { name = "meson" },
     { name = "migen", url = "https://github.com/m-labs/migen/archive/e19524c963a8342952840983047557707fbe0b6a.tar.gz" },
@@ -331,6 +333,27 @@ dependencies = [
     { name = "pyyaml" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/89/4a/c38c23734477d571e5c5ae762133cadf365fe8575f516a70d92a6d754097/liteiclink-2025.4.tar.gz", hash = "sha256:4e4315339b32340555a646818df361e01a6addc45887e95b6796bea75cc662d4", size = 93206, upload-time = "2025-08-15T12:44:44.29Z" }
+
+[[package]]
+name = "litespi"
+version = "2026.8"
+source = { url = "https://github.com/litex-hub/litespi/archive/195be99b09bb9bf9fbadc49c899cd12762a770ec.tar.gz" }
+dependencies = [
+    { name = "litex" },
+    { name = "pyyaml" },
+]
+sdist = { hash = "sha256:a8afea06961d308aeefc9ceb7a9830218cf12cfdb09480199e5a025649ad33d6" }
+
+[package.metadata]
+requires-dist = [
+    { name = "litex" },
+    { name = "meson", marker = "extra == 'develop'" },
+    { name = "pexpect", marker = "extra == 'develop'" },
+    { name = "pyyaml" },
+    { name = "requests", marker = "extra == 'develop'" },
+    { name = "setuptools", marker = "extra == 'develop'" },
+]
+provides-extras = ["develop"]
 
 [[package]]
 name = "litex"

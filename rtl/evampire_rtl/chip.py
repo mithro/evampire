@@ -27,14 +27,23 @@ from evampire_rtl.soc import CPU_TYPES, EvampireSoC
 # UART divider and the clock constraint.
 SYS_CLK_FREQ = int(50e6)
 
-# The chip's pins. A UART for now; the Ethernet and power pins come with
-# their blocks.
+# The chip's pins: the clock and reset, a UART and the SPI flash. The
+# Ethernet and power pins come with their blocks.
 _IO = [
     ("clk", 0, Pins(1)),
     ("rst", 0, Pins(1)),
     ("serial", 0,
         Subsignal("tx", Pins(1)),
         Subsignal("rx", Pins(1)),
+    ),
+    # The SPI flash that holds the program, with one data line each way. Its
+    # write-protect and hold pins are tied high on the board, so the chip
+    # needs only these four.
+    ("spiflash", 0,
+        Subsignal("cs_n", Pins(1)),
+        Subsignal("clk", Pins(1)),
+        Subsignal("mosi", Pins(1)),
+        Subsignal("miso", Pins(1)),
     ),
 ]
 

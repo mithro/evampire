@@ -64,7 +64,7 @@ jobs:
 
       - name: Unit tests
         working-directory: rtl
-        run: uv run pytest -v tests/test_resources.py
+        run: uv run pytest -v tests/test_resources.py tests/test_spiflash.py
 
       - name: Measure memory and logic, and check the budgets
         working-directory: rtl

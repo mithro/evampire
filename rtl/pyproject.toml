@@ -8,6 +8,7 @@ dependencies = [
     "migen",
     "litex",
     "liteeth",
+    "litespi",
     "pythondata-cpu-vexriscv",
     "pythondata-cpu-serv",
     "pythondata-cpu-picorv32",
@@ -33,6 +34,7 @@ package = true
 migen = { url = "https://github.com/m-labs/migen/archive/e19524c963a8342952840983047557707fbe0b6a.tar.gz" }
 litex = { url = "https://github.com/enjoy-digital/litex/archive/0795032fce382837c6c8b27ab08e0ea2bf26ecea.tar.gz" }
 liteeth = { url = "https://github.com/enjoy-digital/liteeth/archive/2530a2e31fcf79269d2abed1b3888d3ab5413b3a.tar.gz" }
+litespi = { url = "https://github.com/litex-hub/litespi/archive/195be99b09bb9bf9fbadc49c899cd12762a770ec.tar.gz" }
 pythondata-cpu-vexriscv = { url = "https://github.com/litex-hub/pythondata-cpu-vexriscv/archive/642ecfed1c84460555d6d803d660cc60cfc1ecb6.tar.gz" }
 pythondata-cpu-serv = { url = "https://github.com/litex-hub/pythondata-cpu-serv/archive/111947d7ab652c28642d7ff0a528dae293ca4601.tar.gz" }
 pythondata-cpu-picorv32 = { url = "https://github.com/litex-hub/pythondata-cpu-picorv32/archive/f41d93dc42195872548b359d1fbb4594d25d7211.tar.gz" }
