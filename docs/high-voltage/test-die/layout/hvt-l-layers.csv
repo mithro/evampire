@@ -1,0 +1,15 @@
+Layer,Drawn for,Shapes,Drawn (% of the die),With dummy fill (%)
+Deep N-well,Deep N-well structures and two large wells,19,0.65,–
+N-well,"Wells, floating rings, and the contact band of a deep N-well",229,3.15,–
+Drawn P-well,The drawn P-well series,13,0.51,–
+NAT layer,Silicon kept free of P-well,74,1.90,–
+6 V area,Thick-oxide area of the 6 V group,7,0.47,–
+N+ contact,Contact of each well,169,0.37,–
+P+ ring,Substrate ring of each structure,156,3.13,–
+Polysilicon,Field plates and the gate of NGP4,9,0.05,15.1
+Contact,Silicon and polysilicon to Metal1,461 439,0.23,–
+Metal1,"Plates, rings, substrate bus",224,5.98,33.9
+Metal2,Plates and second-pad leads,233,2.87,30.8
+Metal3,Via stacks,233,2.38,32.0
+Metal4,Via stacks,233,2.52,32.3
+Metal5,Pads and well leads,1 266,23.15,36.8
