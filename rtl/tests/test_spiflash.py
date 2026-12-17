@@ -110,6 +110,24 @@ def test_reads_past_the_contents_as_erased(model):
     assert values == [0xffff0000 | (init[9] << 8) | init[8], 0xffffffff, 0xffffffff]
 
 
+def test_rom_flash_segments_read_as_one_flash():
+    """RomFlash with segments (the FPGA build's BIOS and firmware) reads as
+    LiteSPI's model holding the same bytes with 0xff between them, in the
+    same clock cycles, across the gap and its edges."""
+    first, second = INIT[:20], INIT[20:44]
+    flat = first + [0xff] * 12 + second       # second at byte 32
+    segments = [(0, first), (32, second)]
+    addresses = [0, 4, 5, 7, 8, 9, 10, 2, 13]
+    assert (_read_timed(SPIFLASH_MIN_DIVISOR, addresses, "rom", segments)
+            == _read_timed(SPIFLASH_MIN_DIVISOR, addresses, "litespi", flat))
+
+
+def test_rom_flash_rejects_overlapping_segments():
+    pads = Record([("cs_n", 1), ("clk", 1), ("mosi", 1), ("miso", 1)])
+    with pytest.raises(ValueError):
+        RomFlash(pads, [(0, [1, 2, 3, 4]), (2, [5, 6])])
+
+
 @pytest.mark.parametrize("divisor, next_word, other_word", [
     (4, 131, 274),
     (8, 259, 530),

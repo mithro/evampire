@@ -34,16 +34,26 @@ ADDRESS_BITS = 24
 
 
 class RomFlash(Module):
-    """``init`` is the flash's contents from address 0; beyond it the flash
-    reads 0xff, as an erased flash does. ``pads`` has ``cs_n``, ``clk``,
-    ``mosi`` and ``miso``."""
+    """``init`` is the flash's contents: either bytes from address 0, or a
+    list of ``(offset, bytes)`` segments. Everywhere else the flash reads
+    0xff, as an erased flash does. Each segment is a memory of its own, so a
+    gap between two, such as the one between the BIOS and the firmware,
+    takes no block RAM. ``pads`` has ``cs_n``, ``clk``, ``mosi`` and
+    ``miso``."""
 
     def __init__(self, pads, init):
-        init = list(init)
-        size = max(len(init), 2)
-        mem = Memory(8, size, init=init or [0xff, 0xff])
-        port = mem.get_port()  # one clock from address to data
-        self.specials += mem, port
+        if isinstance(init, (bytes, bytearray)) or not init or isinstance(init[0], int):
+            init = [(0, init)]
+        segments = [(offset, list(data)) for offset, data in init if len(data)]
+        ends = sorted((offset, offset + len(data)) for offset, data in segments)
+        if any(a[1] > b[0] for a, b in zip(ends, ends[1:])):
+            raise ValueError("RomFlash segments overlap")
+        ports = []
+        for offset, data in segments:
+            mem = Memory(8, max(len(data), 2), init=data)
+            port = mem.get_port()  # one clock from address to data
+            self.specials += mem, port
+            ports.append((offset, len(data), port))
 
         # SPI clock edges, seen in the system clock domain.
         clk_d = Signal()
@@ -76,13 +86,22 @@ class RomFlash(Module):
         # its first byte is ready one clock after the last address bit, and
         # the next address while bytes are sent.
         wanted = Signal(ADDRESS_BITS)
-        self.comb += [
-            wanted.eq(Mux(fsm.ongoing("ADDRESS"), address_next, read_addr + 1)),
-            port.adr.eq(Mux(wanted < len(init), wanted, 0)),
-        ]
-        self.sync += in_range.eq(wanted < len(init))
+        self.comb += wanted.eq(Mux(fsm.ongoing("ADDRESS"), address_next, read_addr + 1))
+        # Each segment's port reads the wanted address, less its offset;
+        # the byte comes from the segment that holds the address, one clock
+        # later, or is 0xff.
         data = Signal(8)
-        self.comb += data.eq(Mux(in_range, port.dat_r, 0xff))
+        found = 0
+        value = 0
+        for offset, length, port in ports:
+            hit = Signal()
+            here = (wanted >= offset) & (wanted < offset + length)
+            self.comb += port.adr.eq(Mux(here, wanted - offset, 0))
+            self.sync += hit.eq(here)
+            found = found | hit
+            value = value | Mux(hit, port.dat_r, 0)
+        self.comb += in_range.eq(found)
+        self.comb += data.eq(Mux(in_range, value, 0xff))
 
         fsm.act("COMMAND",
             If(rise,
