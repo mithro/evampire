@@ -51,7 +51,7 @@ CRC_RESIDUE = 0xC704DD7B                 # the register after a good frame and i
 # never runs dry while its words cross from the processor's clock.
 TX_PREFETCH = 8
 # Entries of the buffers between the clocks.
-CROSS_DEPTH = 32
+CROSS_DEPTH = 16
 
 
 def tap_layout():
@@ -150,7 +150,7 @@ class ProcessorRx(LiteXModule):
         address = stable(self, self.address.storage, cd, "rx_address")
         mask = stable(self, self.mask.storage, cd, "rx_mask", reset=2**48 - 1)
         self.submodules.cross = cross = GrayFIFO(len(Cat(*[Signal(w) for _, w in _entry_layout()])),
-                                                 CROSS_DEPTH, cd, "sys")
+                                                 CROSS_DEPTH, cd, "sys", name="rx_cross")
         entry = Record(_entry_layout())
         self.comb += cross.din.eq(entry.raw_bits())
         sync = getattr(self.sync, cd)
@@ -431,7 +431,7 @@ class ProcessorTx(LiteXModule):
         ]
 
         # Streaming the words to the 125 MHz side, once per pass it asks for.
-        self.submodules.cross = cross = GrayFIFO(24, CROSS_DEPTH, "sys", cd)
+        self.submodules.cross = cross = GrayFIFO(24, CROSS_DEPTH, "sys", cd, name="tx_cross")
         pass_req = Signal()            # toggles, from cd, for each pass
         pass_sync = Signal()
         self.specials += MultiReg(pass_req, pass_sync)

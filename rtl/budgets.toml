@@ -15,19 +15,19 @@
 # in docs/rtl/resources/, which CI checks are current.
 
 [vexriscv]
-ram_bits = 35200
+ram_bits = 60640
 rom_bits = 63
-logic_flops = 2052
-logic_area_um2 = 262181
+logic_flops = 3209
+logic_area_um2 = 401067
 
 [serv]
-ram_bits = 35328
+ram_bits = 60768
 rom_bits = 63
-logic_flops = 1382
-logic_area_um2 = 174934
+logic_flops = 2555
+logic_area_um2 = 312971
 
 [picorv32]
-ram_bits = 35328
+ram_bits = 60768
 rom_bits = 63
-logic_flops = 2375
-logic_area_um2 = 333050
+logic_flops = 3531
+logic_area_um2 = 470605
