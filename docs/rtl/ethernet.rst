@@ -61,8 +61,8 @@ byte the number of byte times the line was idle before it (the gap and
 the received preamble), counted up to 63.
 
 The buffer never holds a whole frame (:ref:`req-memory`). The output
-starts its preamble 14 byte times after a frame's first byte enters the
-buffer, and sends that byte 8 byte times later, so about 16 bytes wait
+starts its preamble 15 byte times after a frame's first byte enters the
+buffer, and sends that byte 8 byte times later, so about 17 bytes wait
 in the buffer, the framer holding the other 6. The receive and transmit
 clocks may differ by up to 200 ppm (:ref:`arch-rate-matching`), so a
 9000-byte frame drifts by under 2 bytes either way, well inside the
@@ -262,7 +262,7 @@ largest difference two ends may have.
        with a full preamble, LLDP and forwarding off dropped, a
        9000-byte frame at 200 ppm either way, the output gap for input
        gaps of 16, 20 and over, twenty frames at the shortest gap at a
-       constant delay of 14 byte times, and the rules for processor
+       constant delay of 15 byte times, and the rules for processor
        frames.
    * - ``test_mdio.py``
      - The BIOS's MDIO sequence, written in Python, against two
@@ -295,3 +295,8 @@ Open questions
   :ref:`rgmii-clock-domains` calls for. The buffer is not yet emptied.
 * The processor's receive and transmit paths, which connect to the
   output selectors' second input.
+* The timing of the RGMII pins. The place and route
+  (:doc:`asic-flow`) times the logic behind them at 125 MHz, but not the
+  pins themselves: the skew between each port's clock and data that RGMII
+  allows (:ref:`rgmii-tx-stage`) is set by the I/O cells and their wiring,
+  which the block does not have yet.
