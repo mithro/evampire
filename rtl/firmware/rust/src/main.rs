@@ -15,7 +15,7 @@ use core::panic::PanicInfo;
 use core::ptr::{read_volatile, write_volatile};
 
 use evampire_firmware::{
-    resolve, step, Action, PortRegs, PortStatus, ADVERTISE_10, ADVERTISE_10_100,
+    resolve, step, Action, PolicyOut, PortRegs, PortStatus, ADVERTISE_10, ADVERTISE_10_100,
     BMCR_RESTART_AN, GBCR_1000,
 };
 
@@ -138,6 +138,22 @@ fn advertise(phy: u32, advertise: u16, gbcr: u16) {
     mdio_write(phy, 0, BMCR_RESTART_AN);
 }
 
+/// The forwarding register: forward (bit 0), speed (bits 1-2), and each
+/// port's hold bit (bits 3, 4), set while its link is down so that its
+/// buffer stays empty. A new speed is written first with forwarding off,
+/// and forwarding turned on in a second write, so that no frame is
+/// forwarded at the old speed.
+fn set_control(out: &PolicyOut, status: &[PortStatus; 2], written_speed: &mut u8) {
+    let value = (out.speed as u32) << 1
+        | (!status[0].link as u32) << 3
+        | (!status[1].link as u32) << 4;
+    if out.forward && out.speed != *written_speed {
+        csr_write(csr::ETHERNET_CONTROL, value);
+    }
+    csr_write(csr::ETHERNET_CONTROL, value | out.forward as u32);
+    *written_speed = out.speed;
+}
+
 /// The transceivers' addresses on the MDIO bus, of ports A and B.
 const PHY_ADDRESS: [u32; 2] = [1, 2];
 const SPEED_NAME: [&str; 3] = ["10", "100", "1000"];
@@ -163,6 +179,7 @@ pub extern "C" fn firmware_main() -> ! {
     let mut restricted = [false; 2];
     let mut last: [Option<PortStatus>; 2] = [None; 2];
     let mut last_out: Option<(bool, u8)> = None;
+    let mut written_speed = evampire_firmware::SPEED_1000; // the register's speed at reset
     loop {
         let mut status = [PortStatus::default(); 2];
         let mut changed = false;
@@ -172,7 +189,7 @@ pub extern "C" fn firmware_main() -> ! {
             last[i] = Some(status[i]);
         }
         let out = step(&mut restricted, &status);
-        csr_write(csr::ETHERNET_CONTROL, out.forward as u32 | (out.speed as u32) << 1);
+        set_control(&out, &status, &mut written_speed);
         for i in 0..2 {
             match out.action[i] {
                 Action::None => {}

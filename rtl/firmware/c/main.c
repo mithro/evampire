@@ -93,6 +93,22 @@ static void advertise(int phy, uint16_t advertise, uint16_t gbcr)
 	mdio_write(phy, 0, BMCR_RESTART_AN);
 }
 
+/* The forwarding register: forward (bit 0), speed (bits 1-2), and each
+ * port's hold bit (bits 3, 4), set while its link is down so that its
+ * buffer stays empty. A new speed is written first with forwarding off,
+ * and forwarding turned on in a second write, so that no frame is
+ * forwarded at the old speed. */
+static void set_control(const struct policy_out *out, const struct port_status *status,
+			int *written_speed)
+{
+	uint32_t value = (out->speed << 1) | (!status[0].link << 3) | (!status[1].link << 4);
+
+	if (out->forward && out->speed != *written_speed)
+		ethernet_control_write(value);
+	ethernet_control_write(value | out->forward);
+	*written_speed = out->speed;
+}
+
 static const char *const speed_name[] = {"10", "100", "1000"};
 
 static void print_port(char name, const struct port_status *s)
@@ -109,6 +125,7 @@ int main(void)
 	struct port_status status[2], last[2] = {{-1, -1, -1}, {-1, -1, -1}};
 	int restricted[2] = {0, 0};
 	int last_forward = -1, last_speed = -1;
+	int written_speed = SPEED_1000;	/* the register's speed at reset */
 	int i;
 
 	uart_init();
@@ -131,7 +148,7 @@ int main(void)
 			last[i] = status[i];
 		}
 		policy_step(restricted, status, &out);
-		ethernet_control_write(out.forward | (out.speed << 1));
+		set_control(&out, status, &written_speed);
 		for (i = 0; i < 2; i++) {
 			if (out.action[i] == ACTION_NONE)
 				continue;
