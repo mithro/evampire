@@ -150,7 +150,8 @@ class ProcessorRx(LiteXModule):
         address = stable(self, self.address.storage, cd, "rx_address")
         mask = stable(self, self.mask.storage, cd, "rx_mask", reset=2**48 - 1)
         self.submodules.cross = cross = GrayFIFO(len(Cat(*[Signal(w) for _, w in _entry_layout()])),
-                                                 CROSS_DEPTH, cd, "sys", name="rx_cross")
+                                                 CROSS_DEPTH, cd, "sys", name="rx_cross",
+                                                 spare=True)
         entry = Record(_entry_layout())
         sync = getattr(self.sync, cd)
         self.submodules.crc = crc = ClockDomainsRenamer(cd)(Crc())

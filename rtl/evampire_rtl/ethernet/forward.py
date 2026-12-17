@@ -78,9 +78,14 @@ class GrayFIFO(Module):
     moved into a register, ``dout``, which is valid while ``readable``: the
     read of the memory, a multiplexer over every entry, then ends at a
     flip-flop, and what reads ``dout`` starts from one, so the two do not
-    add up in one clock cycle."""
+    add up in one clock cycle.
 
-    def __init__(self, width, depth, cd_w, cd_r, name=None):
+    With ``spare``, the buffer holds at most ``depth - 1`` entries, and the
+    entry the write pointer names is then always free: the write enable of
+    the storage is ``we`` alone, and only the pointer waits for room, so
+    that the full flag does not reach every entry."""
+
+    def __init__(self, width, depth, cd_w, cd_r, name=None, spare=False):
         bits = log2_int(depth)
         self.din = Signal(width)
         self.we = Signal()
@@ -132,7 +137,7 @@ class GrayFIFO(Module):
         self.comb += [
             r_bin_in_w.eq(Cat(*r_bits)),
             self.level_w.eq((w_bin - r_bin_in_w)[:bits + 1]),
-            self.room2.eq(self.level_w <= depth - 2),
+            self.room2.eq(self.level_w <= depth - 2 - spare),
         ]
         # The full flag is a register, worked out a clock ahead from the
         # write pointer it will have, so that the write enable, which
@@ -147,12 +152,17 @@ class GrayFIFO(Module):
             w_after.eq(Mux(self.we & ~full, w_next, w_bin)),
             self.writable.eq(~full),
         ]
-        getattr(self.sync, cd_w).__iadd__(full.eq(
-            ~self.clear_w & ((w_after ^ (w_after >> 1)) == (r_gray_in_w ^ (0b11 << (bits - 1))))))
+        if spare:
+            getattr(self.sync, cd_w).__iadd__(full.eq(
+                ~self.clear_w & ((w_after - r_bin_in_w)[:bits + 1] >= depth - 1)))
+        else:
+            getattr(self.sync, cd_w).__iadd__(full.eq(
+                ~self.clear_w
+                & ((w_after ^ (w_after >> 1)) == (r_gray_in_w ^ (0b11 << (bits - 1))))))
         self.comb += [
             wr.adr.eq(w_bin[:bits]),
             wr.dat_w.eq(self.din),
-            wr.we.eq(self.we & ~full),
+            wr.we.eq(self.we if spare else self.we & ~full),
         ]
         getattr(self.sync, cd_w).__iadd__(If(self.clear_w,
             w_bin.eq(0),
