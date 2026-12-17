@@ -76,8 +76,11 @@ For each frame it:
 * checks that the frame is 64 to 1522 bytes long and that no byte came
   with an error flag.
 
-The bytes cross to the processor's clock three at a time, through a
-Gray-coded buffer of 16 entries, the last word with the verdict. They fill
+These steps take three clocks, so that each fits the 125 MHz clock on
+gf180mcu: one to choose the port and follow the frame, one to check and
+pack its bytes, and one to write them into the crossing. The bytes cross
+to the processor's clock three at a time, through a Gray-coded buffer of
+16 entries, the last word with the verdict. They fill
 the slot as they come, and the slot is given to the processor only if the
 verdict is good; otherwise the next frame writes over it. A good frame
 that finds the slot full is dropped and counted.
@@ -193,7 +196,7 @@ Cost on gf180mcu
 
 :doc:`resources` lists the two slots as ``rx_buffer`` and ``tx_buffer``,
 three macros each, 0.628 mm² each, and their crossings as ``rx_cross`` and
-``tx_cross``. The paths add about 1070 flip-flops of logic to every core,
+``tx_cross``. The paths add about 1200 flip-flops of logic to every core,
 about 400 of them for the address and mask and their crossing. On the chip
 the macros take a row each above the data SRAM (:doc:`asic-flow`).
 
