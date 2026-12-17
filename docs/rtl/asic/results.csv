@@ -1,17 +1,17 @@
 Result,vexriscv,serv,picorv32
-Logic cells,23600,19152,28778
-Flip-flops,4426,3857,4815
-Logic area (mm²),0.750,0.634,0.873
-Setup slack tt (ns),1.06,1.15,1.15
-Setup slack ss (ns),-5.56,-3.70,-6.30
-Setup slack ff (ns),2.09,2.15,2.14
-Hold slack (ns),0.09,0.18,0.09
-Processor clock at ss (MHz),39.1,46.9,38.0
-Processor clock at tt (MHz),71.2,82.1,67.5
-Ethernet clocks at ss (MHz),81.1,85.5,86.1
-Ethernet clocks at tt (MHz),145.0,154.1,153.3
+Logic cells,24824,19606,29074
+Flip-flops,4480,3911,4869
+Logic area (mm²),0.779,0.651,0.860
+Setup slack tt (ns),0.50,1.10,0.42
+Setup slack ss (ns),-7.38,-4.11,-7.73
+Setup slack ff (ns),2.32,2.28,2.05
+Hold slack (ns),0.06,0.03,0.00
+Processor clock at ss (MHz),36.5,46.7,36.1
+Processor clock at tt (MHz),65.8,84.0,65.9
+Ethernet clocks at ss (MHz),73.6,82.6,73.1
+Ethernet clocks at tt (MHz),133.3,144.8,131.8
 DRC errors,0,0,0
 LVS errors,0,0,0
 Antenna nets,0,0,0
-Max cap pins,66,28,130
-Max slew pins,391,164,823
+Max cap pins,89,27,105
+Max slew pins,589,149,763

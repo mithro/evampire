@@ -44,10 +44,10 @@ Netgen [RTL-NETGEN]_ compares it with the netlist.
    make -C rtl asic      # every core, then the results in docs/rtl/asic
 
 ``make -C rtl asic`` needs Docker, and downloads the image (about 11 GB)
-the first time. On a workstation with 88 threads, running two cores at
-once, each core took between 41 minutes (SERV) and 55 minutes
+the first time. On a workstation with 88 threads, running all three
+cores at once, each core took between 45 minutes (SERV) and 65 minutes
 (VexRiscv). Of that, 18 to 25 minutes is the design-rule check, and up to
-20 minutes the timing repair after the clock tree.
+half an hour the timing repair after the clock tree.
 The run fails if a sign-off check of :ref:`rtl-asic-signoff` fails, if
 setup timing fails at the typical corner, or if hold timing fails at any
 corner (LibreLane's defaults); setup at the slow and fast corners is only
