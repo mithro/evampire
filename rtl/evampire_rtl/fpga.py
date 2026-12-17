@@ -37,6 +37,9 @@ from litex_boards.platforms import sqrl_acorn
 from migen import ClockDomain, Record, Signal
 
 from evampire_rtl import chip, deps
+from evampire_rtl.ethernet.loopback import TRANSCEIVERS, add_loopback, loopback_pads
+from evampire_rtl.firmware import FIRMWARE_OFFSET, LANGUAGES, boot_firmware
+from evampire_rtl.firmware import build as firmware_build
 from evampire_rtl.flash_rom import RomFlash
 from evampire_rtl.soc import (CPU_TYPES, PROGRAM_OFFSET, PROGRAM_SIZE,
                               EvampireSoC)
@@ -144,15 +147,23 @@ class _CRG(LiteXModule):
         platform.add_false_path_constraints(self.cd_sys.clk, pll.clkin)
 
 
-def _soc(cpu_type, flash_init):
+def _soc(cpu_type, flash_init, firmware=False):
+    """The SoC on the Acorn. With ``firmware``, it also has both Ethernet
+    ports and MDIO, wired inside the FPGA with transceiver models
+    (``ethernet.loopback``), since the board has no Ethernet, and the BIOS
+    boots the firmware that follows it in the flash."""
     p = platform()
     pads = Record([("cs_n", 1), ("clk", 1), ("mosi", 1), ("miso", 1)])
+    eth_pads = loopback_pads() if firmware else None
     soc = EvampireSoC(p,
         crg           = _CRG(p, SYS_CLK_FREQ),
         sys_clk_freq  = SYS_CLK_FREQ,
         cpu_type      = cpu_type,
         uart_baudrate = UART_BAUD,
-        spiflash_pads = pads)
+        spiflash_pads = pads,
+        ethernet_pads = eth_pads)
+    if firmware:
+        add_loopback(soc, eth_pads, TRANSCEIVERS)
     soc.flash = RomFlash(pads, flash_init)
     soc.leds = LedChaser(pads=p.request_all("user_led"), sys_clk_freq=SYS_CLK_FREQ)
     gpio = p.request("p2_gpio")
@@ -160,28 +171,39 @@ def _soc(cpu_type, flash_init):
     running = Signal()
     soc.sync += [counter.eq(counter + 1), running.eq(1)]
     soc.comb += [gpio.heartbeat.eq(counter[HEARTBEAT_BIT]), gpio.running.eq(running)]
-    # As in the simulation: straight to the prompt, with the BIOS's checksum
-    # test of its own image in the flash.
-    soc.add_config("BIOS_NO_BOOT")
+    if firmware:
+        boot_firmware(soc)
+    else:
+        # As in the simulation: straight to the prompt, with the BIOS's
+        # checksum test of its own image in the flash.
+        soc.add_config("BIOS_NO_BOOT")
     return soc
 
 
-def build(build_dir=BUILD_DIR, cpu_type=CPU_TYPES[0]):
+def build(build_dir=BUILD_DIR, cpu_type=CPU_TYPES[0], firmware=None):
     """Build the bitstream and return its path.
 
     The flash model holds the BIOS, which the build compiles, so the build
-    runs twice, as the simulation's does (``sim.build``)."""
-    build_dir = pathlib.Path(build_dir).resolve() / cpu_type
+    runs twice, as the simulation's does (``sim.build``). With ``firmware``
+    ("c" or "rust"), the flash also holds that firmware after the BIOS, and
+    the build goes into its own directory."""
+    name = cpu_type if firmware is None else f"{cpu_type}-{firmware}"
+    build_dir = pathlib.Path(build_dir).resolve() / name
     deps.ensure_all()
     deps.fpga_env(PART)
     bios_bin = build_dir / "software" / "bios" / "bios.bin"
-    Builder(_soc(cpu_type, flash_init=[]), output_dir=str(build_dir),
+    Builder(_soc(cpu_type, flash_init=[], firmware=bool(firmware)),
+            output_dir=str(build_dir), csr_json=str(build_dir / "csr.json"),
             compile_gateware=False).build(run=False)
     bios = bios_bin.read_bytes()
     if len(bios) > PROGRAM_SIZE:
         raise RuntimeError(f"the BIOS is {len(bios)} bytes, more than the "
                            f"{PROGRAM_SIZE} bytes set aside in the flash")
-    soc = _soc(cpu_type, flash_init=bytes(PROGRAM_OFFSET) + bios)
+    flash_init = [(PROGRAM_OFFSET, bios)]
+    if firmware:
+        # A segment of its own: the gap after the BIOS takes no block RAM.
+        flash_init.append((FIRMWARE_OFFSET, firmware_build(build_dir, firmware)))
+    soc = _soc(cpu_type, flash_init=flash_init, firmware=bool(firmware))
     builder = Builder(soc, output_dir=str(build_dir))
     # nextpnr fails the build if the system clock's timing is not met.
     builder.build(timingstrict=True)
@@ -197,8 +219,10 @@ def build(build_dir=BUILD_DIR, cpu_type=CPU_TYPES[0]):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--cpu-type", default=CPU_TYPES[0], choices=CPU_TYPES)
+    parser.add_argument("--firmware", choices=LANGUAGES,
+                        help="add the Ethernet loopback and boot this firmware")
     args = parser.parse_args()
-    print(build(cpu_type=args.cpu_type))
+    print(build(cpu_type=args.cpu_type, firmware=args.firmware))
 
 
 if __name__ == "__main__":
