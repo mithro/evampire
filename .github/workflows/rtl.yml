@@ -71,7 +71,7 @@ jobs:
         run: >
           uv run pytest -v -rs tests/test_resources.py tests/test_spiflash.py
           tests/test_sram_macros.py tests/test_sram_size.py tests/test_asic.py
-          tests/test_fpga.py
+          tests/test_fpga.py tests/test_policy.py
 
       - name: Measure memory and logic, and check the budgets
         working-directory: rtl

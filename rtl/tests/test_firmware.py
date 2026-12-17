@@ -32,7 +32,7 @@ def test_firmware_turns_forwarding_on(cpu_type, language):
     """Both links up at 1000 Mbit/s in full duplex: forwarding on."""
     binary = sim.build(BUILD_DIR / f"{cpu_type}-{language}", cpu_type,
                        ethernet=sim.TRANSCEIVERS, firmware=language)
-    output = sim.run(binary, until="Mbit/s\n", timeout=TIMEOUTS[cpu_type])
+    output = sim.run(binary, until="Mbit/s", timeout=TIMEOUTS[cpu_type])
     assert "Executing booted program" in output
     assert f"evampire firmware ({NAMES[language]})" in output
     assert "A up 1000 full, B up 1000 full; forwarding on, 1000 Mbit/s" in output

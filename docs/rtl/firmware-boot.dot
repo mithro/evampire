@@ -1,0 +1,19 @@
+// The SPI flash's layout and how the BIOS boots the firmware from it.
+digraph boot {
+    layout=neato
+    splines=false
+    node [shape=box, style="rounded,filled", fillcolor="#ffffff", fontname="sans-serif", fontsize=11, width=2.4, height=0.55]
+    edge [fontname="sans-serif", fontsize=10]
+
+    bios   [label="0x0000_0000: BIOS\n(64 KiB, runs from reset)", pos="0,3!", fillcolor="#e8f0fe"]
+    header [label="0x0001_0000: length, CRC-32\n(8 bytes)", pos="0,1.8!", fillcolor="#fff4d6"]
+    fw     [label="0x0001_0008: firmware code\n(runs in place)", pos="0,0.6!", fillcolor="#e6f4ea"]
+
+    check  [label="BIOS: check the\nlength and the CRC", pos="4,2.4!", width=2.0]
+    jump   [label="BIOS: jump to\n0x2001_0008", pos="4,0.6!", width=2.0]
+
+    bios -> check [label="flashboot"]
+    header -> check [label="reads"]
+    check -> jump [label="CRC good"]
+    jump -> fw
+}

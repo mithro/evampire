@@ -1,0 +1,172 @@
+.. _rtl-firmware:
+
+Firmware
+========
+
+evampire's firmware sets up the two Ethernet transceivers and keeps the
+forwarding path at one speed, as the port speed policy
+(:ref:`rgmii-policy`) asks. It exists twice, in C and in Rust, with the
+same behaviour and the same output, so that the choice of language stays
+open (:ref:`rtl-firmware-open`). Both are in ``rtl/firmware/``. The LiteX
+BIOS boots either from the SPI flash, where it runs in place, and it then
+drives MDIO bit by bit through the registers of :ref:`rtl-ethernet`.
+
+Boot from the SPI flash
+-----------------------
+
+The SPI flash holds the BIOS at its start and the firmware 64 KiB in,
+behind an 8-byte header, as :numref:`fig-rtl-fw-boot` shows. The flash
+appears at address 0x2000_0000. At reset the processor runs the BIOS,
+whose flash boot reads the header, checks the firmware's length and its
+CRC-32 over the code, and jumps to the code, which then runs from the
+flash. Its data and stack are in the SRAM. ``evampire_rtl/firmware.py``
+builds either firmware and writes the header.
+
+.. graphviz:: firmware-boot.dot
+   :name: fig-rtl-fw-boot
+   :caption: The SPI flash's contents, and the BIOS booting the firmware.
+   :alt: The flash holds the BIOS at offset 0, 64 KiB long, which runs from
+         reset; at offset 0x1_0000 the 8-byte header of length and CRC-32;
+         and at 0x1_0008 the firmware code, which runs in place. The BIOS's
+         flashboot reads the header and checks the length and the CRC. If
+         the CRC is good it jumps to 0x2001_0008, the firmware code.
+
+The firmware needs no copy in the SRAM, whose few KiB hold only data, and
+no loader of its own: the BIOS's checks catch an empty or damaged flash.
+Every instruction is then fetched from the flash, which is slow
+(:doc:`spi-flash`), but the firmware waits on MDIO most of the time.
+
+Firmware loop
+-------------
+
+:numref:`fig-rtl-fw-loop` shows what the firmware does. At start it sets
+both transceivers to advertise 10, 100 and 1000 Mbit/s in full duplex
+only, and restarts auto-negotiation. It then reads, in a loop, five
+registers of each transceiver over MDIO, listed in
+:numref:`tab-rtl-fw-registers`. It works out each port's link, speed and
+duplex mode from them: the best mode that both the transceiver and its
+partner advertise.
+
+.. graphviz:: firmware-loop.dot
+   :name: fig-rtl-fw-loop
+   :caption: The firmware's loop.
+   :alt: At start, the firmware sets each transceiver to advertise every
+         full-duplex speed. Then, in a loop, it reads registers 1, 4, 5, 9
+         and 10 of each transceiver, resolves each port's link, speed and
+         duplex, takes a step of the policy, restricts or restores a port's
+         advertisement if the step asks for it, and writes the forward and
+         speed register, then reads again.
+
+.. list-table:: Transceiver registers the firmware uses
+   :name: tab-rtl-fw-registers
+   :header-rows: 1
+   :widths: 12 30 58
+
+   * - Register
+     - Name
+     - Use
+   * - 0
+     - Control
+     - Written to restart auto-negotiation after a change of
+       advertisement.
+   * - 1
+     - Status
+     - The link status bit, read twice, because it holds a loss of link
+       until read.
+   * - 4
+     - Autonegotiation advertisement
+     - Written: 10 and 100 Mbit/s full duplex, or 10 Mbit/s alone. Read
+       to resolve the mode.
+   * - 5
+     - Link partner ability
+     - Read: what the partner offers at 10 and 100 Mbit/s.
+   * - 9
+     - 1000BASE-T control
+     - Written: 1000 Mbit/s full duplex, or nothing. Read to resolve the
+       mode.
+   * - 10
+     - 1000BASE-T status
+     - Read: whether the partner offers 1000 Mbit/s.
+
+All six are standard registers, which every transceiver has
+(:numref:`tab-rgmii-registers` gives their bits and where they are
+defined), so the firmware needs nothing specific to one transceiver. A
+policy step then decides whether to forward
+and at what speed, and whether a port must give up its higher speeds or
+get them back (:ref:`rgmii-slow-partner`). The firmware carries the
+decision out and writes ``forward`` and ``speed``. It prints each change
+on the UART, for example
+``A up 1000 full, B up 1000 full; forwarding on, 1000 Mbit/s``.
+
+C and Rust
+----------
+
+:numref:`tab-rtl-fw-languages` compares the two firmwares. The policy is
+a function without hardware access in each, ``policy.c`` and ``lib.rs``,
+and both are tested against one table of cases,
+``rtl/firmware/policy_cases.txt``, on the build machine.
+
+.. list-table:: The two firmwares
+   :name: tab-rtl-fw-languages
+   :header-rows: 1
+   :widths: 22 39 39
+
+   * -
+     - C
+     - Rust
+   * - Source
+     - ``rtl/firmware/c``
+     - ``rtl/firmware/rust``
+   * - Compiler
+     - The pinned RISC-V GCC of the BIOS
+     - Rust 1.100.1, pinned, installed by ``evampire_rtl/deps.py``
+   * - Start-up code and libraries
+     - LiteX's: its start-up code for each processor core, its C library
+       and ``printf``
+     - Its own start-up code; only ``core``, no crate from outside
+   * - Register addresses
+     - LiteX's ``csr.h``
+     - ``csr.rs``, written from LiteX's ``csr.json``
+   * - Code size, VexRiscv (bytes)
+     - 6208
+     - 3328
+
+The C firmware's code is larger mostly because of ``printf``; the Rust
+firmware writes its few messages without formatting.
+
+Tests
+-----
+
+:numref:`tab-rtl-fw-tests` lists the tests. The tests in Verilator boot
+each firmware through the BIOS with the simulation of :doc:`ethernet`:
+both Ethernet ports, each one's output wired to the other's input, and
+two transceiver models on the MDIO line, whose registers describe links
+that are up.
+
+.. list-table:: Tests of the firmware
+   :name: tab-rtl-fw-tests
+   :header-rows: 1
+   :widths: 28 72
+
+   * - File
+     - What it checks
+   * - ``test_policy.py``
+     - On the build machine: the C policy, compiled by its C compiler, and
+       the Rust policy, with ``cargo test``, against every case of the
+       table; the cases cover every action.
+   * - ``test_firmware.py``
+     - In Verilator, on every processor core and in both languages: the
+       BIOS boots the firmware, which finds both links at 1000 Mbit/s in
+       full duplex and turns forwarding on. On VexRiscv, in both
+       languages: with port B's partner at 100 Mbit/s at most, the
+       firmware restricts port A to 100 Mbit/s, then turns forwarding on
+       at 100 Mbit/s.
+
+.. _rtl-firmware-open:
+
+Open questions
+--------------
+
+* Whether the chip's firmware is written in C or in Rust.
+* Whether the firmware polls the transceivers, as now, or waits for
+  their interrupt pins.
