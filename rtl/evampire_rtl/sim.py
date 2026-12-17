@@ -24,11 +24,11 @@ from litex.build.sim import SimPlatform
 from litex.build.sim import verilator as litex_verilator
 from litex.build.sim.config import SimConfig
 from litex.soc.integration.builder import Builder
-from litespi.flash_model import LiteSPINORFlashModel
-from migen import Module, Record
+from migen import Record
 
 from evampire_rtl import deps
-from evampire_rtl.soc import (CPU_TYPES, PROGRAM_OFFSET, PROGRAM_SIZE,
+from evampire_rtl.flash_rom import RomFlash
+from evampire_rtl.soc import (CPU_TYPES, PROGRAM_OFFSET, PROGRAM_SIZE, FlashChip,
                               SPIFLASH_MODULE, EvampireSoC)
 
 # Colour and cursor codes, such as the ones around the BIOS prompt.
@@ -51,20 +51,7 @@ _IO = [
 ]
 
 
-class _FlashChip(Module):
-    """The SPI flash chip on the simulated board: LiteSPI's pin-level model.
-
-    A plain Migen module, so that LiteX does not look inside it for
-    registers. LiteX gives the model's memory a register window otherwise,
-    which moves every register after it, so the BIOS compiled for one build
-    would not match another.
-    """
-
-    def __init__(self, pads, init):
-        self.submodules.model = LiteSPINORFlashModel(pads, SPIFLASH_MODULE, init=init)
-
-
-def _soc(cpu_type, flash_init, trace=False):
+def _soc(cpu_type, flash_init, trace=False, flash="litespi"):
     """The SoC on the simulation platform, with a flash model on its SPI
     flash pins that holds ``flash_init``."""
     platform = SimPlatform("SIM", _IO)
@@ -77,7 +64,8 @@ def _soc(cpu_type, flash_init, trace=False):
         cpu_type      = cpu_type,
         uart_name     = "sim",
         spiflash_pads = pads)
-    soc.flash = _FlashChip(pads, flash_init)
+    # LiteSPI's model by default; "rom" is the flash of the FPGA build.
+    soc.flash = (RomFlash if flash == "rom" else FlashChip)(pads, flash_init)
     if trace:
         # LiteX writes the waveform only while this sim_trace signal is set.
         platform.add_debug(soc, reset=1)
@@ -90,7 +78,7 @@ def _soc(cpu_type, flash_init, trace=False):
 
 
 def build(build_dir, cpu_type=CPU_TYPES[0], jobs=os.cpu_count(), trace_cycles=0,
-          trace_from=0):
+          trace_from=0, flash="litespi"):
     """Build the simulation and return the path of its binary.
 
     The flash model holds the BIOS, which is compiled by the build itself, so
@@ -104,13 +92,13 @@ def build(build_dir, cpu_type=CPU_TYPES[0], jobs=os.cpu_count(), trace_cycles=0,
     bios_bin = build_dir / "software" / "bios" / "bios.bin"
     # Both passes build the same SoC, so that the BIOS in the flash matches
     # the registers of the simulated one.
-    Builder(_soc(cpu_type, flash_init=[], trace=trace), output_dir=str(build_dir),
+    Builder(_soc(cpu_type, flash_init=[], trace=trace, flash=flash), output_dir=str(build_dir),
             compile_gateware=False).build(run=False, build=False)
     bios = bios_bin.read_bytes()
     if len(bios) > PROGRAM_SIZE:
         raise RuntimeError(f"the BIOS is {len(bios)} bytes, more than the "
                            f"{PROGRAM_SIZE} bytes set aside in the flash")
-    soc = _soc(cpu_type, flash_init=bytes(PROGRAM_OFFSET) + bios, trace=trace)
+    soc = _soc(cpu_type, flash_init=bytes(PROGRAM_OFFSET) + bios, trace=trace, flash=flash)
     sim_config = SimConfig()
     sim_config.add_clocker("sys_clk", freq_hz=SYS_CLK_FREQ)
     sim_config.add_module("serial2console", "serial")
@@ -194,8 +182,11 @@ def main():
     parser.add_argument("--until", default="litex>",
                         help="stop when this text appears (default: the BIOS prompt)")
     parser.add_argument("--timeout", type=float, default=600)
+    parser.add_argument("--flash", default="litespi", choices=["litespi", "rom"],
+                        help="the flash model: LiteSPI's, or the FPGA build's RomFlash")
     args = parser.parse_args()
-    binary = build(pathlib.Path(args.build_dir) / args.cpu_type, args.cpu_type)
+    binary = build(pathlib.Path(args.build_dir) / args.cpu_type, args.cpu_type,
+                   flash=args.flash)
     print(run(binary, args.until, args.timeout))
 
 

@@ -202,6 +202,7 @@ dependencies = [
     { name = "liteeth" },
     { name = "litespi" },
     { name = "litex" },
+    { name = "litex-boards" },
     { name = "meson" },
     { name = "migen" },
     { name = "ninja" },
@@ -224,6 +225,7 @@ requires-dist = [
     { name = "liteeth", url = "https://github.com/enjoy-digital/liteeth/archive/2530a2e31fcf79269d2abed1b3888d3ab5413b3a.tar.gz" },
     { name = "litespi", url = "https://github.com/litex-hub/litespi/archive/195be99b09bb9bf9fbadc49c899cd12762a770ec.tar.gz" },
     { name = "litex", url = "https://github.com/enjoy-digital/litex/archive/0795032fce382837c6c8b27ab08e0ea2bf26ecea.tar.gz" },
+    { name = "litex-boards", url = "https://github.com/litex-hub/litex-boards/archive/9a5961a645f9933d8e36d4e41c268bbf9f836734.tar.gz" },
     { name = "meson" },
     { name = "migen", url = "https://github.com/m-labs/migen/archive/e19524c963a8342952840983047557707fbe0b6a.tar.gz" },
     { name = "ninja" },
@@ -376,6 +378,18 @@ requires-dist = [
     { name = "requests" },
 ]
 provides-extras = ["develop"]
+
+[[package]]
+name = "litex-boards"
+version = "2026.8"
+source = { url = "https://github.com/litex-hub/litex-boards/archive/9a5961a645f9933d8e36d4e41c268bbf9f836734.tar.gz" }
+dependencies = [
+    { name = "litex" },
+]
+sdist = { hash = "sha256:763c12f85a25f784022fa034c052ce9db396515a38e0a6eadaa62a9bd47d67d6" }
+
+[package.metadata]
+requires-dist = [{ name = "litex" }]
 
 [[package]]
 name = "markdown-it-py"

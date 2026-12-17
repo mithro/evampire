@@ -2,7 +2,10 @@
 
 The flash is LiteSPI's pin-level model of a SPI NOR flash, so these tests
 check the SPI commands and timing that the chip's pins carry, not a model
-of the PHY. They run in Migen's own simulator, which takes seconds.
+of the PHY. The same reads run against ``RomFlash``, the flash that the
+FPGA build holds in block RAM, which must give the same data in the same
+number of clock cycles. They run in Migen's own simulator, which takes
+seconds.
 
 SPDX-License-Identifier: Apache-2.0
 """
@@ -13,27 +16,34 @@ from litespi.flash_model import LiteSPINORFlashModel
 from litespi.phy.generic import LiteSPIPHY
 from migen import Module, Record, run_simulation
 
+from evampire_rtl.flash_rom import RomFlash
 from evampire_rtl.soc import SPIFLASH_MIN_DIVISOR, SPIFLASH_MODULE, spiflash_divisor
 
 # A pattern that tells apart every byte of the first words.
 INIT = [(i * 37 + 11) & 0xff for i in range(64)]
 
 
+MODELS = {
+    "litespi": lambda pads, init: LiteSPINORFlashModel(pads, SPIFLASH_MODULE, init=init),
+    "rom": RomFlash,
+}
+
+
 class _Dut(Module):
-    def __init__(self, divisor):
+    def __init__(self, divisor, model="litespi", init=INIT):
         pads = Record([("cs_n", 1), ("clk", 1), ("mosi", 1), ("miso", 1)])
         self.submodules.phy = LiteSPIPHY(pads, SPIFLASH_MODULE, device="sim",
                                          default_divisor=divisor)
         self.submodules.spi = LiteSPI(self.phy, mmap_endianness="little",
                                       with_master=False)
-        self.submodules.flash = LiteSPINORFlashModel(pads, SPIFLASH_MODULE, init=INIT)
+        self.submodules.flash = MODELS[model](pads, init)
 
 
-def _read_timed(divisor, addresses):
+def _read_timed(divisor, addresses, model="litespi", init=INIT):
     """Read the words at ``addresses`` over the flash's bus, and return
     ``(values, cycles)``: the data, and the system clock cycles from each
     request to its acknowledge."""
-    dut = _Dut(divisor)
+    dut = _Dut(divisor, model, init)
     bus = dut.spi.bus
     values, cycles = [], []
 
@@ -59,8 +69,8 @@ def _read_timed(divisor, addresses):
     return values, cycles
 
 
-def _read_words(divisor, addresses):
-    return _read_timed(divisor, addresses)[0]
+def _read_words(divisor, addresses, model="litespi"):
+    return _read_timed(divisor, addresses, model)[0]
 
 
 def _expected(adr):
@@ -68,16 +78,36 @@ def _expected(adr):
     return b[0] | (b[1] << 8) | (b[2] << 16) | (b[3] << 24)
 
 
+@pytest.mark.parametrize("model", MODELS)
 @pytest.mark.parametrize("divisor", [SPIFLASH_MIN_DIVISOR, 8])
-def test_reads_words_in_order(divisor):
+def test_reads_words_in_order(divisor, model):
     addresses = [0, 1, 2, 3]
-    assert _read_words(divisor, addresses) == [_expected(a) for a in addresses]
+    assert _read_words(divisor, addresses, model) == [_expected(a) for a in addresses]
+
+
+@pytest.mark.parametrize("model", MODELS)
+@pytest.mark.parametrize("divisor", [SPIFLASH_MIN_DIVISOR, 8])
+def test_reads_words_out_of_order(divisor, model):
+    addresses = [5, 0, 9, 1]
+    assert _read_words(divisor, addresses, model) == [_expected(a) for a in addresses]
 
 
 @pytest.mark.parametrize("divisor", [SPIFLASH_MIN_DIVISOR, 8])
-def test_reads_words_out_of_order(divisor):
-    addresses = [5, 0, 9, 1]
-    assert _read_words(divisor, addresses) == [_expected(a) for a in addresses]
+def test_rom_flash_times_like_litespis_model(divisor):
+    """RomFlash answers in the same clock cycles as LiteSPI's model, for
+    reads that continue a command and reads that start one."""
+    for addresses in ([0, 1, 2, 3], [0, 9, 3, 12, 13]):
+        assert (_read_timed(divisor, addresses, "rom")
+                == _read_timed(divisor, addresses, "litespi"))
+
+
+@pytest.mark.parametrize("model", MODELS)
+def test_reads_past_the_contents_as_erased(model):
+    """Past the end of its contents the flash reads 0xff, as erased."""
+    init = INIT[:10]
+    values, _ = _read_timed(SPIFLASH_MIN_DIVISOR, [2, 3, 4], model, init)
+    # Word 2 is bytes 8 and 9, then two erased bytes.
+    assert values == [0xffff0000 | (init[9] << 8) | init[8], 0xffffffff, 0xffffffff]
 
 
 @pytest.mark.parametrize("divisor, next_word, other_word", [

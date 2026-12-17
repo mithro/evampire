@@ -2,11 +2,12 @@
 # json-c and zlib development headers for LiteX's simulation modules. The
 # RISC-V GCC, picolibc, the OSS CAD Suite and the gf180mcu PDK libraries are
 # downloaded into build/ (see evampire_rtl/deps.py and evampire_rtl/pdk.py).
-# The SRAM test needs Icarus Verilog, and make asic needs Docker.
+# The SRAM test needs Icarus Verilog, make asic needs Docker, and
+# make fpga-boards needs the fpgas.online ssh set-up (evampire_rtl/acorn.py).
 
 CPU ?= vexriscv
 
-.PHONY: test sim resources asic clean
+.PHONY: test sim resources asic fpga fpga-boards clean
 
 # Every test, including a BIOS boot in Verilator for each candidate CPU.
 test:
@@ -30,6 +31,22 @@ asic:
 		uv run python -m evampire_rtl.asic --cpu-type $$cpu || exit 1; \
 	done
 	uv run python -m evampire_rtl.asic_report ../docs/rtl/asic
+
+# Build the bitstream of every CPU for the SQRL Acorn CLE-215+ with openXC7
+# (downloaded into build/deps the first time, with its chip database).
+fpga:
+	for cpu in vexriscv serv picorv32; do \
+		uv run python -m evampire_rtl.fpga --cpu-type $$cpu || exit 1; \
+	done
+
+# Run each bitstream on an Acorn at fpgas.online, keep the BIOS's UART text
+# in docs/rtl/fpga, and rewrite the results there.
+fpga-boards: fpga
+	for cpu in vexriscv serv picorv32; do \
+		uv run python -m evampire_rtl.acorn build/fpga/$$cpu/gateware/sqrl_acorn.bit \
+			--transcript ../docs/rtl/fpga/uart-$$cpu.txt || exit 1; \
+	done
+	uv run python -m evampire_rtl.fpga_report ../docs/rtl/fpga
 
 clean:
 	rm -rf build

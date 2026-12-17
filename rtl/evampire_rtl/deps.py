@@ -27,6 +27,8 @@ import hashlib
 import os
 import pathlib
 import shutil
+import subprocess
+import sys
 import tarfile
 import tempfile
 import urllib.request
@@ -52,6 +54,36 @@ OSS_CAD_SUITE_URL = ("https://github.com/YosysHQ/oss-cad-suite-build/releases/do
                      f"{OSS_CAD_SUITE_DATE}/oss-cad-suite-linux-x64-"
                      f"{OSS_CAD_SUITE_DATE.replace('-', '')}.tgz")
 OSS_CAD_SUITE_SHA256 = "e50876177d6f86a6c8b732105e4ea8e59b0516038860732548d824c2e0a88acc"
+
+# openXC7, the open-source place and route for Xilinx 7-series FPGAs:
+# nextpnr-xilinx, the Project X-Ray tools and their database, as the snap
+# package of its latest release (the SHA-256 is of the file downloaded on
+# 2026-12-16). The snap is a squashfs image; it is unpacked, not installed.
+OPENXC7_VERSION = "0.8.2"
+OPENXC7_URL = ("https://github.com/openXC7/openXC7-snap/releases/download/"
+               f"{OPENXC7_VERSION}/openxc7_{OPENXC7_VERSION}_amd64.snap")
+OPENXC7_SHA256 = "6b2e07ce99ef33d3a4e41e2fd2eb916f26bb0ece34a97216ed840a0032e98587"
+
+# The snap's programs name the snap's own loader, which exists only under
+# snapd, as their interpreter. They run on the host's loader with the snap's
+# libraries, so each is started through a wrapper.
+_OPENXC7_NATIVE = """#!/bin/sh
+root="$(dirname "$(readlink -f "$0")")/../root"
+exec /lib64/ld-linux-x86-64.so.2 \\
+    --library-path "$root/usr/lib/x86_64-linux-gnu:$root/lib/x86_64-linux-gnu" \\
+    "$root/usr/bin/{tool}" "$@"
+"""
+# Its Python programs run on the snap's Python, with the snap's packages.
+_OPENXC7_PYTHON = """#!/bin/sh
+root="$(dirname "$(readlink -f "$0")")/../root"
+PYTHONPATH="$root/usr/lib/python3/dist-packages:$root/lib/python3.8/site-packages:$root/opt/prjxray" \\
+PYTHONNOUSERSITE=1 \\
+exec /lib64/ld-linux-x86-64.so.2 \\
+    --library-path "$root/usr/lib/x86_64-linux-gnu:$root/lib/x86_64-linux-gnu" \\
+    "$root/usr/bin/python3.8" -c 'import sys; from {module} import main; sys.exit(main())' "$@"
+"""
+_OPENXC7_NATIVE_TOOLS = ("nextpnr-xilinx", "bbasm", "xc7frames2bit")
+_OPENXC7_PYTHON_TOOLS = {"fasm2frames": "utils.fasm2frames"}
 
 # Where downloads go: rtl/build/deps, shared by every build.
 DEPS_DIR = pathlib.Path(__file__).resolve().parent.parent / "build" / "deps"
@@ -146,6 +178,113 @@ def ensure_oss_cad_suite(deps_dir=DEPS_DIR):
                     "oss-cad-suite", "bin/yosys", sha256=OSS_CAD_SUITE_SHA256,
                     name=f"oss-cad-suite-{OSS_CAD_SUITE_DATE}")
     return target / "bin"
+
+
+def _download(url, dest, sha256):
+    """Download ``url`` to ``dest``, checking its SHA-256."""
+    digest = hashlib.sha256()
+    with urllib.request.urlopen(url, timeout=DOWNLOAD_TIMEOUT) as response, \
+            open(dest, "wb") as out:
+        while chunk := response.read(1 << 20):
+            digest.update(chunk)
+            out.write(chunk)
+    if digest.hexdigest() != sha256:
+        raise RuntimeError(f"{url} has SHA-256 {digest.hexdigest()}, expected {sha256}")
+
+
+def ensure_openxc7(deps_dir=DEPS_DIR):
+    """Download and unpack the pinned openXC7 snap once. Returns its
+    directory, which holds ``bin`` (wrappers for its programs) and ``root``
+    (the snap's files)."""
+    deps = pathlib.Path(deps_dir).resolve()
+    target = deps / f"openxc7-{OPENXC7_VERSION}"
+    marker = target / "bin" / "nextpnr-xilinx"
+    if marker.is_file():
+        return target
+    deps.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=deps) as scratch:
+        scratch = pathlib.Path(scratch)
+        snap = scratch / "openxc7.snap"
+        _download(OPENXC7_URL, snap, OPENXC7_SHA256)
+        tree = scratch / "openxc7"
+        tree.mkdir()
+        with open(scratch / "unsquashfs.log", "w") as log:
+            subprocess.run(["unsquashfs", "-n", "-f", "-d", str(tree / "root"), str(snap)],
+                           check=True, stdout=log, stderr=subprocess.STDOUT)
+        snap.unlink()
+        bin_dir = tree / "bin"
+        bin_dir.mkdir()
+        for tool in _OPENXC7_NATIVE_TOOLS:
+            (bin_dir / tool).write_text(_OPENXC7_NATIVE.format(tool=tool))
+        for tool, module in _OPENXC7_PYTHON_TOOLS.items():
+            (bin_dir / tool).write_text(_OPENXC7_PYTHON.format(module=module))
+        for wrapper in bin_dir.iterdir():
+            wrapper.chmod(0o755)
+        try:
+            tree.rename(target)
+        except OSError:
+            if not marker.is_file():
+                raise
+    return target
+
+
+def ensure_chipdb(part, deps_dir=DEPS_DIR):
+    """Build nextpnr-xilinx's chip database for ``part`` (a Project X-Ray
+    part name such as ``xc7a200tfbg484-3``) once, from the X-Ray database in
+    the snap. Returns the directory that holds it, named as LiteX looks it
+    up: the part without its speed grade, ``xc7a200tfbg484.bin``."""
+    openxc7 = ensure_openxc7(deps_dir)
+    chipdb_dir = pathlib.Path(deps_dir).resolve() / f"chipdb-{OPENXC7_VERSION}"
+    target = chipdb_dir / (part.rsplit("-", 1)[0] + ".bin")
+    if target.is_file():
+        return chipdb_dir
+    chipdb_dir.mkdir(parents=True, exist_ok=True)
+    nextpnr = openxc7 / "root" / "opt" / "nextpnr-xilinx"
+    with tempfile.TemporaryDirectory(dir=chipdb_dir) as scratch:
+        scratch = pathlib.Path(scratch)
+        bba, out = scratch / "chipdb.bba", scratch / "chipdb.bin"
+        with open(chipdb_dir / f"{part}.log", "w") as log:
+            # bbaexport.py needs only the standard library.
+            subprocess.run([sys.executable, str(nextpnr / "python" / "bbaexport.py"),
+                            "--device", part, "--bba", str(bba)],
+                           check=True, stdout=log, stderr=subprocess.STDOUT)
+            subprocess.run([str(openxc7 / "bin" / "bbasm"), "-l", str(bba), str(out)],
+                           check=True, stdout=log, stderr=subprocess.STDOUT)
+        out.rename(target)
+    return chipdb_dir
+
+
+def prjxray_db(deps_dir=DEPS_DIR):
+    """The Project X-Ray database in the openXC7 snap."""
+    return (ensure_openxc7(deps_dir) / "root" / "opt" / "nextpnr-xilinx"
+            / "external" / "prjxray-db")
+
+
+def fpga_env(part, deps_dir=DEPS_DIR):
+    """Set up the environment in which LiteX's ``openxc7`` toolchain builds
+    for ``part``: the openXC7 programs and the pinned Yosys first on PATH,
+    and the chip and X-Ray databases in ``CHIPDB`` and ``PRJXRAY_DB_DIR``.
+
+    Yosys comes from the OSS CAD Suite through a script in a directory of its
+    own, so that the suite's other programs do not take the place of the
+    system's on PATH."""
+    deps = pathlib.Path(deps_dir).resolve()
+    openxc7 = ensure_openxc7(deps)
+    yosys_dir = deps / "fpga-bin"
+    yosys_dir.mkdir(parents=True, exist_ok=True)
+    # A script, not a link: the suite's wrapper finds its libraries from the
+    # path it is started by.
+    wrapper = yosys_dir / "yosys"
+    wrapper.unlink(missing_ok=True)
+    wrapper.write_text(f'#!/bin/sh\nexec "{ensure_oss_cad_suite(deps) / "yosys"}" "$@"\n')
+    wrapper.chmod(0o755)
+    path = os.environ.get("PATH", "").split(os.pathsep)
+    for d in (str(yosys_dir), str(openxc7 / "bin")):
+        if d not in path:
+            path.insert(0, d)
+    os.environ["PATH"] = os.pathsep.join(path)
+    os.environ["CHIPDB"] = str(ensure_chipdb(part, deps))
+    os.environ["PRJXRAY_DB_DIR"] = str(prjxray_db(deps))
 
 
 def make_reproducible():
