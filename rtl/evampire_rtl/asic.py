@@ -250,6 +250,10 @@ def config(top, sources, macro_names, cpu_type=None):
         # passes: with the defaults one net was left 0.05 % over.
         "GRT_ANTENNA_REPAIR_MARGIN": 20,
         "GRT_ANTENNA_REPAIR_ITERS": 5,
+        # The detailed router repairs them again, in up to six passes, not
+        # three: on the 3.2 mm block three passes took SERV from 88
+        # violations to 10, 3, and left 2.
+        "DRT_ANTENNA_REPAIR_ITERS": 6,
         # Sign-off DRC is KLayout's, the deck the wafer.space precheck runs.
         # Magic's deck flags about 20 000 shapes inside the foundry's SRAM
         # macros that KLayout's passes, and takes 12 minutes to do so.
