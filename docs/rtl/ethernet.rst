@@ -185,13 +185,14 @@ bytes have :math:`g_\mathrm{in} = 16` and go out with
 Copying the gap keeps the output in step with the input frame by frame,
 but not with a receive clock faster than the transmit clock: each frame
 then adds a fraction of a byte to the buffer, which a long run of frames
-would fill. So while the buffer holds more than 12 entries, against the
+would fill. So while the buffer holds more than 6 entries, against the
 5 it holds as a frame is granted the line in step, the next frame goes out
 after the shortest gap, 8 byte times, whatever it arrived with. A sender
 leaves 20 bytes of gap and preamble between frames on average, the output
-then 16, so the buffer empties back to its usual level. Ninety
-1518-byte frames at the normal gap, with the receive clock 200 ppm fast,
-all come out whole.
+then 16, so the buffer empties back towards its usual level. Over a long
+run of 1518-byte frames at the normal gap, with the receive clock 200 ppm
+fast, the buffer peaks at 25 of its 32 entries, and ninety such frames all
+come out whole.
 
 .. wavedrom::
    :name: fig-rtl-eth-gap
@@ -336,8 +337,8 @@ Cost on gf180mcu
 The two buffers hold 1088 bits, which :doc:`resources` lists as
 ``rate_match_a`` and ``rate_match_b``. They are built from flip-flops,
 about 0.07 mm² together, because they are too small for the foundry's
-SRAM macros. The rest of the path and the management interface add 529
-flip-flops and about 0.062 mm² of logic to every core.
+SRAM macros. The rest of the path and the management interface add 545
+flip-flops and about 0.063 mm² of logic to every core.
 
 Open questions
 --------------

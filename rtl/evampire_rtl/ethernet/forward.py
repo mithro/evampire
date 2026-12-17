@@ -56,12 +56,15 @@ GAP_BYTES = 12
 # SFD, between the shortest gap a receiver may see (8 bytes) and 12.
 MIN_GAP_BYTES = 8
 GAP_FIELD = 6
-# A buffer holding more than this when a frame is due to go out sends it
+# A buffer holding more than this while a frame waits to go out sends it
 # after the shortest gap instead, so that a receive clock faster than the
 # transmit clock cannot fill it over a run of frames: the input's frames
 # come at least 20 bytes apart on average (gap and preamble), the output's
-# then 16. In step, a frame is granted the line with 5 entries held.
-LEVEL_HIGH = 12
+# then 16. In step, a frame is granted the line with 5 entries held. With
+# the receive clock 200 ppm fast the buffer then peaks at 25 of its 32
+# entries over a long run of 1518-byte frames (at 29 with a threshold of
+# 10).
+LEVEL_HIGH = 6
 
 
 class GrayFIFO(Module):
@@ -90,8 +93,10 @@ class GrayFIFO(Module):
         # down).
         self.clear_w = Signal()
         self.clear_r = Signal()
-        # Entries held, in cd_r: those the write side had written two
-        # cd_r clocks ago, less those read, with dout.
+        # Entries held, in cd_r: those the write side had written a few
+        # cd_r clocks ago, less those read, with dout. It is registered, so
+        # that the arithmetic from the synchronised pointer does not add to
+        # the paths of what reads it.
         self.level = Signal(bits + 2)
 
         storage = Memory(width, depth, name=name)
@@ -153,10 +158,9 @@ class GrayFIFO(Module):
         for i in reversed(range(bits)):
             w_bits.insert(0, w_bits[0] ^ w_gray_in_r[i])
         w_bin_in_r = Signal(bits + 1)
-        self.comb += [
-            w_bin_in_r.eq(Cat(*w_bits)),
-            self.level.eq((w_bin_in_r - r_bin)[:bits + 1] + self.readable),
-        ]
+        self.comb += w_bin_in_r.eq(Cat(*w_bits))
+        getattr(self.sync, cd_r).__iadd__(
+            self.level.eq((w_bin_in_r - r_bin)[:bits + 1] + self.readable))
         getattr(self.sync, cd_r).__iadd__(
             If(self.clear_r,
                 r_bin.eq(0),
@@ -327,8 +331,12 @@ class ForwardFramer(Module):
         # The gap the frame came with, less the preamble, between 8 and 12
         # bytes; or the shortest gap while the buffer is fuller than it
         # should be (LEVEL_HIGH).
+        # Registered, like the level it compares, to keep the gap's path
+        # short; a clock late changes nothing in a gap of 8 byte times.
+        over = Signal()
+        getattr(self.sync, cd).__iadd__(over.eq(buf.level > LEVEL_HIGH))
         self.comb += arb.fwd_gap.eq(
-            Mux(buf.level > LEVEL_HIGH, MIN_GAP_BYTES,
+            Mux(over, MIN_GAP_BYTES,
                 Mux(gap_in >= GAP_BYTES + PREAMBLE_BYTES, GAP_BYTES,
                     Mux(gap_in <= MIN_GAP_BYTES + PREAMBLE_BYTES, MIN_GAP_BYTES,
                         gap_in - PREAMBLE_BYTES))))
