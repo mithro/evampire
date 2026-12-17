@@ -59,6 +59,9 @@ LOAD_TIMEOUT_S = 240
 # After an interrupted or timed-out run, how long to wait, still holding the
 # claim, for the Pi to finish putting the board back.
 RESTORE_WAIT_S = 2 * LOAD_TIMEOUT_S + 60
+# The ssh and scp before the script starts; a scp of a 10 MB bitstream takes
+# seconds.
+COPY_TIMEOUT_S = 120
 
 # The remote part, run with sh on the Pi. It prints markers that ``run``
 # reads; everything else it prints is the board's own output (untrusted).
@@ -154,7 +157,12 @@ for i in 1 2 3 4 5 6; do
 done
 # Edges of the heartbeat, with times, to measure the system clock.
 echo "@@ edges begin"
-timeout 4 gpiomon -n 8 $rp1 3 2>&1 || timeout 4 gpiomon --num-events=8 -c $rp1 3 2>&1
+# Line-buffered and stopped with SIGINT, so that what it saw is printed even
+# when it is stopped before its eight events (libgpiod 1 and 2 differ).
+echo "@@ gpiomon version: $(gpiomon --version 2>&1 | head -1)"
+stdbuf -oL timeout -s INT 4 gpiomon -n 8 $rp1 3 2>&1 ||
+  stdbuf -oL timeout -s INT 4 gpiomon --num-events=8 -c $rp1 3 2>&1
+echo "@@ gpiomon exit: $?"
 echo "@@ edges end"
 sleep {listen}
 kill $reader
@@ -234,12 +242,18 @@ def run(bitstream, host, commands=("ident", "help"), boot_s=3, listen_s=15,
     ``hold_s`` keeps the design loaded that much longer before the site's
     design goes back; ``video`` records the camera over the card meanwhile."""
     bitstream = pathlib.Path(bitstream)
-    up = _ssh(host, "mkdir -p ~/Uploads", capture_output=True, text=True)
+    up = _ssh(host, "mkdir -p ~/Uploads", capture_output=True, text=True,
+              timeout=COPY_TIMEOUT_S)
     if up.returncode != 0:
         raise RuntimeError(f"ssh to {host} failed: {up.stderr.strip()[-300:]}")
-    subprocess.run(["scp", "-F", str(FO_DIR / "ssh_config"), "-q", str(bitstream),
-                    f"fpgas-welland-{host}:Uploads/evampire.bit"],
-                   env=_ssh_env(), check=True)
+    try:
+        subprocess.run(["scp", "-F", str(FO_DIR / "ssh_config"), "-q", str(bitstream),
+                        f"fpgas-welland-{host}:Uploads/evampire.bit"],
+                       env=_ssh_env(), check=True, timeout=COPY_TIMEOUT_S)
+    except (KeyboardInterrupt, subprocess.TimeoutExpired, subprocess.CalledProcessError):
+        # Nothing has changed on the board yet; remove a partial copy.
+        _ssh(host, "rm -f ~/Uploads/evampire.bit", timeout=COPY_TIMEOUT_S)
+        raise
     recorder = _record(host, video, 120 + hold_s) if video else None
     script = remote_script(commands, boot_s, listen_s, hold_s)
     # Bytes, not text: text mode would turn the UART's carriage returns into
@@ -267,10 +281,12 @@ def run(bitstream, host, commands=("ident", "help"), boot_s=3, listen_s=15,
     return result
 
 
-def wait_restored(host, wait_s=RESTORE_WAIT_S):
+def wait_restored(host, hold_s=0):
     """Wait until ``host``'s card is back on the PCIe bus and no file of
     ours is left, which the Pi's restore does last. Returns whether it
-    happened in time."""
+    happened in time. The restore may start after the hold, so the wait
+    covers it."""
+    wait_s = RESTORE_WAIT_S + hold_s
     # The bracket keeps pgrep from matching this command's own shell.
     check = (f"[ -e /sys/bus/pci/devices/{PCI_SLOT} ] && "
              "[ -z \"$(pgrep -f 'openFPGALoade[r]')\" ] && "
@@ -321,7 +337,8 @@ def main():
             # keep the claim until it has, so that nobody loads the board
             # meanwhile.
             print(f"{host}: interrupted; waiting for the board to be put back")
-            print(f"{host}: {'put back' if wait_restored(host) else 'NOT confirmed put back'}")
+            restored = wait_restored(host, args.hold)
+            print(f"{host}: {'put back' if restored else 'NOT confirmed put back'}")
             raise
         finally:
             release(claim_id)
