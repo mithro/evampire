@@ -15,6 +15,8 @@ build:
   machine, whatever GCC the system has.
 * the OSS CAD Suite, for the Yosys and ABC that the resource report
   synthesises with, the same build on every machine.
+* the Rust toolchain of the Rust firmware, one pinned release, through
+  rustup.
 
 Each archive is unpacked into a temporary directory and renamed into place,
 so an interrupted run never leaves a partial tree that a later run would
@@ -285,6 +287,53 @@ def fpga_env(part, deps_dir=DEPS_DIR):
     os.environ["PATH"] = os.pathsep.join(path)
     os.environ["CHIPDB"] = str(ensure_chipdb(part, deps))
     os.environ["PRJXRAY_DB_DIR"] = str(prjxray_db(deps))
+
+
+# The Rust toolchain of the Rust firmware (rtl/firmware/rust): rustup, pinned
+# by its checksum, installs one pinned release with the standard library for
+# the processor's instruction set. rustup checks every component it fetches
+# against the release's manifest.
+RUSTUP_VERSION = "1.29.3"
+RUSTUP_URL = ("https://static.rust-lang.org/rustup/archive/{version}/"
+              "x86_64-unknown-linux-gnu/rustup-init")
+RUSTUP_SHA256 = "b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55"
+RUST_VERSION = "1.100.1"
+RUST_TARGET = "riscv32i-unknown-none-elf"
+
+
+def rust_env(deps_dir=DEPS_DIR):
+    """The environment in which ``cargo`` runs the pinned toolchain."""
+    root = pathlib.Path(deps_dir).resolve() / f"rust-{RUST_VERSION}"
+    env = dict(os.environ)
+    env["RUSTUP_HOME"] = str(root / "rustup")
+    env["CARGO_HOME"] = str(root / "cargo")
+    env["RUSTUP_TOOLCHAIN"] = RUST_VERSION
+    env["PATH"] = str(root / "cargo" / "bin") + os.pathsep + env.get("PATH", "")
+    return env
+
+
+def ensure_rust(deps_dir=DEPS_DIR):
+    """Install the pinned Rust release once, with the standard library of
+    ``RUST_TARGET``. Returns the environment that ``rust_env`` gives."""
+    deps = pathlib.Path(deps_dir).resolve()
+    target = deps / f"rust-{RUST_VERSION}"
+    marker = target / "ready"
+    if marker.is_file():
+        return rust_env(deps_dir)
+    deps.mkdir(parents=True, exist_ok=True)
+    shutil.rmtree(target, ignore_errors=True)
+    target.mkdir()
+    init = target / "rustup-init"
+    _download(RUSTUP_URL.format(version=RUSTUP_VERSION), init, RUSTUP_SHA256)
+    init.chmod(0o755)
+    env = rust_env(deps_dir)
+    with open(target / "install.log", "w") as log:
+        subprocess.run([str(init), "-y", "--no-modify-path", "--profile", "minimal",
+                        "--default-toolchain", RUST_VERSION, "--target", RUST_TARGET],
+                       check=True, env=env, stdout=log, stderr=subprocess.STDOUT)
+    init.unlink()
+    marker.write_text(RUST_VERSION + "\n")
+    return env
 
 
 def make_reproducible():
