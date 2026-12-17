@@ -57,8 +57,47 @@ def worst(metrics, name, corner):
                for x in ("min", "nom", "max"))
 
 
-def summary(cpu, metrics):
-    """One row of results.csv."""
+# The clocks of the block (asic_data/evampire.sdc): the processor's, and
+# the three Ethernet clocks, which share their 125 MHz target.
+PROCESSOR_CLOCK = "clk"
+ETHERNET_CLOCKS = ("eth_clk125", "eth0_rx_clk", "eth1_rx_clk")
+
+
+def frequencies(text):
+    """The fastest clock, in MHz, of each clock at each corner, from the
+    frequencies.rpt of LibreLane's sign-off timing step: a dict of clock
+    name to a dict of corner (such as "max_ss_125C_4v50") to MHz."""
+    clocks, table = None, {}
+    for line in text.splitlines():
+        cells = [c.strip() for c in line.strip().strip("┃│").replace("┃", "│").split("│")]
+        if cells and cells[0] == "Corner/Clock Name":
+            clocks = cells[1:]
+            table = {c: {} for c in clocks}
+        elif clocks and len(cells) == len(clocks) + 1 and re.match(r"(min|nom|max)_", cells[0]):
+            for clock, value in zip(clocks, cells[1:]):
+                table[clock][cells[0]] = float(value)
+    if not table:
+        raise ValueError("no clock table in the frequencies report")
+    return table
+
+
+def fastest(freq, clocks, corner):
+    """The fastest clock that every one of ``clocks`` meets at the process
+    ``corner``, over the three wiring extractions."""
+    return min(freq[c][f"{x}_{CORNERS[corner]}"] for c in clocks for x in ("min", "nom", "max"))
+
+
+def frequencies_report(cpu, build_dir=asic.BUILD_DIR):
+    """frequencies.rpt of the core's last sign-off timing step."""
+    steps = sorted((pathlib.Path(build_dir) / cpu / "runs" / "flow").glob("*-openroad-stapostpnr"),
+                   key=lambda p: int(p.name.split("-")[0]))
+    if not steps:
+        raise FileNotFoundError(f"no sign-off timing step in the run of {cpu}")
+    return (steps[-1] / "frequencies.rpt").read_text()
+
+
+def summary(cpu, metrics, freq):
+    """One row of results.csv. ``freq`` is what ``frequencies`` returns."""
     cells = sum(metrics[f"design__instance__count__class:{c}"]
                 for c in LOGIC_CLASSES)
     area = sum(metrics[f"design__instance__area__class:{c}"]
@@ -75,9 +114,12 @@ def summary(cpu, metrics):
         "Setup slack ss (ns)": f"{setup['ss']:.2f}",
         "Setup slack ff (ns)": f"{setup['ff']:.2f}",
         "Hold slack (ns)": f"{hold:.2f}",
-        # A single-cycle path that misses by its slack meets a clock period
-        # longer by the same amount.
-        "Clock at ss (MHz)": f"{1e3 / (asic.CLOCK_PERIOD_NS - min(setup['ss'], 0)):.1f}",
+        # The fastest clock each domain meets; the targets are 50 MHz for
+        # the processor and 125 MHz for Ethernet.
+        "Processor clock at ss (MHz)": f"{fastest(freq, [PROCESSOR_CLOCK], 'ss'):.1f}",
+        "Processor clock at tt (MHz)": f"{fastest(freq, [PROCESSOR_CLOCK], 'tt'):.1f}",
+        "Ethernet clocks at ss (MHz)": f"{fastest(freq, ETHERNET_CLOCKS, 'ss'):.1f}",
+        "Ethernet clocks at tt (MHz)": f"{fastest(freq, ETHERNET_CLOCKS, 'tt'):.1f}",
         "DRC errors": metrics["klayout__drc_error__count"],
         "LVS errors": lvs,
         "Antenna nets": metrics["antenna__violating__nets"],
@@ -195,7 +237,8 @@ def report(docs_dir, cpus=CPU_TYPES, build_dir=asic.BUILD_DIR):
     rows, panels = [], []
     for cpu in cpus:
         final = final_dir(cpu, build_dir)
-        rows.append(summary(cpu, json.loads((final / "metrics.json").read_text())))
+        rows.append(summary(cpu, json.loads((final / "metrics.json").read_text()),
+                            frequencies(frequencies_report(cpu, build_dir))))
         config = json.loads((pathlib.Path(build_dir) / cpu / "config.json").read_text())
         macros = [i["location"] for i in
                   config["MACROS"][asic.MACRO]["instances"].values()]
