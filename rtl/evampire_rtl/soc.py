@@ -125,7 +125,7 @@ class EvampireSoC(SoCCore):
             # (evampire_rtl.ethernet).
             pads = {p: ethernet_pads[p] for p in ETH_PORTS}
             self.ethclk = EthernetClocks(ethernet_pads["clk125"], pads)
-            self.ethernet = EthernetPorts(pads)
+            self.ethernet = EthernetPorts(pads, macros=sram_macros)
             # MDC and MDIO, which the firmware drives bit by bit. The name
             # gives the registers the names the LiteX BIOS's MDIO commands
             # use (evampire_rtl.ethernet.mdio).

@@ -12,6 +12,8 @@ SPDX-License-Identifier: Apache-2.0
 """
 
 import random
+import struct
+import zlib
 
 import pytest
 from migen import ClockDomain, Module, Record, Signal, passive, run_simulation
@@ -74,7 +76,8 @@ def _clocks(t_phy, speed):
     }
 
 
-def _run(frames, t_phy=T, speed=SPEED_1000, forward=1, hold_a=0, writes=()):
+def _run(frames, t_phy=T, speed=SPEED_1000, forward=1, hold_a=0, writes=(), cpu=None,
+         tail=None):
     """Frames from port A's transceiver, as port B's transceiver receives
     them. ``writes`` are later writes of the control register, each
     ``(sys cycle, value)``. ``_run.errors`` holds, for each frame received,
@@ -93,6 +96,8 @@ def _run(frames, t_phy=T, speed=SPEED_1000, forward=1, hold_a=0, writes=()):
             yield dut.eth.control.storage.eq(value)
         for _ in range(4):
             yield
+        if cpu is not None:
+            yield from cpu(dut)
 
     def transceiver_a():
         for _ in range(40):
@@ -109,7 +114,7 @@ def _run(frames, t_phy=T, speed=SPEED_1000, forward=1, hold_a=0, writes=()):
                 while not (yield dut.phy_timing.byte_ce):
                     yield
                 yield
-        for _ in range(60 if speed == SPEED_1000 else 600):
+        for _ in range(tail or (60 if speed == SPEED_1000 else 600)):
             yield
         done["tx"] = True
 
@@ -225,3 +230,61 @@ def test_speed_is_taken_only_once_stable():
     run_simulation(dut, drive(), clocks={"sys": 10, "eth_tx": 10}, vcd_name=None)
     assert 3 not in seen
     assert seen[-1] == SPEED_100
+
+
+def _with_fcs(frame):
+    return list(frame) + list(struct.pack("<I", zlib.crc32(bytes(frame))))
+
+
+DEST = [0x02, 0, 0, 0, 0, 1]
+
+
+def test_a_frame_to_the_processor_reaches_it_and_crosses():
+    """A frame to the processor's address, from port A's transceiver, is
+    both forwarded to port B and given to the processor, which reads it
+    through its registers."""
+    rng = random.Random(8)
+    frame = _with_fcs(_frame(rng, 80))
+    seen = {}
+
+    def cpu(dut):
+        rx = dut.eth.cpu_rx
+        yield from rx.address.write(int.from_bytes(bytes(DEST), "little"))
+        for _ in range(4000):
+            status = yield from rx.status.read()
+            if status & 1:
+                break
+        length = (status >> 2) & 0x7FF
+        data = b""
+        while len(data) < length:
+            for _ in range(4):
+                yield
+            data += struct.pack("<I", (yield from rx.data.read()))
+        seen["port"] = (status >> 1) & 1
+        seen["frame"] = list(data[:length])
+
+    out = _run([frame], cpu=cpu, tail=400)
+    assert out == [frame]
+    assert seen == {"port": 0, "frame": frame[:-4]}
+
+
+def test_the_processor_sends_a_frame_out_of_port_b():
+    """A frame the processor writes and sends out of port B reaches port B's
+    transceiver, padded to 60 bytes, with its checksum."""
+    rng = random.Random(9)
+    frame = _frame(rng, 50)
+
+    def cpu(dut):
+        tx = dut.eth.cpu_tx
+        padded = bytes(frame) + bytes(-len(frame) % 4)
+        for i in range(0, len(padded), 4):
+            yield from tx.data.write(int.from_bytes(padded[i:i + 4], "little"))
+            for _ in range(3):
+                yield
+        yield from tx.control.write(len(frame) | (0b10 << 11))
+        yield tx.start.re.eq(1)
+        yield
+        yield tx.start.re.eq(0)
+
+    out = _run([], cpu=cpu, tail=600)
+    assert out == [_with_fcs(frame + [0] * 10)]

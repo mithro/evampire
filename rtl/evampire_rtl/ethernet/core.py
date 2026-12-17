@@ -38,6 +38,7 @@ from migen.genlib.cdc import MultiReg
 
 from evampire_rtl.ethernet.cdc import stable
 from evampire_rtl.ethernet.forward import ForwardFramer, RateMatch, TxArbiter
+from evampire_rtl.ethernet.mac import ProcessorRx, ProcessorTx
 from evampire_rtl.ethernet.rgmii import SPEED_1000, RGMIIRx, RGMIITx, TxTiming
 
 PORTS = ("a", "b")
@@ -48,7 +49,7 @@ class EthernetPorts(LiteXModule):
     ``tx_data`` (4), ``rx_ctl`` and ``rx_data`` (4). ``tx_level`` is for
     Migen's simulator only (see ``rgmii.DDROutput``)."""
 
-    def __init__(self, pads, tx_level=None):
+    def __init__(self, pads, tx_level=None, processor=True, macros=False):
         self.control = CSRStorage(fields=[
             CSRField("forward", size=1, reset=0,
                      description="Forwarding between the ports on."),
@@ -116,6 +117,15 @@ class EthernetPorts(LiteXModule):
         self.framer_ba = ForwardFramer(self.buf["b"], self.arb["a"], timing.byte_ce, forward)
         self.comb += [self.framer_ab.clear.eq(self.buf["a"].clear_r),
                       self.framer_ba.clear.eq(self.buf["b"].clear_r)]
+
+        if processor:
+            # The processor's own paths (mac.py): it receives what each
+            # port's framer reads, A then B, and sends through both ports'
+            # output selectors. With macros, each slot is SRAM macros.
+            self.cpu_rx = ProcessorRx([self.framer_ab.tap, self.framer_ba.tap],
+                                      macros=macros)
+            self.cpu_tx = ProcessorTx([self.arb["a"], self.arb["b"]], timing.byte_ce,
+                                      macros=macros)
 
     def _stable(self, value, cd, name):
         """``cdc.stable`` for this module."""

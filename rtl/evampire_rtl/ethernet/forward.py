@@ -28,7 +28,7 @@ SPDX-License-Identifier: Apache-2.0
 """
 
 from migen import (Array, Case, Cat, ClockDomainsRenamer, FSM, If, Module, Mux, NextState,
-                   NextValue, ResetInserter, Signal, log2_int)
+                   NextValue, Record, ResetInserter, Signal, log2_int)
 from migen import Memory
 from migen.fhdl.specials import READ_FIRST
 from migen.genlib.cdc import MultiReg
@@ -343,6 +343,18 @@ class ForwardFramer(Module):
         self.dropped_off = Signal()
         self.forwarded = Signal()
         self.clear = Signal()
+
+        # Every byte read from the buffer, for the processor's receive path,
+        # which so sees every frame, those dropped here included.
+        self.tap = tap = Record([("valid", 1), ("data", 8), ("first", 1), ("last", 1),
+                                 ("error", 1)])
+        self.comb += [
+            tap.valid.eq(buf.re & buf.readable),
+            tap.data.eq(buf.data),
+            tap.first.eq(buf.first),
+            tap.last.eq(buf.last),
+            tap.error.eq(buf.error),
+        ]
 
         da = [Signal(8, name=f"da{i}") for i in range(6)]
         da_err = [Signal(name=f"da_err{i}") for i in range(6)]
