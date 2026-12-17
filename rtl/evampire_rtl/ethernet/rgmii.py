@@ -22,7 +22,7 @@ of nibbles (data.rst).
 SPDX-License-Identifier: Apache-2.0
 """
 
-from migen import (Cat, ClockSignal, If, Module, Mux, Replicate, Signal)
+from migen import Cat, ClockSignal, If, Module, Mux, Signal
 
 PREAMBLE = 0x55
 SFD = 0xD5

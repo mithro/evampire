@@ -15,7 +15,7 @@ import pytest
 from migen import (Array, ClockDomain, Constant, If, Module, Signal, passive,
                    run_simulation)
 
-from evampire_rtl.ethernet.forward import (GAP_BYTES, LLDP_ADDRESS, ForwardFramer,
+from evampire_rtl.ethernet.forward import (LLDP_ADDRESS, ForwardFramer,
                                            RateMatch, TxArbiter)
 from evampire_rtl.ethernet.rgmii import PREAMBLE, SFD, RxBytes
 
