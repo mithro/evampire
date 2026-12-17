@@ -162,6 +162,10 @@ that are up.
        firmware restricts port A to 100 Mbit/s, then turns forwarding on
        at 100 Mbit/s.
 
+Both firmwares also run on an Acorn at fpgas.online, with the same
+Ethernet ports and transceiver models inside the FPGA, and print the same
+decision as in the simulation (:ref:`rtl-fpga-firmware`).
+
 .. _rtl-firmware-open:
 
 Open questions

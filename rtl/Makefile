@@ -7,7 +7,7 @@
 
 CPU ?= vexriscv
 
-.PHONY: test sim resources asic fpga fpga-boards clean
+.PHONY: test sim resources asic fpga fpga-boards fpga-firmware clean
 
 # Every test, including a BIOS boot in Verilator for each candidate CPU.
 test:
@@ -47,6 +47,15 @@ fpga-boards: fpga
 			--transcript ../docs/rtl/fpga/uart-$$cpu.txt || exit 1; \
 	done
 	uv run python -m evampire_rtl.fpga_report ../docs/rtl/fpga
+
+# Both firmwares on the default core, with the Ethernet ports wired inside
+# the FPGA, built and run on an Acorn.
+fpga-firmware:
+	for fw in c rust; do \
+		uv run python -m evampire_rtl.fpga --cpu-type vexriscv --firmware $$fw || exit 1; \
+		uv run python -m evampire_rtl.acorn build/fpga/vexriscv-$$fw/gateware/sqrl_acorn.bit \
+			--commands --transcript ../docs/rtl/fpga/firmware-$$fw.txt || exit 1; \
+	done
 
 clean:
 	rm -rf build

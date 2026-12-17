@@ -96,6 +96,13 @@ jobs:
       fail-fast: false
       matrix:
         cpu: [vexriscv, serv, picorv32]
+        firmware: [""]
+        # The default core with each firmware and the Ethernet loopback.
+        include:
+          - cpu: vexriscv
+            firmware: c
+          - cpu: vexriscv
+            firmware: rust
     steps:
       - uses: actions/checkout@v5
 
@@ -131,12 +138,14 @@ jobs:
 
       - name: Build the bitstream
         working-directory: rtl
-        run: uv run python -m evampire_rtl.fpga --cpu-type ${{ matrix.cpu }}
+        run: >
+          uv run python -m evampire_rtl.fpga --cpu-type ${{ matrix.cpu }}
+          ${{ matrix.firmware && format('--firmware {0}', matrix.firmware) || '' }}
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: fpga-${{ matrix.cpu }}
+          name: fpga-${{ matrix.cpu }}${{ matrix.firmware && format('-{0}', matrix.firmware) || '' }}
           path: |
-            rtl/build/fpga/${{ matrix.cpu }}/gateware/sqrl_acorn.bit
-            rtl/build/fpga/${{ matrix.cpu }}/gateware/sqrl_acorn_nextpnr.log
+            rtl/build/fpga/${{ matrix.cpu }}${{ matrix.firmware && format('-{0}', matrix.firmware) || '' }}/gateware/sqrl_acorn.bit
+            rtl/build/fpga/${{ matrix.cpu }}${{ matrix.firmware && format('-{0}', matrix.firmware) || '' }}/gateware/sqrl_acorn_nextpnr.log

@@ -1,0 +1,24 @@
+// The firmware build on the Acorn: both Ethernet ports wired to each other
+// inside the FPGA, and transceiver models on the MDIO line, since the board
+// has no Ethernet.
+digraph loopback {
+    layout=neato
+    splines=false
+    node [shape=box, style="rounded,filled", fillcolor="#ffffff", fontname="sans-serif", fontsize=11, width=1.9, height=0.6]
+    edge [fontname="sans-serif", fontsize=10]
+
+    flash  [label="RomFlash\nBIOS at 0\nfirmware at 64 KiB", pos="0,2!", fillcolor="#fff4d6"]
+    cpu    [label="processor\n(BIOS, then firmware)", pos="3,2!", fillcolor="#e8f0fe"]
+    uart   [label="UART to the Pi\n(K2, J2)", pos="3,0.4!"]
+    regs   [label="ethphy_mdio,\nethernet control", pos="6,2!", fillcolor="#e8f0fe"]
+    models [label="transceiver models\naddresses 1 and 2", pos="9,2!", fillcolor="#fde7e7"]
+    porta  [label="port A", pos="6,0.4!", width=1.2]
+    portb  [label="port B", pos="9,0.4!", width=1.2]
+
+    flash -> cpu [label="SPI"]
+    cpu -> uart
+    cpu -> regs [label="registers"]
+    regs -> models [label="MDC, MDIO", dir=both]
+    regs -> porta [label="forward, speed\n(both ports)"]
+    porta -> portb [dir=both, label="each one's output\nto the other's input"]
+}
