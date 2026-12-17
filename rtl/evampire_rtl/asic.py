@@ -254,6 +254,16 @@ def config(top, sources, macro_names, cpu_type=None):
         # three: on the 3.2 mm block three passes took SERV from 88
         # violations to 10, 3, and left 2.
         "DRT_ANTENNA_REPAIR_ITERS": 6,
+        # Diodes beside the sinks of nets longer than 300 µm, placed before
+        # routing: without them a net or two was always left, on SERV
+        # cpu_tx_length1[0] at 1.09 times the limit, a straight Metal2 run
+        # to one flip-flop that six repair passes, a 60 % or 80 % repair
+        # margin after global routing, or jumpers alone did not fix (the
+        # diodes those repairs add join the net above Metal2). They come to
+        # about 9 000 diodes on SERV and 11 000 on VexRiscv, about 0.05 mm²;
+        # at 90 µm they came to 48 500.
+        "RUN_HEURISTIC_DIODE_INSERTION": True,
+        "HEURISTIC_ANTENNA_THRESHOLD": 300,
         # Sign-off DRC is KLayout's, the deck the wafer.space precheck runs.
         # Magic's deck flags about 20 000 shapes inside the foundry's SRAM
         # macros that KLayout's passes, and takes 12 minutes to do so.
