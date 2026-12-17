@@ -374,3 +374,29 @@ def test_one_die_stopped_early_keeps_the_decision(tmp_path):
     row = next(x for x in r.rows if x["name"] == "NM1_6")
     assert row["absolute"] == \
         f"inconclusive: the median, {s.median:.1f} V, is a lower bound"
+
+
+def test_import_leaves_out_superseded_rows(tmp_path, capsys):
+    """A row recorded with other parameters than the present case is not
+    imported, so a case without a present result shows none."""
+    import hashlib
+    import json
+    import import_predictions as ip
+    now = {"X|BL|edge": {"fine": 0.1}, "Y|BL|edge": {"fine": 0.1},
+           "Z|BL|edge": {"fine": 0.1}}
+    (tmp_path / "cases.json").write_text(json.dumps(now))
+
+    def row(params):
+        text = json.dumps(params, sort_keys=True)
+        return {"params_sha256": hashlib.sha256(text.encode()).hexdigest()}
+    rows = {"X|BL|edge": row({"fine": 0.1}), "Y|BL|edge": row({"fine": 0.2}),
+            "OLD|BL|edge": row({"fine": 0.1})}
+    # a superseded row of a later record does not hide a present one
+    later = {"X|BL|edge": row({"fine": 0.3})}
+    assert ip.present([rows, later], tmp_path / "cases.json") \
+        == {"X|BL|edge": rows["X|BL|edge"]}
+    out = capsys.readouterr().out
+    assert "superseded: ['OLD|BL|edge', 'Y|BL|edge']" in out
+    assert "without a row: ['Y|BL|edge', 'Z|BL|edge']" in out
+    with pytest.raises(SystemExit):
+        ip.present([{"Y|BL|edge": rows["Y|BL|edge"]}], tmp_path / "cases.json")

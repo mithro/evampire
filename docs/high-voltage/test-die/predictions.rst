@@ -437,7 +437,8 @@ as well.
          values are those of the prediction tables.
 
    Predicted breakdown voltage of the plain, corner, drawn P-well, NAT and
-   6 V structures.
+   6 V structures. Where edge and corner coincide, the square covers the
+   circle.
 
 .. figure:: hvt-pred-bv2.svg
    :name: fig-hvt-pred-bv2
@@ -447,7 +448,8 @@ as well.
          process, a bar for the band of each family, and an open triangle
          where a sweep ended without breakdown.
 
-   Predicted breakdown voltage of the plates, rings and gated diodes.
+   Predicted breakdown voltage of the plates, rings and gated diodes. Where
+   edge and corner coincide, the square covers the circle.
 
 .. figure:: hvt-pred-bv3.svg
    :name: fig-hvt-pred-bv3
@@ -455,7 +457,8 @@ as well.
          every family lies in one narrow column a little above 30 V,
          between the published 14 V and the 57 V of an Ethernet cable.
 
-   Predicted breakdown voltage of the deep N-well structures.
+   Predicted breakdown voltage of the deep N-well structures. Where edge and
+   corner coincide, the square covers the circle.
 
 .. csv-table:: Predicted breakdown under assumptions A and An
    :name: tab-hvt-pred-a
@@ -503,28 +506,22 @@ last column lists what the simulation left open.
 Copies, lead controls, the size series and the structures in the 6 V area
 are simulated with the section of their original. A two-dimensional
 section holds neither the position on the die, the Metal5 lead, the size
-of the well nor the 6 V area. Two runs of one straight section agree
-within 0.1 V. Two runs of one corner section differ by up to 1.2 V, or
-2.9 % at worst, for DT20c under BD. A difference of that size between two
-structures is not a prediction.
+of the well nor the 6 V area. Two runs of one section
+agree within 0.1 V. A difference of that size between two structures is not
+a prediction.
 
-The corners differ because of an error in their simulation. DEVSIM's
-cylindrical node volumes are too large near the axis, which puts too much
-charge there and makes the field too high. Near the axis the ionisation
-integral then jumps from one bias point to the next, so two runs that step
-the voltage differently reach 1 at different voltages. Every corner value
-on these pages carries the error. The straight sections do not use those
-volumes.
+The volume of each mesh node of a corner section is the exact ring that the
+node sweeps round the axis. DEVSIM's own cylindrical volumes are too large
+near the axis. They put too much charge there and make the field too high.
 
-A correction with the exact volumes is in preparation in gf180-tcad, and no
-value on these pages comes from it. Trial runs of nine corners, NT20, NC0,
-NM1_6, DT20 and DC0 under BL and NT20, NC4, NW3 and DT20 under BD, are not
-in its records. In them the
-N-well corners under BL rise by less than 0.5 V. The corners of NT20 and
-NW3 under BD rise by up to 2 V, to the value of their straight edge, and
-that of NC4 does not move. Those
-of the deep N-wells rise by 1 V for DT20 and 3 V for DC0. The agreement
-range of 15 % down and 25 % up is wider than each of these.
+The mesh leaves a small error, which the record checks.json of gf180-tcad
+measures on single sections. Halving the spacing from 0.1 µm lowers the
+corner of NT20 under BL from 67.1 V to 66.2 V, or 1.2 %. A mesh of 0.02 µm
+at the junction under the well lowers its edge under BD from 62.9 V to
+62.6 V, or 0.5 %. The deep N-wells use the mesh of 0.02 µm, and one of
+0.01 µm moves DT20 by less than 0.1 V. No check covers the corners of
+1 µm and 2 µm radius. The agreement range of 15 % down and
+25 % up is wider than each of these.
 
 For the contacted rings, the structures with a pad on ring 1, the
 simulation also records how far the potential of the ring rises at each
@@ -636,7 +633,7 @@ Only under BL do the terminations differ, in ways the die can test:
 * A gated plate held at 0 V lowers the breakdown voltage below that of
   the plain well.
 * Oxide charge of 10\ :sup:`11` cm\ :sup:`-2` moves the breakdown voltages
-  by 7 V at most. It moves the onset of a floating ring 5 µm from the well
+  by 9 V at most. It moves the onset of a floating ring 5 µm from the well
   much further, from 58.8 V to 34.3 V (:numref:`tab-hvt-pt-range`).
 
 Sharp corners are the exception to these results
@@ -657,10 +654,10 @@ The later result agrees with that estimate (:numref:`tab-hvt-mc-corner`).
 The last point of the stalled sweep is in the main record of gf180-tcad.
 The integral there and its extrapolation are the review's estimate, and
 no record holds them.
-The square-corner result depends little on the assumed radius below 1 µm
-and strongly above it. Under BL the section gives 45.4 V at 0.5 µm, 46.1 V
-at 1 µm, 53.7 V at 2 µm and 61.1 V at 4 µm
-(:numref:`tab-hvt-mc-radius`).
+The result depends strongly on the radius. Under BL the section gives
+46.5 V at 1 µm, 53.8 V at 2 µm and 61.2 V at 4 µm
+(:numref:`tab-hvt-mc-radius`). The radius of a square corner is assumed, and
+no record holds one below 1 µm.
 
 .. csv-table:: Earlier extrapolation of the sharp-corner section against
                the converged result
@@ -669,12 +666,39 @@ at 1 µm, 53.7 V at 2 µm and 61.1 V at 4 µm
    :header-rows: 1
    :widths: 55 45
 
-.. csv-table:: Breakdown of the square-corner section against its assumed
-               radius
+.. csv-table:: Breakdown of the corner section of the plain N-well against
+               its radius
    :name: tab-hvt-mc-radius
    :file: hvt-tab-mc-radius.csv
    :header-rows: 1
    :widths: 30 40 30
+
+An independent check solved the field of the drawn outline itself in three
+dimensions, with its own program, under BL (:numref:`tab-hvt-mc-outline`).
+At the middle of a straight side it gives 76.3 V for NT20, against 76.0 V
+for the edge section. At the corners it differs from the corner sections:
+
+* A cut corner of a plain well holds about 7 V less than its arc on the
+  finer mesh (NT20). Under a Metal1 plate it holds about as much as its arc.
+* A square corner holds about 9 V more than its section on the finer mesh
+  (NC0), and roughly 15 V more under a Metal1 plate, from the coarser mesh
+  alone.
+* NT20 and NC15 hold the same on the coarser mesh, so the breakdown voltage
+  may stop rising at a cut shorter than the sections suggest.
+
+These values are estimates to about 5 % to 10 %. They fall by 2 V to 3 V
+from the coarser mesh to the finer one, and the finer mesh is not shown to
+be converged at the vertices. The N+ ring is left out and the oxide is
+simplified. Its own two-dimensional program, on a finer mesh than the
+records, gives NT20 under BL about 0.6 V below them. No value of the
+prediction tables comes from these estimates.
+
+.. csv-table:: Corner breakdown of the drawn outline in three dimensions
+               against the corner section, under BL
+   :name: tab-hvt-mc-outline
+   :file: hvt-tab-mc-outline.csv
+   :header-rows: 1
+   :widths: 14 32 18 18 18
 
 A few cases have no result: their runs failed or stopped short of breakdown,
 and the tables mark them (:numref:`tab-hvt-pred-source`). The structures
@@ -782,7 +806,8 @@ silicon. These limits bound what it can say:
   stands in for a 90° vertex and is probably pessimistic, and the 135°
   vertices of every other structure are not simulated at all, which makes
   their predictions optimistic. The design rules allow only 45° edges on a
-  well, so a product would have the same vertices.
+  well, so a product would have the same vertices. Estimates on the drawn
+  outline give the size of both errors (:numref:`tab-hvt-mc-outline`).
 * A floating ring is simulated with the ionisation path ending at the
   ring.
 * The Metal5 lead and the leads to second pads are left out. They cross the
@@ -816,9 +841,6 @@ no committed record holds it.
 Open questions
 --------------
 
-* How far do the exact node volumes move the corner values that no trial
-  run covers, and does a finer mesh lower the straight edges of the deep
-  N-wells? A change of about 2 % there is under test in gf180-tcad.
 * Does the deep P layer exist, and does it lie under N-wells too? The fit
   to the published capacitances needs heavier doping at depth under both
   wells, and no public document names such a layer.
@@ -826,8 +848,9 @@ Open questions
   layer.
 * What does a vertex of 90° or 135° hold against the smooth arc of a
   corner section? The section of 1 µm radius is a probably pessimistic
-  stand-in for the first, and nothing represents the second. The radius
-  run of :numref:`tab-hvt-mc-radius` bounds the first.
+  stand-in for the first, and nothing in the prediction tables represents
+  the second. The estimates of :numref:`tab-hvt-mc-outline` cover both under
+  BL alone.
 * How large is the model's error in each regime on this process? The
   one-sided junctions of :numref:`tab-hvt-mc-onesided` give its sign and
   size against a closed form, not against silicon.

@@ -22,10 +22,9 @@ reduce() and markdown() serve analyse.py. Standard library only.
 SPDX-License-Identifier: Apache-2.0
 """
 
-import statistics
-
 from import_predictions import crossing
 import measure
+import p1rules
 import physics as ph
 import pred_data as pd
 import rules
@@ -63,14 +62,11 @@ def oxide(sw):
     return crossing(v, sw.amps("i_aux_a"), OX_LEVEL), max(v)
 
 
-def med(xs):
-    xs = [x for x in xs if x is not None]
-    return statistics.median(xs) if xs else None
-
-
 def reduce(sweeps, fam, dope):
     """{"P5final": [...], "P6": [...]}: one row per structure, medians
-    over the dies; a value that fewer than half the dies give is None."""
+    over the dies. A die without a value counts at the voltage its sweep
+    reached (p1rules.over_dies), and a median that such a die sets is
+    None, with its lower bound beside it."""
     p5, p6 = {}, {}
     for w in sorted(sweeps, key=lambda w: w.sweep):
         if not w.room or w.direction != "up":
@@ -82,27 +78,30 @@ def reduce(sweeps, fam, dope):
     out = {"P5final": [], "P6": []}
     for st, by in sorted(p5.items()):
         got = list(by.values())
-
-        def most(k):
-            xs = [g[k] for g in got if g[k] is not None]
-            return med(xs) if 2 * len(xs) > len(got) else None
-        top = med([g[2] for g in got])
+        pt, low, mixed, high = p1rules.over_dies([(g[0], g[2]) for g in got])
+        bv, top, some, up = p1rules.over_dies([(g[1], g[2]) for g in got])
         ends = sorted(g[3] for g in got)
-        row = {"name": st, "dies": len(got), "pt": most(0), "bv": most(1),
-               "top": top, "end": ends[len(ends) // 2],
+        row = {"name": st, "dies": len(got), "pt": pt, "low": low,
+               "high": high, "mixed": mixed, "bv": bv, "top": top,
+               "bv_high": up, "bv_mixed": some,
+               "end": ends[len(ends) // 2],
                "verdict": "no family", "bv_verdict": "no family"}
         e = rules.p5_entry(st, fam) if fam else None
         if fam:
             row["range"] = rules.pt_range(st, fam, "P5", dope)
-            row["verdict"] = rules.pt_verdict(st, fam, "P5", row["pt"], top,
-                                              dope)
+            row["verdict"] = rules.pt_verdict(st, fam, "P5", pt, low, dope,
+                                              mixed, high)
             row["bv_verdict"] = "no prediction"
         if e and e.get("breakdown_v") is not None:
             row["bv_pred"] = e["breakdown_v"]
             row["bv_range"] = a, b = pd.agreement(e["breakdown_v"],
                                                   e["breakdown_v"])
-            bv = row["bv"]
+            word = "above" if top > b else \
+                "below" if up is not None and up < a else \
+                "in range" if up is not None and top >= a and up <= b \
+                else "inconclusive"
             row["bv_verdict"] = (
+                f"{word}: {rules.between(top, up)}" if some else
                 f"not reached: the sweep ended at {top:.1f} V on the "
                 f"{row['end']}" if bv is None and top <= b else
                 f"above: none by {top:.1f} V" if bv is None else
@@ -111,12 +110,10 @@ def reduce(sweeps, fam, dope):
         out["P5final"].append(row)
     for st, by in sorted(p6.items()):
         got = list(by.values())
-        vs = [g[0] for g in got if g[0] is not None]
         layer, t = thickness_um(st)
-        hold = 2 * len(vs) <= len(got)      # most dies did not conduct
-        volts = med([g[1] for g in got]) if hold else med(vs)
+        v, volts, _, _ = p1rules.over_dies(got)
         out["P6"].append({"name": st, "dies": len(got), "layer": PLATE[layer],
-                          "t_um": t, "volts": volts, "bound": hold,
+                          "t_um": t, "volts": volts, "bound": v is None,
                           "field": volts / t / 100})    # MV/cm
     return out
 
@@ -134,13 +131,16 @@ def markdown(o):
                 "| Predicted (V) | Agreement range (V) | Verdict |",
                 "|---|---|---|---|---|---|---|---|---|"]
         for r in o["P5final"]:
-            pt = f"{r['pt']:.1f}" if r["pt"] is not None \
-                else f"none by {r['top']:.1f}"
+            pt = f"{r['pt']:.1f}" if r["pt"] is not None else (
+                f"none by {r['low']:.1f}" if not r["mixed"]
+                else ends(r["low"], r["high"]))
             rng = r.get("bv_range")
             out.append(
                 f"| {r['name']} | {r['dies']} | {pt} | "
                 + (rules_rng(r.get("range"))) + f" | {r['verdict']} | "
-                + ("–" if r["bv"] is None else f"{r['bv']:.1f}") + " | "
+                + (f"{r['bv']:.1f}" if r["bv"] is not None else
+                   ends(r["top"], r["bv_high"]) if r["bv_mixed"] else "–")
+                + " | "
                 + (f"{r['bv_pred']:.1f}" if "bv_pred" in r else "–") + " | "
                 + ("–" if rng is None else f"{rng[0]:.1f} to {rng[1]:.1f}")
                 + f" | {r['bv_verdict']} |")
@@ -149,8 +149,9 @@ def markdown(o):
         out += ["### P6, oxide under the plate of a gated diode", "",
                 f"Plate voltage at {OX_LEVEL * 1e9:g} nA of plate current, "
                 "with the well at 0 V, and the field across the equivalent "
-                "oxide thickness of the plate. \"> \" marks a plate that "
-                "did not conduct by the end of its sweep. No prediction.",
+                "oxide thickness of the plate. \"> \" marks a lower bound: "
+                "a plate that did not conduct by the end of its sweep sets "
+                "the median. No prediction.",
                 "",
                 "| Structure | Plate | Oxide (µm) | Dies | Plate voltage (V) "
                 "| Field (MV/cm) |", "|---|---|---|---|---|---|"]
@@ -161,6 +162,10 @@ def markdown(o):
                        f"{b}{r['field']:.2f} |")
         out.append("")
     return out
+
+
+def ends(low, high):
+    return f"> {low:.1f}" if high is None else f"{low:.1f} to {high:.1f}"
 
 
 def rules_rng(r):

@@ -102,7 +102,9 @@ NW0b
 Purpose
    A second copy of :ref:`NW0 <hvt-s-nw0>`, the reference of the ratios when
    P-well lies against every N-well. :numref:`fig-hvt-s-nw0b` shows the
-   structure and :numref:`tab-hvt-s-nw0b` lists what is drawn.
+   structure and :numref:`tab-hvt-s-nw0b` lists what is drawn. Its layout is
+   that of :ref:`NW0 <hvt-s-nw0>`, shape for shape, shown in
+   :numref:`fig-hvt-l-nw0`.
 
 How it works
    The drawing is identical to :ref:`NW0 <hvt-s-nw0>`. Under assumption A
@@ -166,7 +168,7 @@ Limits
      - 18.0
      - 17.8 to 17.8
      - 12.5 to 20.5
-     - 0.29, across regimes: not a test of :ref:`NT20 <hvt-s-nt20>`
+     - 0.28, across regimes: not a test of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nw0:
 
@@ -181,6 +183,17 @@ NW0
          Metal5 lead joins the well to a pad at 1790, 895 µm.
 
    NW0 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NW0.svg
+   :name: fig-hvt-l-nw0
+   :alt: Two views of NW0 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; a drawn P-well outside it; and the P+ ring round
+         all. Metal: Metal1 over the contacts of the well and of the P+
+         ring; the Metal5 lead to the east. A red line from the centre to
+         the east marks the cross-section.
+
+   NW0 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NW0: drawn parameters and position
    :name: tab-hvt-s-nw0
@@ -218,6 +231,7 @@ Purpose
    Reproduces on purpose the junction suspected of setting the published 14
    V: an N-well touching a P-well. :numref:`fig-hvt-s-nw0` shows the
    structure and :numref:`tab-hvt-s-nw0` lists what is drawn.
+   :numref:`fig-hvt-l-nw0` shows it in the submitted layout.
 
 How it works
    Both sides of the junction are heavily doped at the surface, so the
@@ -282,7 +296,7 @@ Limits
      - 18.0
      - 17.8 to 17.8
      - 12.5 to 20.5
-     - 0.29, across regimes: not a test of :ref:`NT20 <hvt-s-nt20>`
+     - 0.28, across regimes: not a test of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nw1p5:
 
@@ -297,6 +311,17 @@ NW1p5
          A Metal5 lead joins the well to a pad at 290, 1045 µm.
 
    NW1p5 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NW1p5.svg
+   :name: fig-hvt-l-nw1p5
+   :alt: Two views of NW1p5 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; a drawn P-well outside it; and the P+
+         ring round all. Metal: Metal1 over the contacts of the well and of
+         the P+ ring; the Metal5 lead to the east. A red line from the
+         centre to the east marks the cross-section.
+
+   NW1p5 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NW1p5: drawn parameters and position
    :name: tab-hvt-s-nw1p5
@@ -334,7 +359,8 @@ Purpose
    Tests whether 1.5 µm of clearance from a P-well is enough for an N-well.
    It is the clearance the rules give a deep N-well.
    :numref:`fig-hvt-s-nw1p5` shows the structure and
-   :numref:`tab-hvt-s-nw1p5` lists what is drawn.
+   :numref:`tab-hvt-s-nw1p5` lists what is drawn. :numref:`fig-hvt-l-nw1p5`
+   shows it in the submitted layout.
 
 How it works
    The depletion region crosses the 1.5 µm of substrate at a moderate
@@ -388,7 +414,7 @@ Limits
      - 51.3
      - 51.3 to 51.9
      - 43.6 to 64.9
-     - 0.77 of :ref:`NT20 <hvt-s-nt20>`
+     - 0.76 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 52.6
      - 51.9
@@ -400,7 +426,7 @@ Limits
      - 51.0
      - 51.0 to 51.0
      - 43.4 to 63.8
-     - 0.83 of :ref:`NT20 <hvt-s-nt20>`
+     - 0.81 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nw3:
 
@@ -415,6 +441,17 @@ NW3
          Metal5 lead joins the well to a pad at 590, 1045 µm.
 
    NW3 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NW3.svg
+   :name: fig-hvt-l-nw3
+   :alt: Two views of NW3 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; a drawn P-well outside it; and the P+ ring round
+         all. Metal: Metal1 over the contacts of the well and of the P+
+         ring; the Metal5 lead to the east. A red line from the centre to
+         the east marks the cross-section.
+
+   NW3 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NW3: drawn parameters and position
    :name: tab-hvt-s-nw3
@@ -451,7 +488,8 @@ NW3
 Purpose
    Locates the distance at which a P-well stops lowering the breakdown
    voltage. :numref:`fig-hvt-s-nw3` shows the structure and
-   :numref:`tab-hvt-s-nw3` lists what is drawn.
+   :numref:`tab-hvt-s-nw3` lists what is drawn. :numref:`fig-hvt-l-nw3`
+   shows it in the submitted layout.
 
 How it works
    Three micrometres is a little less than the width the depletion region
@@ -504,13 +542,13 @@ Limits
      - –
    * - BL
      - 72.1
-     - 65.2
-     - 59.7 to 72.9
-     - 50.7 to 91.1
+     - 65.3
+     - 59.8 to 72.9
+     - 50.8 to 91.1
      - 0.97 of :ref:`NT20 <hvt-s-nt20>`
    * - BLhi
      - 65.5
-     - 59.7
+     - 59.8
      - –
      - –
      - –
@@ -534,9 +572,9 @@ Limits
      - –
    * - BD
      - 62.9
-     - 61.2
-     - 58.8 to 61.2
-     - 50.0 to 76.5
+     - 62.9
+     - 58.8 to 62.9
+     - 50.0 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BDhi
      - 62.9
@@ -546,7 +584,7 @@ Limits
      - –
    * - BDlo
      - 62.5
-     - 59.2
+     - 62.5
      - –
      - –
      - –
@@ -564,6 +602,17 @@ NW6
          Metal5 lead joins the well to a pad at 890, 1045 µm.
 
    NW6 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NW6.svg
+   :name: fig-hvt-l-nw6
+   :alt: Two views of NW6 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; a drawn P-well outside it; and the P+ ring round
+         all. Metal: Metal1 over the contacts of the well and of the P+
+         ring; the Metal5 lead to the east. A red line from the centre to
+         the east marks the cross-section.
+
+   NW6 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NW6: drawn parameters and position
    :name: tab-hvt-s-nw6
@@ -600,7 +649,8 @@ NW6
 Purpose
    Confirms that a P-well 6 µm away no longer matters.
    :numref:`fig-hvt-s-nw6` shows the structure and :numref:`tab-hvt-s-nw6`
-   lists what is drawn.
+   lists what is drawn. :numref:`fig-hvt-l-nw6` shows it in the submitted
+   layout.
 
 How it works
    Six micrometres is wider than the depletion region at the plain well's
@@ -650,9 +700,9 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.3
-     - 56.9 to 87.9
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.8
@@ -662,10 +712,10 @@ Limits
      - –
    * - BD
      - 62.9
-     - 61.7
-     - 61.7 to 61.7
-     - 52.4 to 77.1
-     - 1.01 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nw2:
 
@@ -680,6 +730,17 @@ NW2
          Metal5 lead joins the well to a pad at 590, 3145 µm.
 
    NW2 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NW2.svg
+   :name: fig-hvt-l-nw2
+   :alt: Two views of NW2 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; a drawn P-well outside it; and the P+ ring round
+         all. Metal: Metal1 over the contacts of the well and of the P+
+         ring; the Metal5 lead to the east. A red line from the centre to
+         the east marks the cross-section.
+
+   NW2 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NW2: drawn parameters and position
    :name: tab-hvt-s-nw2
@@ -716,7 +777,8 @@ NW2
 Purpose
    A drawn P-well from 2 µm, between :ref:`NW1p5 <hvt-s-nw1p5>` and
    :ref:`NW3 <hvt-s-nw3>`. :numref:`fig-hvt-s-nw2` shows the structure and
-   :numref:`tab-hvt-s-nw2` lists what is drawn.
+   :numref:`tab-hvt-s-nw2` lists what is drawn. :numref:`fig-hvt-l-nw2`
+   shows it in the submitted layout.
 
 How it works
    The depletion region crosses the 2 µm of substrate and then stops against
@@ -778,7 +840,7 @@ Limits
      - 58.1
      - 58.1 to 58.1
      - 49.4 to 72.6
-     - 0.95 of :ref:`NT20 <hvt-s-nt20>`
+     - 0.92 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nw10:
 
@@ -793,6 +855,17 @@ NW10
          Metal5 lead joins the well to a pad at 890, 3145 µm.
 
    NW10 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NW10.svg
+   :name: fig-hvt-l-nw10
+   :alt: Two views of NW10 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; a drawn P-well outside it; and the P+ ring round
+         all. Metal: Metal1 over the contacts of the well and of the P+
+         ring; the Metal5 lead to the east. A red line from the centre to
+         the east marks the cross-section.
+
+   NW10 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NW10: drawn parameters and position
    :name: tab-hvt-s-nw10
@@ -829,7 +902,8 @@ NW10
 Purpose
    A drawn P-well from 10 µm: the far end of the P-well series.
    :numref:`fig-hvt-s-nw10` shows the structure and :numref:`tab-hvt-s-nw10`
-   lists what is drawn.
+   lists what is drawn. :numref:`fig-hvt-l-nw10` shows it in the submitted
+   layout.
 
 How it works
    Ten micrometres is about twice the flat depletion width at the plain
@@ -875,22 +949,22 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.2
-     - 56.9 to 87.8
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.8
-     - 70.2
+     - 70.3
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 62.2
-     - 62.2 to 62.2
-     - 52.9 to 77.8
-     - 1.02 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nw0c:
 
@@ -941,7 +1015,8 @@ NW0c
 Purpose
    The third copy of :ref:`NW0 <hvt-s-nw0>`, near the north of the die.
    :numref:`fig-hvt-s-nw0c` shows the structure and :numref:`tab-hvt-s-nw0c`
-   lists what is drawn.
+   lists what is drawn. Its layout is that of :ref:`NW0 <hvt-s-nw0>`, shape
+   for shape, shown in :numref:`fig-hvt-l-nw0`.
 
 How it works
    The drawing is identical to :ref:`NW0 <hvt-s-nw0>`. Under assumption A
@@ -1007,7 +1082,7 @@ Limits
      - 18.0
      - 17.8 to 17.8
      - 12.5 to 20.5
-     - 0.29, across regimes: not a test of :ref:`NT20 <hvt-s-nt20>`
+     - 0.28, across regimes: not a test of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nw1p5b:
 
@@ -1058,7 +1133,9 @@ NW1p5b
 Purpose
    A second copy of :ref:`NW1p5 <hvt-s-nw1p5>`, near the north of the die.
    :numref:`fig-hvt-s-nw1p5b` shows the structure and
-   :numref:`tab-hvt-s-nw1p5b` lists what is drawn.
+   :numref:`tab-hvt-s-nw1p5b` lists what is drawn. Its layout is that of
+   :ref:`NW1p5 <hvt-s-nw1p5>`, shape for shape, shown in
+   :numref:`fig-hvt-l-nw1p5`.
 
 How it works
    The drawing is identical to :ref:`NW1p5 <hvt-s-nw1p5>`. The 1.5 µm gap is
@@ -1110,7 +1187,7 @@ Limits
      - 51.3
      - 51.3 to 51.9
      - 43.6 to 64.9
-     - 0.77 of :ref:`NT20 <hvt-s-nt20>`
+     - 0.76 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 52.6
      - 51.9
@@ -1122,7 +1199,7 @@ Limits
      - 51.0
      - 51.0 to 51.0
      - 43.4 to 63.8
-     - 0.83 of :ref:`NT20 <hvt-s-nt20>`
+     - 0.81 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nw3b:
 
@@ -1173,7 +1250,8 @@ NW3b
 Purpose
    A second copy of :ref:`NW3 <hvt-s-nw3>`, near the north of the die.
    :numref:`fig-hvt-s-nw3b` shows the structure and :numref:`tab-hvt-s-nw3b`
-   lists what is drawn.
+   lists what is drawn. Its layout is that of :ref:`NW3 <hvt-s-nw3>`, shape
+   for shape, shown in :numref:`fig-hvt-l-nw3`.
 
 How it works
    The drawing is identical to :ref:`NW3 <hvt-s-nw3>`. A gradient along the
@@ -1220,9 +1298,9 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 72.2
-     - 65.2
-     - 65.2 to 67.5
-     - 55.4 to 84.4
+     - 65.3
+     - 65.3 to 67.5
+     - 55.5 to 84.4
      - 0.97 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 74.5
@@ -1232,10 +1310,10 @@ Limits
      - –
    * - BD
      - 62.9
-     - 62.4
-     - 62.4 to 62.4
-     - 53.0 to 78.0
-     - 1.02 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nw6b:
 
@@ -1286,7 +1364,8 @@ NW6b
 Purpose
    A second copy of :ref:`NW6 <hvt-s-nw6>`, near the north of the die.
    :numref:`fig-hvt-s-nw6b` shows the structure and :numref:`tab-hvt-s-nw6b`
-   lists what is drawn.
+   lists what is drawn. Its layout is that of :ref:`NW6 <hvt-s-nw6>`, shape
+   for shape, shown in :numref:`fig-hvt-l-nw6`.
 
 How it works
    The drawing is identical to :ref:`NW6 <hvt-s-nw6>`. A gradient along the
@@ -1332,19 +1411,19 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.2
-     - 56.9 to 87.8
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.8
-     - 70.2
+     - 70.3
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 62.2
-     - 62.2 to 62.2
-     - 52.9 to 77.8
-     - 1.02 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`

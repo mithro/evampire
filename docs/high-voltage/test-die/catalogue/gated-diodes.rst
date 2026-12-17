@@ -72,6 +72,18 @@ NGP4
 
    NGP4 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NGP4.svg
+   :name: fig-hvt-l-ngp4
+   :alt: Two views of NGP4 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; a polysilicon plate over its edge; and the P+ ring
+         round all. Metal: Metal1 over the contacts of the well and of the
+         P+ ring; a Metal2 lead to the north for the second pad; the Metal5
+         lead to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   NGP4 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NGP4: drawn parameters and position
    :name: tab-hvt-s-ngp4
    :header-rows: 1
@@ -110,6 +122,7 @@ Purpose
    A polysilicon plate on its own pad: the most sensitive probe of the
    surface beside a plain N-well. :numref:`fig-hvt-s-ngp4` shows the
    structure and :numref:`tab-hvt-s-ngp4` lists what is drawn.
+   :numref:`fig-hvt-l-ngp4` shows it in the submitted layout.
 
 How it works
    The plate lies on 0.32 µm of trench oxide, from 0.5 µm inside the well
@@ -170,22 +183,22 @@ Limits
      - 0.98 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 94.4
-     - 89.2
-     - 89.2 to 89.5
-     - 75.8 to 111.9
+     - 89.4
+     - 89.4 to 89.7
+     - 76.0 to 112.1
      - 1.33 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 94.7
-     - 89.5
+     - 89.7
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 60.3
-     - 60.3 to 60.3
-     - 51.3 to 75.4
-     - 0.99 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - GAL
      - 19.2
      - –
@@ -194,7 +207,7 @@ Limits
      - –
    * - GBL
      - 51.8
-     - 50.3
+     - 50.4
      - –
      - –
      - –
@@ -225,6 +238,18 @@ NGM1
          A Metal2 lead joins the plate to a second pad at 590, 745 µm.
 
    NGM1 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NGM1.svg
+   :name: fig-hvt-l-ngm1
+   :alt: Two views of NGM1 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; and the P+ ring round all. Metal: Metal1 over the
+         contacts of the well and of the P+ ring; Metal1 plate over the well
+         edge; a Metal2 lead to the north for the second pad; the Metal5
+         lead to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   NGM1 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NGM1: drawn parameters and position
    :name: tab-hvt-s-ngm1
@@ -264,7 +289,8 @@ Purpose
    A Metal1 plate on its own pad beside a plain N-well: :ref:`NM1_6
    <hvt-s-nm1-6>` with the plate under separate control.
    :numref:`fig-hvt-s-ngm1` shows the structure and :numref:`tab-hvt-s-ngm1`
-   lists what is drawn.
+   lists what is drawn. :numref:`fig-hvt-l-ngm1` shows it in the submitted
+   layout.
 
 How it works
    The plate lies over 1.18 µm of oxide. With the plate at the well's
@@ -320,22 +346,22 @@ Limits
      - 0.99 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 90.2
-     - 84.8
-     - 84.8 to 85.4
-     - 72.1 to 106.8
+     - 85.0
+     - 85.0 to 85.5
+     - 72.2 to 106.9
      - 1.27 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 90.8
-     - 85.4
+     - 85.5
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 60.1
-     - 60.1 to 60.1
-     - 51.1 to 75.1
-     - 0.98 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - GAL
      - 18.0
      - –
@@ -344,13 +370,13 @@ Limits
      - –
    * - GBL
      - 61.7
-     - 57.2
+     - 57.3
      - –
      - –
      - –
    * - GBLq
      - 64.0
-     - 59.1
+     - 59.2
      - –
      - –
      - –
@@ -376,6 +402,18 @@ NAGM1
          890, 745 µm.
 
    NAGM1 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NAGM1.svg
+   :name: fig-hvt-l-nagm1
+   :alt: Two views of NAGM1 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; the dashed outline of the NAT layer; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; Metal1 plate over the well edge; a Metal2 lead
+         to the north for the second pad; the Metal5 lead to the east. A red
+         line from the centre to the east marks the cross-section.
+
+   NAGM1 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NAGM1: drawn parameters and position
    :name: tab-hvt-s-nagm1
@@ -417,6 +455,7 @@ Purpose
    A Metal1 plate on its own pad over NAT: reads directly whether P-well
    lies under the NAT layer. :numref:`fig-hvt-s-nagm1` shows the structure
    and :numref:`tab-hvt-s-nagm1` lists what is drawn.
+   :numref:`fig-hvt-l-nagm1` shows it in the submitted layout.
 
 How it works
    The plate covers the 0.6 µm strip and 5.4 µm of NAT. The plate voltage at
@@ -468,34 +507,34 @@ Limits
      - 0.99 of :ref:`NW0 <hvt-s-nw0>`
    * - AnL
      - 90.2
-     - 84.8
-     - 84.8 to 84.8
-     - 72.1 to 106.0
+     - 85.0
+     - 85.0 to 85.0
+     - 72.2 to 106.2
      - 1.27 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
-     - 60.1
-     - 60.1 to 60.1
-     - 51.1 to 75.1
-     - 0.97 of :ref:`NA0p6 <hvt-s-na0p6>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 90.2
-     - 84.8
-     - 84.8 to 85.4
-     - 72.1 to 106.8
+     - 85.0
+     - 85.0 to 85.5
+     - 72.2 to 106.9
      - 1.27 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 90.8
-     - 85.4
+     - 85.5
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 60.1
-     - 60.1 to 60.1
-     - 51.1 to 75.1
-     - 0.98 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - GAL
      - 17.9
      - –
@@ -504,7 +543,7 @@ Limits
      - –
    * - GAnL
      - 61.7
-     - 57.2
+     - 57.3
      - –
      - –
      - –
@@ -516,13 +555,13 @@ Limits
      - –
    * - GBL
      - 61.7
-     - 57.2
+     - 57.3
      - –
      - –
      - –
    * - GBLq
      - 64.0
-     - 59.1
+     - 59.2
      - –
      - –
      - –
@@ -547,6 +586,18 @@ NGM2
          µm. A Metal2 lead joins the plate to a second pad at 1190, 2545 µm.
 
    NGM2 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NGM2.svg
+   :name: fig-hvt-l-ngm2
+   :alt: Two views of NGM2 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; and the P+ ring round all. Metal: Metal1 over the
+         contacts of the well and of the P+ ring; Metal2 plate over the well
+         edge; a Metal2 lead to the north for the second pad; the Metal5
+         lead to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   NGM2 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NGM2: drawn parameters and position
    :name: tab-hvt-s-ngm2
@@ -586,7 +637,8 @@ Purpose
    A Metal2 plate on its own pad beside a plain N-well: a second oxide
    thickness for the gated diode, to separate the charge in the oxide from
    the doping. :numref:`fig-hvt-s-ngm2` shows the structure and
-   :numref:`tab-hvt-s-ngm2` lists what is drawn.
+   :numref:`tab-hvt-s-ngm2` lists what is drawn. :numref:`fig-hvt-l-ngm2`
+   shows it in the submitted layout.
 
 How it works
    The plate lies over 2.33 µm of oxide, from 0.5 µm inside the well edge to
@@ -645,21 +697,21 @@ Limits
      - 0.99 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 87.5
-     - 82.1
-     - 82.1 to 82.8
-     - 69.8 to 103.5
+     - 82.2
+     - 82.2 to 82.9
+     - 69.9 to 103.6
      - 1.23 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 88.1
-     - 82.8
+     - 82.9
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - GAL
      - 17.8
@@ -669,7 +721,7 @@ Limits
      - –
    * - GBL
      - 67.2
-     - 61.0
+     - 61.1
      - –
      - –
      - –
@@ -681,7 +733,7 @@ Limits
      - –
    * - GBD
      - 62.9
-     - 59.4
+     - 59.5
      - –
      - –
      - –
@@ -701,6 +753,18 @@ NAGM2
          1490, 2545 µm.
 
    NAGM2 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NAGM2.svg
+   :name: fig-hvt-l-nagm2
+   :alt: Two views of NAGM2 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; the dashed outline of the NAT layer; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; Metal2 plate over the well edge; a Metal2 lead
+         to the north for the second pad; the Metal5 lead to the east. A red
+         line from the centre to the east marks the cross-section.
+
+   NAGM2 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NAGM2: drawn parameters and position
    :name: tab-hvt-s-nagm2
@@ -742,6 +806,7 @@ Purpose
    A Metal2 plate on its own pad over NAT: the second oxide thickness over
    the surface that NAT may clear. :numref:`fig-hvt-s-nagm2` shows the
    structure and :numref:`tab-hvt-s-nagm2` lists what is drawn.
+   :numref:`fig-hvt-l-nagm2` shows it in the submitted layout.
 
 How it works
    It is :ref:`NGM2 <hvt-s-ngm2>` with NAT from 0.6 µm. Polysilicon may not
@@ -795,33 +860,33 @@ Limits
      - 0.99 of :ref:`NW0 <hvt-s-nw0>`
    * - AnL
      - 87.5
-     - 82.1
-     - 82.1 to 82.1
-     - 69.8 to 102.6
+     - 82.2
+     - 82.2 to 82.2
+     - 69.9 to 102.8
      - 1.23 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
-     - 0.99 of :ref:`NA0p6 <hvt-s-na0p6>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 87.5
-     - 82.1
-     - 82.1 to 82.8
-     - 69.8 to 103.5
+     - 82.2
+     - 82.2 to 82.9
+     - 69.9 to 103.6
      - 1.23 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 88.1
-     - 82.8
+     - 82.9
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - GAL
      - 17.8
@@ -831,19 +896,19 @@ Limits
      - –
    * - GAnL
      - 67.2
-     - 61.0
+     - 61.1
      - –
      - –
      - –
    * - GAnD
      - 62.9
-     - 59.4
+     - 59.5
      - –
      - –
      - –
    * - GBL
      - 67.2
-     - 61.0
+     - 61.1
      - –
      - –
      - –
@@ -855,7 +920,7 @@ Limits
      - –
    * - GBD
      - 62.9
-     - 59.4
+     - 59.5
      - –
      - –
      - –
@@ -875,6 +940,18 @@ DGM1
          2545 µm.
 
    DGM1 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-DGM1.svg
+   :name: fig-hvt-l-dgm1
+   :alt: Two views of DGM1 from above, drawn from the submission file.
+         Silicon: a square deep N-well 30 µm across with a ring of N+
+         contacts inside its edge; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; Metal1 plate over
+         the well edge; a Metal2 lead to the north for the second pad; the
+         Metal5 lead to the east. A red line from the centre to the east
+         marks the cross-section.
+
+   DGM1 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: DGM1: drawn parameters and position
    :name: tab-hvt-s-dgm1
@@ -914,7 +991,8 @@ Purpose
    A Metal1 plate on its own pad over the edge of a deep N-well: reads the
    surface beside a deep N-well, and whether its breakdown moves with the
    plate. :numref:`fig-hvt-s-dgm1` shows the structure and
-   :numref:`tab-hvt-s-dgm1` lists what is drawn.
+   :numref:`tab-hvt-s-dgm1` lists what is drawn. :numref:`fig-hvt-l-dgm1`
+   shows it in the submitted layout.
 
 How it works
    The plate covers the edge of the deep N-well and 6 µm of termination
@@ -963,62 +1041,62 @@ Limits
      - Agreement range (V)
      - Predicted ratio
    * - AL, AnL
-     - 32.3
-     - 31.3
-     - 31.3 to 31.3
-     - 26.6 to 39.1
-     - 1.04 of :ref:`DT20 <hvt-s-dt20>`
+     - 31.6
+     - 31.6
+     - 31.6 to 31.6
+     - 26.9 to 39.5
+     - 1.00 of :ref:`DT20 <hvt-s-dt20>`
    * - AD, AnD
-     - 32.3
-     - 31.3
-     - 31.3 to 31.3
-     - 26.6 to 39.1
+     - 31.6
+     - 31.6
+     - 31.6 to 31.6
+     - 26.9 to 39.5
      - 1.00 of :ref:`DT20 <hvt-s-dt20>`
    * - BL
-     - 32.3
-     - 30.3
-     - 30.3 to 31.0
-     - 25.8 to 38.8
-     - 0.97 of :ref:`DT20 <hvt-s-dt20>`
+     - 31.6
+     - 31.6
+     - 31.6 to 31.6
+     - 26.9 to 39.5
+     - 1.00 of :ref:`DT20 <hvt-s-dt20>`
    * - BLq
-     - 32.3
-     - 31.0
+     - 31.6
+     - 31.6
      - –
      - –
      - –
    * - BD
-     - 32.3
-     - 31.3
-     - 31.3 to 31.3
-     - 26.6 to 39.1
+     - 31.6
+     - 31.6
+     - 31.6 to 31.6
+     - 26.9 to 39.5
      - 1.00 of :ref:`DT20 <hvt-s-dt20>`
    * - GAL
-     - 32.3
-     - 31.3
+     - 31.6
+     - 31.6
      - –
      - –
      - –
    * - GAD
-     - 32.3
-     - 31.3
+     - 31.6
+     - 31.6
      - –
      - –
      - –
    * - GBL
-     - 32.3
-     - 30.4
+     - 31.6
+     - 31.6
      - –
      - –
      - –
    * - GBLq
-     - 32.3
-     - 31.3
+     - 31.6
+     - 31.7
      - –
      - –
      - –
    * - GBD
-     - 32.3
-     - 31.3
+     - 31.6
+     - 31.6
      - –
      - –
      - –
@@ -1076,7 +1154,9 @@ Purpose
    A second copy of :ref:`NGM1 <hvt-s-ngm1>`, far to its north: the spread
    of the flat-band voltage and the threshold across the die.
    :numref:`fig-hvt-s-ngm1b` shows the structure and
-   :numref:`tab-hvt-s-ngm1b` lists what is drawn.
+   :numref:`tab-hvt-s-ngm1b` lists what is drawn. Its layout is that of
+   :ref:`NGM1 <hvt-s-ngm1>`, shape for shape, shown in
+   :numref:`fig-hvt-l-ngm1`.
 
 How it works
    The drawing is identical to :ref:`NGM1 <hvt-s-ngm1>`. Oxide charge and
@@ -1131,22 +1211,22 @@ Limits
      - 0.99 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 90.2
-     - 84.8
-     - 84.8 to 85.4
-     - 72.1 to 106.8
+     - 85.0
+     - 85.0 to 85.5
+     - 72.2 to 106.9
      - 1.27 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 90.8
-     - 85.4
+     - 85.5
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 60.1
-     - 60.1 to 60.1
-     - 51.1 to 75.1
-     - 0.98 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - GAL
      - 18.0
      - –
@@ -1155,13 +1235,13 @@ Limits
      - –
    * - GBL
      - 61.7
-     - 57.2
+     - 57.3
      - –
      - –
      - –
    * - GBLq
      - 64.0
-     - 59.1
+     - 59.2
      - –
      - –
      - –
@@ -1227,7 +1307,9 @@ NAGM1b
 Purpose
    A second copy of :ref:`NAGM1 <hvt-s-nagm1>`, far to its north: the spread
    of the surface under NAT across the die. :numref:`fig-hvt-s-nagm1b` shows
-   the structure and :numref:`tab-hvt-s-nagm1b` lists what is drawn.
+   the structure and :numref:`tab-hvt-s-nagm1b` lists what is drawn. Its
+   layout is that of :ref:`NAGM1 <hvt-s-nagm1>`, shape for shape, shown in
+   :numref:`fig-hvt-l-nagm1`.
 
 How it works
    The drawing is identical to :ref:`NAGM1 <hvt-s-nagm1>`. The reading under
@@ -1282,34 +1364,34 @@ Limits
      - 0.99 of :ref:`NW0 <hvt-s-nw0>`
    * - AnL
      - 90.2
-     - 84.8
-     - 84.8 to 84.8
-     - 72.1 to 106.0
+     - 85.0
+     - 85.0 to 85.0
+     - 72.2 to 106.2
      - 1.27 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
-     - 60.1
-     - 60.1 to 60.1
-     - 51.1 to 75.1
-     - 0.97 of :ref:`NA0p6 <hvt-s-na0p6>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 90.2
-     - 84.8
-     - 84.8 to 85.4
-     - 72.1 to 106.8
+     - 85.0
+     - 85.0 to 85.5
+     - 72.2 to 106.9
      - 1.27 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 90.8
-     - 85.4
+     - 85.5
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 60.1
-     - 60.1 to 60.1
-     - 51.1 to 75.1
-     - 0.98 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - GAL
      - 17.9
      - –
@@ -1318,7 +1400,7 @@ Limits
      - –
    * - GAnL
      - 61.7
-     - 57.2
+     - 57.3
      - –
      - –
      - –
@@ -1330,13 +1412,13 @@ Limits
      - –
    * - GBL
      - 61.7
-     - 57.2
+     - 57.3
      - –
      - –
      - –
    * - GBLq
      - 64.0
-     - 59.1
+     - 59.2
      - –
      - –
      - –

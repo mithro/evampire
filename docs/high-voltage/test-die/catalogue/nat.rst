@@ -73,6 +73,17 @@ NA0p6
 
    NA0p6 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NA0p6.svg
+   :name: fig-hvt-l-na0p6
+   :alt: Two views of NA0p6 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; the dashed outline of the NAT layer; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; the Metal5 lead to the east. A red line from
+         the centre to the east marks the cross-section.
+
+   NA0p6 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NA0p6: drawn parameters and position
    :name: tab-hvt-s-na0p6
    :header-rows: 1
@@ -108,7 +119,8 @@ NA0p6
 Purpose
    The main test of the NAT layer: NAT as close to an N-well as the rules
    allow. :numref:`fig-hvt-s-na0p6` shows the structure and
-   :numref:`tab-hvt-s-na0p6` lists what is drawn.
+   :numref:`tab-hvt-s-na0p6` lists what is drawn. :numref:`fig-hvt-l-na0p6`
+   shows it in the submitted layout.
 
 How it works
    NAT covers the termination zone from 0.6 µm outwards. If it blocks the
@@ -172,21 +184,21 @@ Limits
      - –
    * - AnL
      - 76.0
-     - 67.0
-     - 67.0 to 67.0
-     - 56.9 to 83.8
+     - 67.1
+     - 67.1 to 67.1
+     - 57.0 to 83.9
      - 3.79, across regimes: not a test of :ref:`NT20 <hvt-s-nt20>`
    * - AnD
      - 62.9
-     - 61.7
-     - 61.7 to 61.7
-     - 52.4 to 77.1
-     - 3.49, across regimes: not a test of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 3.55, across regimes: not a test of :ref:`NT20 <hvt-s-nt20>`
    * - BL
      - 76.0
-     - 67.0
-     - 60.2 to 79.4
-     - 51.2 to 99.2
+     - 67.1
+     - 60.2 to 79.5
+     - 51.2 to 99.4
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLhi
      - 66.7
@@ -196,7 +208,7 @@ Limits
      - –
    * - BLlo
      - 94.4
-     - 79.4
+     - 79.5
      - –
      - –
      - –
@@ -214,9 +226,9 @@ Limits
      - –
    * - BD
      - 62.9
-     - 61.2
-     - 59.2 to 61.2
-     - 50.3 to 76.5
+     - 62.9
+     - 59.2 to 62.9
+     - 50.3 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BDhi
      - 62.9
@@ -226,7 +238,7 @@ Limits
      - –
    * - BDlo
      - 62.5
-     - 61.0
+     - 62.5
      - –
      - –
      - –
@@ -244,6 +256,17 @@ NA0p6T10
          Metal5 lead joins the well to a pad at 1790, 1045 µm.
 
    NA0p6T10 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NA0p6T10.svg
+   :name: fig-hvt-l-na0p6t10
+   :alt: Two views of NA0p6T10 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; the dashed outline of the NAT layer; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; the Metal5 lead to the east. A red line from
+         the centre to the east marks the cross-section.
+
+   NA0p6T10 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NA0p6T10: drawn parameters and position
    :name: tab-hvt-s-na0p6t10
@@ -281,6 +304,7 @@ Purpose
    Repeats the ring-distance check under NAT with the P+ ring at 10 µm.
    :numref:`fig-hvt-s-na0p6t10` shows the structure and
    :numref:`tab-hvt-s-na0p6t10` lists what is drawn.
+   :numref:`fig-hvt-l-na0p6t10` shows it in the submitted layout.
 
 How it works
    NAT ends 0.5 µm short of the P+ ring, so here it is 8.9 µm wide. If NAT
@@ -327,21 +351,21 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - AnL
      - 76.0
-     - 67.0
-     - 67.0 to 67.0
-     - 56.9 to 83.8
+     - 67.1
+     - 67.1 to 67.1
+     - 57.0 to 83.9
      - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
-     - 61.7
-     - 61.7 to 61.7
-     - 52.4 to 77.1
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.3
-     - 56.9 to 87.9
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.9
@@ -351,9 +375,9 @@ Limits
      - –
    * - BD
      - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-na0p6c0:
@@ -369,6 +393,17 @@ NA0p6C0
          the well to a pad at 290, 1195 µm.
 
    NA0p6C0 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NA0p6C0.svg
+   :name: fig-hvt-l-na0p6c0
+   :alt: Two views of NA0p6C0 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; the dashed outline of the NAT layer; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; the Metal5 lead to the east. A red line from
+         the centre to the east marks the cross-section.
+
+   NA0p6C0 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NA0p6C0: drawn parameters and position
    :name: tab-hvt-s-na0p6c0
@@ -406,6 +441,7 @@ Purpose
    Measures the cost of a square corner when NAT, not P-well, lies beside
    the well. :numref:`fig-hvt-s-na0p6c0` shows the structure and
    :numref:`tab-hvt-s-na0p6c0` lists what is drawn.
+   :numref:`fig-hvt-l-na0p6c0` shows it in the submitted layout.
 
 How it works
    The well has four 90° vertices and the NAT outline follows them at 0.6
@@ -455,34 +491,34 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - AnL
      - 76.0
-     - 46.1
-     - 46.1 to 46.1
-     - 39.2 to 57.6
+     - 46.5
+     - 46.5 to 46.5
+     - 39.5 to 58.1
      - 0.69 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
-     - 46.0
-     - 46.0 to 46.0
-     - 39.1 to 57.5
-     - 0.75 of :ref:`NA0p6 <hvt-s-na0p6>`
+     - 46.5
+     - 46.5 to 46.5
+     - 39.5 to 58.1
+     - 0.74 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 76.0
-     - 46.1
-     - 46.1 to 48.0
-     - 39.2 to 60.0
+     - 46.5
+     - 46.5 to 48.4
+     - 39.5 to 60.5
      - 0.69 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.9
-     - 48.0
+     - 48.4
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 46.0
-     - 46.0 to 46.0
-     - 39.1 to 57.5
-     - 0.75 of :ref:`NT20 <hvt-s-nt20>`
+     - 46.5
+     - 46.5 to 46.5
+     - 39.5 to 58.1
+     - 0.74 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-na0p6b:
 
@@ -533,7 +569,9 @@ NA0p6b
 Purpose
    Gives the spread across the die for a well under NAT: a second copy of
    :ref:`NA0p6 <hvt-s-na0p6>`. :numref:`fig-hvt-s-na0p6b` shows the
-   structure and :numref:`tab-hvt-s-na0p6b` lists what is drawn.
+   structure and :numref:`tab-hvt-s-na0p6b` lists what is drawn. Its layout
+   is that of :ref:`NA0p6 <hvt-s-na0p6>`, shape for shape, shown in
+   :numref:`fig-hvt-l-na0p6`.
 
 How it works
    The drawing is identical to :ref:`NA0p6 <hvt-s-na0p6>`. A well whose edge
@@ -580,21 +618,21 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - AnL
      - 76.0
-     - 67.0
-     - 67.0 to 67.0
-     - 56.9 to 83.8
+     - 67.1
+     - 67.1 to 67.1
+     - 57.0 to 83.9
      - 3.79, across regimes: not a test of :ref:`NT20 <hvt-s-nt20>`
    * - AnD
      - 62.9
-     - 61.7
-     - 61.7 to 61.7
-     - 52.4 to 77.1
-     - 3.49, across regimes: not a test of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 3.55, across regimes: not a test of :ref:`NT20 <hvt-s-nt20>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.3
-     - 56.9 to 87.9
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.9
@@ -604,9 +642,9 @@ Limits
      - –
    * - BD
      - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-na2:
@@ -622,6 +660,17 @@ NA2
          lead joins the well to a pad at 590, 2245 µm.
 
    NA2 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NA2.svg
+   :name: fig-hvt-l-na2
+   :alt: Two views of NA2 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; the dashed outline of the NAT layer; and the P+
+         ring round all. Metal: Metal1 over the contacts of the well and of
+         the P+ ring; the Metal5 lead to the east. A red line from the
+         centre to the east marks the cross-section.
+
+   NA2 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NA2: drawn parameters and position
    :name: tab-hvt-s-na2
@@ -658,7 +707,8 @@ NA2
 Purpose
    An uncovered strip of 2 µm between the well and NAT: the middle of the
    strip-width series. :numref:`fig-hvt-s-na2` shows the structure and
-   :numref:`tab-hvt-s-na2` lists what is drawn.
+   :numref:`tab-hvt-s-na2` lists what is drawn. :numref:`fig-hvt-l-na2`
+   shows it in the submitted layout.
 
 How it works
    NAT covers the termination zone from 2 µm outwards. A strip this wide is
@@ -706,21 +756,21 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - AnL
      - 76.0
-     - 67.0
-     - 67.0 to 67.0
-     - 56.9 to 83.8
+     - 67.1
+     - 67.1 to 67.1
+     - 57.0 to 83.9
      - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
-     - 61.7
-     - 61.7 to 61.7
-     - 52.4 to 77.1
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.3
-     - 56.9 to 87.9
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.9
@@ -730,9 +780,9 @@ Limits
      - –
    * - BD
      - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-na0p6c2:
@@ -748,6 +798,17 @@ NA0p6C2
          Metal5 lead joins the well to a pad at 290, 2995 µm.
 
    NA0p6C2 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NA0p6C2.svg
+   :name: fig-hvt-l-na0p6c2
+   :alt: Two views of NA0p6C2 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; the dashed outline of the NAT layer; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; the Metal5 lead to the east. A red line from
+         the centre to the east marks the cross-section.
+
+   NA0p6C2 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NA0p6C2: drawn parameters and position
    :name: tab-hvt-s-na0p6c2
@@ -786,6 +847,7 @@ Purpose
    corner of :ref:`NA0p6C0 <hvt-s-na0p6c0>` in the corner series under NAT.
    :numref:`fig-hvt-s-na0p6c2` shows the structure and
    :numref:`tab-hvt-s-na0p6c2` lists what is drawn.
+   :numref:`fig-hvt-l-na0p6c2` shows it in the submitted layout.
 
 How it works
    The cut takes 1.2 µm off each side, so the eight 135° vertices stand
@@ -831,34 +893,34 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - AnL
      - 76.0
-     - 53.7
-     - 53.7 to 53.7
-     - 45.6 to 67.1
+     - 53.8
+     - 53.8 to 53.8
+     - 45.7 to 67.2
      - 0.80 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
-     - 53.3
-     - 53.3 to 53.3
-     - 45.3 to 66.6
-     - 0.86 of :ref:`NA0p6 <hvt-s-na0p6>`
+     - 53.5
+     - 53.5 to 53.5
+     - 45.5 to 66.9
+     - 0.85 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 76.0
-     - 53.7
-     - 53.7 to 56.0
-     - 45.6 to 70.0
+     - 53.8
+     - 53.8 to 56.1
+     - 45.7 to 70.1
      - 0.80 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.8
-     - 56.0
+     - 56.1
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 53.3
-     - 53.3 to 53.3
-     - 45.3 to 66.6
-     - 0.87 of :ref:`NT20 <hvt-s-nt20>`
+     - 53.5
+     - 53.5 to 53.5
+     - 45.5 to 66.9
+     - 0.85 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-na0p6c4:
 
@@ -873,6 +935,17 @@ NA0p6C4
          Metal5 lead joins the well to a pad at 590, 2995 µm.
 
    NA0p6C4 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NA0p6C4.svg
+   :name: fig-hvt-l-na0p6c4
+   :alt: Two views of NA0p6C4 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; the dashed outline of the NAT layer; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; the Metal5 lead to the east. A red line from
+         the centre to the east marks the cross-section.
+
+   NA0p6C4 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NA0p6C4: drawn parameters and position
    :name: tab-hvt-s-na0p6c4
@@ -911,6 +984,7 @@ Purpose
    :ref:`NA0p6C0 <hvt-s-na0p6c0>` and the standard corner of :ref:`NA0p6
    <hvt-s-na0p6>`. :numref:`fig-hvt-s-na0p6c4` shows the structure and
    :numref:`tab-hvt-s-na0p6c4` lists what is drawn.
+   :numref:`fig-hvt-l-na0p6c4` shows it in the submitted layout.
 
 How it works
    The cut takes 2.3 µm off each side, so the eight 135° vertices stand
@@ -960,25 +1034,25 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - AnL
      - 76.0
-     - 61.1
-     - 61.1 to 61.1
-     - 51.9 to 76.4
+     - 61.2
+     - 61.2 to 61.2
+     - 52.0 to 76.5
      - 0.91 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
      - 59.8
      - 59.8 to 59.8
      - 50.8 to 74.8
-     - 0.97 of :ref:`NA0p6 <hvt-s-na0p6>`
+     - 0.95 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 76.0
-     - 61.1
-     - 61.1 to 64.0
-     - 51.9 to 80.0
+     - 61.2
+     - 61.2 to 64.1
+     - 52.0 to 80.1
      - 0.91 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.8
-     - 64.0
+     - 64.1
      - –
      - –
      - –
@@ -987,7 +1061,7 @@ Limits
      - 59.8
      - 59.8 to 59.8
      - 50.8 to 74.8
-     - 0.98 of :ref:`NT20 <hvt-s-nt20>`
+     - 0.95 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-na0p6t5:
 
@@ -1002,6 +1076,17 @@ NA0p6T5
          Metal5 lead joins the well to a pad at 1790, 3145 µm.
 
    NA0p6T5 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NA0p6T5.svg
+   :name: fig-hvt-l-na0p6t5
+   :alt: Two views of NA0p6T5 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; the dashed outline of the NAT layer; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; the Metal5 lead to the east. A red line from
+         the centre to the east marks the cross-section.
+
+   NA0p6T5 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NA0p6T5: drawn parameters and position
    :name: tab-hvt-s-na0p6t5
@@ -1040,6 +1125,7 @@ Purpose
    ring-distance series under NAT, with :ref:`NA0p6T10 <hvt-s-na0p6t10>` and
    :ref:`NA0p6 <hvt-s-na0p6>`. :numref:`fig-hvt-s-na0p6t5` shows the
    structure and :numref:`tab-hvt-s-na0p6t5` lists what is drawn.
+   :numref:`fig-hvt-l-na0p6t5` shows it in the submitted layout.
 
 How it works
    NAT runs from 0.6 µm to 0.5 µm short of the ring, 3.9 µm of silicon. If
@@ -1092,15 +1178,15 @@ Limits
      - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
-     - 62.2
-     - 62.2 to 62.2
-     - 52.9 to 77.8
-     - 1.01 of :ref:`NA0p6 <hvt-s-na0p6>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.3
-     - 56.9 to 87.9
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.8
@@ -1110,10 +1196,10 @@ Limits
      - –
    * - BD
      - 62.9
-     - 62.2
-     - 62.2 to 62.2
-     - 52.9 to 77.8
-     - 1.02 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-na1:
 
@@ -1128,6 +1214,17 @@ NA1
          lead joins the well to a pad at 290, 3295 µm.
 
    NA1 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NA1.svg
+   :name: fig-hvt-l-na1
+   :alt: Two views of NA1 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; the dashed outline of the NAT layer; and the P+
+         ring round all. Metal: Metal1 over the contacts of the well and of
+         the P+ ring; the Metal5 lead to the east. A red line from the
+         centre to the east marks the cross-section.
+
+   NA1 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NA1: drawn parameters and position
    :name: tab-hvt-s-na1
@@ -1165,6 +1262,7 @@ Purpose
    Widens the uncovered strip between the well and NAT to 1 µm: the first
    step of the strip-width series. :numref:`fig-hvt-s-na1` shows the
    structure and :numref:`tab-hvt-s-na1` lists what is drawn.
+   :numref:`fig-hvt-l-na1` shows it in the submitted layout.
 
 How it works
    NAT covers the termination zone from 1 µm outwards. If the foundry
@@ -1216,34 +1314,34 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - AnL
      - 76.0
-     - 67.0
-     - 67.0 to 67.0
-     - 56.9 to 83.8
+     - 67.1
+     - 67.1 to 67.1
+     - 57.0 to 83.9
      - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
-     - 62.2
-     - 62.2 to 62.2
-     - 52.9 to 77.8
-     - 1.01 of :ref:`NA0p6 <hvt-s-na0p6>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.2
-     - 56.9 to 87.8
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.8
-     - 70.2
+     - 70.3
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 62.2
-     - 62.2 to 62.2
-     - 52.9 to 77.8
-     - 1.02 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-na4:
 
@@ -1258,6 +1356,17 @@ NA4
          lead joins the well to a pad at 590, 3295 µm.
 
    NA4 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NA4.svg
+   :name: fig-hvt-l-na4
+   :alt: Two views of NA4 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; the dashed outline of the NAT layer; and the P+
+         ring round all. Metal: Metal1 over the contacts of the well and of
+         the P+ ring; the Metal5 lead to the east. A red line from the
+         centre to the east marks the cross-section.
+
+   NA4 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NA4: drawn parameters and position
    :name: tab-hvt-s-na4
@@ -1294,7 +1403,8 @@ NA4
 Purpose
    The widest uncovered strip, 4 µm: the end of the strip-width series.
    :numref:`fig-hvt-s-na4` shows the structure and :numref:`tab-hvt-s-na4`
-   lists what is drawn.
+   lists what is drawn. :numref:`fig-hvt-l-na4` shows it in the submitted
+   layout.
 
 How it works
    NAT covers the termination zone from 4 µm outwards. Under assumption B
@@ -1346,21 +1456,21 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - AnL
      - 76.0
-     - 67.0
-     - 67.0 to 67.0
-     - 56.9 to 83.8
+     - 67.1
+     - 67.1 to 67.1
+     - 57.0 to 83.9
      - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
-     - 61.7
-     - 61.7 to 61.7
-     - 52.4 to 77.1
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.3
-     - 56.9 to 87.9
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.9
@@ -1370,9 +1480,9 @@ Limits
      - –
    * - BD
      - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-na0p6l:
@@ -1389,6 +1499,17 @@ NA0p6L
          µm.
 
    NA0p6L in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NA0p6L.svg
+   :name: fig-hvt-l-na0p6l
+   :alt: Two views of NA0p6L from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; the dashed outline of the NAT layer; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; the Metal5 lead to the east. A red line from
+         the centre to the east marks the cross-section.
+
+   NA0p6L in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NA0p6L: drawn parameters and position
    :name: tab-hvt-s-na0p6l
@@ -1426,6 +1547,7 @@ Purpose
    Shows whether the Metal5 lead changes a well under NAT, where no P-well
    shields the surface from it. :numref:`fig-hvt-s-na0p6l` shows the
    structure and :numref:`tab-hvt-s-na0p6l` lists what is drawn.
+   :numref:`fig-hvt-l-na0p6l` shows it in the submitted layout.
 
 How it works
    The lead is at the well's voltage, 5.76 µm above the silicon. Over bare
@@ -1473,34 +1595,34 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - AnL
      - 76.0
-     - 67.0
-     - 67.0 to 67.0
-     - 56.9 to 83.8
+     - 67.1
+     - 67.1 to 67.1
+     - 57.0 to 83.9
      - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
-     - 62.2
-     - 62.2 to 62.2
-     - 52.9 to 77.8
-     - 1.01 of :ref:`NA0p6 <hvt-s-na0p6>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.2
-     - 56.9 to 87.8
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.8
-     - 70.2
+     - 70.3
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 62.2
-     - 62.2 to 62.2
-     - 52.9 to 77.8
-     - 1.02 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-na0p6c:
 
@@ -1552,7 +1674,9 @@ Purpose
    A third copy of :ref:`NA0p6 <hvt-s-na0p6>`, about 2.9 mm north of it, for
    the spread and any gradient along the die of a well under NAT.
    :numref:`fig-hvt-s-na0p6c` shows the structure and
-   :numref:`tab-hvt-s-na0p6c` lists what is drawn.
+   :numref:`tab-hvt-s-na0p6c` lists what is drawn. Its layout is that of
+   :ref:`NA0p6 <hvt-s-na0p6>`, shape for shape, shown in
+   :numref:`fig-hvt-l-na0p6`.
 
 How it works
    The drawing is identical to :ref:`NA0p6 <hvt-s-na0p6>`. Implant doses,
@@ -1605,34 +1729,34 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - AnL
      - 76.0
-     - 67.0
-     - 67.0 to 67.0
-     - 56.9 to 83.8
+     - 67.1
+     - 67.1 to 67.1
+     - 57.0 to 83.9
      - 3.79, across regimes: not a test of :ref:`NT20 <hvt-s-nt20>`
    * - AnD
      - 62.9
-     - 62.2
-     - 62.2 to 62.2
-     - 52.9 to 77.8
-     - 3.51, across regimes: not a test of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 3.55, across regimes: not a test of :ref:`NT20 <hvt-s-nt20>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.2
-     - 56.9 to 87.8
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.8
-     - 70.2
+     - 70.3
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 62.2
-     - 62.2 to 62.2
-     - 52.9 to 77.8
-     - 1.02 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-na0p6c0b:
 
@@ -1684,6 +1808,8 @@ Purpose
    A second copy of :ref:`NA0p6C0 <hvt-s-na0p6c0>`, about 3 mm north of it:
    the spread of a square corner under NAT. :numref:`fig-hvt-s-na0p6c0b`
    shows the structure and :numref:`tab-hvt-s-na0p6c0b` lists what is drawn.
+   Its layout is that of :ref:`NA0p6C0 <hvt-s-na0p6c0>`, shape for shape,
+   shown in :numref:`fig-hvt-l-na0p6c0`.
 
 How it works
    The drawing is identical to :ref:`NA0p6C0 <hvt-s-na0p6c0>`. A vertex
@@ -1731,31 +1857,31 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - AnL
      - 76.0
-     - 46.1
-     - 46.1 to 46.1
-     - 39.2 to 57.6
+     - 46.5
+     - 46.5 to 46.5
+     - 39.5 to 58.1
      - 0.69 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
-     - 46.0
-     - 46.0 to 46.0
-     - 39.1 to 57.5
-     - 0.75 of :ref:`NA0p6 <hvt-s-na0p6>`
+     - 46.5
+     - 46.5 to 46.5
+     - 39.5 to 58.1
+     - 0.74 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 76.0
-     - 46.1
-     - 46.1 to 48.0
-     - 39.2 to 60.0
+     - 46.5
+     - 46.5 to 48.4
+     - 39.5 to 60.5
      - 0.69 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.8
-     - 48.0
+     - 48.4
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 46.0
-     - 46.0 to 46.0
-     - 39.1 to 57.5
-     - 0.75 of :ref:`NT20 <hvt-s-nt20>`
+     - 46.5
+     - 46.5 to 46.5
+     - 39.5 to 58.1
+     - 0.74 of :ref:`NT20 <hvt-s-nt20>`

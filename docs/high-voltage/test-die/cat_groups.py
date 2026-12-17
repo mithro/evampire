@@ -62,8 +62,8 @@ GROUPS = {
                "A square corner is simulated as a cylinder of 1 µm radius, "
                "a thin post far smaller than the depletion region, so its "
                "prediction is probably pessimistic. The sections of "
-               ":numref:`tab-hvt-mc-radius` at 2 µm and 4 µm are the corner "
-               "predictions of {NC2} and {NC4} themselves. The simulation "
+               ":numref:`tab-hvt-mc-radius` are the corner predictions of "
+               "{NC0}, {NC2}, {NC4}, {NT20} and {NC15} themselves. The simulation "
                "has one section for every size of well, so {NH10} and "
                "{NH35} share the prediction of {NT20}."),
     "pwell": dict(
@@ -237,7 +237,7 @@ GROUPS = {
         limits="Rule NW.2b forbids a gap below 1.4 µm. The simulation ends "
                "its ionisation path at a ring, so the ring predictions are "
                "the weakest on the die. Under A, {NR3_1p5} and {NR5_1p4} "
-               "are not resolved, and two five-ring cases with oxide "
+               "are not resolved, and three five-ring cases with oxide "
                "charge gave no result; the tables of the entries mark "
                "them. Rings under NAT are in the "
                ":doc:`group of their own <nat-rings>`, and rings with a pad "
@@ -258,8 +258,8 @@ GROUPS = {
              "plain well, and every member equals {NT20}.",
         limits="Every uncovered strip is 0.6 µm wide, and a structure with "
                "more rings has more of them; the structures cannot tell "
-               "which strip failed. One corner section of {NAR5_2} is not "
-               "resolved, and the table of its entry marks it."),
+               "which strip failed. The edge section of {NAR5_2} with oxide "
+               "charge gave no result, and the table of its entry marks it."),
     "contact": dict(
         file="contacted-rings", title="Contacted rings",
         what="A contacted ring has an N+ contact on ring 1 and a second "

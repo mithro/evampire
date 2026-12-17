@@ -76,6 +76,17 @@ NP1
 
    NP1 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NP1.svg
+   :name: fig-hvt-l-np1
+   :alt: Two views of NP1 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; a polysilicon plate over its edge; and the P+ ring
+         round all. Metal: Metal1 over the contacts of the well and of the
+         P+ ring; the Metal5 lead to the east. A red line from the centre to
+         the east marks the cross-section.
+
+   NP1 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NP1: drawn parameters and position
    :name: tab-hvt-s-np1
    :header-rows: 1
@@ -111,7 +122,8 @@ NP1
 Purpose
    The shortest polysilicon plate: 1 µm beyond the well edge.
    :numref:`fig-hvt-s-np1` shows the structure and :numref:`tab-hvt-s-np1`
-   lists what is drawn.
+   lists what is drawn. :numref:`fig-hvt-l-np1` shows it in the submitted
+   layout.
 
 How it works
    Polysilicon lies on the trench oxide, 0.32 µm from the silicon, so it
@@ -159,22 +171,22 @@ Limits
      - 0.98 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 86.8
-     - 81.7
-     - 81.7 to 82.1
-     - 69.4 to 102.6
+     - 81.8
+     - 81.8 to 82.2
+     - 69.5 to 102.8
      - 1.22 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 87.3
-     - 82.1
+     - 82.2
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 59.6
-     - 59.6 to 59.6
-     - 50.7 to 74.5
-     - 0.97 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-np2:
 
@@ -189,6 +201,17 @@ NP2
          A Metal5 lead joins the well to a pad at 290, 1345 µm.
 
    NP2 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NP2.svg
+   :name: fig-hvt-l-np2
+   :alt: Two views of NP2 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; a polysilicon plate over its edge; and the P+ ring
+         round all. Metal: Metal1 over the contacts of the well and of the
+         P+ ring; the Metal5 lead to the east. A red line from the centre to
+         the east marks the cross-section.
+
+   NP2 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NP2: drawn parameters and position
    :name: tab-hvt-s-np2
@@ -225,7 +248,8 @@ NP2
 Purpose
    A polysilicon plate of 2 µm, the middle of the polysilicon series.
    :numref:`fig-hvt-s-np2` shows the structure and :numref:`tab-hvt-s-np2`
-   lists what is drawn.
+   lists what is drawn. :numref:`fig-hvt-l-np2` shows it in the submitted
+   layout.
 
 How it works
    The plate holds the first 2 µm of surface at nearly the well's potential.
@@ -279,49 +303,49 @@ Limits
      - –
    * - BL
      - 90.0
-     - 84.8
-     - 76.2 to 102.0
-     - 64.8 to 127.5
+     - 84.9
+     - 76.3 to 102.2
+     - 64.9 to 127.8
      - 1.27 of :ref:`NT20 <hvt-s-nt20>`
    * - BLhi
      - 79.3
-     - 76.2
+     - 76.3
      - –
      - –
      - –
    * - BLlo
      - 113.2
-     - 102.0
+     - 102.2
      - –
      - –
      - –
    * - BLq
      - 90.4
-     - 85.2
+     - 85.3
      - –
      - –
      - –
    * - BLq3
      - 91.3
-     - 85.9
+     - 86.0
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 61.2
-     - 60.0 to 61.2
-     - 51.0 to 76.5
+     - 62.9
+     - 62.5 to 62.9
+     - 53.1 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BDhi
      - 62.9
-     - 60.0
+     - 62.9
      - –
      - –
      - –
    * - BDlo
      - 62.5
-     - 61.0
+     - 62.5
      - –
      - –
      - –
@@ -339,6 +363,17 @@ NP4
          A Metal5 lead joins the well to a pad at 590, 1345 µm.
 
    NP4 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NP4.svg
+   :name: fig-hvt-l-np4
+   :alt: Two views of NP4 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; a polysilicon plate over its edge; and the P+ ring
+         round all. Metal: Metal1 over the contacts of the well and of the
+         P+ ring; the Metal5 lead to the east. A red line from the centre to
+         the east marks the cross-section.
+
+   NP4 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NP4: drawn parameters and position
    :name: tab-hvt-s-np4
@@ -375,7 +410,8 @@ NP4
 Purpose
    A polysilicon plate of 4 µm, most of the depletion width.
    :numref:`fig-hvt-s-np4` shows the structure and :numref:`tab-hvt-s-np4`
-   lists what is drawn.
+   lists what is drawn. :numref:`fig-hvt-l-np4` shows it in the submitted
+   layout.
 
 How it works
    The plate depletes nearly the whole width that the region would reach
@@ -430,22 +466,22 @@ Limits
      - 0.98 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 94.4
-     - 89.2
-     - 89.2 to 89.5
-     - 75.8 to 111.9
+     - 89.4
+     - 89.4 to 89.7
+     - 76.0 to 112.1
      - 1.33 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 94.7
-     - 89.5
+     - 89.7
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 60.8
-     - 60.8 to 60.8
-     - 51.7 to 76.0
-     - 0.99 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nm1-3:
 
@@ -460,6 +496,17 @@ NM1_3
          Metal5 lead joins the well to a pad at 890, 1345 µm.
 
    NM1_3 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NM1_3.svg
+   :name: fig-hvt-l-nm1-3
+   :alt: Two views of NM1_3 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; Metal1 plate over
+         the well edge; the Metal5 lead to the east. A red line from the
+         centre to the east marks the cross-section.
+
+   NM1_3 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NM1_3: drawn parameters and position
    :name: tab-hvt-s-nm1-3
@@ -496,7 +543,8 @@ NM1_3
 Purpose
    A Metal1 plate of 3 µm beyond the well edge, the second step of the
    Metal1 series. :numref:`fig-hvt-s-nm1-3` shows the structure and
-   :numref:`tab-hvt-s-nm1-3` lists what is drawn.
+   :numref:`tab-hvt-s-nm1-3` lists what is drawn. :numref:`fig-hvt-l-nm1-3`
+   shows it in the submitted layout.
 
 How it works
    Metal1 lies over 1.18 µm of oxide. Its hold on the surface is about a
@@ -541,21 +589,21 @@ Limits
      - 0.99 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 88.5
-     - 83.2
-     - 83.2 to 83.7
-     - 70.7 to 104.6
+     - 83.3
+     - 83.3 to 83.8
+     - 70.8 to 104.8
      - 1.24 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 89.0
-     - 83.7
+     - 83.8
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nm1-6:
@@ -571,6 +619,17 @@ NM1_6
          Metal5 lead joins the well to a pad at 1190, 1345 µm.
 
    NM1_6 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NM1_6.svg
+   :name: fig-hvt-l-nm1-6
+   :alt: Two views of NM1_6 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; Metal1 plate over
+         the well edge; the Metal5 lead to the east. A red line from the
+         centre to the east marks the cross-section.
+
+   NM1_6 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NM1_6: drawn parameters and position
    :name: tab-hvt-s-nm1-6
@@ -608,6 +667,7 @@ Purpose
    The Metal1 plate of middle length, 6 µm: the plate that every other
    Metal1 structure on the die repeats. :numref:`fig-hvt-s-nm1-6` shows the
    structure and :numref:`tab-hvt-s-nm1-6` lists what is drawn.
+   :numref:`fig-hvt-l-nm1-6` shows it in the submitted layout.
 
 How it works
    The plate, at the well's voltage over 1.18 µm of oxide, depletes the
@@ -661,49 +721,49 @@ Limits
      - –
    * - BL
      - 90.2
-     - 84.8
-     - 75.7 to 105.8
-     - 64.3 to 132.2
+     - 85.0
+     - 75.8 to 105.9
+     - 64.4 to 132.4
      - 1.27 of :ref:`NT20 <hvt-s-nt20>`
    * - BLhi
      - 78.8
-     - 75.7
+     - 75.8
      - –
      - –
      - –
    * - BLlo
      - 117.7
-     - 105.8
+     - 105.9
      - –
      - –
      - –
    * - BLq
      - 90.8
-     - 85.4
+     - 85.5
      - –
      - –
      - –
    * - BLq3
      - 92.0
-     - 86.6
+     - 86.7
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 59.6
-     - 59.5 to 61.0
-     - 50.6 to 76.2
-     - 0.97 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.5 to 62.9
+     - 53.1 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BDhi
      - 62.9
-     - 59.5
+     - 62.9
      - –
      - –
      - –
    * - BDlo
      - 62.5
-     - 61.0
+     - 62.5
      - –
      - –
      - –
@@ -721,6 +781,17 @@ NM1_10
          Metal5 lead joins the well to a pad at 1490, 1345 µm.
 
    NM1_10 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NM1_10.svg
+   :name: fig-hvt-l-nm1-10
+   :alt: Two views of NM1_10 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; Metal1 plate over
+         the well edge; the Metal5 lead to the east. A red line from the
+         centre to the east marks the cross-section.
+
+   NM1_10 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NM1_10: drawn parameters and position
    :name: tab-hvt-s-nm1-10
@@ -758,6 +829,7 @@ Purpose
    The longest Metal1 plate, 10 µm: shows whether the gain stops once the
    plate passes the depletion width. :numref:`fig-hvt-s-nm1-10` shows the
    structure and :numref:`tab-hvt-s-nm1-10` lists what is drawn.
+   :numref:`fig-hvt-l-nm1-10` shows it in the submitted layout.
 
 How it works
    The surface under the first 5 µm to 6 µm is already depleted by the
@@ -802,22 +874,22 @@ Limits
      - 0.99 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 90.6
-     - 85.2
-     - 85.2 to 85.9
-     - 72.4 to 107.4
+     - 85.3
+     - 85.3 to 86.0
+     - 72.5 to 107.5
      - 1.27 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 91.3
-     - 85.9
+     - 86.0
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 60.8
-     - 60.8 to 60.8
-     - 51.7 to 76.0
-     - 0.99 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nm2-6:
 
@@ -832,6 +904,18 @@ NM2_6
          Metal5 lead joins the well to a pad at 1790, 1345 µm.
 
    NM2_6 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NM2_6.svg
+   :name: fig-hvt-l-nm2-6
+   :alt: Two views of NM2_6 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; Metal2 plate over
+         the well edge, with the Metal1 under the Metal2 as a dashed
+         outline; the Metal5 lead to the east. A red line from the centre to
+         the east marks the cross-section.
+
+   NM2_6 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NM2_6: drawn parameters and position
    :name: tab-hvt-s-nm2-6
@@ -868,7 +952,8 @@ NM2_6
 Purpose
    A Metal2 plate of 6 µm: the same length as :ref:`NM1_6 <hvt-s-nm1-6>`
    over twice the oxide. :numref:`fig-hvt-s-nm2-6` shows the structure and
-   :numref:`tab-hvt-s-nm2-6` lists what is drawn.
+   :numref:`tab-hvt-s-nm2-6` lists what is drawn. :numref:`fig-hvt-l-nm2-6`
+   shows it in the submitted layout.
 
 How it works
    Over 2.33 µm of oxide the plate couples to the surface half as strongly
@@ -912,21 +997,21 @@ Limits
      - 0.99 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 87.4
-     - 82.1
-     - 82.1 to 82.8
-     - 69.8 to 103.5
+     - 82.2
+     - 82.2 to 82.9
+     - 69.9 to 103.6
      - 1.23 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 88.1
-     - 82.8
+     - 82.9
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nm2-12:
@@ -942,6 +1027,18 @@ NM2_12
          Metal5 lead joins the well to a pad at 290, 1495 µm.
 
    NM2_12 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NM2_12.svg
+   :name: fig-hvt-l-nm2-12
+   :alt: Two views of NM2_12 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; Metal2 plate over
+         the well edge, with the Metal1 under the Metal2 as a dashed
+         outline; the Metal5 lead to the east. A red line from the centre to
+         the east marks the cross-section.
+
+   NM2_12 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NM2_12: drawn parameters and position
    :name: tab-hvt-s-nm2-12
@@ -979,6 +1076,7 @@ Purpose
    A Metal2 plate of 12 µm: tests whether length makes up for the thicker
    oxide. :numref:`fig-hvt-s-nm2-12` shows the structure and
    :numref:`tab-hvt-s-nm2-12` lists what is drawn.
+   :numref:`fig-hvt-l-nm2-12` shows it in the submitted layout.
 
 How it works
    A weakly coupled plate spreads the surface potential over a longer
@@ -1025,22 +1123,22 @@ Limits
      - 0.99 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 87.6
-     - 82.3
-     - 82.3 to 83.0
-     - 70.0 to 103.8
+     - 82.4
+     - 82.4 to 83.1
+     - 70.0 to 103.9
      - 1.23 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 88.4
-     - 83.0
+     - 83.1
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 60.8
-     - 60.8 to 60.8
-     - 51.7 to 76.0
-     - 0.99 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-npm12:
 
@@ -1056,6 +1154,19 @@ NPM12
          joins the well to a pad at 590, 1495 µm.
 
    NPM12 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NPM12.svg
+   :name: fig-hvt-l-npm12
+   :alt: Two views of NPM12 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; a polysilicon plate over its edge; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; Metal1 and Metal2 plate over the well edge,
+         with the Metal1 under the Metal2 as a dashed outline; the Metal5
+         lead to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   NPM12 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NPM12: drawn parameters and position
    :name: tab-hvt-s-npm12
@@ -1096,7 +1207,8 @@ NPM12
 Purpose
    A stepped plate of three layers: polysilicon to 2 µm, Metal1 to 5 µm and
    Metal2 to 9 µm. :numref:`fig-hvt-s-npm12` shows the structure and
-   :numref:`tab-hvt-s-npm12` lists what is drawn.
+   :numref:`tab-hvt-s-npm12` lists what is drawn. :numref:`fig-hvt-l-npm12`
+   shows it in the submitted layout.
 
 How it works
    Each layer ends where the next, over thicker oxide, takes over. The
@@ -1153,21 +1265,21 @@ Limits
      - 0.98 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 92.4
-     - 87.1
-     - 87.1 to 87.6
-     - 74.0 to 109.5
+     - 87.3
+     - 87.3 to 87.8
+     - 74.2 to 109.8
      - 1.30 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 92.9
-     - 87.6
+     - 87.8
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nm1-6b:
@@ -1220,7 +1332,9 @@ Purpose
    A second copy of the Metal1 plate of 6 µm, one of the three plated wells
    whose ratio to the plain wells is the first breakdown ratio of the
    deep-layer question. :numref:`fig-hvt-s-nm1-6b` shows the structure and
-   :numref:`tab-hvt-s-nm1-6b` lists what is drawn.
+   :numref:`tab-hvt-s-nm1-6b` lists what is drawn. Its layout is that of
+   :ref:`NM1_6 <hvt-s-nm1-6>`, shape for shape, shown in
+   :numref:`fig-hvt-l-nm1-6`.
 
 How it works
    The drawing is identical to :ref:`NM1_6 <hvt-s-nm1-6>`. A plate raises
@@ -1271,22 +1385,22 @@ Limits
      - 0.99 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 90.2
-     - 84.8
-     - 84.8 to 85.4
-     - 72.1 to 106.8
+     - 85.0
+     - 85.0 to 85.5
+     - 72.2 to 106.9
      - 1.27 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 90.8
-     - 85.4
+     - 85.5
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 60.1
-     - 60.1 to 60.1
-     - 51.1 to 75.1
-     - 0.98 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nm1-6l:
 
@@ -1302,6 +1416,17 @@ NM1_6L
          890, 2095 µm.
 
    NM1_6L in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NM1_6L.svg
+   :name: fig-hvt-l-nm1-6l
+   :alt: Two views of NM1_6L from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; Metal1 plate over
+         the well edge; the Metal5 lead to the east. A red line from the
+         centre to the east marks the cross-section.
+
+   NM1_6L in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NM1_6L: drawn parameters and position
    :name: tab-hvt-s-nm1-6l
@@ -1339,6 +1464,7 @@ Purpose
    Shows whether the Metal5 lead changes a well that has a Metal1 plate.
    :numref:`fig-hvt-s-nm1-6l` shows the structure and
    :numref:`tab-hvt-s-nm1-6l` lists what is drawn.
+   :numref:`fig-hvt-l-nm1-6l` shows it in the submitted layout.
 
 How it works
    The Metal1 plate lies between the lead and the silicon over the first 6
@@ -1384,22 +1510,22 @@ Limits
      - 0.99 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 90.2
-     - 84.8
-     - 84.8 to 85.4
-     - 72.1 to 106.8
+     - 85.0
+     - 85.0 to 85.5
+     - 72.2 to 106.9
      - 1.27 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 90.8
-     - 85.4
+     - 85.5
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 60.1
-     - 60.1 to 60.1
-     - 51.1 to 75.1
-     - 0.98 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nm1-6c0:
 
@@ -1414,6 +1540,17 @@ NM1_6C0
          joins the well to a pad at 1190, 2095 µm.
 
    NM1_6C0 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NM1_6C0.svg
+   :name: fig-hvt-l-nm1-6c0
+   :alt: Two views of NM1_6C0 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; Metal1 plate over
+         the well edge; the Metal5 lead to the east. A red line from the
+         centre to the east marks the cross-section.
+
+   NM1_6C0 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NM1_6C0: drawn parameters and position
    :name: tab-hvt-s-nm1-6c0
@@ -1452,6 +1589,7 @@ Purpose
    must have vertices, so this is the practical form of the corner question.
    :numref:`fig-hvt-s-nm1-6c0` shows the structure and
    :numref:`tab-hvt-s-nm1-6c0` lists what is drawn.
+   :numref:`fig-hvt-l-nm1-6c0` shows it in the submitted layout.
 
 How it works
    The Metal1 plate follows the square outline and extends 6 µm beyond each
@@ -1504,22 +1642,22 @@ Limits
      - 0.99 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 90.2
-     - 63.6
-     - 63.6 to 65.9
-     - 54.1 to 82.4
-     - 0.95 of :ref:`NT20 <hvt-s-nt20>`
+     - 64.1
+     - 64.1 to 66.4
+     - 54.5 to 83.0
+     - 0.96 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 90.8
-     - 65.9
+     - 66.4
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 63.3
+     - 63.8
      - 62.9 to 62.9
      - 53.5 to 78.6
-     - 1.03 of :ref:`NT20 <hvt-s-nt20>`
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nm1-15:
 
@@ -1534,6 +1672,17 @@ NM1_15
          Metal5 lead joins the well to a pad at 890, 3295 µm.
 
    NM1_15 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NM1_15.svg
+   :name: fig-hvt-l-nm1-15
+   :alt: Two views of NM1_15 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; Metal1 plate over
+         the well edge; the Metal5 lead to the east. A red line from the
+         centre to the east marks the cross-section.
+
+   NM1_15 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NM1_15: drawn parameters and position
    :name: tab-hvt-s-nm1-15
@@ -1572,6 +1721,7 @@ Purpose
    anything once the plate's end keeps its distance from the P+ ring.
    :numref:`fig-hvt-s-nm1-15` shows the structure and
    :numref:`tab-hvt-s-nm1-15` lists what is drawn.
+   :numref:`fig-hvt-l-nm1-15` shows it in the submitted layout.
 
 How it works
    The P+ ring is 30 µm out, so the plate's end stays 15 µm from it, as the
@@ -1619,21 +1769,21 @@ Limits
      - 0.99 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 90.7
-     - 85.3
-     - 85.3 to 85.9
-     - 72.5 to 107.4
+     - 85.4
+     - 85.4 to 86.0
+     - 72.6 to 107.5
      - 1.27 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 91.3
-     - 85.9
+     - 86.0
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nm2-3:
@@ -1649,6 +1799,18 @@ NM2_3
          Metal5 lead joins the well to a pad at 1190, 3295 µm.
 
    NM2_3 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NM2_3.svg
+   :name: fig-hvt-l-nm2-3
+   :alt: Two views of NM2_3 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; Metal2 plate over
+         the well edge, with the Metal1 under the Metal2 as a dashed
+         outline; the Metal5 lead to the east. A red line from the centre to
+         the east marks the cross-section.
+
+   NM2_3 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NM2_3: drawn parameters and position
    :name: tab-hvt-s-nm2-3
@@ -1686,7 +1848,8 @@ Purpose
    The shortest Metal2 plate, 3 µm: the rising part of the Metal2 length
    series, below the lengths from which the simulation predicts no further
    gain. :numref:`fig-hvt-s-nm2-3` shows the structure and
-   :numref:`tab-hvt-s-nm2-3` lists what is drawn.
+   :numref:`tab-hvt-s-nm2-3` lists what is drawn. :numref:`fig-hvt-l-nm2-3`
+   shows it in the submitted layout.
 
 How it works
    Over 2.33 µm of oxide the plate couples to the surface about half as
@@ -1735,21 +1898,21 @@ Limits
      - 0.99 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 86.6
-     - 78.9
-     - 78.9 to 81.9
-     - 67.1 to 102.4
+     - 79.0
+     - 79.0 to 82.0
+     - 67.1 to 102.5
      - 1.18 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 87.2
-     - 81.9
+     - 82.0
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-np6:
@@ -1765,6 +1928,17 @@ NP6
          A Metal5 lead joins the well to a pad at 1490, 3295 µm.
 
    NP6 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NP6.svg
+   :name: fig-hvt-l-np6
+   :alt: Two views of NP6 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; a polysilicon plate over its edge; and the P+ ring
+         round all. Metal: Metal1 over the contacts of the well and of the
+         P+ ring; the Metal5 lead to the east. A red line from the centre to
+         the east marks the cross-section.
+
+   NP6 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NP6: drawn parameters and position
    :name: tab-hvt-s-np6
@@ -1802,6 +1976,7 @@ Purpose
    The longest polysilicon plate, 6 µm: whether polysilicon gains beyond 4
    µm, and what its oxide holds over a longer edge. :numref:`fig-hvt-s-np6`
    shows the structure and :numref:`tab-hvt-s-np6` lists what is drawn.
+   :numref:`fig-hvt-l-np6` shows it in the submitted layout.
 
 How it works
    The plate reaches past the unaided depletion width. At its end the
@@ -1854,22 +2029,22 @@ Limits
      - 0.98 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 96.4
-     - 91.3
-     - 91.3 to 91.6
-     - 77.6 to 114.5
+     - 91.4
+     - 91.4 to 91.7
+     - 77.7 to 114.6
      - 1.36 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 96.7
-     - 91.6
+     - 91.7
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 60.3
-     - 60.3 to 60.3
-     - 51.3 to 75.4
-     - 0.99 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nm12:
 
@@ -1885,6 +2060,18 @@ NM12
          1790, 3295 µm.
 
    NM12 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NM12.svg
+   :name: fig-hvt-l-nm12
+   :alt: Two views of NM12 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; and the P+ ring round all. Metal: Metal1 over the
+         contacts of the well and of the P+ ring; Metal1 and Metal2 plate
+         over the well edge, with the Metal1 under the Metal2 as a dashed
+         outline; the Metal5 lead to the east. A red line from the centre to
+         the east marks the cross-section.
+
+   NM12 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NM12: drawn parameters and position
    :name: tab-hvt-s-nm12
@@ -1924,6 +2111,7 @@ Purpose
    A stepped plate of two metals on a plain well: Metal1 to 5 µm and Metal2
    to 9 µm, with no polysilicon and no NAT. :numref:`fig-hvt-s-nm12` shows
    the structure and :numref:`tab-hvt-s-nm12` lists what is drawn.
+   :numref:`fig-hvt-l-nm12` shows it in the submitted layout.
 
 How it works
    Each layer ends where the next, over thicker oxide, takes over, so the
@@ -1973,21 +2161,21 @@ Limits
      - 0.99 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 90.1
-     - 84.8
-     - 84.8 to 85.3
-     - 72.1 to 106.6
+     - 84.9
+     - 84.9 to 85.4
+     - 72.2 to 106.8
      - 1.27 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 90.7
-     - 85.3
+     - 85.4
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nm1-1p5:
@@ -2003,6 +2191,17 @@ NM1_1p5
          µm. A Metal5 lead joins the well to a pad at 590, 3445 µm.
 
    NM1_1p5 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NM1_1p5.svg
+   :name: fig-hvt-l-nm1-1p5
+   :alt: Two views of NM1_1p5 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; Metal1 plate over
+         the well edge; the Metal5 lead to the east. A red line from the
+         centre to the east marks the cross-section.
+
+   NM1_1p5 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NM1_1p5: drawn parameters and position
    :name: tab-hvt-s-nm1-1p5
@@ -2040,6 +2239,7 @@ Purpose
    The shortest Metal1 plate, 1.5 µm: the rising part of the Metal1 length
    series, below :ref:`NM1_3 <hvt-s-nm1-3>`. :numref:`fig-hvt-s-nm1-1p5`
    shows the structure and :numref:`tab-hvt-s-nm1-1p5` lists what is drawn.
+   :numref:`fig-hvt-l-nm1-1p5` shows it in the submitted layout.
 
 How it works
    Metal1 lies over 1.18 µm of oxide, so a plate of 1.5 µm reaches little
@@ -2090,22 +2290,22 @@ Limits
      - 0.99 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 86.6
-     - 81.5
-     - 81.5 to 82.0
-     - 69.3 to 102.5
+     - 81.6
+     - 81.6 to 82.1
+     - 69.4 to 102.6
      - 1.22 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 87.2
-     - 82.0
+     - 82.1
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 60.2
-     - 60.2 to 60.2
-     - 51.2 to 75.2
-     - 0.98 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nm1-6c:
 
@@ -2158,7 +2358,9 @@ Purpose
    <hvt-s-nm1-6>` and 1.8 mm north of :ref:`NM1_6b <hvt-s-nm1-6b>`: the
    plated half of the deep-layer ratio sampled across the die.
    :numref:`fig-hvt-s-nm1-6c` shows the structure and
-   :numref:`tab-hvt-s-nm1-6c` lists what is drawn.
+   :numref:`tab-hvt-s-nm1-6c` lists what is drawn. Its layout is that of
+   :ref:`NM1_6 <hvt-s-nm1-6>`, shape for shape, shown in
+   :numref:`fig-hvt-l-nm1-6`.
 
 How it works
    The drawing is identical to :ref:`NM1_6 <hvt-s-nm1-6>`. A gradient along
@@ -2213,22 +2415,22 @@ Limits
      - 0.99 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 90.2
-     - 84.8
-     - 84.8 to 85.4
-     - 72.1 to 106.8
+     - 85.0
+     - 85.0 to 85.5
+     - 72.2 to 106.9
      - 1.27 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 90.8
-     - 85.4
+     - 85.5
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 60.1
-     - 60.1 to 60.1
-     - 51.1 to 75.1
-     - 0.98 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-np4b:
 
@@ -2279,7 +2481,9 @@ NP4b
 Purpose
    A second copy of the polysilicon plate :ref:`NP4 <hvt-s-np4>`, far to the
    north: the spread of a plate over thin oxide. :numref:`fig-hvt-s-np4b`
-   shows the structure and :numref:`tab-hvt-s-np4b` lists what is drawn.
+   shows the structure and :numref:`tab-hvt-s-np4b` lists what is drawn. Its
+   layout is that of :ref:`NP4 <hvt-s-np4>`, shape for shape, shown in
+   :numref:`fig-hvt-l-np4`.
 
 How it works
    The drawing is identical to :ref:`NP4 <hvt-s-np4>`. A plate over 0.32 µm
@@ -2332,22 +2536,22 @@ Limits
      - 0.98 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 94.4
-     - 89.2
-     - 89.2 to 89.5
-     - 75.8 to 111.9
+     - 89.4
+     - 89.4 to 89.7
+     - 76.0 to 112.1
      - 1.33 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 94.7
-     - 89.5
+     - 89.7
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 60.3
-     - 60.3 to 60.3
-     - 51.3 to 75.4
-     - 0.99 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nm2-12b:
 
@@ -2399,7 +2603,9 @@ Purpose
    A second copy of the Metal2 plate :ref:`NM2_12 <hvt-s-nm2-12>`, far to
    the north: the spread of a plate over thick oxide.
    :numref:`fig-hvt-s-nm2-12b` shows the structure and
-   :numref:`tab-hvt-s-nm2-12b` lists what is drawn.
+   :numref:`tab-hvt-s-nm2-12b` lists what is drawn. Its layout is that of
+   :ref:`NM2_12 <hvt-s-nm2-12>`, shape for shape, shown in
+   :numref:`fig-hvt-l-nm2-12`.
 
 How it works
    The drawing is identical to :ref:`NM2_12 <hvt-s-nm2-12>`. A weakly
@@ -2449,21 +2655,21 @@ Limits
      - 0.99 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 87.7
-     - 82.3
-     - 82.3 to 83.0
-     - 70.0 to 103.8
+     - 82.4
+     - 82.4 to 83.1
+     - 70.0 to 103.9
      - 1.23 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 88.4
-     - 83.0
+     - 83.1
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nm1-6c0b:
@@ -2516,6 +2722,8 @@ Purpose
    A second copy of :ref:`NM1_6C0 <hvt-s-nm1-6c0>`, the plate on a
    square-cornered well, far to the north. :numref:`fig-hvt-s-nm1-6c0b`
    shows the structure and :numref:`tab-hvt-s-nm1-6c0b` lists what is drawn.
+   Its layout is that of :ref:`NM1_6C0 <hvt-s-nm1-6c0>`, shape for shape,
+   shown in :numref:`fig-hvt-l-nm1-6c0`.
 
 How it works
    The drawing is identical to :ref:`NM1_6C0 <hvt-s-nm1-6c0>`. Its breakdown
@@ -2566,22 +2774,22 @@ Limits
      - 0.99 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 90.2
-     - 63.6
-     - 63.6 to 65.9
-     - 54.1 to 82.4
-     - 0.95 of :ref:`NT20 <hvt-s-nt20>`
+     - 64.1
+     - 64.1 to 66.4
+     - 54.5 to 83.0
+     - 0.96 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 90.8
-     - 65.9
+     - 66.4
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 63.3
+     - 63.8
      - 62.9 to 62.9
      - 53.5 to 78.6
-     - 1.03 of :ref:`NT20 <hvt-s-nt20>`
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-npm12b:
 
@@ -2637,7 +2845,9 @@ NPM12b
 Purpose
    A second copy of the stepped plate :ref:`NPM12 <hvt-s-npm12>`, far to the
    north. :numref:`fig-hvt-s-npm12b` shows the structure and
-   :numref:`tab-hvt-s-npm12b` lists what is drawn.
+   :numref:`tab-hvt-s-npm12b` lists what is drawn. Its layout is that of
+   :ref:`NPM12 <hvt-s-npm12>`, shape for shape, shown in
+   :numref:`fig-hvt-l-npm12`.
 
 How it works
    The drawing is identical to :ref:`NPM12 <hvt-s-npm12>`. Three layers end
@@ -2690,19 +2900,19 @@ Limits
      - 0.98 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 92.4
-     - 87.2
-     - 87.2 to 87.6
-     - 74.1 to 109.5
+     - 87.3
+     - 87.3 to 87.8
+     - 74.2 to 109.8
      - 1.30 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 92.9
-     - 87.6
+     - 87.8
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 60.1
-     - 60.1 to 60.1
-     - 51.1 to 75.1
-     - 0.98 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`

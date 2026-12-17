@@ -185,7 +185,7 @@ def test_flat_nat_does_not_select_l(tmp_path):
              for n, p in pd.STRUCTS.items() if p["kind"] == "nw"}
     r = run(tmp_path, "AL", edits=edits)
     assert (r.pwell, r.deep) != ("An", "L"), (r.pwell_why, r.deep_why)
-    # 30 V is not the predicted cap of 61 V: a pointer to D, not D
+    # 30 V is not the predicted cap of 63 V: a pointer to D, not D
     assert r.pwell == "An" and r.deep is None, (r.pwell_why, r.deep_why)
     assert "point to D" in r.deep_why and "not at the predicted cap" \
         in r.deep_why, r.deep_why
@@ -307,14 +307,14 @@ def test_deeper_blanket_layer_is_not_l(tmp_path):
     assert got[None][0] is None and got["D"][0] == "D"
     got = calls(tmp_path / "w", "BL", capv=85)
     assert "a common limit at 84." in got[None][1], got[None]
-    assert "not at the predicted cap of 61.1 V" in got[None][1], got[None]
+    assert "not at the predicted cap of 62.9 V" in got[None][1], got[None]
     assert got[None][0] is None and got["L"][0] is None
     assert got["D"][0] == "D" and "the capacitance confirms it" in got["D"][1]
     # a cap at the predicted voltage above a weak plain edge points to D,
     # and is D once the capacitance agrees
     got = calls(tmp_path / "p", "BD", weak=0.8)
     assert got[None][0] is None and "point to D" in got[None][1], got[None]
-    assert "at the 61.1 V predicted" in got[None][1]
+    assert "at the 62.9 V predicted" in got[None][1]
     assert got["D"][0] == "D" and got["L"][0] is None
 
 

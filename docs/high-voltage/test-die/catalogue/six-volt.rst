@@ -72,6 +72,17 @@ NT20V
 
    NT20V in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NT20V.svg
+   :name: fig-hvt-l-nt20v
+   :alt: Two views of NT20V from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; the dotted outline of the 6 V area; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; the Metal5 lead to the east. A red line from
+         the centre to the east marks the cross-section.
+
+   NT20V in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NT20V: drawn parameters and position
    :name: tab-hvt-s-nt20v
    :header-rows: 1
@@ -107,7 +118,8 @@ NT20V
 Purpose
    Shows whether an N-well in the 6 V area breaks down differently from one
    in the 3.3 V area. :numref:`fig-hvt-s-nt20v` shows the structure and
-   :numref:`tab-hvt-s-nt20v` lists what is drawn.
+   :numref:`tab-hvt-s-nt20v` lists what is drawn. :numref:`fig-hvt-l-nt20v`
+   shows it in the submitted layout.
 
 How it works
    The layer that selects the thick gate oxide covers the whole structure.
@@ -165,9 +177,9 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.3
-     - 56.9 to 87.9
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.9
@@ -177,9 +189,9 @@ Limits
      - –
    * - BD
      - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nw0v:
@@ -196,6 +208,18 @@ NW0V
          µm.
 
    NW0V in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NW0V.svg
+   :name: fig-hvt-l-nw0v
+   :alt: Two views of NW0V from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; a drawn P-well outside it; the dotted outline of
+         the 6 V area; and the P+ ring round all. Metal: Metal1 over the
+         contacts of the well and of the P+ ring; the Metal5 lead to the
+         east. A red line from the centre to the east marks the
+         cross-section.
+
+   NW0V in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NW0V: drawn parameters and position
    :name: tab-hvt-s-nw0v
@@ -235,7 +259,8 @@ Purpose
    The N-well touching a drawn P-well, in the 6 V area: whether the junction
    that sets every N-well under assumption A changes there.
    :numref:`fig-hvt-s-nw0v` shows the structure and :numref:`tab-hvt-s-nw0v`
-   lists what is drawn.
+   lists what is drawn. :numref:`fig-hvt-l-nw0v` shows it in the submitted
+   layout.
 
 How it works
    The Dualgate layer, which marks where the thick gate oxide of the 6 V
@@ -300,7 +325,7 @@ Limits
      - 18.0
      - 17.8 to 17.8
      - 12.5 to 20.5
-     - 0.29, across regimes: not a test of :ref:`NT20 <hvt-s-nt20>`
+     - 0.28, across regimes: not a test of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nt20vw:
 
@@ -315,6 +340,17 @@ NT20Vw
          only. A Metal5 lead joins the well to a pad at 1490, 2995 µm.
 
    NT20Vw in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NT20Vw.svg
+   :name: fig-hvt-l-nt20vw
+   :alt: Two views of NT20Vw from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; the dotted outline of the 6 V area; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; the Metal5 lead to the east. A red line from
+         the centre to the east marks the cross-section.
+
+   NT20Vw in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NT20Vw: drawn parameters and position
    :name: tab-hvt-s-nt20vw
@@ -353,6 +389,7 @@ Purpose
    the pair that locates where the 6 V area changes the junction.
    :numref:`fig-hvt-s-nt20vw` shows the structure and
    :numref:`tab-hvt-s-nt20vw` lists what is drawn.
+   :numref:`fig-hvt-l-nt20vw` shows it in the submitted layout.
 
 How it works
    The Dualgate layer, which marks where the thick gate oxide of the 6 V
@@ -404,22 +441,22 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.2
-     - 56.9 to 87.8
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.8
-     - 70.2
+     - 70.3
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 62.2
-     - 62.2 to 62.2
-     - 52.9 to 77.8
-     - 1.02 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-na0p6v:
 
@@ -434,6 +471,18 @@ NA0p6V
          V area. A Metal5 lead joins the well to a pad at 1790, 2995 µm.
 
    NA0p6V in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NA0p6V.svg
+   :name: fig-hvt-l-na0p6v
+   :alt: Two views of NA0p6V from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; the dashed outline of the NAT layer; the
+         dotted outline of the 6 V area; and the P+ ring round all. Metal:
+         Metal1 over the contacts of the well and of the P+ ring; the Metal5
+         lead to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   NA0p6V in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NA0p6V: drawn parameters and position
    :name: tab-hvt-s-na0p6v
@@ -472,6 +521,7 @@ NA0p6V
 Purpose
    NAT from 0.6 µm in the 6 V area. :numref:`fig-hvt-s-na0p6v` shows the
    structure and :numref:`tab-hvt-s-na0p6v` lists what is drawn.
+   :numref:`fig-hvt-l-na0p6v` shows it in the submitted layout.
 
 How it works
    The Dualgate layer, which marks where the thick gate oxide of the 6 V
@@ -516,34 +566,34 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - AnL
      - 76.0
-     - 67.0
-     - 67.0 to 67.0
-     - 56.9 to 83.8
+     - 67.1
+     - 67.1 to 67.1
+     - 57.0 to 83.9
      - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
-     - 62.2
-     - 62.2 to 62.2
-     - 52.9 to 77.8
-     - 1.01 of :ref:`NA0p6 <hvt-s-na0p6>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.2
-     - 56.9 to 87.8
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.8
-     - 70.2
+     - 70.3
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 62.2
-     - 62.2 to 62.2
-     - 52.9 to 77.8
-     - 1.02 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nt20vt:
 
@@ -559,6 +609,17 @@ NT20Vt
          3145 µm.
 
    NT20Vt in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NT20Vt.svg
+   :name: fig-hvt-l-nt20vt
+   :alt: Two views of NT20Vt from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; the dotted outline of the 6 V area; and
+         the P+ ring round all. Metal: Metal1 over the contacts of the well
+         and of the P+ ring; the Metal5 lead to the east. A red line from
+         the centre to the east marks the cross-section.
+
+   NT20Vt in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NT20Vt: drawn parameters and position
    :name: tab-hvt-s-nt20vt
@@ -596,6 +657,7 @@ Purpose
    The plain well with only its termination in the 6 V area: the other half
    of the pair with :ref:`NT20Vw <hvt-s-nt20vw>`. :numref:`fig-hvt-s-nt20vt`
    shows the structure and :numref:`tab-hvt-s-nt20vt` lists what is drawn.
+   :numref:`fig-hvt-l-nt20vt` shows it in the submitted layout.
 
 How it works
    The Dualgate layer covers everything outside a line 0.5 µm beyond the
@@ -645,22 +707,22 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.2
-     - 56.9 to 87.8
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.8
-     - 70.2
+     - 70.3
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 62.2
-     - 62.2 to 62.2
-     - 52.9 to 77.8
-     - 1.02 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nt20vb:
 
@@ -711,7 +773,9 @@ NT20Vb
 Purpose
    A second copy of :ref:`NT20V <hvt-s-nt20v>`, the plain well in the 6 V
    area. :numref:`fig-hvt-s-nt20vb` shows the structure and
-   :numref:`tab-hvt-s-nt20vb` lists what is drawn.
+   :numref:`tab-hvt-s-nt20vb` lists what is drawn. Its layout is that of
+   :ref:`NT20V <hvt-s-nt20v>`, shape for shape, shown in
+   :numref:`fig-hvt-l-nt20v`.
 
 How it works
    The Dualgate layer, which marks where the thick gate oxide of the 6 V
@@ -761,19 +825,19 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.2
-     - 56.9 to 87.8
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.8
-     - 70.2
+     - 70.3
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 62.2
-     - 62.2 to 62.2
-     - 52.9 to 77.8
-     - 1.02 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`

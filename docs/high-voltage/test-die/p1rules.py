@@ -19,19 +19,19 @@ Standard library only.
 SPDX-License-Identifier: Apache-2.0
 """
 
+import math
 import statistics
 
 import pred_data as pd
 
 # Stand-ins, tier by tier: the first tier with a measured member replaces
 # the reference, which is the mean of its copies (pred_data.REF_MEMBERS).
-# The copies of NT20 differ from it by up to 1.6 % in the simulation (NT20c
-# under BD), so a stand-in within 2 % differs no more than a copy does. A
-# copy is simulated with its original's section in a run of its own, and two
-# runs of one corner section differ by up to 1.2 V: 2.9 % at worst, for
-# DT20c under BD (predictions.rst gives the cause). A structure with no
-# prediction under any process is dropped from its tier.
+# A stand-in lies within 2 % under every process, far inside the 15 % of
+# "the same" (SAME). A structure with no prediction under any
+# process is dropped from its tier.
 SAME_PRED = 0.02
+# V: the last digit of a voltage in the report, see over_dies()
+RESOLVED = 0.1
 G1 = pd.REF_MEMBERS["NT20"]
 NW0 = pd.REF_MEMBERS["NW0"]
 G3 = pd.REF_MEMBERS["NA0p6"]   # group 4 of structures.rst, the NAT layer
@@ -141,6 +141,23 @@ def bound_median(vals):
     top = statistics.median_high(v for v, _ in vals)
     return (statistics.median(v for v, _ in vals),
             any(b and v <= top for v, b in vals))
+
+
+def over_dies(pairs):
+    """(median or None, low, mixed, high) over the dies of [(value or None,
+    top)]: a die without a value counts at the voltage its sweep reached.
+    Where such a die sets the median there is none, and the median lies
+    between low and high: high is the median with those dies raised
+    without limit, and None when that has no limit either. Two ends that
+    agree within RESOLVED give the median. mixed is True when there is no
+    median although some dies gave a value."""
+    m, bound = bound_median([(top, True) if v is None else (v, False)
+                             for v, top in pairs])
+    high = statistics.median(math.inf if v is None else v for v, _ in pairs)
+    if not bound or high - m < RESOLVED:
+        return m, m, False, m
+    return (None, m, any(v is not None for v, _ in pairs),
+            None if high == math.inf else high)
 
 
 def die_factors(first):

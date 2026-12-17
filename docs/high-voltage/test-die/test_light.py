@@ -58,14 +58,14 @@ def result(tmp_path, pw, scale, seen=None, on="NR3_2b"):
 @pytest.mark.parametrize("pw", ["B", "An"])
 def test_terminations_that_add_nothing(tmp_path, pw):
     """At 1.2 times the prediction everything stands near 84 V, not at the
-    61 V of the cap. At 0.8 times it stands near 56 V, which is the cap
+    63 V of the cap. At 0.8 times it stands near 56 V, which is the cap
     within 15 %. Both point to D, and neither is D without a second kind
     of evidence."""
     r = result(tmp_path / "hi", pw, 1.2)
     assert r.pwell == pw and r.deep is None, r.deep_why
     assert "point to D" in r.deep_why and "the plate ratio is 1" \
         in r.deep_why, r.deep_why
-    assert "not at the predicted cap of 61.1 V" in r.deep_why
+    assert "not at the predicted cap of 62.9 V" in r.deep_why
     r = result(tmp_path / "lo", pw, 0.8)
     assert r.deep is None and "point to D" in r.deep_why, r.deep_why
     assert "the plate adds nothing" in r.deep_why
@@ -246,7 +246,7 @@ def test_ratio_that_fits_both_shows_nothing():
     """One plate in the first pass at 1.10 or 1.13 lies within 15 % of 1
     and of the 1.27 of L: no pointer, and a capacitance call beside it
     does not decide. The reason names what was compared, and no count of
-    designs that exceed: 1.13 exceeds the 0.97 of D by more than 15 %.
+    designs that exceed.
     At 1.0 it points to D and at 1.3 to L."""
     class One:
         notes = []
@@ -269,7 +269,7 @@ def test_ratio_that_fits_both_shows_nothing():
             assert "the one measured capped design lies within 15 % of " \
                 "its L prediction, and of its D prediction or of 1, the " \
                 "ratio of a plate or ring that adds nothing: NM1_6 at " \
-                f"{m:.2f}, with 1.27 predicted under L and 0.97 under D" \
+                f"{m:.2f}, with 1.27 predicted under L and 1.00 under D" \
                 in got[1], got
             assert "exceed" not in got[1] and "agrees with both" \
                 not in got[1], got

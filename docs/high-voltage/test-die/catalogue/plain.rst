@@ -72,6 +72,17 @@ NT1
 
    NT1 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NT1.svg
+   :name: fig-hvt-l-nt1
+   :alt: Two views of NT1 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; and the P+ ring round all. Metal: Metal1 over the
+         contacts of the well and of the P+ ring; the Metal5 lead to the
+         east. A red line from the centre to the east marks the
+         cross-section.
+
+   NT1 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NT1: drawn parameters and position
    :name: tab-hvt-s-nt1
    :header-rows: 1
@@ -106,6 +117,7 @@ Purpose
    Tests whether a P+ region 1 µm from an N-well, with no P-well, is enough
    to explain the published 14 V. :numref:`fig-hvt-s-nt1` shows the
    structure and :numref:`tab-hvt-s-nt1` lists what is drawn.
+   :numref:`fig-hvt-l-nt1` shows it in the submitted layout.
 
 How it works
    The P+ ring is so heavily doped that the depletion region cannot enter
@@ -176,7 +188,7 @@ Limits
      - 41.9
      - 40.7 to 40.7
      - 34.6 to 50.9
-     - 0.67 of :ref:`NT20 <hvt-s-nt20>`
+     - 0.65 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nt5:
 
@@ -192,6 +204,17 @@ NT5
          µm.
 
    NT5 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NT5.svg
+   :name: fig-hvt-l-nt5
+   :alt: Two views of NT5 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; and the P+ ring round all. Metal: Metal1 over the
+         contacts of the well and of the P+ ring; the Metal5 lead to the
+         east. A red line from the centre to the east marks the
+         cross-section.
+
+   NT5 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NT5: drawn parameters and position
    :name: tab-hvt-s-nt5
@@ -226,7 +249,8 @@ NT5
 Purpose
    Finds whether a P+ ring 5 µm away already limits the well.
    :numref:`fig-hvt-s-nt5` shows the structure and :numref:`tab-hvt-s-nt5`
-   lists what is drawn.
+   lists what is drawn. :numref:`fig-hvt-l-nt5` shows it in the submitted
+   layout.
 
 How it works
    In substrate doped at 3.5 × 10\ :sup:`15` cm\ :sup:`-3` a flat depletion
@@ -278,9 +302,9 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.3
-     - 56.9 to 87.9
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.9
@@ -290,10 +314,10 @@ Limits
      - –
    * - BD
      - 62.9
-     - 61.7
-     - 61.7 to 61.7
-     - 52.4 to 77.1
-     - 1.01 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nt20:
 
@@ -309,6 +333,17 @@ NT20
          µm.
 
    NT20 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NT20.svg
+   :name: fig-hvt-l-nt20
+   :alt: Two views of NT20 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; and the P+ ring round all. Metal: Metal1 over the
+         contacts of the well and of the P+ ring; the Metal5 lead to the
+         east. A red line from the centre to the east marks the
+         cross-section.
+
+   NT20 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NT20: drawn parameters and position
    :name: tab-hvt-s-nt20
@@ -344,7 +379,8 @@ Purpose
    The reference structure of the die: a plain N-well with the default
    dimensions, against which every termination is read.
    :numref:`fig-hvt-s-nt20` shows the structure and :numref:`tab-hvt-s-nt20`
-   lists what is drawn.
+   lists what is drawn. :numref:`fig-hvt-l-nt20` shows it in the submitted
+   layout.
 
 How it works
    Nothing is drawn in its 20 µm of termination zone, so what the process
@@ -408,9 +444,9 @@ Limits
      - –
    * - BL
      - 76.0
-     - 67.0
-     - 60.2 to 79.4
-     - 51.2 to 99.2
+     - 67.1
+     - 60.2 to 79.5
+     - 51.2 to 99.4
      - 1 (reference)
    * - BLhi
      - 66.7
@@ -420,7 +456,7 @@ Limits
      - –
    * - BLlo
      - 94.4
-     - 79.4
+     - 79.5
      - –
      - –
      - –
@@ -438,9 +474,9 @@ Limits
      - –
    * - BD
      - 62.9
-     - 61.2
-     - 59.2 to 61.2
-     - 50.3 to 76.5
+     - 62.9
+     - 59.2 to 62.9
+     - 50.3 to 78.6
      - 1 (reference)
    * - BDhi
      - 62.9
@@ -450,7 +486,7 @@ Limits
      - –
    * - BDlo
      - 62.5
-     - 61.0
+     - 62.5
      - –
      - –
      - –
@@ -503,7 +539,9 @@ NT20b
 Purpose
    Gives the spread across one die: a second copy of the reference well,
    about 1.2 mm from the first. :numref:`fig-hvt-s-nt20b` shows the
-   structure and :numref:`tab-hvt-s-nt20b` lists what is drawn.
+   structure and :numref:`tab-hvt-s-nt20b` lists what is drawn. Its layout
+   is that of :ref:`NT20 <hvt-s-nt20>`, shape for shape, shown in
+   :numref:`fig-hvt-l-nt20`.
 
 How it works
    The drawing is identical to :ref:`NT20 <hvt-s-nt20>`. Any difference
@@ -550,9 +588,9 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.3
-     - 56.9 to 87.9
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.9
@@ -562,9 +600,9 @@ Limits
      - –
    * - BD
      - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nt20l:
@@ -580,6 +618,17 @@ NT20L
          Metal5 lead joins the well to a pad at 1790, 1945 µm.
 
    NT20L in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NT20L.svg
+   :name: fig-hvt-l-nt20l
+   :alt: Two views of NT20L from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; the Metal5 lead
+         to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   NT20L in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NT20L: drawn parameters and position
    :name: tab-hvt-s-nt20l
@@ -614,7 +663,8 @@ NT20L
 Purpose
    Shows whether the Metal5 lead changes the junction it crosses.
    :numref:`fig-hvt-s-nt20l` shows the structure and
-   :numref:`tab-hvt-s-nt20l` lists what is drawn.
+   :numref:`tab-hvt-s-nt20l` lists what is drawn. :numref:`fig-hvt-l-nt20l`
+   shows it in the submitted layout.
 
 How it works
    The lead is at the well's voltage, 5.76 µm above the silicon, and acts as
@@ -660,9 +710,9 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.3
-     - 56.9 to 87.9
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.9
@@ -672,9 +722,9 @@ Limits
      - –
    * - BD
      - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nt20c:
@@ -726,7 +776,9 @@ Purpose
    A third copy of the reference well. The plain well is one half of the
    breakdown ratio that bears on whether a deep P layer lies under N-wells.
    :numref:`fig-hvt-s-nt20c` shows the structure and
-   :numref:`tab-hvt-s-nt20c` lists what is drawn.
+   :numref:`tab-hvt-s-nt20c` lists what is drawn. Its layout is that of
+   :ref:`NT20 <hvt-s-nt20>`, shape for shape, shown in
+   :numref:`fig-hvt-l-nt20`.
 
 How it works
    The drawing is identical to :ref:`NT20 <hvt-s-nt20>`. Whether a plate
@@ -774,22 +826,22 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.2
-     - 56.9 to 87.8
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.8
-     - 70.2
+     - 70.3
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 62.2
-     - 62.2 to 62.2
-     - 52.9 to 77.8
-     - 1.02 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nt10:
 
@@ -805,6 +857,17 @@ NT10
          2245 µm.
 
    NT10 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NT10.svg
+   :name: fig-hvt-l-nt10
+   :alt: Two views of NT10 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; and the P+ ring round all. Metal: Metal1 over the
+         contacts of the well and of the P+ ring; the Metal5 lead to the
+         east. A red line from the centre to the east marks the
+         cross-section.
+
+   NT10 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NT10: drawn parameters and position
    :name: tab-hvt-s-nt10
@@ -841,6 +904,7 @@ Purpose
    ring stops mattering is found between :ref:`NT5 <hvt-s-nt5>` and
    :ref:`NT20 <hvt-s-nt20>`. :numref:`fig-hvt-s-nt10` shows the structure
    and :numref:`tab-hvt-s-nt10` lists what is drawn.
+   :numref:`fig-hvt-l-nt10` shows it in the submitted layout.
 
 How it works
    In substrate doped at 3.5 × 10\ :sup:`15` cm\ :sup:`-3` a flat depletion
@@ -888,9 +952,9 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.3
-     - 56.9 to 87.9
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.9
@@ -900,9 +964,9 @@ Limits
      - –
    * - BD
      - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nt2:
@@ -919,6 +983,17 @@ NT2
          3145 µm.
 
    NT2 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NT2.svg
+   :name: fig-hvt-l-nt2
+   :alt: Two views of NT2 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; and the P+ ring round all. Metal: Metal1 over the
+         contacts of the well and of the P+ ring; the Metal5 lead to the
+         east. A red line from the centre to the east marks the
+         cross-section.
+
+   NT2 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NT2: drawn parameters and position
    :name: tab-hvt-s-nt2
@@ -953,7 +1028,8 @@ NT2
 Purpose
    Puts the P+ ring 2 µm from the well, the second step of the ring-distance
    series. :numref:`fig-hvt-s-nt2` shows the structure and
-   :numref:`tab-hvt-s-nt2` lists what is drawn.
+   :numref:`tab-hvt-s-nt2` lists what is drawn. :numref:`fig-hvt-l-nt2`
+   shows it in the submitted layout.
 
 How it works
    The depletion region in the substrate meets the P+ ring after widening by
@@ -1015,7 +1091,7 @@ Limits
      - 60.2
      - 60.2 to 60.2
      - 51.2 to 75.2
-     - 0.98 of :ref:`NT20 <hvt-s-nt20>`
+     - 0.96 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nt3:
 
@@ -1031,6 +1107,17 @@ NT3
          3145 µm.
 
    NT3 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NT3.svg
+   :name: fig-hvt-l-nt3
+   :alt: Two views of NT3 from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; and the P+ ring round all. Metal: Metal1 over the
+         contacts of the well and of the P+ ring; the Metal5 lead to the
+         east. A red line from the centre to the east marks the
+         cross-section.
+
+   NT3 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NT3: drawn parameters and position
    :name: tab-hvt-s-nt3
@@ -1065,7 +1152,8 @@ NT3
 Purpose
    Puts the P+ ring 3 µm from the well, between :ref:`NT2 <hvt-s-nt2>` and
    :ref:`NT5 <hvt-s-nt5>`. :numref:`fig-hvt-s-nt3` shows the structure and
-   :numref:`tab-hvt-s-nt3` lists what is drawn.
+   :numref:`tab-hvt-s-nt3` lists what is drawn. :numref:`fig-hvt-l-nt3`
+   shows it in the submitted layout.
 
 How it works
    Three micrometres is about the flat depletion width in the substrate at a
@@ -1113,22 +1201,22 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 74.3
-     - 66.5
-     - 66.5 to 69.0
-     - 56.5 to 86.2
+     - 66.6
+     - 66.6 to 69.1
+     - 56.6 to 86.4
      - 0.99 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 76.9
-     - 69.0
+     - 69.1
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 60.7
-     - 60.7 to 60.7
-     - 51.6 to 75.9
-     - 0.99 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nt20d:
 
@@ -1178,7 +1266,9 @@ NT20d
 Purpose
    The fourth copy of the reference well, in the northern half of the die,
    about 3 mm from :ref:`NT20 <hvt-s-nt20>`. :numref:`fig-hvt-s-nt20d` shows
-   the structure and :numref:`tab-hvt-s-nt20d` lists what is drawn.
+   the structure and :numref:`tab-hvt-s-nt20d` lists what is drawn. Its
+   layout is that of :ref:`NT20 <hvt-s-nt20>`, shape for shape, shown in
+   :numref:`fig-hvt-l-nt20`.
 
 How it works
    The drawing is identical to :ref:`NT20 <hvt-s-nt20>`. The other three
@@ -1229,22 +1319,22 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.2
-     - 56.9 to 87.8
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.8
-     - 70.2
+     - 70.3
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 62.2
-     - 62.2 to 62.2
-     - 52.9 to 77.8
-     - 1.02 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nt1b:
 
@@ -1294,7 +1384,9 @@ NT1b
 Purpose
    A second copy of :ref:`NT1 <hvt-s-nt1>`, near the north of the die, for
    the spread of a well limited by a close P+ ring. :numref:`fig-hvt-s-nt1b`
-   shows the structure and :numref:`tab-hvt-s-nt1b` lists what is drawn.
+   shows the structure and :numref:`tab-hvt-s-nt1b` lists what is drawn. Its
+   layout is that of :ref:`NT1 <hvt-s-nt1>`, shape for shape, shown in
+   :numref:`fig-hvt-l-nt1`.
 
 How it works
    The drawing is identical to :ref:`NT1 <hvt-s-nt1>`. The 1 µm between the
@@ -1358,7 +1450,7 @@ Limits
      - 41.9
      - 40.7 to 40.7
      - 34.6 to 50.9
-     - 0.67 of :ref:`NT20 <hvt-s-nt20>`
+     - 0.65 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nt5b:
 
@@ -1408,7 +1500,8 @@ NT5b
 Purpose
    A second copy of :ref:`NT5 <hvt-s-nt5>`, near the north of the die.
    :numref:`fig-hvt-s-nt5b` shows the structure and :numref:`tab-hvt-s-nt5b`
-   lists what is drawn.
+   lists what is drawn. Its layout is that of :ref:`NT5 <hvt-s-nt5>`, shape
+   for shape, shown in :numref:`fig-hvt-l-nt5`.
 
 How it works
    The drawing is identical to :ref:`NT5 <hvt-s-nt5>`. Whether the ring at 5
@@ -1457,9 +1550,9 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.3
-     - 56.9 to 87.9
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.8
@@ -1469,7 +1562,7 @@ Limits
      - –
    * - BD
      - 62.9
-     - 62.2
-     - 62.2 to 62.2
-     - 52.9 to 77.8
-     - 1.02 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`

@@ -72,6 +72,18 @@ NR1S2
 
    NR1S2 in plan view and in cross-section.
 
+.. figure:: ../layout/hvt-l-NR1S2.svg
+   :name: fig-hvt-l-nr1s2
+   :alt: Two views of NR1S2 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; 1 floating ring round it; and the P+ ring
+         round all. Metal: Metal1 over the contacts of the well and of the
+         P+ ring; a Metal2 lead to the north for the second pad; the Metal5
+         lead to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   NR1S2 in the submitted layout, with the line A to A′ of the cross-section.
+
 .. list-table:: NR1S2: drawn parameters and position
    :name: tab-hvt-s-nr1s2
    :header-rows: 1
@@ -110,7 +122,8 @@ Purpose
    Measures the potential of a floating ring directly: :ref:`NR1_2
    <hvt-s-nr1-2>` with a contact on the ring and a second pad.
    :numref:`fig-hvt-s-nr1s2` shows the structure and
-   :numref:`tab-hvt-s-nr1s2` lists what is drawn.
+   :numref:`tab-hvt-s-nr1s2` lists what is drawn. :numref:`fig-hvt-l-nr1s2`
+   shows it in the submitted layout.
 
 How it works
    A small N+ contact on ring 1 leads on Metal2 to its own pad. A meter that
@@ -174,9 +187,9 @@ Limits
      - –
    * - BD
      - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. figure:: hvt-s-NR1S2-ring.svg
@@ -202,6 +215,18 @@ NR1S3
          µm. A Metal2 lead joins ring 1 to a second pad at 590, 445 µm.
 
    NR1S3 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NR1S3.svg
+   :name: fig-hvt-l-nr1s3
+   :alt: Two views of NR1S3 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; 1 floating ring round it; and the P+ ring
+         round all. Metal: Metal1 over the contacts of the well and of the
+         P+ ring; a Metal2 lead to the north for the second pad; the Metal5
+         lead to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   NR1S3 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NR1S3: drawn parameters and position
    :name: tab-hvt-s-nr1s3
@@ -240,7 +265,8 @@ NR1S3
 Purpose
    Measures the potential of a ring at a gap of 3 µm.
    :numref:`fig-hvt-s-nr1s3` shows the structure and
-   :numref:`tab-hvt-s-nr1s3` lists what is drawn.
+   :numref:`tab-hvt-s-nr1s3` lists what is drawn. :numref:`fig-hvt-l-nr1s3`
+   shows it in the submitted layout.
 
 How it works
    As in :ref:`NR1S2 <hvt-s-nr1s2>`, with the ring further out. The ring
@@ -290,21 +316,21 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 96.4
-     - 90.3
-     - 90.3 to 91.9
-     - 76.8 to 114.9
+     - 90.5
+     - 90.5 to 92.0
+     - 76.9 to 115.0
      - 1.35 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 97.7
-     - 91.9
+     - 92.0
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 61.1
-     - 61.1 to 61.1
-     - 51.9 to 76.4
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. figure:: hvt-s-NR1S3-ring.svg
@@ -331,6 +357,18 @@ NR4S
          445 µm.
 
    NR4S in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NR4S.svg
+   :name: fig-hvt-l-nr4s
+   :alt: Two views of NR4S from above, drawn from the submission file.
+         Silicon: a square N-well 30 µm across with a ring of N+ contacts
+         inside its edge; 4 floating rings round it; and the P+ ring round
+         all. Metal: Metal1 over the contacts of the well and of the P+
+         ring; a Metal2 lead to the north for the second pad; the Metal5
+         lead to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   NR4S in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NR4S: drawn parameters and position
    :name: tab-hvt-s-nr4s
@@ -375,7 +413,8 @@ NR4S
 Purpose
    Measures the potential of ring 1 when three more rings stand outside it.
    :numref:`fig-hvt-s-nr4s` shows the structure and :numref:`tab-hvt-s-nr4s`
-   lists what is drawn.
+   lists what is drawn. :numref:`fig-hvt-l-nr4s` shows it in the submitted
+   layout.
 
 How it works
    Four rings at gaps of 1.6 µm, 2 µm, 2.5 µm and 3 µm, with the contact on
@@ -424,21 +463,21 @@ Limits
      - 1.02 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 109.7
-     - 106.3
-     - 106.3 to 107.4
-     - 90.4 to 134.2
+     - 106.5
+     - 106.5 to 107.6
+     - 90.5 to 134.5
      - 1.59 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 110.5
-     - 107.4
+     - 107.6
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 61.1
-     - 61.1 to 61.1
-     - 51.9 to 76.4
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. figure:: hvt-s-NR4S-ring.svg
@@ -464,6 +503,18 @@ NR1S5
          µm. A Metal2 lead joins ring 1 to a second pad at 1190, 445 µm.
 
    NR1S5 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NR1S5.svg
+   :name: fig-hvt-l-nr1s5
+   :alt: Two views of NR1S5 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; 1 floating ring round it; and the P+ ring
+         round all. Metal: Metal1 over the contacts of the well and of the
+         P+ ring; a Metal2 lead to the north for the second pad; the Metal5
+         lead to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   NR1S5 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NR1S5: drawn parameters and position
    :name: tab-hvt-s-nr1s5
@@ -503,6 +554,7 @@ Purpose
    Gives the spacing between two wells at different voltages: a contacted
    ring 5 µm from the well. :numref:`fig-hvt-s-nr1s5` shows the structure
    and :numref:`tab-hvt-s-nr1s5` lists what is drawn.
+   :numref:`fig-hvt-l-nr1s5` shows it in the submitted layout.
 
 How it works
    With its pad at 0 V the ring is a neighbouring well at the substrate's
@@ -560,21 +612,21 @@ Limits
    * - BL
      - 77.9
      - 67.1
-     - 67.1 to 71.7
-     - 57.0 to 89.6
+     - 67.1 to 71.8
+     - 57.0 to 89.8
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 85.1
-     - 71.7
+     - 71.8
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 60.7
-     - 60.7 to 60.7
-     - 51.6 to 75.9
-     - 0.99 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. figure:: hvt-s-NR1S5-ring.svg
    :name: fig-hvt-sr-nr1s5
@@ -599,6 +651,18 @@ NR1S8
          µm. A Metal2 lead joins ring 1 to a second pad at 1490, 445 µm.
 
    NR1S8 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NR1S8.svg
+   :name: fig-hvt-l-nr1s8
+   :alt: Two views of NR1S8 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; 1 floating ring round it; and the P+ ring
+         round all. Metal: Metal1 over the contacts of the well and of the
+         P+ ring; a Metal2 lead to the north for the second pad; the Metal5
+         lead to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   NR1S8 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NR1S8: drawn parameters and position
    :name: tab-hvt-s-nr1s8
@@ -638,6 +702,7 @@ Purpose
    The same measurement at a gap of 8 µm, wider than the depletion region of
    a plain well at its breakdown voltage. :numref:`fig-hvt-s-nr1s8` shows
    the structure and :numref:`tab-hvt-s-nr1s8` lists what is drawn.
+   :numref:`fig-hvt-l-nr1s8` shows it in the submitted layout.
 
 How it works
    If the well breaks down before its depletion region has crossed 8 µm, no
@@ -687,9 +752,9 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.3
-     - 56.9 to 87.9
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.8
@@ -699,10 +764,10 @@ Limits
      - –
    * - BD
      - 62.9
-     - 62.2
-     - 62.2 to 62.2
-     - 52.9 to 77.8
-     - 1.02 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nr1s4:
 
@@ -718,6 +783,18 @@ NR1S4
          µm. A Metal2 lead joins ring 1 to a second pad at 1790, 445 µm.
 
    NR1S4 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NR1S4.svg
+   :name: fig-hvt-l-nr1s4
+   :alt: Two views of NR1S4 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; 1 floating ring round it; and the P+ ring
+         round all. Metal: Metal1 over the contacts of the well and of the
+         P+ ring; a Metal2 lead to the north for the second pad; the Metal5
+         lead to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   NR1S4 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NR1S4: drawn parameters and position
    :name: tab-hvt-s-nr1s4
@@ -757,7 +834,8 @@ Purpose
    A contacted ring 4 µm from the well: the gap between 3 µm and 5 µm, where
    the punch-through voltage rises through most of the range below the 57 V
    working voltage. :numref:`fig-hvt-s-nr1s4` shows the structure and
-   :numref:`tab-hvt-s-nr1s4` lists what is drawn.
+   :numref:`tab-hvt-s-nr1s4` lists what is drawn. :numref:`fig-hvt-l-nr1s4`
+   shows it in the submitted layout.
 
 How it works
    With its pad at 0 V the ring is a neighbouring well, as in :ref:`NR1S5
@@ -788,7 +866,7 @@ Predicted
    simulation predicts ring current from 29.5 V under BL, between the 13.2 V
    of :ref:`NR1S3 <hvt-s-nr1s3>` and the 55.1 V of :ref:`NR1S5
    <hvt-s-nr1s5>`: a neighbour 4 µm away is safe to about half the working
-   voltage. With the ring floating it predicts 89.6 V at the edge and 74.7 V
+   voltage. With the ring floating it predicts 89.6 V at the edge and 74.8 V
    at the corner section, below :ref:`NR1S3 <hvt-s-nr1s3>`, so the best gap
    of a single ring lies under 4 µm. The prediction with ring 1 held at 0 V,
    as in :ref:`P5 <hvt-p5>`, is in :numref:`tab-hvt-p5`.
@@ -818,21 +896,21 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 89.6
-     - 74.7
-     - 74.7 to 83.4
-     - 63.5 to 104.2
+     - 74.8
+     - 74.8 to 83.5
+     - 63.6 to 104.4
      - 1.11 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 91.2
-     - 83.4
+     - 83.5
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 61.0
-     - 61.0 to 61.0
-     - 51.9 to 76.2
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. figure:: hvt-s-NR1S4-ring.svg
@@ -859,6 +937,18 @@ NAR1S3
          1190, 745 µm.
 
    NAR1S3 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NAR1S3.svg
+   :name: fig-hvt-l-nar1s3
+   :alt: Two views of NAR1S3 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; 1 floating ring round it; the dashed
+         outline of the NAT layer; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; a Metal2 lead to
+         the north for the second pad; the Metal5 lead to the east. A red
+         line from the centre to the east marks the cross-section.
+
+   NAR1S3 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NAR1S3: drawn parameters and position
    :name: tab-hvt-s-nar1s3
@@ -900,6 +990,7 @@ Purpose
    A contacted ring under NAT 3 µm from the well: the spacing between two
    wells where no P-well lies between them. :numref:`fig-hvt-s-nar1s3` shows
    the structure and :numref:`tab-hvt-s-nar1s3` lists what is drawn.
+   :numref:`fig-hvt-l-nar1s3` shows it in the submitted layout.
 
 How it works
    It is :ref:`NR1S3 <hvt-s-nr1s3>` with NAT over the gap and the
@@ -951,34 +1042,34 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - AnL
      - 96.4
-     - 90.4
-     - 90.4 to 90.4
-     - 76.8 to 113.0
+     - 90.5
+     - 90.5 to 90.5
+     - 76.9 to 113.1
      - 1.35 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
-     - 61.1
-     - 61.1 to 61.1
-     - 51.9 to 76.4
-     - 0.99 of :ref:`NA0p6 <hvt-s-na0p6>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 96.4
-     - 90.3
-     - 90.3 to 91.8
-     - 76.8 to 114.8
+     - 90.5
+     - 90.5 to 92.0
+     - 76.9 to 115.0
      - 1.35 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 97.6
-     - 91.8
+     - 92.0
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 60.7
-     - 60.7 to 60.7
-     - 51.6 to 75.9
-     - 0.99 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. figure:: hvt-s-NAR1S3-ring.svg
    :name: fig-hvt-sr-nar1s3
@@ -1004,6 +1095,18 @@ NAR1S8
          1490, 745 µm.
 
    NAR1S8 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NAR1S8.svg
+   :name: fig-hvt-l-nar1s8
+   :alt: Two views of NAR1S8 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; 1 floating ring round it; the dashed
+         outline of the NAT layer; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; a Metal2 lead to
+         the north for the second pad; the Metal5 lead to the east. A red
+         line from the centre to the east marks the cross-section.
+
+   NAR1S8 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NAR1S8: drawn parameters and position
    :name: tab-hvt-s-nar1s8
@@ -1046,6 +1149,7 @@ Purpose
    isolates two wells where NAT clears the P-well.
    :numref:`fig-hvt-s-nar1s8` shows the structure and
    :numref:`tab-hvt-s-nar1s8` lists what is drawn.
+   :numref:`fig-hvt-l-nar1s8` shows it in the submitted layout.
 
 How it works
    It is :ref:`NR1S8 <hvt-s-nr1s8>` with NAT over the gap. If the well
@@ -1097,21 +1201,21 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - AnL
      - 76.0
-     - 67.0
-     - 67.0 to 67.0
-     - 56.9 to 83.8
+     - 67.1
+     - 67.1 to 67.1
+     - 57.0 to 83.9
      - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
-     - 62.2
-     - 62.2 to 62.2
-     - 52.9 to 77.8
-     - 1.01 of :ref:`NA0p6 <hvt-s-na0p6>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.3
-     - 56.9 to 87.9
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.8
@@ -1121,10 +1225,10 @@ Limits
      - –
    * - BD
      - 62.9
-     - 62.2
-     - 62.2 to 62.2
-     - 52.9 to 77.8
-     - 1.02 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nar1s2:
 
@@ -1141,6 +1245,18 @@ NAR1S2
          290, 2545 µm.
 
    NAR1S2 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NAR1S2.svg
+   :name: fig-hvt-l-nar1s2
+   :alt: Two views of NAR1S2 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; 1 floating ring round it; the dashed
+         outline of the NAT layer; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; a Metal2 lead to
+         the north for the second pad; the Metal5 lead to the east. A red
+         line from the centre to the east marks the cross-section.
+
+   NAR1S2 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NAR1S2: drawn parameters and position
    :name: tab-hvt-s-nar1s2
@@ -1183,6 +1299,7 @@ Purpose
    spacing series where no P-well lies between two wells.
    :numref:`fig-hvt-s-nar1s2` shows the structure and
    :numref:`tab-hvt-s-nar1s2` lists what is drawn.
+   :numref:`fig-hvt-l-nar1s2` shows it in the submitted layout.
 
 How it works
    It is :ref:`NR1S2 <hvt-s-nr1s2>` with NAT over the gap and the
@@ -1240,10 +1357,10 @@ Limits
      - 1.34 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
-     - 0.99 of :ref:`NA0p6 <hvt-s-na0p6>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 94.0
      - 89.8
@@ -1258,9 +1375,9 @@ Limits
      - –
    * - BD
      - 62.9
-     - 61.2
-     - 61.2 to 61.2
-     - 52.0 to 76.5
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. figure:: hvt-s-NAR1S2-ring.svg
@@ -1287,6 +1404,18 @@ NAR1S5
          590, 2545 µm.
 
    NAR1S5 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NAR1S5.svg
+   :name: fig-hvt-l-nar1s5
+   :alt: Two views of NAR1S5 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; 1 floating ring round it; the dashed
+         outline of the NAT layer; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; a Metal2 lead to
+         the north for the second pad; the Metal5 lead to the east. A red
+         line from the centre to the east marks the cross-section.
+
+   NAR1S5 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NAR1S5: drawn parameters and position
    :name: tab-hvt-s-nar1s5
@@ -1329,6 +1458,7 @@ Purpose
    different voltages need where NAT clears the P-well.
    :numref:`fig-hvt-s-nar1s5` shows the structure and
    :numref:`tab-hvt-s-nar1s5` lists what is drawn.
+   :numref:`fig-hvt-l-nar1s5` shows it in the submitted layout.
 
 How it works
    It is :ref:`NR1S5 <hvt-s-nr1s5>` with NAT over the gap. The depletion
@@ -1385,28 +1515,28 @@ Limits
      - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
-     - 62.2
-     - 62.2 to 62.2
-     - 52.9 to 77.8
-     - 1.01 of :ref:`NA0p6 <hvt-s-na0p6>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 77.9
      - 67.1
-     - 67.1 to 71.7
-     - 57.0 to 89.6
+     - 67.1 to 71.8
+     - 57.0 to 89.8
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 85.1
-     - 71.7
+     - 71.8
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 60.7
-     - 60.7 to 60.7
-     - 51.6 to 75.9
-     - 0.99 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. figure:: hvt-s-NAR1S5-ring.svg
    :name: fig-hvt-sr-nar1s5
@@ -1432,6 +1562,18 @@ NAR1S4
          890, 2545 µm.
 
    NAR1S4 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NAR1S4.svg
+   :name: fig-hvt-l-nar1s4
+   :alt: Two views of NAR1S4 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; 1 floating ring round it; the dashed
+         outline of the NAT layer; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; a Metal2 lead to
+         the north for the second pad; the Metal5 lead to the east. A red
+         line from the centre to the east marks the cross-section.
+
+   NAR1S4 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NAR1S4: drawn parameters and position
    :name: tab-hvt-s-nar1s4
@@ -1474,6 +1616,7 @@ Purpose
    µm of the spacing series where no P-well lies between two wells.
    :numref:`fig-hvt-s-nar1s4` shows the structure and
    :numref:`tab-hvt-s-nar1s4` lists what is drawn.
+   :numref:`fig-hvt-l-nar1s4` shows it in the submitted layout.
 
 How it works
    It is :ref:`NR1S4 <hvt-s-nr1s4>` with NAT over the gap, cut 0.6 µm clear
@@ -1530,33 +1673,33 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - AnL
      - 89.6
-     - 74.7
-     - 74.7 to 74.7
-     - 63.5 to 93.4
+     - 74.8
+     - 74.8 to 74.8
+     - 63.6 to 93.5
      - 1.11 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
-     - 61.9
-     - 61.9 to 61.9
-     - 52.6 to 77.4
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 89.6
-     - 74.7
-     - 74.7 to 83.4
-     - 63.5 to 104.2
+     - 74.8
+     - 74.8 to 83.5
+     - 63.6 to 104.4
      - 1.11 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 91.2
-     - 83.4
+     - 83.5
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 61.0
-     - 61.0 to 61.0
-     - 51.9 to 76.2
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. figure:: hvt-s-NAR1S4-ring.svg
@@ -1583,6 +1726,18 @@ NR1S6p5
          µm.
 
    NR1S6p5 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NR1S6p5.svg
+   :name: fig-hvt-l-nr1s6p5
+   :alt: Two views of NR1S6p5 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; 1 floating ring round it; and the P+ ring
+         round all. Metal: Metal1 over the contacts of the well and of the
+         P+ ring; a Metal2 lead to the north for the second pad; the Metal5
+         lead to the east. A red line from the centre to the east marks the
+         cross-section.
+
+   NR1S6p5 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NR1S6p5: drawn parameters and position
    :name: tab-hvt-s-nr1s6p5
@@ -1623,6 +1778,7 @@ Purpose
    where the spacing to a neighbour at the working voltage is expected to
    fall. :numref:`fig-hvt-s-nr1s6p5` shows the structure and
    :numref:`tab-hvt-s-nr1s6p5` lists what is drawn.
+   :numref:`fig-hvt-l-nr1s6p5` shows it in the submitted layout.
 
 How it works
    With its pad at 0 V the ring is a neighbouring well. The well's depletion
@@ -1675,9 +1831,9 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.3
-     - 56.9 to 87.9
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.9
@@ -1687,10 +1843,10 @@ Limits
      - –
    * - BD
      - 62.9
-     - 61.7
-     - 61.7 to 61.7
-     - 52.4 to 77.1
-     - 1.01 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. _hvt-s-nr1s5b:
 
@@ -1745,6 +1901,8 @@ Purpose
    A second copy of :ref:`NR1S5 <hvt-s-nr1s5>`, far to its north: the spread
    of the spacing between wells at a gap of 5 µm. :numref:`fig-hvt-s-nr1s5b`
    shows the structure and :numref:`tab-hvt-s-nr1s5b` lists what is drawn.
+   Its layout is that of :ref:`NR1S5 <hvt-s-nr1s5>`, shape for shape, shown
+   in :numref:`fig-hvt-l-nr1s5`.
 
 How it works
    The drawing is identical to :ref:`NR1S5 <hvt-s-nr1s5>`. Punch-through
@@ -1798,21 +1956,21 @@ Limits
    * - BL
      - 77.9
      - 67.1
-     - 67.1 to 71.7
-     - 57.0 to 89.6
+     - 67.1 to 71.8
+     - 57.0 to 89.8
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 85.1
-     - 71.7
+     - 71.8
      - –
      - –
      - –
    * - BD
      - 62.9
-     - 60.7
-     - 60.7 to 60.7
-     - 51.6 to 75.9
-     - 0.99 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`
 
 .. figure:: hvt-s-NR1S5b-ring.svg
    :name: fig-hvt-sr-nr1s5b
@@ -1838,6 +1996,18 @@ NAR1S6p5
          pad at 890, 2845 µm.
 
    NAR1S6p5 in plan view and in cross-section.
+
+.. figure:: ../layout/hvt-l-NAR1S6p5.svg
+   :name: fig-hvt-l-nar1s6p5
+   :alt: Two views of NAR1S6p5 from above, drawn from the submission
+         file. Silicon: a square N-well 30 µm across with a ring of N+
+         contacts inside its edge; 1 floating ring round it; the dashed
+         outline of the NAT layer; and the P+ ring round all. Metal: Metal1
+         over the contacts of the well and of the P+ ring; a Metal2 lead to
+         the north for the second pad; the Metal5 lead to the east. A red
+         line from the centre to the east marks the cross-section.
+
+   NAR1S6p5 in the submitted layout, with the line A to A′ of the cross-section.
 
 .. list-table:: NAR1S6p5: drawn parameters and position
    :name: tab-hvt-s-nar1s6p5
@@ -1879,6 +2049,7 @@ Purpose
    A contacted ring under NAT 6.5 µm from the well: the gap between 5 µm and
    8 µm where NAT clears the P-well. :numref:`fig-hvt-s-nar1s6p5` shows the
    structure and :numref:`tab-hvt-s-nar1s6p5` lists what is drawn.
+   :numref:`fig-hvt-l-nar1s6p5` shows it in the submitted layout.
 
 How it works
    It is :ref:`NR1S6p5 <hvt-s-nr1s6p5>` with NAT over the gap, cut 0.6 µm
@@ -1929,21 +2100,21 @@ Limits
      - 1.00 of :ref:`NW0 <hvt-s-nw0>`
    * - AnL
      - 75.9
-     - 67.0
-     - 67.0 to 67.0
-     - 56.9 to 83.8
+     - 67.1
+     - 67.1 to 67.1
+     - 57.0 to 83.9
      - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - AnD
      - 62.9
-     - 59.6
-     - 59.6 to 59.6
-     - 50.7 to 74.5
-     - 0.97 of :ref:`NA0p6 <hvt-s-na0p6>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NA0p6 <hvt-s-na0p6>`
    * - BL
      - 76.0
-     - 67.0
-     - 67.0 to 70.3
-     - 56.9 to 87.9
+     - 67.1
+     - 67.1 to 70.3
+     - 57.0 to 87.9
      - 1.00 of :ref:`NT20 <hvt-s-nt20>`
    * - BLq
      - 79.9
@@ -1953,7 +2124,7 @@ Limits
      - –
    * - BD
      - 62.9
-     - 61.7
-     - 61.7 to 61.7
-     - 52.4 to 77.1
-     - 1.01 of :ref:`NT20 <hvt-s-nt20>`
+     - 62.9
+     - 62.9 to 62.9
+     - 53.5 to 78.6
+     - 1.00 of :ref:`NT20 <hvt-s-nt20>`

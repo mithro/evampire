@@ -331,7 +331,7 @@ Group 2 changes the outline of the plain well (:numref:`fig-hvt-corners`,
 :numref:`tab-hvt-corners`). The C series cuts the corners for a nominal
 radius of 0 µm, 2 µm, 4 µm and 15 µm, beside the 8 µm of NT20, which shows
 how much of the breakdown is set at the vertices (:ref:`hv-junctions`).
-The simulated corner sections at radii from 0.5 µm to 8 µm
+The simulated corner sections at radii from 1 µm to 15 µm
 (:numref:`tab-hvt-mc-radius`) give the trend the series is read against.
 NC0b and NC0c are copies of the square-cornered NC0, and NC15b of NC15.
 
@@ -793,60 +793,9 @@ table of its group.
 
    Floor plan of the northern half of the test die.
 
-Seen from above, the die shows its Metal5 pads and names brightest, with
-the Metal1 buses and the wells dimmer beneath them
-(:numref:`fig-hvt-die-view`). The view is drawn from the layout itself,
-before the seal ring and the dummy metal fill are added, and its colours
-are chosen for legibility. A second pad carries its structure's name with
-the suffix .R for a ring or .G for a gated plate
-(:numref:`fig-hvt-die-view-detail`). The large wells stand in their two
-bands at the north (:numref:`fig-hvt-die-view-north`).
-
-.. figure:: hvt-die-view.png
-   :name: fig-hvt-die-view
-   :width: 100%
-   :alt: View of the whole die from above, north up. Pale square pads
-         stand in six columns and 28 rows, each with its structure's name
-         above it and a thin lead running west to a small octagonal
-         structure. Grey bus lines frame each column and join six pads
-         marked SUB along the south edge. A QR code and two lines of
-         text fill the south-west corner. Two bands of large wells with
-         their pads lie along the north edge, eleven wells in all, with a
-         SUB pad at the east end of each band. Two sites, OPEN and OPENb,
-         have a pad and a lead but no structure.
-
-   The die as drawn in the layout, seen from above
-   (``silicon/hvtest/probe_view.py``).
-
-.. figure:: hvt-die-view-detail.png
-   :name: fig-hvt-die-view-detail
-   :width: 100%
-   :alt: Close view of the south-west corner of the die. Two octagonal
-         structures, NR1S2 and NR1S3, each have a lead east to the pad
-         bearing that name. A thin grey line runs from the ring of each
-         structure north and then east to a second pad, named NR1S2.R
-         and NR1S3.R. Below the bus along the south edge are two pads
-         marked SUB, one with its label to its east and one with its
-         label above it. In the corner a QR code stands with the text
-         0000 to its east and the same text, turned to read downwards,
-         to its north. The bus of the first column starts above that
-         text and steps east round it down to the south bus.
-
-   The south-west corner of the die: two contacted rings, their second
-   pads, two substrate pads and the placeholders of the identification
-   cells.
-
-.. figure:: hvt-die-view-north.png
-   :name: fig-hvt-die-view-north
-   :width: 100%
-   :alt: Close view of the north-west corner of the die. In the upper
-         band, CVD2, the small CVN3 and CVNA3 each have a lead east to its
-         pad and a grey strap south to the band's bus. In the lower band,
-         CVN and CVD, each 200 µm across, do the same. The bus of the lower
-         band runs along the top of the columns of standard sites, whose
-         first pads show at the bottom edge.
-
-   The north-west corner of the die: the two bands of large wells.
+The submitted layout itself, rendered layer by layer, is on
+:ref:`hv-test-layout`. A second pad carries its structure's name with the
+suffix .R for a ring or .G for a gated plate.
 
 .. csv-table:: Substrate pads and second pads
    :name: tab-hvt-pads

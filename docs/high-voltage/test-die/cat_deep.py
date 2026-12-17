@@ -56,7 +56,7 @@ E["DC0"] = dict(
     m="",
     r="Equal to {DT20}: corners do not matter for this well. The "
       "simulation gives that: its square-corner section holds more than "
-      "the straight edge, which then limits, within a few per cent of "
+      "the straight edge, which then limits at the value of "
       "{DT20}.",
     l="The N-well band under the contact follows the square outline "
       "2 µm inside the edge, and has sharp corners of its own. The "

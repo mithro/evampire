@@ -225,8 +225,8 @@ E["NAR5_2"] = dict(
       "rings are never reached, as {NR5_2} would show in bare substrate.",
     l="Eleven uncovered strips lie beside the rings and the well, so it "
       "is the structure most exposed to P-well in a narrow strip. Its "
-      "corner section under BL is not resolved, and its edge section "
-      "with oxide charge gave no result; the table marks both.")
+      "edge section with oxide charge gave no result, and the table "
+      "marks it.")
 E["NAR3M1"] = dict(
     p="Three floating rings under NAT with a Metal1 plate over the first "
       "gap: {NR3M1} where no P-well lies between the rings.",

@@ -28,32 +28,32 @@
 <text x="30" y="179.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#222222" transform="rotate(-90 30 179.0)">predicted breakdown (V)</text>
 <line x1="80" y1="282.5" x2="480" y2="282.5" stroke="#666666" stroke-width="1" stroke-dasharray="5 4"/>
 <line x1="80" y1="185.8" x2="480" y2="185.8" stroke="#666666" stroke-width="1" stroke-dasharray="5 4"/>
-<polyline points="107.6,146.2 236.9,112.0 452.4,110.8" stroke="#2e86de" stroke-width="1.6" fill="none"/>
-<circle cx="107.6" cy="146.2" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<polyline points="107.6,145.9 236.9,112.0 452.4,110.4" stroke="#2e86de" stroke-width="1.6" fill="none"/>
+<circle cx="107.6" cy="145.9" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
 <circle cx="236.9" cy="112.0" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
-<circle cx="452.4" cy="110.8" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
+<circle cx="452.4" cy="110.4" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
 <circle cx="496.0" cy="54.0" r="3.6" fill="#2e86de" stroke="#222222" stroke-width="0.6"/>
 <text x="506" y="58" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">one ring, BL</text>
-<polyline points="129.1,73.0 236.9,86.3 452.4,110.4" stroke="#16a085" stroke-width="1.6" fill="none"/>
-<circle cx="129.1" cy="73.0" r="3.6" fill="#16a085" stroke="#222222" stroke-width="0.6"/>
-<circle cx="236.9" cy="86.3" r="3.6" fill="#16a085" stroke="#222222" stroke-width="0.6"/>
-<circle cx="452.4" cy="110.4" r="3.6" fill="#16a085" stroke="#222222" stroke-width="0.6"/>
+<polyline points="129.1,72.6 236.9,85.8 452.4,110.2" stroke="#16a085" stroke-width="1.6" fill="none"/>
+<circle cx="129.1" cy="72.6" r="3.6" fill="#16a085" stroke="#222222" stroke-width="0.6"/>
+<circle cx="236.9" cy="85.8" r="3.6" fill="#16a085" stroke="#222222" stroke-width="0.6"/>
+<circle cx="452.4" cy="110.2" r="3.6" fill="#16a085" stroke="#222222" stroke-width="0.6"/>
 <circle cx="496.0" cy="72.0" r="3.6" fill="#16a085" stroke="#222222" stroke-width="0.6"/>
 <text x="506" y="76" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">three rings, BL</text>
-<polyline points="107.6,68.3 236.9,86.3" stroke="#8e44ad" stroke-width="1.6" fill="none"/>
-<circle cx="107.6" cy="68.3" r="3.6" fill="#8e44ad" stroke="#222222" stroke-width="0.6"/>
-<circle cx="236.9" cy="86.3" r="3.6" fill="#8e44ad" stroke="#222222" stroke-width="0.6"/>
+<polyline points="107.6,67.8 236.9,85.8" stroke="#8e44ad" stroke-width="1.6" fill="none"/>
+<circle cx="107.6" cy="67.8" r="3.6" fill="#8e44ad" stroke="#222222" stroke-width="0.6"/>
+<circle cx="236.9" cy="85.8" r="3.6" fill="#8e44ad" stroke="#222222" stroke-width="0.6"/>
 <circle cx="496.0" cy="90.0" r="3.6" fill="#8e44ad" stroke="#222222" stroke-width="0.6"/>
 <text x="506" y="94" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">five rings, BL</text>
-<polyline points="107.6,176.5 107.6,179.5 129.1,176.3 236.9,176.3 236.9,176.5 236.9,176.8 452.4,176.5 452.4,176.5" stroke="#1b3a6b" stroke-width="1.6" fill="none" stroke-dasharray="6 4"/>
-<circle cx="107.6" cy="176.5" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
-<circle cx="107.6" cy="179.5" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
-<circle cx="129.1" cy="176.3" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
-<circle cx="236.9" cy="176.3" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
-<circle cx="236.9" cy="176.5" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
-<circle cx="236.9" cy="176.8" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
-<circle cx="452.4" cy="176.5" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
-<circle cx="452.4" cy="176.5" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
+<polyline points="107.6,172.5 107.6,172.5 129.1,172.7 236.9,172.5 236.9,172.5 236.9,172.5 452.4,172.5 452.4,172.7" stroke="#1b3a6b" stroke-width="1.6" fill="none" stroke-dasharray="6 4"/>
+<circle cx="107.6" cy="172.5" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
+<circle cx="107.6" cy="172.5" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
+<circle cx="129.1" cy="172.7" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
+<circle cx="236.9" cy="172.5" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
+<circle cx="236.9" cy="172.5" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
+<circle cx="236.9" cy="172.5" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
+<circle cx="452.4" cy="172.5" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
+<circle cx="452.4" cy="172.7" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
 <circle cx="496.0" cy="108.0" r="3.6" fill="#1b3a6b" stroke="#222222" stroke-width="0.6"/>
 <text x="506" y="112" text-anchor="start" font-size="11" font-weight="normal" fill="#222222">all, BD</text>
 <polyline points="107.6,265.0 236.9,274.2 236.9,274.2 236.9,274.2 452.4,274.2 452.4,274.2" stroke="#c0392b" stroke-width="1.6" fill="none"/>

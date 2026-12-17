@@ -170,6 +170,46 @@ on the date shown. A release after that one can add checks.
    :header-rows: 1
    :widths: 45 55
 
+The flow of the precheck has 16 steps (:numref:`tab-hvt-precheck-steps`).
+Every check must pass but that of the design rules by Magic, which is
+advisory.
+
+.. list-table:: Steps of the precheck on the committed file, by release
+   :name: tab-hvt-precheck-steps
+   :header-rows: 1
+   :widths: 46 27 27
+
+   * - Step
+     - Release 1.8.1, on 30 November 2026
+     - Release 1.8.3, on 16 December 2026
+   * - Read the layout; check its top cell and size (3 steps)
+     - Passed
+     - Passed
+   * - Write the identification cells
+     - Passed
+     - Passed
+   * - Render the layout
+     - Passed
+     - Passed
+   * - Density (2 steps)
+     - Passed, 0 violations
+     - Passed, 0 violations
+   * - Polygons without area (2 steps)
+     - Passed
+     - Passed
+   * - Antenna rules (2 steps)
+     - Passed, 0 violations
+     - Passed, 0 violations
+   * - Magic design rules, advisory (2 steps)
+     - 0 errors
+     - 25 704 errors, all on probe pads
+   * - KLayout design rules (2 steps)
+     - Passed, 0 violations
+     - Passed, 0 violations
+   * - Write the layout
+     - Passed
+     - Passed
+
 The Magic step of the precheck also reports warnings about duplicate
 instances of fill cells. They are benign: they do not block the
 precheck, and the Magic DRC check of release 1.8.1 is clear.
@@ -386,6 +426,8 @@ marked "Last check". An extraction on 30 November 2026 examined the
 committed file with the identification cells; its findings are the rows
 marked "Extraction". A check on the same day examined the rule for
 light across the well bottom; its findings are the row marked "Light
+check". An independent check on 16 December 2026 examined the committed
+file and the simulations; its finding is the row marked "Independent
 check".
 
 .. list-table:: Findings of the reviews and what changed
@@ -495,7 +537,8 @@ check".
    * - Fourth
      - The square-corner section is a thin post, probably pessimistic,
        while the 135° vertices are not modelled at all
-     - The direction stated for each kind of corner; a radius sweep added
+     - The direction stated for each kind of corner; the corner section at
+       several radii
        (:numref:`tab-hvt-mc-radius`)
    * - Fourth
      - The oxide under a polysilicon plate tied to the well may see up to
@@ -729,10 +772,44 @@ check".
    * - Light check
      - The page equated a D prediction within 5 % of the plain
        reference's with a well that D limits at its bottom; the
-       predictions hold no place of breakdown, and NW2 lies 0.04 V
-       outside the line
+       predictions hold no place of breakdown, and a well can lie close
+       to the line
      - Stated as a voltage test that stands in for the place, with
        its edge cases (:ref:`hv-test-method`)
+   * - Independent check
+     - The corner sections differ from a three-dimensional solution of the
+       drawn outline by more than the 15 % of "the same" at square corners
+     - The estimates and their effect on the ratios stated
+       (:numref:`tab-hvt-mc-outline`)
+
+The independent check ran the whole precheck of release 1.8.3 on the
+committed file, and every step passed but the advisory one of Magic. Its own
+extraction found no open or short between the pads and the structures, and
+found each of three faults planted to test it. It reran 18 recorded
+simulations, which agree within 0.06 V, and its own two-dimensional program
+gave six of them within 0.2 V. It advised submitting the file as it is. Its
+estimates, given in its report and held in no file, are in :numref:`tab-hvt-confidence-independent`.
+
+.. list-table:: Confidence stated by the independent check
+   :name: tab-hvt-confidence-independent
+   :header-rows: 1
+   :widths: 80 20
+
+   * - Statement
+     - Estimate
+   * - The platform accepts the file with the present precheck
+     - 97 %
+   * - The measurements decide where the surface P-well is
+     - 88 %
+   * - The measurements decide on the deep layer as well
+     - 60 %
+   * - A junction termination is shown to hold 57 V
+     - 1 in 3
+
+The last figure rests on the process and not on the die: the check expects
+the foundry to generate P-well beside N-wells more often than not. The die
+then shows that an N-well beside generated P-well does not reach 57 V, which
+is a result too.
 
 The final review also put numbers on its confidence three times: for the
 die and method as it found them, after the corrections of the rows marked

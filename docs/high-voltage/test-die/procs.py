@@ -53,18 +53,17 @@ def procedures(sweeps, first, fam, cap):
     dope = cv.doping_factor(cap, pd.parse(fam)[2]) if fam else None
     cap["dope"] = dope
     for st, by in sorted(p3.items()):
-        ons = [x[0] for x in by.values()]
-        on = med(ons)
+        meas, low, mixed, high = p1rules.over_dies(
+            [(x[0], x[2]) for x in by.values()])
         top = med([x[2] for x in by.values()])
         step, at = (med([x[k] for x in by.values()]) for k in (1, 3))
-        got = [x for x in ons if x is not None]
-        meas = on if 2 * len(got) > len(ons) else None
         row = {"name": st, "dies": len(by), "onset": meas, "top": top,
-               "step": step, "at": at, "verdict": "no family",
+               "low": low, "high": high, "mixed": mixed, "step": step, "at": at, "verdict": "no family",
                "step_verdict": "–"}
         if fam:
             row["range"] = rules.pt_range(st, fam, "P3", dope)
-            row["verdict"] = rules.pt_verdict(st, fam, "P3", meas, top, dope)
+            row["verdict"] = rules.pt_verdict(st, fam, "P3", meas, low, dope,
+                                              mixed, high)
             srange = (None, "no point below 100 nA") if step is None \
                 else rules.step_range(st, fam, at)
             if srange[0] is None:
@@ -75,16 +74,15 @@ def procedures(sweeps, first, fam, cap):
                                        <= srange[1] else "disagrees")
         out["P3"].append(row)
     for st, by in sorted(p5.items()):
-        pts = [x[0] for x in by.values()]
-        got = [x for x in pts if x is not None]
-        meas = med(got) if 2 * len(got) > len(pts) else None
-        top = med([x[1] for x in by.values()])
+        meas, low, mixed, high = p1rules.over_dies(
+            [x[:2] for x in by.values()])
         mech = sorted(x[2] for x in by.values())[len(by) // 2]
-        row = {"name": st, "dies": len(by), "pt": meas, "top": top,
-               "mech": mech, "verdict": "no family"}
+        row = {"name": st, "dies": len(by), "pt": meas, "low": low, "high": high,
+               "mixed": mixed, "mech": mech, "verdict": "no family"}
         if fam:
             row["range"] = rules.pt_range(st, fam, "P5", dope)
-            row["verdict"] = rules.pt_verdict(st, fam, "P5", meas, top, dope)
+            row["verdict"] = rules.pt_verdict(st, fam, "P5", meas, low, dope,
+                                              mixed, high)
         out["P5"].append(row)
     for (st, plate), by in sorted(p4.items()):
         out["P4"].append(gated_row(st, plate, by, first, fam))
@@ -223,8 +221,7 @@ def markdown(o, fam):
                 "|---|---|---|---|---|---|---|---|---|---|"]
         for r in o["P3"]:
             out.append(f"| {r['name']} | {r['dies']} | "
-                       + (v(r["onset"]) if r["onset"] is not None
-                          else f"none by {v(r['top'])}")
+                       + over(r, "onset")
                        + f" | {rng(r.get('range'))} | {r['verdict']} | "
                        f"{v(r['top'])} | {v(r['step'])} | {v(r['at'])} | "
                        f"{pair(r.get('step_range'))} | {r['step_verdict']} |")
@@ -235,13 +232,22 @@ def markdown(o, fam):
                 "| Agreement range (V) | Verdict | Mechanism at the end |",
                 "|---|---|---|---|---|---|"]
         for r in o["P5"]:
-            got = v(r["pt"]) if r["pt"] is not None else f"none by {v(r['top'])}"
-            out.append(f"| {r['name']} | {r['dies']} | {got} | "
+            out.append(f"| {r['name']} | {r['dies']} | {over(r, 'pt')} | "
                        f"{rng(r.get('range'))} | {r['verdict']} | "
                        f"{r['mech']} |")
         out.append("")
     out += p4_md(o)
     return out
+
+
+def over(r, key):
+    """A median over the dies, its lower bound, or "none by" a voltage."""
+    if r[key] is not None:
+        return v(r[key])
+    if not r["mixed"]:
+        return f"none by {v(r['low'])}"
+    return v(r["low"], True) if r["high"] is None \
+        else f"{v(r['low'])} to {v(r['high'])}"
 
 
 def rng(r):
