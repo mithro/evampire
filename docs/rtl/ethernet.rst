@@ -330,6 +330,11 @@ largest difference two ends may have.
        delay of 15 byte times, an error in the destination address, a
        frame that lost its end and one cut short, and the rules for
        processor frames.
+   * - ``test_grayfifo.py``
+     - The Gray-coded buffer between two clocks, with and without a spare
+       entry: overfilled, it keeps its oldest entries intact; with random
+       writes and reads, either clock faster, every entry arrives once and
+       in order.
    * - ``test_mdio.py``
      - The BIOS's MDIO sequence, written in Python, against two
        transceiver models on one line: reads from each address, all ones

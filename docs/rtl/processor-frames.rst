@@ -80,7 +80,10 @@ These steps take three clocks, so that each fits the 125 MHz clock on
 gf180mcu: one to choose the port and follow the frame, one to check and
 pack its bytes, and one to write them into the crossing. The bytes cross
 to the processor's clock three at a time, through a Gray-coded buffer of
-16 entries, the last word with the verdict. They fill
+16 entries, the last word with the verdict. The buffer holds at most 15,
+so that the entry it writes next is always free and is written without
+waiting on the full flag, which would otherwise reach every entry in the
+same clock. The words fill
 the slot as they come, and the slot is given to the processor only if the
 verdict is good; otherwise the next frame writes over it. A good frame
 that finds the slot full is dropped and counted.
