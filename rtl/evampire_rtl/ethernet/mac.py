@@ -152,27 +152,21 @@ class ProcessorRx(LiteXModule):
         self.submodules.cross = cross = GrayFIFO(len(Cat(*[Signal(w) for _, w in _entry_layout()])),
                                                  CROSS_DEPTH, cd, "sys", name="rx_cross")
         entry = Record(_entry_layout())
-        self.comb += cross.din.eq(entry.raw_bits())
         sync = getattr(self.sync, cd)
         self.submodules.crc = crc = ClockDomainsRenamer(cd)(Crc())
 
+        # Three stages, each a clock, so that each fits the 125 MHz clock:
+        # 0 chooses the port and follows the frame; 1 checks the frame and
+        # packs its bytes; 2 writes the entries into the crossing.
+
+        # Stage 0: the byte this cycle, from the frame's port, or the first
+        # byte of a frame on either port when none is under way. A first
+        # byte while a frame is under way means that frame lost its end:
+        # stage 0 then marks it aborted and drops the new frame.
         in_frame = Signal()
         port = Signal()
-        count = Signal(max=2048)               # bytes so far, saturating
-        match = Signal()
-        bad = Signal()                         # an error, or a lost entry
-        held = Signal(16)                      # bytes waiting for a word
-        phase = Signal(2)                      # bytes in held
-        started = Signal()                     # the first entry has gone
-
-        # The byte this cycle, from the frame's port, or the first byte of
-        # a frame on either port when none is under way.
-        start_b = Signal()
         new_port = Signal()
-        self.comb += [
-            start_b.eq(~in_frame & ~(taps[0].valid & taps[0].first) & taps[1].valid & taps[1].first),
-            new_port.eq(start_b),
-        ]
+        self.comb += new_port.eq(~(taps[0].valid & taps[0].first) & taps[1].valid & taps[1].first)
         cur = Record(tap_layout())
         use = Signal()
         self.comb += [
@@ -180,12 +174,36 @@ class ProcessorRx(LiteXModule):
             If(use, cur.raw_bits().eq(taps[1].raw_bits())).Else(cur.raw_bits().eq(taps[0].raw_bits())),
         ]
         starting = Signal()
-        self.comb += starting.eq(~in_frame & cur.valid & cur.first)
-        # A first byte while a frame is under way: that frame lost its end.
         lost_end = Signal()
-        self.comb += lost_end.eq(in_frame & cur.valid & cur.first)
         byte = Signal()
-        self.comb += byte.eq((starting | (in_frame & ~lost_end)) & cur.valid)
+        self.comb += [
+            starting.eq(~in_frame & cur.valid & cur.first),
+            lost_end.eq(in_frame & cur.valid & cur.first),
+            byte.eq((starting | (in_frame & ~lost_end)) & cur.valid),
+        ]
+        # What stage 0 hands to stage 1.
+        s1 = Record([("byte", 1), ("start", 1), ("abort", 1), ("data", 8), ("last", 1),
+                     ("error", 1), ("port", 1)])
+        sync += [
+            s1.byte.eq(byte), s1.start.eq(starting), s1.abort.eq(lost_end),
+            s1.data.eq(cur.data), s1.last.eq(cur.last), s1.error.eq(cur.error),
+            s1.port.eq(Mux(starting, use, port)),
+            If(lost_end | (byte & cur.last),
+                in_frame.eq(0),
+            ).Elif(starting,
+                in_frame.eq(1), port.eq(use),
+            ),
+        ]
+
+        # Stage 1: the checks and the packing.
+        count = Signal(max=2048)               # bytes so far, saturating
+        match = Signal()
+        bad = Signal()                         # an error, or a lost entry
+        held = Signal(16)                      # bytes waiting for a word
+        phase = Signal(2)                      # bytes in held
+        started = Signal()                     # the first entry has gone
+        first = Signal()
+        self.comb += first.eq(s1.byte & s1.start)
 
         # The address check, byte by byte.
         addr_bytes = Array(address[8 * i:8 * i + 8] for i in range(6))
@@ -193,68 +211,73 @@ class ProcessorRx(LiteXModule):
         byte_ok = Signal()
         idx = Signal(3)
         self.comb += [
-            idx.eq(Mux(starting, 0, Mux(count < 6, count, 0))),
-            byte_ok.eq(((cur.data ^ addr_bytes[idx]) & mask_bytes[idx]) == 0),
+            idx.eq(Mux(first, 0, Mux(count < 6, count, 0))),
+            byte_ok.eq(((s1.data ^ addr_bytes[idx]) & mask_bytes[idx]) == 0),
         ]
         total = Signal(max=2048)
-        self.comb += total.eq(Mux(starting, 1, Mux(count == 2047, 2047, count + 1)))
+        self.comb += total.eq(Mux(first, 1, Mux(count == 2047, 2047, count + 1)))
         # The address bytes are the first six; the check counts only there.
         in_address = Signal()
-        self.comb += in_address.eq(starting | (count < 6))
+        self.comb += in_address.eq(first | (count < 6))
         good = Signal()
         self.comb += good.eq(
-            Mux(starting, 1, match) & (byte_ok | ~in_address) & ~bad & ~cur.error
+            Mux(first, 1, match) & (byte_ok | ~in_address) & ~bad & ~s1.error
             & (crc.next == CRC_RESIDUE)
             & (total >= MIN_FRAME) & (total <= MAX_FRAME))
 
         self.comb += [
-            crc.data.eq(cur.data),
-            crc.ce.eq(byte),
-            crc.first.eq(starting),
+            crc.data.eq(s1.data),
+            crc.ce.eq(s1.byte),
+            crc.first.eq(first),
         ]
         # The entry: a full word of three bytes, or the frame's last bytes
         # with its verdict, or, for a frame that lost its end, its verdict
         # alone (bad).
         push = Signal()
         self.comb += [
-            entry.port.eq(port),
-            entry.start.eq(~started),
-            If(lost_end,
+            entry.port.eq(s1.port),
+            entry.start.eq(~started | first),
+            If(s1.abort,
                 push.eq(1), entry.end.eq(1), entry.good.eq(0), entry.count.eq(phase),
-                entry.data.eq(held),
-            ).Elif(byte & cur.last,
+                entry.data.eq(held), entry.start.eq(~started),
+            ).Elif(s1.byte & s1.last,
                 push.eq(1), entry.end.eq(1), entry.good.eq(good),
-                entry.count.eq(phase + 1),
-                entry.data.eq(Mux(phase == 0, cur.data, Mux(phase == 1,
-                              Cat(held[:8], cur.data), Cat(held, cur.data)))),
-                If(starting, entry.port.eq(use), entry.start.eq(1)),
-            ).Elif(byte & (phase == 2),
-                push.eq(1), entry.count.eq(3), entry.data.eq(Cat(held, cur.data)),
+                entry.count.eq(Mux(first, 1, phase + 1)),
+                entry.data.eq(Mux(first | (phase == 0), s1.data, Mux(phase == 1,
+                              Cat(held[:8], s1.data), Cat(held, s1.data)))),
+            ).Elif(s1.byte & ~first & (phase == 2),
+                push.eq(1), entry.count.eq(3), entry.data.eq(Cat(held, s1.data)),
             ),
-            cross.we.eq(push),
         ]
+        # Stage 2: the entry into the crossing. An entry that finds the
+        # crossing full is lost, and its frame is bad, unless it was the
+        # frame's end (the next frame's start flag then resets the slot).
+        entry2 = Signal(len(entry.raw_bits()))
+        push2 = Signal()
+        end2 = Signal()
+        sync += [entry2.eq(entry.raw_bits()), push2.eq(push), end2.eq(entry.end)]
+        self.comb += [cross.din.eq(entry2), cross.we.eq(push2)]
         sync += [
             If(push, started.eq(1)),
-            If(lost_end | (byte & cur.last),
-                in_frame.eq(0), started.eq(0), phase.eq(0), count.eq(0), bad.eq(0),
-            ).Elif(byte,
-                If(starting,
-                    in_frame.eq(1), port.eq(use), count.eq(1), match.eq(byte_ok),
-                    bad.eq(cur.error), held.eq(cur.data), phase.eq(1),
+            If(s1.abort | (s1.byte & s1.last),
+                started.eq(0), phase.eq(0), count.eq(0), bad.eq(0),
+            ).Elif(s1.byte,
+                If(first,
+                    count.eq(1), match.eq(byte_ok),
+                    bad.eq(s1.error), held.eq(s1.data), phase.eq(1),
                 ).Else(
                     If(count != 2047, count.eq(count + 1)),
                     If(count < 6, match.eq(match & byte_ok)),
-                    If(cur.error, bad.eq(1)),
+                    If(s1.error, bad.eq(1)),
                     If(phase == 2,
                         phase.eq(0),
                     ).Else(
-                        held.eq(Mux(phase == 0, cur.data, Cat(held[:8], cur.data))),
+                        held.eq(Mux(phase == 0, s1.data, Cat(held[:8], s1.data))),
                         phase.eq(phase + 1),
                     ),
                 ),
             ),
-            # An entry that finds the crossing full is lost: the frame is bad.
-            If(push & ~cross.writable, bad.eq(1)),
+            If(push2 & ~cross.writable & ~end2, bad.eq(1)),
         ]
 
         # The processor's side.
