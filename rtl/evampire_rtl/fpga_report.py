@@ -46,7 +46,7 @@ def board_results(transcript):
     """What the BIOS printed on the board: the CPU line and whether it gave
     its prompt and answered a command."""
     cpu = re.search(r"^CPU:\s*(.+)$", transcript, re.M)
-    speed = re.search(r"Sequential.*?\n\s*Read speed: ([0-9.]+ ?[KMG]?i?B/s)", transcript, re.S)
+    speed = re.search(r"Sequential.*?\n\s*Read speed: ([0-9.]+) ?KiB/s", transcript, re.S)
     return {
         "cpu": cpu.group(1).strip() if cpu else "",
         "crc": "BIOS CRC passed" in transcript,
@@ -63,12 +63,12 @@ def summary(cpu, log_text, transcript):
         row[name] = used
     row["System clock limit (MHz)"] = f"{fmax:.1f}" if fmax else ""
     board = board_results(transcript) if transcript else None
-    row["BIOS on the Acorn"] = (
+    # Yes: the BIOS passed its CRC check, gave its prompt and answered.
+    row["BIOS ran on the Acorn"] = (
         "not run" if board is None
-        else "prompt and commands" if board["crc"] and board["prompt"]
-        else "no prompt")
-    row["CPU line"] = board["cpu"] if board else ""
-    row["Flash reads (sequential)"] = board["flash"] if board else ""
+        else "yes" if board["crc"] and board["prompt"]
+        else "no")
+    row["Flash reads, sequential (KiB/s)"] = board["flash"] if board else ""
     return row
 
 

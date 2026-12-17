@@ -83,12 +83,12 @@ def test_report_takes_the_last_figures_of_nextpnr():
 def test_report_reads_the_bios_on_the_board():
     from evampire_rtl import fpga_report
     row = fpga_report.summary("serv", NEXTPNR_LOG, TRANSCRIPT)
-    assert row["BIOS on the Acorn"] == "prompt and commands"
-    assert row["CPU line"] == "SERV @ 50MHz"
-    assert row["Flash reads (sequential)"] == "257.9KiB/s"
+    assert row["BIOS ran on the Acorn"] == "yes"
+    assert fpga_report.board_results(TRANSCRIPT)["cpu"] == "SERV @ 50MHz"
+    assert row["Flash reads, sequential (KiB/s)"] == "257.9"
     assert row["System clock limit (MHz)"] == "95.5"
-    assert fpga_report.summary("serv", NEXTPNR_LOG, None)["BIOS on the Acorn"] == "not run"
-    assert fpga_report.summary("serv", NEXTPNR_LOG, "nothing")["BIOS on the Acorn"] == "no prompt"
+    assert fpga_report.summary("serv", NEXTPNR_LOG, None)["BIOS ran on the Acorn"] == "not run"
+    assert fpga_report.summary("serv", NEXTPNR_LOG, "nothing")["BIOS ran on the Acorn"] == "no"
 
 
 def test_transcript_strips_colour_and_line_noise():

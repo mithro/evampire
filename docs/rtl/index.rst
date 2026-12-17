@@ -11,8 +11,9 @@ folder of the repository. It holds the processor of
 interface to the SPI flash that holds its program (:doc:`spi-flash`). Every
 change is
 simulated with Verilator [RTL-VERILATOR]_, which compiles the generated
-Verilog into a fast cycle-based simulation, and placed and routed on
-gf180mcu (:doc:`asic-flow`).
+Verilog into a fast cycle-based simulation, runs on an FPGA board at
+fpgas.online (:doc:`fpga`), and is placed and routed on gf180mcu
+(:doc:`asic-flow`).
 
 Source tree
 -----------
@@ -51,6 +52,12 @@ names.
        script, run in wafer.space's precheck image (:doc:`asic-flow`).
    * - ``evampire_rtl/asic_report.py``
      - The results of the place and route, for ``docs/rtl/asic``.
+   * - ``evampire_rtl/fpga.py``, ``evampire_rtl/flash_rom.py``
+     - The FPGA target: the SoC on a SQRL Acorn with openXC7, and the
+       program's flash in block RAM (:doc:`fpga`).
+   * - ``evampire_rtl/acorn.py``, ``evampire_rtl/fpga_report.py``
+     - A run on an Acorn at fpgas.online, and its results for
+       ``docs/rtl/fpga``.
    * - ``evampire_rtl/resources.py``
      - The resource report: memories and logic on gf180mcu
        (:doc:`resources`).
@@ -68,8 +75,9 @@ names.
    * - ``Makefile``
      - ``make test`` runs every test; ``make sim CPU=<core>`` builds one
        core and runs it to the BIOS prompt; ``make resources`` measures
-       every core against its budget; ``make asic`` places and routes
-       every core.
+       every core against its budget; ``make fpga`` builds every core's
+       bitstream and ``make fpga-boards`` runs them on Acorns; ``make
+       asic`` places and routes every core.
 
 LiteX is pinned to source archives of single commits, taken from the head
 of each upstream repository, because its releases on the Python package
@@ -194,5 +202,6 @@ Open questions
 
    spi-flash
    resources
+   fpga
    asic-flow
    references

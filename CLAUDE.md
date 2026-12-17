@@ -75,6 +75,8 @@ for `make resources`, about 0.7 GB) and the gf180mcu PDK libraries (about
 make -C rtl test            # every test, including a BIOS boot per CPU
 make -C rtl sim CPU=serv    # build one CPU and run it to the BIOS prompt
 make -C rtl resources       # memory and logic on gf180mcu, against budgets
+make -C rtl fpga            # every CPU's bitstream for the SQRL Acorn, with openXC7
+make -C rtl fpga-boards     # and a run of each on an Acorn at fpgas.online
 make -C rtl asic            # place and route every CPU with LibreLane (30-60 min each)
 ```
 
@@ -93,6 +95,11 @@ make -C rtl asic            # place and route every CPU with LibreLane (30-60 mi
   `docs/rtl/asic/`. CI runs the flow for the default core only and does
   not compare the tables, so rerun `make -C rtl asic` and commit
   `docs/rtl/asic/` after a change that affects the logic or the layout.
+- `make -C rtl fpga-boards` claims Acorns at fpgas.online through the
+  site's broker (it needs the ssh set-up that `rtl/evampire_rtl/acorn.py`
+  describes) and rewrites `docs/rtl/fpga/`, the UART transcripts and the
+  results. CI builds the bitstreams only; rerun it and commit
+  `docs/rtl/fpga/` after a change that affects the FPGA build.
 - `docs/rtl/` documents the RTL. A change to the RTL updates its page in
   the same pull request.
 
