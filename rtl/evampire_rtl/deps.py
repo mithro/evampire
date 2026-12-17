@@ -279,10 +279,10 @@ def fpga_env(part, deps_dir=DEPS_DIR):
     if not wrapper.is_file() or wrapper.read_text() != text:
         # Renamed into place, so that a build running beside this one never
         # finds it missing or half written.
-        part = yosys_dir / f"yosys.{os.getpid()}"
-        part.write_text(text)
-        part.chmod(0o755)
-        part.replace(wrapper)
+        written = yosys_dir / f"yosys.{os.getpid()}"
+        written.write_text(text)
+        written.chmod(0o755)
+        written.replace(wrapper)
     path = os.environ.get("PATH", "").split(os.pathsep)
     for d in (str(yosys_dir), str(openxc7 / "bin")):
         if d not in path:

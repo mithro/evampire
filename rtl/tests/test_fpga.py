@@ -111,3 +111,27 @@ def test_hold_is_bounded_by_the_claim():
     from evampire_rtl import acorn
     with pytest.raises(ValueError):
         acorn.remote_script(hold_s=acorn.MAX_HOLD_S + 1)
+
+
+def test_fpga_env_on_a_fresh_deps_dir(tmp_path, monkeypatch):
+    """fpga_env sets up a build in a deps directory that has none of its
+    files yet, and again in one that has them."""
+    import os
+    from evampire_rtl import deps
+    suite = tmp_path / "suite"
+    suite.mkdir()
+    (suite / "yosys").write_text("#!/bin/sh\necho yosys\n")
+    seen = []
+    monkeypatch.setattr(deps, "ensure_openxc7", lambda d=None: tmp_path / "openxc7")
+    monkeypatch.setattr(deps, "ensure_oss_cad_suite", lambda d=None: suite)
+    monkeypatch.setattr(deps, "ensure_chipdb",
+                        lambda part, d=None: seen.append(part) or tmp_path / "chipdb")
+    monkeypatch.setattr(deps, "prjxray_db", lambda d=None: tmp_path / "xray")
+    monkeypatch.setenv("PATH", os.environ["PATH"])
+    for _ in range(2):
+        deps.fpga_env("xc7a200tfbg484-3", tmp_path / "deps")
+    assert seen == ["xc7a200tfbg484-3"] * 2
+    wrapper = tmp_path / "deps" / "fpga-bin" / "yosys"
+    assert str(suite / "yosys") in wrapper.read_text()
+    assert os.access(wrapper, os.X_OK)
+    assert os.environ["CHIPDB"] == str(tmp_path / "chipdb")

@@ -36,6 +36,7 @@ import pathlib
 import re
 import shlex
 import subprocess
+import time
 
 FO_DIR = pathlib.Path(os.environ.get("XDG_CONFIG_HOME", pathlib.Path.home() / ".config")) / "fpgas-online"
 BROKER = ["uvx", "--from", "fpgas-online-mcp@latest", "fpgas-online"]
@@ -53,6 +54,11 @@ DEFAULT_HOSTS = [f"pi-sw2-p{p}" for p in (41, 42, 43, 44, 46, 47)]
 CLAIM_MINUTES = 20
 RUN_TIMEOUT_S = 15 * 60
 MAX_HOLD_S = 5 * 60
+# Each load on the Pi is stopped after this; a load takes about 95 s.
+LOAD_TIMEOUT_S = 240
+# After an interrupted or timed-out run, how long to wait, still holding the
+# claim, for the Pi to finish putting the board back.
+RESTORE_WAIT_S = 2 * LOAD_TIMEOUT_S + 60
 
 # The remote part, run with sh on the Pi. It prints markers that ``run``
 # reads; everything else it prints is the board's own output (untrusted).
@@ -64,7 +70,12 @@ uart=$up/evampire-uart.txt
 restored=$up/evampire-restore.txt
 reader=
 restored_once=
-chip0=$(readlink /dev/gpiochip0 || echo none)
+# /dev/gpiochip0 as found: absent or a link (to what). The script only
+# ever makes or changes a link there, never replaces a device node, and puts
+# back exactly what it found.
+if [ -L /dev/gpiochip0 ]; then chip0="link $(readlink /dev/gpiochip0)"
+else chip0=absent
+fi
 # Put the board back as it was found: the site's design loaded, the card on
 # the PCIe bus, /dev/gpiochip0 as it was and no files left. Run on every
 # exit, including an interrupted one or a dropped connection; it writes to a
@@ -76,7 +87,7 @@ restore() {{
   trap '' HUP INT TERM PIPE
   [ -n "$reader" ] && kill $reader
   {{
-    openFPGALoader --cable libgpiod --pins {pins} {ready} > $up/restore-load.txt 2>&1
+    timeout {load_s} openFPGALoader --cable libgpiod --pins {pins} {ready} > $up/restore-load.txt 2>&1
     echo "@@ restore: $(grep -a -E 'done [01]' $up/restore-load.txt | tail -1)"
     # The card's PCIe link can take some seconds to train after the load.
     for i in $(seq 15); do
@@ -85,9 +96,13 @@ restore() {{
       [ -e /sys/bus/pci/devices/{slot} ] && break
     done
     echo "@@ card after: $(lspci -nn -s {slot} | head -1)"
-    if [ "$chip0" = none ]; then sudo rm -f /dev/gpiochip0
-    elif [ "$(readlink /dev/gpiochip0)" != "$chip0" ]; then sudo ln -sfn "$chip0" /dev/gpiochip0
+    if [ -n "$linked" ]; then
+      case "$chip0" in
+        absent) sudo rm -f /dev/gpiochip0 ;;
+        *) sudo ln -sfn "${{chip0#link }}" /dev/gpiochip0 ;;
+      esac
     fi
+    echo "@@ gpiochip0 after: $(ls -l /dev/gpiochip0)"
   }} > $restored 2>&1
   rm -f $bit $up/load.txt $up/restore-load.txt
 }}
@@ -99,6 +114,12 @@ if [ -z "$rp1" ]; then
   exit 1
 fi
 # An interrupted run also removes the texts that a finished one prints.
+linked=
+if [ "$(readlink -f /dev/gpiochip0)" != "/dev/$rp1" ] && [ -c /dev/gpiochip0 ] && [ ! -L /dev/gpiochip0 ]; then
+  echo "@@ abort: /dev/gpiochip0 is another chip's device node"
+  rm -f $bit
+  exit 1
+fi
 trap 'restore; rm -f $uart $restored; exit 1' HUP INT TERM PIPE
 trap 'restore; rm -f $uart $restored' EXIT
 if [ -e /sys/bus/pci/devices/{slot} ]; then
@@ -106,16 +127,17 @@ if [ -e /sys/bus/pci/devices/{slot} ]; then
 fi
 if [ "$(readlink -f /dev/gpiochip0)" != "/dev/$rp1" ]; then
   sudo ln -sfn /dev/$rp1 /dev/gpiochip0
+  linked=1
 fi
 echo "@@ gpiochip0: $(readlink -f /dev/gpiochip0) (header chip $rp1)"
-stty -F /dev/ttyAMA0 {baud} raw -echo -echoe -echok -crtscts
+timeout 5 stty -F /dev/ttyAMA0 {baud} raw -echo -echoe -echok -crtscts
 : > $uart
 # Read from before the load: the BIOS prints its banner as soon as the FPGA
 # starts. The load itself takes longer than the BIOS, so no timeout here.
 cat /dev/ttyAMA0 > $uart &
 reader=$!
 t0=$(date +%s)
-openFPGALoader --cable libgpiod --pins {pins} $bit > $up/load.txt 2>&1
+timeout {load_s} openFPGALoader --cable libgpiod --pins {pins} $bit > $up/load.txt 2>&1
 echo "@@ load-exit: $?"
 echo "@@ load-seconds: $(( $(date +%s) - t0 ))"
 echo "@@ load: $(grep -a -E 'done [01]' $up/load.txt | tail -1)"
@@ -127,7 +149,7 @@ for c in {commands}; do
 done
 # The design's heartbeat and running pins, on the Pi's GPIO3 and GPIO4.
 for i in 1 2 3 4 5 6; do
-  echo "@@ gpio $i: $(gpioget $rp1 3 4 2>&1 || gpioget -c $rp1 3 4 2>&1)"
+  echo "@@ gpio $i: $(timeout 5 gpioget $rp1 3 4 2>&1 || timeout 5 gpioget -c $rp1 3 4 2>&1)"
   sleep 0.3
 done
 # Edges of the heartbeat, with times, to measure the system clock.
@@ -200,6 +222,7 @@ def remote_script(commands=("ident", "help"), boot_s=3, listen_s=15, hold_s=0):
     if hold_s > MAX_HOLD_S:
         raise ValueError(f"--hold is at most {MAX_HOLD_S} s, within the claim")
     return _REMOTE.format(slot=PCI_SLOT, pins=JTAG_PINS, ready=READY_DESIGN, hold=hold_s,
+                          load_s=LOAD_TIMEOUT_S,
                           baud=115200, listen=listen_s, boot=boot_s,
                           commands=" ".join(shlex.quote(c) for c in commands))
 
@@ -244,6 +267,25 @@ def run(bitstream, host, commands=("ident", "help"), boot_s=3, listen_s=15,
     return result
 
 
+def wait_restored(host, wait_s=RESTORE_WAIT_S):
+    """Wait until ``host``'s card is back on the PCIe bus and no file of
+    ours is left, which the Pi's restore does last. Returns whether it
+    happened in time."""
+    # The bracket keeps pgrep from matching this command's own shell.
+    check = (f"[ -e /sys/bus/pci/devices/{PCI_SLOT} ] && "
+             "[ -z \"$(pgrep -f 'openFPGALoade[r]')\" ] && "
+             "[ -z \"$(ls -A ~/Uploads | grep '^evampire')\" ]")
+    deadline = time.monotonic() + wait_s
+    while time.monotonic() < deadline:
+        try:
+            if _ssh(host, check, capture_output=True, timeout=30).returncode == 0:
+                return True
+        except subprocess.TimeoutExpired:
+            pass
+        time.sleep(10)
+    return False
+
+
 def transcript(uart):
     """The UART text as a terminal shows it: without colour codes, carriage
     returns or the noise byte the line may carry as the FPGA starts."""
@@ -274,6 +316,13 @@ def main():
         try:
             result = run(args.bitstream, host, args.commands, hold_s=args.hold,
                          video=args.video)
+        except (KeyboardInterrupt, subprocess.TimeoutExpired):
+            # The Pi puts the board back by itself when the connection goes;
+            # keep the claim until it has, so that nobody loads the board
+            # meanwhile.
+            print(f"{host}: interrupted; waiting for the board to be put back")
+            print(f"{host}: {'put back' if wait_restored(host) else 'NOT confirmed put back'}")
+            raise
         finally:
             release(claim_id)
         print(json.dumps({k: v for k, v in result.items() if k != "uart"}, indent=2))
