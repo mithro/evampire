@@ -7,8 +7,10 @@ The digital logic of evampire is written in Migen [RTL-MIGEN]_, a
 hardware description language embedded in Python, and assembled into a
 system on chip with LiteX [RTL-LITEX]_. The source is in the ``rtl/``
 folder of the repository. It holds the processor of
-:doc:`../architecture/index` with its data memory, a UART, and the
-interface to the SPI flash that holds its program (:doc:`spi-flash`). Every
+:doc:`../architecture/index` with its data memory, a UART, the
+interface to the SPI flash that holds its program (:doc:`spi-flash`),
+and the forwarding path between the two Ethernet ports
+(:doc:`ethernet`). Every
 change is
 simulated with Verilator [RTL-VERILATOR]_, which compiles the generated
 Verilog into a fast cycle-based simulation, runs on an FPGA board at
@@ -44,6 +46,9 @@ names.
      - The chip target: writes the SoC as plain Verilog with the chip's
        pins, for the resource report and the place and route, with the
        data SRAM built from the foundry's SRAM macros.
+   * - ``evampire_rtl/ethernet/``
+     - The two RGMII ports and the forwarding path between them
+       (:doc:`ethernet`).
    * - ``evampire_rtl/sram.py``
      - ``Gf180Sram``: the data SRAM as eight SRAM macros behind a Wishbone
        slave (:doc:`asic-flow`).
@@ -201,6 +206,7 @@ Open questions
    :hidden:
 
    spi-flash
+   ethernet
    resources
    fpga
    asic-flow

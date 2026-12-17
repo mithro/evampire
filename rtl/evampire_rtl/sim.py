@@ -24,9 +24,10 @@ from litex.build.sim import SimPlatform
 from litex.build.sim import verilator as litex_verilator
 from litex.build.sim.config import SimConfig
 from litex.soc.integration.builder import Builder
-from migen import Record
+from migen import Record, Signal
 
 from evampire_rtl import deps
+from evampire_rtl.ethernet.mdio import MdioBitbang, MdioTransceiverModel
 from evampire_rtl.flash_rom import RomFlash
 from evampire_rtl.soc import CPU_TYPES, PROGRAM_OFFSET, PROGRAM_SIZE, EvampireSoC, FlashChip
 
@@ -50,9 +51,17 @@ _IO = [
 ]
 
 
-def _soc(cpu_type, flash_init, trace=False, flash="litespi"):
+# The transceivers that the simulation's MDIO bus holds with ``mdio``: their
+# addresses and the registers they start with, the identifier registers 2
+# and 3 of a DP83867 and of a KSZ9031RNX.
+MDIO_TRANSCEIVERS = {1: {2: 0x2000, 3: 0xA231}, 2: {2: 0x0022, 3: 0x1622}}
+
+
+def _soc(cpu_type, flash_init, trace=False, flash="litespi", mdio=False):
     """The SoC on the simulation platform, with a flash model on its SPI
-    flash pins that holds ``flash_init``."""
+    flash pins that holds ``flash_init``. With ``mdio``, it also has the
+    MDIO pins, with a model of each transceiver of ``MDIO_TRANSCEIVERS`` on
+    them."""
     platform = SimPlatform("SIM", _IO)
     # The SPI flash pins stay inside the simulation: the flash model drives
     # MISO, so they are not ports of the simulated top.
@@ -65,6 +74,8 @@ def _soc(cpu_type, flash_init, trace=False, flash="litespi"):
         spiflash_pads = pads)
     # LiteSPI's model by default; "rom" is the flash of the FPGA build.
     soc.flash = (RomFlash if flash == "rom" else FlashChip)(pads, flash_init)
+    if mdio:
+        _add_mdio(soc)
     if trace:
         # LiteX writes the waveform only while this sim_trace signal is set.
         platform.add_debug(soc, reset=1)
@@ -76,8 +87,23 @@ def _soc(cpu_type, flash_init, trace=False, flash="litespi"):
     return soc
 
 
+def _add_mdio(soc):
+    """The SoC's MDIO block and the transceiver models, on one line with a
+    pull-up: low while any of them drives it low."""
+    pads = Record([("mdc", 1), ("mdio_o", 1), ("mdio_oe", 1), ("mdio_i", 1)])
+    soc.ethphy_mdio = MdioBitbang(pads)
+    line = Signal()
+    models = [MdioTransceiverModel(pads.mdc, line, address, regs)
+              for address, regs in MDIO_TRANSCEIVERS.items()]
+    low = pads.mdio_oe & ~pads.mdio_o
+    for m in models:
+        low = low | (m.drive_oe & ~m.drive_o)
+    soc.submodules += models
+    soc.comb += [line.eq(~low), pads.mdio_i.eq(line)]
+
+
 def build(build_dir, cpu_type=CPU_TYPES[0], jobs=os.cpu_count(), trace_cycles=0,
-          trace_from=0, flash="litespi"):
+          trace_from=0, flash="litespi", mdio=False):
     """Build the simulation and return the path of its binary.
 
     The flash model holds the BIOS, which is compiled by the build itself, so
@@ -91,13 +117,15 @@ def build(build_dir, cpu_type=CPU_TYPES[0], jobs=os.cpu_count(), trace_cycles=0,
     bios_bin = build_dir / "software" / "bios" / "bios.bin"
     # Both passes build the same SoC, so that the BIOS in the flash matches
     # the registers of the simulated one.
-    Builder(_soc(cpu_type, flash_init=[], trace=trace, flash=flash), output_dir=str(build_dir),
+    Builder(_soc(cpu_type, flash_init=[], trace=trace, flash=flash, mdio=mdio),
+            output_dir=str(build_dir),
             compile_gateware=False).build(run=False, build=False)
     bios = bios_bin.read_bytes()
     if len(bios) > PROGRAM_SIZE:
         raise RuntimeError(f"the BIOS is {len(bios)} bytes, more than the "
                            f"{PROGRAM_SIZE} bytes set aside in the flash")
-    soc = _soc(cpu_type, flash_init=bytes(PROGRAM_OFFSET) + bios, trace=trace, flash=flash)
+    soc = _soc(cpu_type, flash_init=bytes(PROGRAM_OFFSET) + bios, trace=trace, flash=flash,
+               mdio=mdio)
     sim_config = SimConfig()
     sim_config.add_clocker("sys_clk", freq_hz=SYS_CLK_FREQ)
     sim_config.add_module("serial2console", "serial")
@@ -131,8 +159,12 @@ def build(build_dir, cpu_type=CPU_TYPES[0], jobs=os.cpu_count(), trace_cycles=0,
     return binary
 
 
-def run(binary, until, timeout):
+def run(binary, until, timeout, commands=()):
     """Run the simulation until ``until`` appears in its output.
+
+    Each of ``commands`` is typed at the BIOS once its prompt appears, the
+    first at the first prompt, the next at the prompt after it, and so on;
+    ``until`` is then looked for only in what comes after the last one.
 
     The output is matched with its ANSI colour codes removed, since the BIOS
     colours its prompt. Returns everything the simulation printed, without
@@ -145,15 +177,27 @@ def run(binary, until, timeout):
                             stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                             stderr=subprocess.STDOUT)
     raw = bytearray()
+    pending = list(commands)
+    # Where in the output ``until`` is looked for.
+    mark = 0
 
     def text():
         return _ANSI_ESCAPE.sub("", raw.decode(errors="replace"))
+
+    def prompts():
+        return text().count("litex>")
 
     deadline = time.monotonic() + timeout
     selector = selectors.DefaultSelector()
     selector.register(proc.stdout, selectors.EVENT_READ)
     try:
-        while until not in text():
+        while pending or until not in text()[mark:]:
+            # The prompt for the next command has appeared.
+            if pending and prompts() > len(commands) - len(pending):
+                proc.stdin.write(pending.pop(0).encode() + b"\n")
+                proc.stdin.flush()
+                mark = len(text())
+                continue
             remaining = deadline - time.monotonic()
             if remaining <= 0:
                 raise TimeoutError(
@@ -183,10 +227,14 @@ def main():
     parser.add_argument("--timeout", type=float, default=600)
     parser.add_argument("--flash", default="litespi", choices=["litespi", "rom"],
                         help="the flash model: LiteSPI's, or the FPGA build's RomFlash")
+    parser.add_argument("--mdio", action="store_true",
+                        help="add the MDIO pins and two transceiver models")
+    parser.add_argument("--command", action="append", default=[],
+                        help="a command to type at the BIOS prompt (repeatable)")
     args = parser.parse_args()
     binary = build(pathlib.Path(args.build_dir) / args.cpu_type, args.cpu_type,
-                   flash=args.flash)
-    print(run(binary, args.until, args.timeout))
+                   flash=args.flash, mdio=args.mdio)
+    print(run(binary, args.until, args.timeout, args.command))
 
 
 if __name__ == "__main__":

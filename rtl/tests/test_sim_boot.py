@@ -51,3 +51,18 @@ def test_bios_reaches_prompt_from_rom_flash(cpu_type):
     output = sim.run(binary, until="litex>", timeout=TIMEOUTS[cpu_type])
     assert "BIOS CRC passed" in output
     assert f"CPU:\t\t{BANNER_NAMES[cpu_type]}" in output
+
+
+@pytest.mark.parametrize("cpu_type", CPU_TYPES)
+def test_bios_reads_the_transceivers_over_mdio(cpu_type):
+    """The BIOS's own mdio_read command, which bit-bangs MDC and MDIO
+    through MdioBitbang, reads the identifier registers of the two
+    transceiver models, each at its address, and an absent address reads
+    as all ones from the pull-up."""
+    binary = sim.build(BUILD_DIR / f"{cpu_type}-mdio", cpu_type, mdio=True)
+    commands = ["mdio_read 1 2", "mdio_read 1 3", "mdio_read 2 3", "mdio_read 5 2"]
+    output = sim.run(binary, until="litex>", timeout=4 * TIMEOUTS[cpu_type],
+                     commands=commands)
+    assert output.count("litex>") == len(commands) + 1
+    replies = [line.strip() for line in output.splitlines() if line.startswith("0x0")]
+    assert replies == ["0x02 0x2000", "0x03 0xa231", "0x03 0x1622", "0x02 0xffff"]

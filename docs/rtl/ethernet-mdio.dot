@@ -1,0 +1,21 @@
+// MDC and MDIO in the RTL: the firmware's register, the chip's four pins,
+// and in the Verilator simulation the two transceiver models on the line.
+digraph mdio {
+    layout=neato
+    splines=false
+    node [shape=box, style="rounded,filled", fillcolor="#ffffff", fontname="sans-serif", fontsize=11, width=1.8, height=0.6]
+    edge [fontname="sans-serif", fontsize=10]
+
+    fw     [label="firmware\n(BIOS mdio_read)", pos="0,2!", fillcolor="#e6f4ea"]
+    regs   [label="ethphy_mdio\nw: mdc, oe, w\nr: r", pos="3,2!", fillcolor="#e8f0fe"]
+    sync   [label="two flip-flops", pos="3,0.3!", width=1.4]
+    line   [label="MDIO line\nwith pull-up", pos="6.2,0.3!", fillcolor="#fff4d6"]
+    models [label="transceiver models\naddresses 1 and 2", pos="9.2,2!", fillcolor="#fde7e7"]
+
+    fw -> regs [label="register\nwrites"]
+    regs -> models [label="mdc"]
+    regs -> line [label="mdio_o,\nmdio_oe"]
+    models -> line [dir=both, label="drive when\nanswering"]
+    line -> sync [label="mdio_i"]
+    sync -> regs
+}

@@ -1,0 +1,32 @@
+// The Ethernet forwarding path in the RTL: each port's receive side, its
+// rate-matching buffer, the framer that decides, and the other port's
+// output selector and transmitter. Port A to B on the top row, B to A
+// on the bottom row.
+digraph ethernet_path {
+    layout=neato
+    splines=false
+    node [shape=box, style="rounded,filled", fillcolor="#ffffff", fontname="sans-serif", fontsize=11, width=1.6, height=0.6]
+    edge [fontname="sans-serif", fontsize=10]
+
+    rxa   [label="RGMIIRx A\n(RXC of A)", pos="0,3!", fillcolor="#fde7e7"]
+    bufa  [label="RateMatch A\n32 x 17 bits", pos="2.2,3!", fillcolor="#fff4d6"]
+    fab   [label="ForwardFramer\nA to B", pos="4.4,3!", fillcolor="#e8f0fe"]
+    arbb  [label="TxArbiter B", pos="6.6,3!", fillcolor="#e8f0fe"]
+    txb   [label="RGMIITx B", pos="8.8,3!", fillcolor="#e8f0fe"]
+
+    rxb   [label="RGMIIRx B\n(RXC of B)", pos="0,0!", fillcolor="#fde7e7"]
+    bufb  [label="RateMatch B\n32 x 17 bits", pos="2.2,0!", fillcolor="#fff4d6"]
+    fba   [label="ForwardFramer\nB to A", pos="4.4,0!", fillcolor="#e8f0fe"]
+    arba  [label="TxArbiter A", pos="6.6,0!", fillcolor="#e8f0fe"]
+    txa   [label="RGMIITx A", pos="8.8,0!", fillcolor="#e8f0fe"]
+
+    regs  [label="control, status\n(processor clock)", pos="4.4,1.5!", fillcolor="#e6f4ea"]
+    proc  [label="processor frames\n(not yet built)", pos="6.6,1.5!", style="rounded,dashed"]
+
+    rxa -> bufa -> fab -> arbb -> txb
+    rxb -> bufb -> fba -> arba -> txa
+    regs -> fab [label="forward"]
+    regs -> fba [label="forward"]
+    proc -> arbb
+    proc -> arba
+}

@@ -24,6 +24,9 @@ from litespi.phy.generic import LiteSPIPHY
 
 from migen import Module
 
+from evampire_rtl.ethernet.core import PORTS as ETH_PORTS
+from evampire_rtl.ethernet.core import EthernetClocks, EthernetPorts
+from evampire_rtl.ethernet.mdio import MdioBitbang
 from evampire_rtl.sram import Gf180Sram
 
 # The cores built and tested by CI. The first is the default.
@@ -91,6 +94,7 @@ class EvampireSoC(SoCCore):
                  uart_name="serial",
                  spiflash_pads=None,
                  sram_macros=False,
+                 with_ethernet=False,
                  **kwargs):
         self.crg = crg
         SoCCore.__init__(self, platform,
@@ -110,6 +114,17 @@ class EvampireSoC(SoCCore):
                 origin = self.mem_map["sram"],
                 size   = sram_size,
                 mode   = "rwx"))
+
+        if with_ethernet:
+            # The two RGMII ports and the forwarding path between them
+            # (evampire_rtl.ethernet).
+            pads = {p: platform.request("eth", i) for i, p in enumerate(ETH_PORTS)}
+            self.ethclk = EthernetClocks(platform.request("eth_clk125"), pads)
+            self.ethernet = EthernetPorts(pads)
+            # MDC and MDIO, which the firmware drives bit by bit. The name
+            # gives the registers the names the LiteX BIOS's MDIO commands
+            # use (evampire_rtl.ethernet.mdio).
+            self.ethphy_mdio = MdioBitbang(platform.request("mdio"))
 
         if spiflash_pads is None:
             spiflash_pads = platform.request("spiflash")
