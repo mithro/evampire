@@ -43,7 +43,8 @@ bitstream to the Pi. It takes the card off the PCIe bus, which loading
 would otherwise crash, and loads the FPGA with ``openFPGALoader``, reading
 the UART from before the load ends. After a few BIOS commands it loads the site's own
 design back, puts the card back on the bus, deletes its file and releases
-the claim, so the board is left as it was found.
+the claim. It does that on every exit, an interrupted or failed run
+included, and a run ends well within its claim.
 
 Inside the FPGA
 ---------------
@@ -88,9 +89,9 @@ low.
 model with a read port that takes one system clock. The port is given the
 address while the last address bit arrives, so the first byte is ready on
 the next clock, and the following address while each byte is sent, so the
-next byte is always ready. That needs an SPI clock of at least 4 system
-clocks, which the system on chip's smallest SPI clock divisor gives
-(:doc:`spi-flash`). ``rtl/tests/test_spiflash.py`` reads words through
+next byte is always ready. LiteSPI's interface reads it correctly with an
+SPI clock of 4 or more system clocks, the system on chip's smallest SPI
+clock divisor (:doc:`spi-flash`). ``rtl/tests/test_spiflash.py`` reads words through
 LiteSPI's real PHY from both models and checks that the data and the clock
 cycles of every read are the same.
 
@@ -185,8 +186,8 @@ Alternatives
 
 * **Vivado.** Xilinx's own tools meet timing more easily, but they are not
   open source and need an account to download, which CI cannot have.
-* **The site's other boards.** Its Arty A7 and NeTV2 boards were not
-  offered when this was built. Its Fomu and Tiny Tapeout FPGA boards carry
+* **The site's other boards.** Its Arty A7 and NeTV2 boards are not
+  offered (their checks fail or they are missing). Its Fomu and Tiny Tapeout FPGA boards carry
   an iCE40UP5K with 5280 logic cells, which leaves little room for the
   Ethernet blocks still to come; the Acorn's FPGA has 215 360, about 40
   times as many [RTL-XILINX-DS180]_.
@@ -201,5 +202,5 @@ Open questions
 
 * Whether a run on a board can be part of CI, which needs a claim on a
   shared board from an automated job.
-* The identifier that ``ident`` prints, which is empty on the board and in
-  the simulation alike.
+* The identifier that ``ident`` prints, ``-`` on the board and in the
+  simulation alike, where it should be the system on chip's name.

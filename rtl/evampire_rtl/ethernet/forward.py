@@ -65,8 +65,11 @@ class GrayFIFO(Module):
     code through two flip-flops each (port-logic.rst), so a pointer read
     while it changes is either its old or its new value. The storage is a
     memory, written in ``cd_w`` and read without a clock, so that the resource
-    report counts it with the chip's other memories; the oldest entry is on
-    ``dout`` while ``readable``."""
+    report counts it with the chip's other memories. The oldest entry is
+    moved into a register, ``dout``, which is valid while ``readable``: the
+    read of the memory, a multiplexer over every entry, then ends at a
+    flip-flop, and what reads ``dout`` starts from one, so the two do not
+    add up in one clock cycle."""
 
     def __init__(self, width, depth, cd_w, cd_r, name=None):
         bits = log2_int(depth)
@@ -115,18 +118,28 @@ class GrayFIFO(Module):
             w_gray.eq(to_gray(w_next)),
         ))
 
-        # The read side.
-        self.comb += [
-            self.readable.eq(r_gray != w_gray_in_r),
-            rd.adr.eq(r_bin[:bits]),
-            self.dout.eq(rd.dat_r),
-        ]
+        # The read side: the oldest entry waits in dout. It is taken with
+        # re, and the next entry, if there is one, moves in at once.
         r_next = Signal(bits + 1)
-        self.comb += r_next.eq(r_bin + 1)
-        getattr(self.sync, cd_r).__iadd__(If(self.re & self.readable,
-            r_bin.eq(r_next),
-            r_gray.eq(to_gray(r_next)),
-        ))
+        stored = Signal()
+        take = Signal()
+        load = Signal()
+        self.comb += [
+            r_next.eq(r_bin + 1),
+            stored.eq(r_gray != w_gray_in_r),
+            rd.adr.eq(r_bin[:bits]),
+            take.eq(self.re & self.readable),
+            load.eq(stored & (~self.readable | take)),
+        ]
+        getattr(self.sync, cd_r).__iadd__(
+            If(load,
+                self.dout.eq(rd.dat_r),
+                self.readable.eq(1),
+                r_bin.eq(r_next),
+                r_gray.eq(to_gray(r_next)),
+            ).Elif(take,
+                self.readable.eq(0),
+            ))
 
 
 class RateMatch(Module):

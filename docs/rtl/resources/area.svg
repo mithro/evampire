@@ -16,7 +16,7 @@
 <rect x="80.0" y="30" width="29.9" height="26" fill="#4e79a7"/>
 <rect x="109.9" y="30" width="219.6" height="26" fill="#f28e2b"/>
 <rect x="329.5" y="30" width="0.5" height="26" fill="#bab0ac"/>
-<text x="335.9" y="47.0">2.1</text>
+<text x="336.0" y="47.0">2.1</text>
 <text x="72" y="89.0" text-anchor="end">serv</text>
 <rect x="80.0" y="72" width="19.6" height="26" fill="#4e79a7"/>
 <rect x="99.6" y="72" width="220.6" height="26" fill="#f28e2b"/>
@@ -26,7 +26,7 @@
 <rect x="80.0" y="114" width="37.8" height="26" fill="#4e79a7"/>
 <rect x="117.8" y="114" width="220.6" height="26" fill="#f28e2b"/>
 <rect x="338.4" y="114" width="0.5" height="26" fill="#bab0ac"/>
-<text x="344.8" y="131.0">2.2</text>
+<text x="344.9" y="131.0">2.2</text>
 <text x="230" y="170" text-anchor="middle">Area (mm²)</text>
 <rect x="80" y="180" width="12" height="12" fill="#4e79a7"/>
 <text x="96" y="190">Logic</text>

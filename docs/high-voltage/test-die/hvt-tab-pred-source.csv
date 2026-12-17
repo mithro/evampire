@@ -20,3 +20,4 @@ Record family.json,"124 cases, commit 37fa71eff4e3; of the structures on the die
 Record family3.json,"5 cases, commit fd092ff880ff; of the structures on the die, 0 cases gave no result"
 Record annulus.json,"698 cases, commit d7fdd04840e1; of the structures on the die, 0 cases gave no result"
 Record annulus128.json,"55 cases, commit 23cdcb0bd04d; of the structures on the die, 1 cases gave no result: NR5_1p4 BLq corner"
+Record annulus128b.json,"1 cases, commit 23cdcb0bd04d; of the structures on the die, 0 cases gave no result"

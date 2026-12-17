@@ -62,23 +62,57 @@ def metrics(**override):
     return m
 
 
+# A frequencies.rpt as LibreLane writes it, cut to two clocks.
+FREQUENCIES = """\
+┏━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Corner/Clock Name    ┃ clk      ┃ eth_clk125 ┃
+┡━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━┩
+│ nom_tt_025C_5v00     │ 73.8871  │ 150.7379   │
+│ nom_ss_125C_4v50     │ 40.5957  │ 84.1196    │
+│ nom_ff_n40C_5v50     │ 114.9643 │ 231.1653   │
+│ min_tt_025C_5v00     │ 76.3272  │ 154.0275   │
+│ min_ss_125C_4v50     │ 41.8776  │ 85.6568    │
+│ min_ff_n40C_5v50     │ 118.4934 │ 236.2589   │
+│ max_tt_025C_5v00     │ 71.1533  │ 146.9979   │
+│ max_ss_125C_4v50     │ 39.1289  │ 82.2923    │
+│ max_ff_n40C_5v50     │ 111.0112 │ 225.3604   │
+│ Worst Corner         │ 39.1289  │ 82.2923    │
+│ Best Corner          │ 118.4934 │ 236.2589   │
+└──────────────────────┴──────────┴────────────┘
+"""
+
+
+def freq():
+    f = asic_report.frequencies(FREQUENCIES)
+    # The two receive clocks, a little faster than the transmit clock.
+    f["eth0_rx_clk"] = {k: v + 1 for k, v in f["eth_clk125"].items()}
+    f["eth1_rx_clk"] = {k: v + 2 for k, v in f["eth_clk125"].items()}
+    return f
+
+
+def test_frequencies_reads_every_corner_of_every_clock():
+    f = asic_report.frequencies(FREQUENCIES)
+    assert set(f) == {"clk", "eth_clk125"}
+    assert len(f["clk"]) == 9
+    assert f["eth_clk125"]["max_ss_125C_4v50"] == 82.2923
+
+
 def test_summary_takes_the_worst_extraction_corner():
     m = metrics(**{"timing__setup__ws__corner:max_ss_125C_4v50": -2.0,
                    "timing__hold__ws__corner:min_ff_n40C_5v50": 0.25})
-    row = asic_report.summary("serv", m)
+    row = asic_report.summary("serv", m, freq())
     assert row["Logic cells"] == 80
     assert row["Flip-flops"] == 10
     assert row["Logic area (mm²)"] == "0.008"
     assert row["Setup slack ss (ns)"] == "-2.00"
     assert row["Setup slack tt (ns)"] == "5.00"
     assert row["Hold slack (ns)"] == "0.25"
-    # 20 ns missed by 2 ns: 22 ns, 45.5 MHz.
-    assert row["Clock at ss (MHz)"] == "45.5"
-
-
-def test_summary_clock_is_the_target_when_timing_is_met():
-    row = asic_report.summary("serv", metrics())
-    assert row["Clock at ss (MHz)"] == "50.0"
+    # The slowest of the min, nom and max extractions; for Ethernet, of the
+    # slowest of its clocks.
+    assert row["Processor clock at ss (MHz)"] == "39.1"
+    assert row["Processor clock at tt (MHz)"] == "71.2"
+    assert row["Ethernet clocks at ss (MHz)"] == "82.3"
+    assert row["Ethernet clocks at tt (MHz)"] == "147.0"
 
 
 SYNTH_LOG = """\

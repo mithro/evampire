@@ -25,6 +25,7 @@ import os
 import pathlib
 import re
 import shutil
+import signal
 import subprocess
 
 from evampire_rtl import chip
@@ -43,7 +44,7 @@ DATA_DIR = pathlib.Path(__file__).resolve().parent / "asic_data"
 CLOCK_PERIOD_NS = 1e9 / chip.SYS_CLK_FREQ
 
 # The block, in µm. The macros are 431.86 µm by 484.88 µm (their LEF).
-DIE = (2000, 1500)
+DIE = (2000, 2000)
 MACRO_SIZE = (431.86, 484.88)
 MACRO_ORIGIN = (60, 60)
 MACRO_GAP = (40, 40)
@@ -168,8 +169,13 @@ def config(top, sources, macro_names, cpu_type=None):
     return {
         "DESIGN_NAME": top,
         "VERILOG_FILES": [f"dir::src/{s}" for s in sources],
-        "CLOCK_PORT": "clk",
+        # The processor's clock and the three Ethernet clocks, which the
+        # constraints (asic_data/evampire.sdc) declare; CLOCK_PERIOD is the
+        # processor's.
+        "CLOCK_PORT": ["clk", "eth_clk125", "eth0_rx_clk", "eth1_rx_clk"],
         "CLOCK_PERIOD": round(CLOCK_PERIOD_NS, 3),
+        "PNR_SDC_FILE": "dir::evampire.sdc",
+        "SIGNOFF_SDC_FILE": "dir::evampire.sdc",
         "FP_SIZING": "absolute",
         "DIE_AREA": [0, 0, DIE[0], DIE[1]],
         "PL_TARGET_DENSITY_PCT": 40,
@@ -228,7 +234,8 @@ def build(cpu_type=CPU_TYPES[0], build_dir=BUILD_DIR):
     macro_names = sorted(re.findall(rf"\b{MACRO}\s+(sram_r\d+_b\d+)\s*\(", top_text))
     if not macro_names:
         raise RuntimeError("no SRAM macros found in the chip's Verilog")
-    shutil.copyfile(DATA_DIR / "pdn_cfg.tcl", work / "pdn_cfg.tcl")
+    for name in ("pdn_cfg.tcl", "evampire.sdc"):
+        shutil.copyfile(DATA_DIR / name, work / name)
     (work / "config.json").write_text(
         json.dumps(config(built.top, built.sources, macro_names, cpu_type), indent=2) + "\n")
     return work
@@ -243,11 +250,26 @@ def run(work, log):
     flow = (f"librelane --manual-pdk --pdk-root {PDK_ROOT} --pdk {PDK} "
             f"--run-tag flow --overwrite /work/config.json")
     own = f"chown -R {os.getuid()}:{os.getgid()} /work"
-    cmd = ["docker", "run", "--rm", "--network=none",
+    # The container outlives a docker client that is killed, so it is named,
+    # and stopped if this run is interrupted or terminated.
+    name = f"evampire-asic-{pathlib.Path(work).name}-{os.getpid()}"
+    cmd = ["docker", "run", "--rm", "--name", name, "--network=none",
            "-v", f"{work}:/work", IMAGE,
            "sh", "-c", f"({flow}); rc=$?; {own}; exit $rc"]
-    with open(log, "w") as out:
-        return subprocess.run(cmd, stdout=out, stderr=subprocess.STDOUT).returncode
+
+    def terminated(signum, frame):
+        raise SystemExit(128 + signum)
+
+    previous = signal.signal(signal.SIGTERM, terminated)
+    try:
+        with open(log, "w") as out:
+            return subprocess.run(cmd, stdout=out, stderr=subprocess.STDOUT).returncode
+    except BaseException:
+        subprocess.run(["docker", "stop", "-t", "10", name],
+                       stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
+        raise
+    finally:
+        signal.signal(signal.SIGTERM, previous)
 
 
 def main():
