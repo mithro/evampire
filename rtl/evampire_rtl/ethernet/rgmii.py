@@ -120,6 +120,13 @@ class RGMIIRx(Module):
         ]
         self.comb += nibble_dv.eq(in_frame_n)
 
+        # A pulse per byte time: every cycle at 1000 Mbit/s, every second
+        # cycle at 100 and 10 Mbit/s, for counting the gaps between frames.
+        self.byte_tick = Signal()
+        tick = Signal()
+        sync += tick.eq(~tick)
+        self.comb += self.byte_tick.eq((speed == SPEED_1000) | tick)
+
         # One byte stream for every speed: frame bytes after the SFD.
         gig = Signal()
         self.comb += gig.eq(speed == SPEED_1000)

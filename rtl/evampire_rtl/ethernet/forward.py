@@ -1,0 +1,332 @@
+"""The forwarding path between the two ports: rate matching, the decision
+to forward or drop, and the output selector.
+
+docs/architecture/index.rst: each port's received bytes cross from its
+receive clock (RXC, the cable's) to evampire's 125 MHz transmit clock
+through a small asynchronous buffer (``RateMatch``), and come out on the
+other port. The two clocks may differ by up to 200 ppm; the buffer's slack
+sets the longest frame that can be forwarded.
+
+``ForwardFramer`` reads a frame from the buffer. It reads the destination
+address first, so that LLDP frames (to 01-80-C2-00-00-0E), which are not
+forwarded (requirements.rst), are dropped before anything goes out, and so
+are all frames while forwarding is off (the speed policy). Otherwise it asks
+the other port's ``TxArbiter`` for the line.
+
+``TxArbiter`` is a port's output selector. It sends a full preamble and the
+SFD ahead of every frame, whatever arrived, passes the frame on and keeps a
+12-byte gap after it. It takes a forwarded frame or a frame from the
+processor, never interrupting one that is under way: a processor frame waits
+for an idle line, and a forwarded frame that starts while a processor frame
+is being sent is dropped (architecture/index.rst).
+
+Every block here runs in the 125 MHz domain and advances on ``byte_ce``,
+which is every cycle at 1000 Mbit/s and every 10 or 100 cycles at 100 and
+10 Mbit/s (``rgmii.TxTiming``), so the same logic serves every speed.
+
+SPDX-License-Identifier: Apache-2.0
+"""
+
+from migen import (Array, Case, Cat, ClockDomainsRenamer, FSM, If, Module, Mux, NextState,
+                   NextValue, Signal, log2_int)
+from migen.genlib.cdc import MultiReg
+
+from evampire_rtl.ethernet.rgmii import PREAMBLE, SFD
+
+# The LLDP destination address (IEEE 802.1AB's nearest-bridge group), which
+# is not forwarded.
+LLDP_ADDRESS = bytes([0x01, 0x80, 0xC2, 0x00, 0x00, 0x0E])
+
+# Entries of a rate-matching buffer. A frame starts at about 11 bytes (the
+# two bytes of slack below, the 8 bytes of the output's preamble and SFD,
+# and one), with room for the clocks' drift either way.
+DEPTH = 32
+# Byte times to wait after a frame's first byte reaches the read side before
+# reading it: the slack against the read side running faster. At 200 ppm a
+# byte of slack covers 5000 bytes of frame.
+SLACK = 2
+# Bytes of preamble and SFD before every frame, and the shortest gap.
+PREAMBLE_BYTES = 8
+GAP_BYTES = 12
+# The output gap before a forwarded frame follows the gap it arrived with,
+# so that frames that arrive close together do not fill the buffer: the
+# input gap (preamble included) less the output's 8 bytes of preamble and
+# SFD, between the shortest gap a receiver may see (8 bytes) and 12.
+MIN_GAP_BYTES = 8
+GAP_FIELD = 6
+
+
+class GrayFIFO(Module):
+    """An asynchronous first-in first-out buffer of ``depth`` (a power of
+    two) entries of ``width`` bits, written in ``cd_w`` and read in
+    ``cd_r``. The write and read pointers cross between the clocks in Gray
+    code through two flip-flops each (port-logic.rst), so a pointer read
+    while it changes is either its old or its new value. The storage is
+    registers; the oldest entry is on ``dout`` while ``readable``."""
+
+    def __init__(self, width, depth, cd_w, cd_r):
+        bits = log2_int(depth)
+        self.din = Signal(width)
+        self.we = Signal()
+        self.writable = Signal()
+        self.dout = Signal(width)
+        self.re = Signal()
+        self.readable = Signal()
+
+        storage = Array(Signal(width, name=f"entry{i}") for i in range(depth))
+        # Pointers with one bit more than the address: full and empty differ
+        # in that bit.
+        w_bin, r_bin = Signal(bits + 1), Signal(bits + 1)
+        w_gray, r_gray = Signal(bits + 1), Signal(bits + 1)
+        w_gray_in_r, r_gray_in_w = Signal(bits + 1), Signal(bits + 1)
+        self.specials += [
+            MultiReg(w_gray, w_gray_in_r, cd_r),
+            MultiReg(r_gray, r_gray_in_w, cd_w),
+        ]
+
+        def to_gray(b):
+            return b ^ (b >> 1)
+
+        # The write side.
+        full = Signal()
+        self.comb += [
+            full.eq(w_gray == (r_gray_in_w ^ (0b11 << (bits - 1)))),
+            self.writable.eq(~full),
+        ]
+        w_next = Signal(bits + 1)
+        self.comb += w_next.eq(w_bin + 1)
+        getattr(self.sync, cd_w).__iadd__(If(self.we & ~full,
+            storage[w_bin[:bits]].eq(self.din),
+            w_bin.eq(w_next),
+            w_gray.eq(to_gray(w_next)),
+        ))
+
+        # The read side.
+        self.comb += [
+            self.readable.eq(r_gray != w_gray_in_r),
+            self.dout.eq(storage[r_bin[:bits]]),
+        ]
+        r_next = Signal(bits + 1)
+        self.comb += r_next.eq(r_bin + 1)
+        getattr(self.sync, cd_r).__iadd__(If(self.re & self.readable,
+            r_bin.eq(r_next),
+            r_gray.eq(to_gray(r_next)),
+        ))
+
+
+class RateMatch(Module):
+    """The asynchronous buffer from a port's receive clock ``cd_w`` to the
+    transmit clock ``cd_r``. ``sink`` is an ``rgmii.RxBytes`` in ``cd_w``;
+    a byte that finds the buffer full is lost and the frame's next byte is
+    marked as an error."""
+
+    def __init__(self, sink, byte_tick=1, cd_w="eth_rx", cd_r="eth_tx", depth=DEPTH):
+        self.submodules.fifo = fifo = GrayFIFO(8 + 3 + GAP_FIELD, depth, cd_w, cd_r)
+        lost = Signal()
+        # The byte times between the end of one frame and the start of the
+        # next (the gap and the preamble, which the receiver removed), kept
+        # with the next frame's first byte; saturating.
+        idle = Signal(GAP_FIELD)
+        in_frame = Signal()
+        self.comb += [
+            fifo.din.eq(Cat(sink.data, sink.first, sink.last, sink.error | lost, idle)),
+            fifo.we.eq(sink.valid),
+        ]
+        getattr(self.sync, cd_w).__iadd__([
+            If(sink.valid,
+                lost.eq(~fifo.writable & ~sink.last),
+                in_frame.eq(~sink.last),
+                If(sink.last, idle.eq(0)),
+            ).Elif(~in_frame & byte_tick & (idle != 2**GAP_FIELD - 1),
+                idle.eq(idle + 1),
+            ),
+        ])
+        # The read side, in cd_r.
+        self.readable = fifo.readable
+        self.re = fifo.re
+        self.data = fifo.dout[0:8]
+        self.first = fifo.dout[8]
+        self.last = fifo.dout[9]
+        self.error = fifo.dout[10]
+        self.gap = fifo.dout[11:11 + GAP_FIELD]
+
+
+class TxArbiter(Module):
+    """A port's output selector, in ``cd``. Sources ask with ``*_start``;
+    once granted they give bytes (``*_valid``, ``*_data``, ``*_error``,
+    ``*_last``) whenever ``*_take`` is high, the last with ``*_last``. The
+    output (``valid``, ``data``, ``error``) goes to ``rgmii.RGMIITx``."""
+
+    def __init__(self, byte_ce, cd="eth_tx"):
+        self.fwd_gap = Signal(max=GAP_BYTES + 1, reset=GAP_BYTES)
+        self.valid = Signal()
+        self.data = Signal(8)
+        self.error = Signal()
+
+        names = ("fwd", "proc")
+        src = {}
+        for n in names:
+            s = dict(start=Signal(name=f"{n}_start"), grant=Signal(name=f"{n}_grant"),
+                     refused=Signal(name=f"{n}_refused"), take=Signal(name=f"{n}_take"),
+                     valid=Signal(name=f"{n}_valid"), data=Signal(8, name=f"{n}_data"),
+                     error=Signal(name=f"{n}_error"), last=Signal(name=f"{n}_last"))
+            src[n] = s
+            for k, v in s.items():
+                setattr(self, f"{n}_{k}", v)
+
+        owner = Signal()  # 0 forwarded, 1 processor
+        count = Signal(max=PREAMBLE_BYTES + 1)
+        # Byte times since the last frame ended, up to GAP_BYTES. The byte
+        # time of the grant is itself idle, so a gap of g is granted after
+        # g - 1 of them.
+        idle = Signal(max=GAP_BYTES + 1, reset=GAP_BYTES)
+        sel = {k: Array([src["fwd"][k], src["proc"][k]])[owner]
+               for k in ("valid", "data", "error", "last")}
+
+        self.submodules.fsm = fsm = _in(cd, FSM(reset_state="IDLE"))
+        getattr(self.sync, cd).__iadd__(
+            If(fsm.ongoing("IDLE") & byte_ce & (idle != GAP_BYTES), idle.eq(idle + 1)))
+        fsm.act("IDLE",
+            If(byte_ce,
+                # A forwarded frame takes an idle line first, after the gap
+                # it arrived with; a processor frame waits for an idle line
+                # and a full gap.
+                If(src["fwd"]["start"] & (idle + 1 >= self.fwd_gap),
+                    src["fwd"]["grant"].eq(1),
+                    NextValue(owner, 0), NextValue(count, 0), NextState("PREAMBLE"),
+                ).Elif(src["proc"]["start"] & ~src["fwd"]["start"] & (idle + 1 >= GAP_BYTES),
+                    src["proc"]["grant"].eq(1),
+                    NextValue(owner, 1), NextValue(count, 0), NextState("PREAMBLE"),
+                ),
+            ),
+        )
+        # While a processor frame goes out, a forwarded one is refused.
+        self.comb += src["fwd"]["refused"].eq(
+            src["fwd"]["start"] & (owner == 1)
+            & (fsm.ongoing("PREAMBLE") | fsm.ongoing("DATA")))
+        fsm.act("PREAMBLE",
+            self.valid.eq(1),
+            self.data.eq(PREAMBLE),
+            If(count == PREAMBLE_BYTES - 1, self.data.eq(SFD)),
+            If(byte_ce,
+                NextValue(count, count + 1),
+                If(count == PREAMBLE_BYTES - 1, NextState("DATA")),
+            ),
+        )
+        fsm.act("DATA",
+            self.valid.eq(1),
+            self.data.eq(sel["data"]),
+            # A source with no byte ready (it should always have one) sends
+            # an error, so the frame is not taken as good.
+            self.error.eq(sel["error"] | ~sel["valid"]),
+            If(owner == 0, src["fwd"]["take"].eq(byte_ce))
+            .Else(src["proc"]["take"].eq(byte_ce)),
+            If(byte_ce & sel["valid"] & sel["last"],
+                NextValue(idle, 0), NextState("IDLE"),
+            ),
+        )
+
+
+def _in(cd, module):
+    """``module`` with its sys domain renamed ``cd``."""
+    return ClockDomainsRenamer(cd)(module)
+
+
+class ForwardFramer(Module):
+    """Takes frames from ``buf`` (a ``RateMatch`` read side) in ``cd`` and
+    gives them to ``arb`` (the other port's ``TxArbiter``), or drops them.
+    ``enable`` is forwarding on (the speed policy)."""
+
+    def __init__(self, buf, arb, byte_ce, enable, cd="eth_tx"):
+        self.dropped_lldp = Signal()     # pulses per dropped frame, for tests
+        self.dropped_busy = Signal()
+        self.dropped_off = Signal()
+        self.forwarded = Signal()
+
+        da = [Signal(8, name=f"da{i}") for i in range(6)]
+        gap_in = Signal(GAP_FIELD)
+        self.comb += arb.fwd_gap.eq(
+            Mux(gap_in >= GAP_BYTES + PREAMBLE_BYTES, GAP_BYTES,
+                Mux(gap_in <= MIN_GAP_BYTES + PREAMBLE_BYTES, MIN_GAP_BYTES,
+                    gap_in - PREAMBLE_BYTES)))
+        n = Signal(max=8)
+        is_lldp = Signal()
+        self.comb += is_lldp.eq(Cat(*da) == int.from_bytes(LLDP_ADDRESS, "little"))
+
+        self.submodules.fsm = fsm = _in(cd, FSM(reset_state="IDLE"))
+        # Wait for a frame's first byte, then SLACK byte times.
+        # A frame that is already waiting when the last one ends has its
+        # bytes behind it, and needs no slack.
+        waiting = Signal()
+        fsm.act("IDLE",
+            NextValue(waiting, 0),
+            If(buf.readable & ~buf.first,
+                # Not a frame's start: a remnant; throw it away.
+                buf.re.eq(1),
+            ).Elif(buf.readable & waiting,
+                NextValue(gap_in, buf.gap),
+                NextValue(n, 0), NextState("ADDRESS"),
+            ).Elif(buf.readable & byte_ce,
+                NextValue(gap_in, buf.gap),
+                NextValue(n, 0), NextState("SLACK"),
+            ),
+        )
+        fsm.act("SLACK",
+            If(byte_ce,
+                NextValue(n, n + 1),
+                If(n == SLACK - 1, NextValue(n, 0), NextState("ADDRESS")),
+            ),
+        )
+        # Read the destination address as fast as it is in the buffer.
+        fsm.act("ADDRESS",
+            If(buf.readable,
+                buf.re.eq(1),
+                Case(n, {i: NextValue(da[i], buf.data) for i in range(6)}),
+                NextValue(n, n + 1),
+                If(buf.last,
+                    # A frame shorter than an address: drop what is left.
+                    NextState("IDLE"),
+                ).Elif(n == 5, NextState("DECIDE")),
+            ),
+        )
+        fsm.act("DECIDE",
+            If(~enable,
+                self.dropped_off.eq(1), NextState("DISCARD"),
+            ).Elif(is_lldp,
+                self.dropped_lldp.eq(1), NextState("DISCARD"),
+            ).Else(
+                arb.fwd_start.eq(1),
+                If(arb.fwd_grant,
+                    self.forwarded.eq(1), NextValue(n, 0), NextState("SEND_ADDRESS"),
+                ).Elif(arb.fwd_refused,
+                    self.dropped_busy.eq(1), NextState("DISCARD"),
+                ),
+            ),
+        )
+        # The address bytes, then the rest of the frame from the buffer.
+        fsm.act("SEND_ADDRESS",
+            arb.fwd_valid.eq(1),
+            arb.fwd_data.eq(Array(da)[n]),
+            If(arb.fwd_take,
+                NextValue(n, n + 1),
+                If(n == 5, NextState("SEND")),
+            ),
+        )
+        fsm.act("SEND",
+            arb.fwd_valid.eq(buf.readable),
+            arb.fwd_data.eq(buf.data),
+            arb.fwd_error.eq(buf.error),
+            arb.fwd_last.eq(buf.last),
+            If(arb.fwd_take & buf.readable,
+                buf.re.eq(1),
+                If(buf.last, NextValue(waiting, 1), NextState("IDLE")),
+            ),
+        )
+        # A dropped frame is read out at the rate it arrives.
+        fsm.act("DISCARD",
+            If(byte_ce & buf.readable,
+                buf.re.eq(1),
+                If(buf.last, NextValue(waiting, 1), NextState("IDLE")),
+            ),
+        )
+
