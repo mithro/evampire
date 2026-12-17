@@ -142,7 +142,7 @@ The simulations are in gf180-tcad, in ``experiments/hv-junction``.
 record, and ``results/hv-junction/*.json`` are the records. Each record
 pins the commit and the container image of its run and holds every case
 with its bias points. The values on these pages come from the records at
-commit ``abba964`` of gf180-tcad. The commands of this section and the
+commit ``9fb7149`` of the main branch of gf180-tcad. The commands of this section and the
 next run from the root of a checkout of that commit. The structure list there,
 ``experiments/hv-junction/structures.json``, is a copy of
 ``silicon/hvtest/structures.json``, and ``cmp`` on the two prints nothing.
