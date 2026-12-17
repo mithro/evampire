@@ -254,13 +254,14 @@ def config(top, sources, macro_names, cpu_type=None):
         # three: on the 3.2 mm block three passes took SERV from 88
         # violations to 10, 3, and left 2.
         "DRT_ANTENNA_REPAIR_ITERS": 6,
-        # Six passes still left one net, cpu_tx_length1[0] at 1.09 times the
-        # limit: a register of the processor's clock and its synchroniser in
-        # the 125 MHz domain, far apart on the tall block. The router cannot
-        # repair a net that already has a diode, so diodes go on long nets
-        # before routing, on any longer than 90 µm.
-        "RUN_HEURISTIC_DIODE_INSERTION": True,
-        "HEURISTIC_ANTENNA_THRESHOLD": 90,
+        # Six passes still left one net at 1.09 times the limit, one whose
+        # pins are only 94 to 344 µm apart but whose Metal2 route detours:
+        # the repair after global routing had given it a diode, and the
+        # detailed router does not add a second. That repair therefore uses
+        # jumpers only, leaving diodes to the detailed router. (Diodes on
+        # every net longer than 90 µm before routing put 48 500 on
+        # VexRiscv, a third of its cells, for that one net.)
+        "GRT_ANTENNA_REPAIR_JUMPER_ONLY": True,
         # Sign-off DRC is KLayout's, the deck the wafer.space precheck runs.
         # Magic's deck flags about 20 000 shapes inside the foundry's SRAM
         # macros that KLayout's passes, and takes 12 minutes to do so.
