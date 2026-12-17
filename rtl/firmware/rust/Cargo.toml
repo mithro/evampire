@@ -1,0 +1,32 @@
+# evampire's firmware, in Rust: the same port speed policy as the C firmware
+# (../c), with no crates from outside the standard distribution.
+# evampire_rtl/firmware.py builds it for the processor; `cargo test --lib`
+# runs the policy's tests on the host.
+#
+# SPDX-License-Identifier: Apache-2.0
+
+[package]
+name = "evampire-firmware"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "firmware"
+path = "src/main.rs"
+test = false
+bench = false
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+opt-level = "s"
+lto = true
+codegen-units = 1
+debug = false
