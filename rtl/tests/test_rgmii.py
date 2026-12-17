@@ -148,3 +148,61 @@ def test_short_preambles(speed, preamble):
     frames = _frames()[:1]
     got = _run(speed, frames, preamble=preamble)
     assert [[b for b, *_ in f] for f in got] == frames
+
+
+def _receive_nibbles(nibbles):
+    """Drive the receive pins at 100 Mbit/s with ``nibbles`` after a
+    preamble and SFD, each held for a whole receive clock with RX_CTL high,
+    and return the bytes received, with their last and error flags."""
+    for_rx = Record([("rx_ctl", 1), ("rx_data", 4)])
+
+    class _Rx(Module):
+        def __init__(self):
+            for name in ("phy", "eth_rx", "eth_rx_n"):
+                setattr(self.clock_domains, f"cd_{name}", ClockDomain(name))
+            self.submodules.rx = RGMIIRx(for_rx, speed=Signal(2, reset=SPEED_100))
+
+    dut = _Rx()
+    got = []
+    done = {"in": False}
+
+    def drive():
+        for _ in range(4):
+            yield
+        for n in [0x5] * 15 + [0xD] + nibbles:
+            yield for_rx.rx_ctl.eq(1)
+            yield for_rx.rx_data.eq(n)
+            yield
+        yield for_rx.rx_ctl.eq(0)
+        yield for_rx.rx_data.eq(0)
+        for _ in range(10):
+            yield
+        done["in"] = True
+
+    def receive():
+        while not done["in"]:
+            if (yield dut.rx.source.valid):
+                got.append(((yield dut.rx.source.data), (yield dut.rx.source.last),
+                            (yield dut.rx.source.error)))
+            yield
+
+    # The pins change on the transceiver's clock ("phy"), a quarter of a
+    # cycle before the receive clock's rising edge, so that both of the
+    # receiver's samples of a cycle, at the rising edge and the falling one
+    # after it, see the same value, as with the clock delayed to the middle
+    # of the data.
+    t = T_RX[SPEED_100]
+    run_simulation(dut, {"phy": drive(), "eth_rx": receive()},
+                   clocks={"phy": (t, 0), "eth_rx": (t, -(t // 4)),
+                           "eth_rx_n": (t, -(t // 4) - t // 2)}, vcd_name=None)
+    return got
+
+
+def test_whole_bytes_at_100_have_no_error():
+    """Low nibble first: 0x12 is 2 then 1."""
+    assert _receive_nibbles([0x2, 0x1, 0x4, 0x3]) == [(0x12, 0, 0), (0x34, 1, 0)]
+
+
+def test_a_frame_ending_on_half_a_byte_ends_with_an_error():
+    """The half byte is dropped and the frame's last byte has an error."""
+    assert _receive_nibbles([0x2, 0x1, 0x4, 0x3, 0x7]) == [(0x12, 0, 0), (0x34, 1, 1)]

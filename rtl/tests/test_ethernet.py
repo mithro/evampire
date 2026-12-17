@@ -74,12 +74,13 @@ def _clocks(t_phy, speed):
     }
 
 
-def _run(frames, t_phy=T, speed=SPEED_1000, forward=1):
+def _run(frames, t_phy=T, speed=SPEED_1000, forward=1, hold_a=0):
     dut = _Bench(speed)
     got, done = [], {"tx": False}
 
     def firmware():
-        yield dut.eth.control.storage.eq(forward | (speed << 1))
+        # Port B's hold is released; port A's as given (bits 3 and 4).
+        yield dut.eth.control.storage.eq(forward | (speed << 1) | (hold_a << 3))
         for _ in range(4):
             yield
 
@@ -158,3 +159,10 @@ def test_frames_cross_at_100_mbits():
     rng = random.Random(4)
     frames = [_frame(rng, 64)]
     assert _run(frames, speed=SPEED_100) == frames
+
+
+def test_a_held_port_forwards_nothing():
+    """While port A is held (its link down, for the firmware), its buffer
+    stays empty and none of its frames reach port B."""
+    rng = random.Random(5)
+    assert _run([_frame(rng, 64)], hold_a=1) == []

@@ -1,40 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 392" width="496" height="392" font-family="sans-serif" font-size="14">
-<line x1="60" y1="287.5" x2="486" y2="287.5" stroke="#dddddd"/>
-<text x="54" y="292.5" text-anchor="end">-8</text>
-<line x1="60" y1="263.2" x2="486" y2="263.2" stroke="#dddddd"/>
-<text x="54" y="268.2" text-anchor="end">-6</text>
-<line x1="60" y1="238.9" x2="486" y2="238.9" stroke="#dddddd"/>
-<text x="54" y="243.9" text-anchor="end">-4</text>
-<line x1="60" y1="214.6" x2="486" y2="214.6" stroke="#dddddd"/>
-<text x="54" y="219.6" text-anchor="end">-2</text>
-<line x1="60" y1="190.3" x2="486" y2="190.3" stroke="#000000"/>
-<text x="54" y="195.3" text-anchor="end">0</text>
-<line x1="60" y1="165.9" x2="486" y2="165.9" stroke="#dddddd"/>
-<text x="54" y="170.9" text-anchor="end">2</text>
-<line x1="60" y1="141.6" x2="486" y2="141.6" stroke="#dddddd"/>
-<text x="54" y="146.6" text-anchor="end">4</text>
-<line x1="60" y1="117.3" x2="486" y2="117.3" stroke="#dddddd"/>
-<text x="54" y="122.3" text-anchor="end">6</text>
-<line x1="60" y1="93.0" x2="486" y2="93.0" stroke="#dddddd"/>
-<text x="54" y="98.0" text-anchor="end">8</text>
-<line x1="60" y1="68.6" x2="486" y2="68.6" stroke="#dddddd"/>
-<text x="54" y="73.6" text-anchor="end">10</text>
-<line x1="60" y1="44.3" x2="486" y2="44.3" stroke="#dddddd"/>
-<text x="54" y="49.3" text-anchor="end">12</text>
+<line x1="60" y1="301.8" x2="486" y2="301.8" stroke="#dddddd"/>
+<text x="54" y="306.8" text-anchor="end">-8</text>
+<line x1="60" y1="276.2" x2="486" y2="276.2" stroke="#dddddd"/>
+<text x="54" y="281.2" text-anchor="end">-6</text>
+<line x1="60" y1="250.5" x2="486" y2="250.5" stroke="#dddddd"/>
+<text x="54" y="255.5" text-anchor="end">-4</text>
+<line x1="60" y1="224.9" x2="486" y2="224.9" stroke="#dddddd"/>
+<text x="54" y="229.9" text-anchor="end">-2</text>
+<line x1="60" y1="199.3" x2="486" y2="199.3" stroke="#000000"/>
+<text x="54" y="204.3" text-anchor="end">0</text>
+<line x1="60" y1="173.7" x2="486" y2="173.7" stroke="#dddddd"/>
+<text x="54" y="178.7" text-anchor="end">2</text>
+<line x1="60" y1="148.1" x2="486" y2="148.1" stroke="#dddddd"/>
+<text x="54" y="153.1" text-anchor="end">4</text>
+<line x1="60" y1="122.5" x2="486" y2="122.5" stroke="#dddddd"/>
+<text x="54" y="127.5" text-anchor="end">6</text>
+<line x1="60" y1="96.8" x2="486" y2="96.8" stroke="#dddddd"/>
+<text x="54" y="101.8" text-anchor="end">8</text>
+<line x1="60" y1="71.2" x2="486" y2="71.2" stroke="#dddddd"/>
+<text x="54" y="76.2" text-anchor="end">10</text>
+<line x1="60" y1="45.6" x2="486" y2="45.6" stroke="#dddddd"/>
+<text x="54" y="50.6" text-anchor="end">12</text>
 <line x1="60" y1="20.0" x2="486" y2="20.0" stroke="#dddddd"/>
 <text x="54" y="25.0" text-anchor="end">14</text>
 <text x="14" y="150" text-anchor="middle" transform="rotate(-90 14 150)">setup slack (ns)</text>
-<rect x="82.0" y="135.3" width="30" height="55.0" fill="#1f6fb4"/>
-<rect x="116.0" y="190.3" width="30" height="89.7" fill="#c0392b"/>
-<rect x="150.0" y="69.5" width="30" height="120.8" fill="#2e8b57"/>
+<rect x="82.0" y="185.7" width="30" height="13.6" fill="#1f6fb4"/>
+<rect x="116.0" y="199.3" width="30" height="71.2" fill="#c0392b"/>
+<rect x="150.0" y="172.5" width="30" height="26.8" fill="#2e8b57"/>
 <text x="131.0" y="302" text-anchor="middle" font-weight="bold">vexriscv</text>
-<rect x="224.0" y="100.6" width="30" height="89.6" fill="#1f6fb4"/>
-<rect x="258.0" y="190.3" width="30" height="34.3" fill="#c0392b"/>
-<rect x="292.0" y="45.5" width="30" height="144.7" fill="#2e8b57"/>
+<rect x="224.0" y="184.6" width="30" height="14.7" fill="#1f6fb4"/>
+<rect x="258.0" y="199.3" width="30" height="47.4" fill="#c0392b"/>
+<rect x="292.0" y="171.8" width="30" height="27.5" fill="#2e8b57"/>
 <text x="273.0" y="302" text-anchor="middle" font-weight="bold">serv</text>
-<rect x="366.0" y="114.6" width="30" height="75.6" fill="#1f6fb4"/>
-<rect x="400.0" y="190.3" width="30" height="56.5" fill="#c0392b"/>
-<rect x="434.0" y="55.5" width="30" height="134.7" fill="#2e8b57"/>
+<rect x="366.0" y="184.6" width="30" height="14.7" fill="#1f6fb4"/>
+<rect x="400.0" y="199.3" width="30" height="80.7" fill="#c0392b"/>
+<rect x="434.0" y="171.9" width="30" height="27.4" fill="#2e8b57"/>
 <text x="415.0" y="302" text-anchor="middle" font-weight="bold">picorv32</text>
 <rect x="60" y="318" width="16" height="16" fill="#1f6fb4"/>
 <text x="82" y="331">tt, 25 °C, 5.0 V</text>

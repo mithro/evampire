@@ -22,7 +22,7 @@ of nibbles (data.rst).
 SPDX-License-Identifier: Apache-2.0
 """
 
-from migen import (Cat, ClockSignal, If, Module, Mux, Replicate, Signal)
+from migen import Cat, ClockSignal, If, Module, Mux, Signal
 
 PREAMBLE = 0x55
 SFD = 0xD5
@@ -119,6 +119,10 @@ class RGMIIRx(Module):
             ),
         ]
         self.comb += nibble_dv.eq(in_frame_n)
+        # A frame that ends on half a byte: the half is dropped, and the
+        # frame's last byte carries an error.
+        odd_end = Signal()
+        sync += If(~c_r & in_frame_n & half, odd_end.eq(1)).Elif(c_r & ~in_frame_n, odd_end.eq(0))
 
         # A pulse per byte time: every cycle at 1000 Mbit/s, every second
         # cycle at 100 and 10 Mbit/s, for counting the gaps between frames.
@@ -163,7 +167,7 @@ class RGMIIRx(Module):
                 held.eq(b_data), held_er.eq(b_er),
                 held_first.eq(~started), started.eq(1), have.eq(1),
             ).Elif(~b_dv & have,
-                out.valid.eq(1), out.data.eq(held), out.error.eq(held_er),
+                out.valid.eq(1), out.data.eq(held), out.error.eq(held_er | (odd_end & ~gig)),
                 out.first.eq(held_first), out.last.eq(1),
                 have.eq(0),
             ),
