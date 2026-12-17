@@ -1,0 +1,249 @@
+.. _rtl-ethernet:
+
+Ethernet forwarding path
+========================
+
+The forwarding path of the RTL carries every :term:`frame` received on
+one RGMII port out of the other, as :ref:`req-forwarding` requires, and
+drops LLDP frames. It is in ``rtl/evampire_rtl/ethernet/``: ``rgmii.py``
+holds each port's receive and transmit sides, ``forward.py`` the
+rate-matching buffers, the forwarding decision and the output selectors,
+and ``core.py`` puts two ports together with their registers. The
+processor's own receive and transmit paths are not built yet; the output
+selectors already have their input.
+
+Blocks and clocks
+-----------------
+
+:numref:`fig-rtl-eth-path` shows the blocks of the path. Each port's
+receive side runs on that port's RXC, the clock its transceiver recovers
+from the cable. It captures RXD on both edges, strips the
+:term:`preamble` and :term:`start frame delimiter`, and gives one byte
+per clock with ``first``, ``last`` and ``error`` flags. Its
+rate-matching buffer moves the bytes into evampire's 125 MHz transmit
+clock, where everything else runs (:ref:`rgmii-clock-domains`).
+
+.. graphviz:: ethernet-path.dot
+   :name: fig-rtl-eth-path
+   :caption: The forwarding path in the RTL, port A to B on the top row
+             and B to A on the bottom row.
+   :alt: Port A's receive block, on port A's receive clock, feeds rate
+         matching buffer A of 32 entries of 17 bits, which feeds the
+         forward framer from A to B, then transmit arbiter B and
+         transmitter B. The bottom row is the same from port B to port A.
+         The control and status registers, in the processor clock, give
+         both framers the forward bit. A dashed box for processor frames,
+         not yet built, feeds both arbiters.
+
+``EthernetClocks`` makes the clock domains from the chip's pins:
+``eth_tx`` from the 125 MHz reference, ``eth_rx_a`` and ``eth_rx_b`` from
+the two RXC pins, and for each its inverse, whose flip-flops capture
+and drive the falling-edge half of each byte. Each domain takes the
+processor's reset through two of its own flip-flops, so the reset is
+released on that domain's clock.
+
+At 100 and 10 Mbit/s the transmit side still runs at 125 MHz and moves
+on a clock enable, ``byte_ce``, high one cycle in 10 or in 100. The
+receive side assembles bytes from nibbles and marks each new byte with
+``byte_tick``. The same forwarding logic therefore serves every speed
+(:ref:`rgmii-10-100-logic`).
+
+Rate-matching buffer
+--------------------
+
+Each buffer is a first-in, first-out memory of 32 entries, written on
+the port's RXC and read on the 125 MHz clock. Its read and write
+positions cross between the clocks in Gray code through two flip-flops
+each. An entry holds the byte, its three flags, and for a frame's first
+byte the number of byte times the line was idle before it (the gap and
+the received preamble), counted up to 63.
+
+The buffer never holds a whole frame (:ref:`req-memory`). The output
+starts its preamble 14 byte times after a frame's first byte enters the
+buffer, and sends that byte 8 byte times later, so about 16 bytes wait
+in the buffer, the framer holding the other 6. The receive and transmit
+clocks may differ by up to 200 ppm (:ref:`arch-rate-matching`), so a
+9000-byte frame drifts by under 2 bytes either way, well inside the
+buffer's 32 entries.
+
+A byte that finds the buffer full is lost, and the next byte of its
+frame carries an error flag, so the output ends the frame with an error
+and the next receiver drops it.
+
+Forwarding decision
+-------------------
+
+``ForwardFramer`` reads a frame from the buffer and decides what to do
+with it. :numref:`fig-rtl-eth-framer` shows its states. It waits two
+byte times after a frame's first byte arrives, as slack against a read
+clock faster than the write clock. It then reads the six bytes of the
+destination address before anything is sent. A frame to the LLDP address
+``01-80-C2-00-00-0E`` is dropped (:ref:`req-forwarding`), and so is
+every frame while the ``forward`` bit is clear, which the firmware
+clears while the two ports' speeds differ (:ref:`rgmii-policy`).
+
+.. graphviz:: ethernet-framer.dot
+   :name: fig-rtl-eth-framer
+   :caption: The states of the forwarding framer.
+   :alt: State diagram. IDLE goes to SLACK, of two byte times, on a frame's
+         first byte, or straight to ADDRESS when the next frame is already
+         waiting. SLACK goes to ADDRESS, which reads six bytes, then to
+         DECIDE. DECIDE goes to SEND_ADDRESS then SEND when the output
+         grants the line, or to DISCARD when forwarding is off, the frame is
+         LLDP, or the output refuses. SEND and DISCARD return to IDLE after
+         the frame's last byte.
+
+Otherwise the framer asks the other port's output selector for the line.
+Once granted, it gives the six address bytes it holds and then the rest
+of the frame from the buffer, one byte each time the transmitter takes
+one. A dropped frame is read out at the rate it arrives.
+
+When the next frame is already in the buffer as one ends, the framer
+skips the two byte times of slack: the frame's bytes are already behind
+it. Without that, the framer needs more byte times between frames than
+the shortest gap allows, and the buffer would fill by a byte with every
+frame of a long run.
+
+Output selector and gap
+-----------------------
+
+``TxArbiter`` is a port's output selector. It sends seven preamble bytes
+and the start frame delimiter ahead of every frame, whatever preamble
+arrived (:ref:`rgmii-preamble-shrink`), and then the frame. It takes
+either a forwarded frame or a processor frame, and never interrupts one
+under way. A processor frame waits for an idle line and a full 12-byte
+gap. A forwarded frame that starts while a processor frame is going out
+is refused, and the framer drops it, as :numref:`fig-output-selector`
+shows.
+
+The gap before a forwarded frame follows the gap it arrived with. A
+transmitter leaves at least 12 byte times between frames, but a
+receiver may see as few as 8 (:ref:`rgmii-gap`). If the output always
+waited 12 byte times, frames arriving at the shortest gap would come in
+faster than they leave, and fill the buffer. The output gap, in byte
+times, is given by the equation below, whose symbols
+:numref:`tab-rtl-eth-gap-symbols` lists:
+
+.. math::
+
+   g_\mathrm{out} = \min\bigl(12,\ \max(8,\ g_\mathrm{in} - 8)\bigr)
+
+.. list-table:: Symbols of the output gap
+   :name: tab-rtl-eth-gap-symbols
+   :header-rows: 1
+   :widths: 20 60 20
+
+   * - Symbol
+     - Meaning
+     - Unit
+   * - :math:`g_\mathrm{out}`
+     - Idle byte times on the output before the next forwarded frame's
+       preamble
+     - byte times
+   * - :math:`g_\mathrm{in}`
+     - Idle byte times on the input before the frame's first byte,
+       including its received preamble and start frame delimiter
+     - byte times
+
+For example, frames received with the full 12-byte gap and an 8-byte
+preamble have :math:`g_\mathrm{in} = 20`, and go out with
+:math:`g_\mathrm{out} = 12`. Frames received at the shortest gap of 8
+bytes have :math:`g_\mathrm{in} = 16` and go out with
+:math:`g_\mathrm{out} = 8`, so the output keeps pace with the input.
+:numref:`fig-rtl-eth-gap` shows the second case.
+
+.. wavedrom::
+   :name: fig-rtl-eth-gap
+   :alt: Timing diagram. On the input, frame N ends, then 8 idle byte times,
+         then 8 bytes of preamble and start frame delimiter, then frame N+1.
+         On the output, a little later, frame N ends, then 8 idle byte
+         times, then 8 bytes of preamble and start frame delimiter, then
+         frame N+1, so the output period equals the input period.
+   :caption: Frames received at the shortest gap of 8 byte times go out
+             with the same gap, so the delay through the path stays the
+             same from frame to frame (the drawing is not to scale).
+
+   { "signal": [
+       { "name": "input", "wave": "4..2.......3.......5..", "data": ["frame N", "gap 8", "preamble, SFD", "frame N+1"] },
+       { "name": "output", "wave": "x.4..2.......3.......5", "data": ["frame N", "gap 8", "preamble, SFD", "N+1"] }
+     ],
+     "config": { "hscale": 1 }
+   }
+
+Registers
+---------
+
+The processor sets the path through two registers, listed in
+:numref:`tab-rtl-eth-registers`. They are in the processor's clock, and
+each bit crosses into the clock that uses it through two flip-flops. The
+firmware reads each transceiver's speed over MDIO and sets ``speed`` and
+``forward`` to match (:ref:`rgmii-policy`).
+
+.. list-table:: Registers of the forwarding path
+   :name: tab-rtl-eth-registers
+   :header-rows: 1
+   :widths: 18 14 68
+
+   * - Register
+     - Bits
+     - Meaning
+   * - ``control``
+     - 0
+     - ``forward``: forwarding between the ports on. Clear at reset.
+   * - ``control``
+     - 2 to 1
+     - ``speed``: both ports' speed; 0 is 10, 1 is 100 and 2 is
+       1000 Mbit/s, the coding of RGMII's in-band status. 2 at reset.
+   * - ``status``
+     - 0, 1
+     - ``link_a``, ``link_b``: each port's link bit from RGMII's in-band
+       status (:ref:`rgmii-in-band`).
+
+Tests
+-----
+
+:numref:`tab-rtl-eth-tests` lists the tests of the path, which run in
+Migen's simulator with ``make -C rtl test``. The clocks of the
+transceiver models are set 200 ppm either side of evampire's, the
+largest difference two ends may have.
+
+.. list-table:: Tests of the forwarding path
+   :name: tab-rtl-eth-tests
+   :header-rows: 1
+   :widths: 28 72
+
+   * - File
+     - What it checks
+   * - ``test_rgmii.py``
+     - A transmitter looped back to a receiver at 10, 100 and
+       1000 Mbit/s: frames unchanged, the error flag, short preambles
+       and the clock delay of the transceiver.
+   * - ``test_forward.py``
+     - The buffer, framer and output selector on bytes: frames unchanged
+       with a full preamble, LLDP and forwarding off dropped, a
+       9000-byte frame at 200 ppm either way, the output gap for input
+       gaps of 16, 20 and over, twenty frames at the shortest gap at a
+       constant delay of 14 byte times, and the rules for processor
+       frames.
+   * - ``test_ethernet.py``
+     - Both ports through their pins, with models of the two
+       transceivers: frames from A to B at 1000 Mbit/s with A's clock
+       at 125 MHz and 200 ppm either side, at 100 Mbit/s, LLDP kept off
+       B and nothing forwarded while off.
+
+Cost on gf180mcu
+----------------
+
+The two buffers hold 1088 bits, which :doc:`resources` lists as
+``rate_match_a`` and ``rate_match_b``. They are built from flip-flops,
+about 0.07 mm² together, because they are too small for the foundry's
+SRAM macros. The rest of the path adds about 475 flip-flops and
+0.054 mm² of logic to every core.
+
+Open questions
+--------------
+
+* Emptying a rate-matching buffer when its link goes down, which
+  :ref:`rgmii-clock-domains` calls for. The buffer is not yet emptied.
+* The processor's receive and transmit paths, which connect to the
+  output selectors' second input.

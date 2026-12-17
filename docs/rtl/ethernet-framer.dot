@@ -1,0 +1,24 @@
+// The states of ForwardFramer, which reads a frame from a rate-matching
+// buffer and either hands it to the other port's output selector or drops it.
+digraph framer {
+    layout=neato
+    splines=false
+    node [shape=box, style="rounded,filled", fillcolor="#ffffff", fontname="sans-serif", fontsize=11, width=1.5, height=0.5]
+    edge [fontname="sans-serif", fontsize=10]
+
+    idle    [label="IDLE", pos="0,2.5!"]
+    slack   [label="SLACK\n2 byte times", pos="3,4!"]
+    address [label="ADDRESS\nread 6 bytes", pos="6,2.5!"]
+    decide  [label="DECIDE", pos="6,0.5!"]
+    send    [label="SEND_ADDRESS,\nthen SEND", pos="3,0.5!", fillcolor="#e6f4ea"]
+    discard [label="DISCARD", pos="3,-1!", fillcolor="#fde7e7"]
+
+    idle -> slack [label="first byte"]
+    idle -> address [label="next frame\nalready waiting"]
+    slack -> address
+    address -> decide
+    decide -> send [label="granted"]
+    decide -> discard [label="off, LLDP\nor refused"]
+    send -> idle [label="last byte"]
+    discard -> idle [label="last byte"]
+}
