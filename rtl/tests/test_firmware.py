@@ -54,3 +54,17 @@ def test_firmware_restricts_the_faster_port_vexriscv(language):
     first = lines.index("A: restricted to 100 Mbit/s")
     assert lines[first + 1] == "A up 1000 full, B up 100 full; forwarding off, 100 Mbit/s"
     assert lines[first + 2] == "A up 100 full, B up 100 full; forwarding on, 100 Mbit/s"
+
+
+@pytest.mark.parametrize("language", LANGUAGES)
+@pytest.mark.parametrize("cpu_type", CPU_TYPES)
+def test_firmware_sends_and_receives_lldp(cpu_type, language):
+    """With each port's output wired to the other's input, the firmware's
+    LLDP frame out of each port comes back on the other, through the
+    processor's transmit and receive paths, as it was sent (padded to 60
+    bytes); the forwarding path does not forward it."""
+    binary = sim.build(BUILD_DIR / f"{cpu_type}-{language}", cpu_type,
+                       ethernet=sim.TRANSCEIVERS, firmware=language)
+    output = sim.run(binary, until="LLDP self-test done", timeout=TIMEOUTS[cpu_type])
+    assert "LLDP out of A: 60 bytes received on B, as sent" in output
+    assert "LLDP out of B: 60 bytes received on A, as sent" in output

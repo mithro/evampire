@@ -109,6 +109,94 @@ static void set_control(const struct policy_out *out, const struct port_status *
 	*written_speed = out->speed;
 }
 
+/* An LLDP frame (IEEE 802.1AB): to the nearest-bridge group address,
+ * which the forwarding path never forwards, with a chassis ID, a port ID
+ * (the port it goes out of, patched in), a time to live and the end. The
+ * hardware pads it to 60 bytes and adds the checksum. */
+static uint8_t lldp[] = {
+	0x01, 0x80, 0xc2, 0x00, 0x00, 0x0e,		/* destination */
+	0x02, 0x00, 0x00, 0x00, 0x00, 0x01,		/* source */
+	0x88, 0xcc,					/* type: LLDP */
+	0x02, 0x07, 0x04, 0x02, 0x00, 0x00, 0x00, 0x00, 0x01,	/* chassis ID: MAC */
+	0x04, 0x02, 0x07, 'A',				/* port ID: local */
+	0x06, 0x02, 0x00, 0x78,			/* time to live: 120 s */
+	0x00, 0x00,					/* end */
+};
+#define LLDP_PORT_BYTE 26
+#define FRAME_MIN 60
+#define LLDP_ADDRESS 0x0e0000c28001ULL	/* its first byte in bits 7-0 */
+
+static void send_frame(const uint8_t *frame, int length, int ports)
+{
+	int i;
+
+	for (i = 0; i < length; i += 4) {
+		uint32_t word = 0;
+		int j;
+
+		for (j = 0; j < 4 && i + j < length; j++)
+			word |= (uint32_t)frame[i + j] << (8 * j);
+		ethernet_cpu_tx_data_write(word);
+	}
+	ethernet_cpu_tx_control_write(length | (ports << 11));
+	ethernet_cpu_tx_start_write(1);
+	while (ethernet_cpu_tx_status_read() & 1)
+		;
+}
+
+/* A frame from the receive slot into frame (at most max bytes), or -1 if
+ * none comes in tries polls. */
+static int receive_frame(uint8_t *frame, int max, int *port, int tries)
+{
+	uint32_t status;
+	int length, i;
+
+	do {
+		status = ethernet_cpu_rx_status_read();
+	} while (!(status & 1) && --tries);
+	if (!(status & 1))
+		return -1;
+	*port = (status >> 1) & 1;
+	length = (status >> 2) & 0x7ff;
+	for (i = 0; i < length; i += 4) {
+		uint32_t word = ethernet_cpu_rx_data_read();
+		int j;
+
+		for (j = 0; j < 4 && i + j < length; j++)
+			if (i + j < max)
+				frame[i + j] = word >> (8 * j);
+	}
+	ethernet_cpu_rx_release_write(1);
+	return length;
+}
+
+/* Each port's output is the other's input on the test benches (the
+ * simulation and the FPGA build), so an LLDP frame sent out of one port
+ * comes back on the other, and the processor receives it there. */
+static void lldp_self_test(void)
+{
+	static uint8_t got[FRAME_MIN];
+	int from, port, length, i, same;
+
+	ethernet_cpu_rx_address_write(LLDP_ADDRESS);
+	ethernet_cpu_rx_mask_write(0xffffffffffffULL);
+	for (from = 0; from < 2; from++) {
+		lldp[LLDP_PORT_BYTE] = 'A' + from;
+		send_frame(lldp, sizeof lldp, 1 << from);
+		length = receive_frame(got, sizeof got, &port, 1000);
+		if (length < 0) {
+			printf("LLDP out of %c: nothing received\n", 'A' + from);
+			continue;
+		}
+		same = length == FRAME_MIN;
+		for (i = 0; same && i < FRAME_MIN; i++)
+			same = got[i] == (i < (int)sizeof lldp ? lldp[i] : 0);
+		printf("LLDP out of %c: %d bytes received on %c, %s\n", 'A' + from,
+		       length, 'A' + port, same ? "as sent" : "different");
+	}
+	printf("LLDP self-test done\n");
+}
+
 static const char *const speed_name[] = {"10", "100", "1000"};
 
 static void print_port(char name, const struct port_status *s)
@@ -126,6 +214,7 @@ int main(void)
 	int restricted[2] = {0, 0};
 	int last_forward = -1, last_speed = -1;
 	int written_speed = SPEED_1000;	/* the register's speed at reset */
+	int tested = 0;
 	int i;
 
 	uart_init();
@@ -171,6 +260,10 @@ int main(void)
 			       speed_name[out.speed]);
 			last_forward = out.forward;
 			last_speed = out.speed;
+		}
+		if (out.forward && !tested) {
+			lldp_self_test();
+			tested = 1;
 		}
 	}
 	return 0;

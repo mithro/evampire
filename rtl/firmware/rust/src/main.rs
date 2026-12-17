@@ -154,6 +154,119 @@ fn set_control(out: &PolicyOut, status: &[PortStatus; 2], written_speed: &mut u8
     *written_speed = out.speed;
 }
 
+/// A register of more than 32 bits: its high word first (LiteX's big
+/// ordering), then the low word.
+fn csr_write_48(addr: usize, value: u64) {
+    csr_write(addr, (value >> 32) as u32);
+    csr_write(addr + 4, value as u32);
+}
+
+/// An LLDP frame (IEEE 802.1AB): to the nearest-bridge group address, which
+/// the forwarding path never forwards, with a chassis ID, a port ID (the
+/// port it goes out of, patched in), a time to live and the end. The
+/// hardware pads it to 60 bytes and adds the checksum.
+const LLDP: [u8; 33] = [
+    0x01, 0x80, 0xc2, 0x00, 0x00, 0x0e, // destination
+    0x02, 0x00, 0x00, 0x00, 0x00, 0x01, // source
+    0x88, 0xcc, // type: LLDP
+    0x02, 0x07, 0x04, 0x02, 0x00, 0x00, 0x00, 0x00, 0x01, // chassis ID: MAC
+    0x04, 0x02, 0x07, b'A', // port ID: local
+    0x06, 0x02, 0x00, 0x78, // time to live: 120 s
+    0x00, 0x00, // end
+];
+const LLDP_PORT_BYTE: usize = 26;
+const FRAME_MIN: usize = 60;
+/// The LLDP address, its first byte in bits 7-0.
+const LLDP_ADDRESS: u64 = 0x0e00_00c2_8001;
+
+fn send_frame(frame: &[u8], ports: u32) {
+    for chunk in frame.chunks(4) {
+        let mut word = 0u32;
+        for (j, b) in chunk.iter().enumerate() {
+            word |= (*b as u32) << (8 * j);
+        }
+        csr_write(csr::ETHERNET_CPU_TX_DATA, word);
+    }
+    csr_write(csr::ETHERNET_CPU_TX_CONTROL, frame.len() as u32 | ports << 11);
+    csr_write(csr::ETHERNET_CPU_TX_START, 1);
+    while csr_read(csr::ETHERNET_CPU_TX_STATUS) & 1 != 0 {}
+}
+
+/// A frame from the receive slot into `frame`, with the port it came in on,
+/// or `None` if none comes in `tries` polls.
+fn receive_frame(frame: &mut [u8], tries: u32) -> Option<(usize, u32)> {
+    let mut status = 0;
+    for _ in 0..tries {
+        status = csr_read(csr::ETHERNET_CPU_RX_STATUS);
+        if status & 1 != 0 {
+            break;
+        }
+    }
+    if status & 1 == 0 {
+        return None;
+    }
+    let port = (status >> 1) & 1;
+    let length = ((status >> 2) & 0x7ff) as usize;
+    let mut i = 0;
+    while i < length {
+        let word = csr_read(csr::ETHERNET_CPU_RX_DATA);
+        for j in 0..4 {
+            if i + j < length && i + j < frame.len() {
+                frame[i + j] = (word >> (8 * j)) as u8;
+            }
+        }
+        i += 4;
+    }
+    csr_write(csr::ETHERNET_CPU_RX_RELEASE, 1);
+    Some((length, port))
+}
+
+fn put_number(mut n: usize) {
+    let mut digits = [0u8; 10];
+    let mut k = 0;
+    loop {
+        digits[k] = b'0' + (n % 10) as u8;
+        k += 1;
+        n /= 10;
+        if n == 0 {
+            break;
+        }
+    }
+    while k > 0 {
+        k -= 1;
+        putc(digits[k]);
+    }
+}
+
+/// Each port's output is the other's input on the test benches (the
+/// simulation and the FPGA build), so an LLDP frame sent out of one port
+/// comes back on the other, and the processor receives it there.
+fn lldp_self_test() {
+    csr_write_48(csr::ETHERNET_CPU_RX_ADDRESS, LLDP_ADDRESS);
+    csr_write_48(csr::ETHERNET_CPU_RX_MASK, 0xffff_ffff_ffff);
+    let mut frame = LLDP;
+    for from in 0..2usize {
+        frame[LLDP_PORT_BYTE] = b'A' + from as u8;
+        send_frame(&frame, 1 << from);
+        let mut got = [0u8; FRAME_MIN];
+        puts("LLDP out of ");
+        puts(PORT_NAME[from]);
+        match receive_frame(&mut got, 1000) {
+            None => puts(": nothing received\n"),
+            Some((length, port)) => {
+                let same = length == FRAME_MIN
+                    && got.iter().enumerate().all(|(i, b)| *b == *frame.get(i).unwrap_or(&0));
+                puts(": ");
+                put_number(length);
+                puts(" bytes received on ");
+                puts(PORT_NAME[port as usize]);
+                puts(if same { ", as sent\n" } else { ", different\n" });
+            }
+        }
+    }
+    puts("LLDP self-test done\n");
+}
+
 /// The transceivers' addresses on the MDIO bus, of ports A and B.
 const PHY_ADDRESS: [u32; 2] = [1, 2];
 const SPEED_NAME: [&str; 3] = ["10", "100", "1000"];
@@ -180,6 +293,7 @@ pub extern "C" fn firmware_main() -> ! {
     let mut last: [Option<PortStatus>; 2] = [None; 2];
     let mut last_out: Option<(bool, u8)> = None;
     let mut written_speed = evampire_firmware::SPEED_1000; // the register's speed at reset
+    let mut tested = false;
     loop {
         let mut status = [PortStatus::default(); 2];
         let mut changed = false;
@@ -218,6 +332,10 @@ pub extern "C" fn firmware_main() -> ! {
             puts(SPEED_NAME[out.speed as usize]);
             puts(" Mbit/s\n");
             last_out = Some((out.forward, out.speed));
+        }
+        if out.forward && !tested {
+            lldp_self_test();
+            tested = true;
         }
     }
 }

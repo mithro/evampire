@@ -39,7 +39,10 @@ HEADER_SIZE = 8
 
 # The registers the Rust firmware uses, by their names in csr.json.
 RUST_CSRS = ("uart_rxtx", "uart_txfull", "ethphy_mdio_w", "ethphy_mdio_r",
-             "ethernet_control")
+             "ethernet_control", "ethernet_cpu_rx_address", "ethernet_cpu_rx_mask",
+             "ethernet_cpu_rx_status", "ethernet_cpu_rx_data", "ethernet_cpu_rx_release",
+             "ethernet_cpu_tx_data", "ethernet_cpu_tx_control", "ethernet_cpu_tx_start",
+             "ethernet_cpu_tx_status")
 
 
 def boot_firmware(soc):
