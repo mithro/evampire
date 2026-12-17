@@ -285,7 +285,7 @@ Cost on gf180mcu
 The two buffers hold 1088 bits, which :doc:`resources` lists as
 ``rate_match_a`` and ``rate_match_b``. They are built from flip-flops,
 about 0.07 mm² together, because they are too small for the foundry's
-SRAM macros. The rest of the path and the management interface add 489
+SRAM macros. The rest of the path and the management interface add 491
 flip-flops and about 0.056 mm² of logic to every core.
 
 Open questions
