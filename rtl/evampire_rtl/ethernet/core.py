@@ -27,7 +27,7 @@ SPDX-License-Identifier: Apache-2.0
 
 from litex.gen import LiteXModule
 from litex.soc.interconnect.csr import CSRField, CSRStatus, CSRStorage
-from migen import Cat, Signal
+from migen import Cat, ClockDomain, Module, ResetSignal, Signal
 from migen.genlib.cdc import MultiReg
 
 from evampire_rtl.ethernet.forward import ForwardFramer, RateMatch, TxArbiter
@@ -75,7 +75,8 @@ class EthernetPorts(LiteXModule):
             rx_speed = Signal(2, reset=SPEED_1000, name=f"speed_{p}")
             self.specials += MultiReg(ctl_speed, rx_speed, cd_rx, reset=SPEED_1000)
             rx = RGMIIRx(pads[p], cd=cd_rx, cd_n=f"{cd_rx}_n", speed=rx_speed)
-            buf = RateMatch(rx.source, rx.byte_tick, cd_w=cd_rx, cd_r="eth_tx")
+            buf = RateMatch(rx.source, rx.byte_tick, cd_w=cd_rx, cd_r="eth_tx",
+                            name=f"rate_match_{p}")
             arb = TxArbiter(timing.byte_ce)
             tx = RGMIITx(pads[p], timing, level=tx_level)
             self.comb += [tx.valid.eq(arb.valid), tx.data.eq(arb.data), tx.error.eq(arb.error)]
@@ -93,3 +94,25 @@ class EthernetPorts(LiteXModule):
         # Each port's frames go out of the other.
         self.framer_ab = ForwardFramer(self.buf["a"], self.arb["b"], timing.byte_ce, forward)
         self.framer_ba = ForwardFramer(self.buf["b"], self.arb["a"], timing.byte_ce, forward)
+
+
+class EthernetClocks(Module):
+    """The Ethernet clock domains, from the chip's pins: ``eth_tx`` from
+    the 125 MHz reference clock, ``eth_rx_a`` and ``eth_rx_b`` from each
+    port's RXC, and for each its falling edge (``*_n``), whose clock is its
+    inverse. The domains with state take their reset from the system's,
+    through two flip-flops in each, so that it is released on that domain's
+    clock; the falling-edge capture flip-flops need none."""
+
+    def __init__(self, clk125, pads):
+        domains = {"eth_tx": clk125}
+        for p in PORTS:
+            domains[f"eth_rx_{p}"] = pads[p].rx_clk
+        for name, clk in domains.items():
+            cd = ClockDomain(name)
+            cd_n = ClockDomain(f"{name}_n", reset_less=True)
+            self.clock_domains += cd, cd_n
+            self.comb += [cd.clk.eq(clk), cd_n.clk.eq(~clk)]
+            # Two flip-flops in the domain carry the system's reset into it,
+            # released on that domain's clock.
+            self.specials += MultiReg(ResetSignal("sys"), cd.rst, name, reset=1)

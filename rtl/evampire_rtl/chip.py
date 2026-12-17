@@ -45,6 +45,18 @@ _IO = [
         Subsignal("mosi", Pins(1)),
         Subsignal("miso", Pins(1)),
     ),
+    # The two RGMII ports (docs/ethernet/rgmii/io-cells.rst) and the 125 MHz
+    # reference clock of their transmit side.
+    ("eth_clk125", 0, Pins(1)),
+] + [
+    ("eth", i,
+        Subsignal("rx_clk", Pins(1)),
+        Subsignal("rx_ctl", Pins(1)),
+        Subsignal("rx_data", Pins(4)),
+        Subsignal("tx_clk", Pins(1)),
+        Subsignal("tx_ctl", Pins(1)),
+        Subsignal("tx_data", Pins(4)),
+    ) for i in range(2)
 ]
 
 TOP_NAME = "evampire"
@@ -114,7 +126,8 @@ def build(build_dir, cpu_type=CPU_TYPES[0]):
         crg          = CRG(platform.request("clk"), platform.request("rst")),
         sys_clk_freq = SYS_CLK_FREQ,
         cpu_type     = cpu_type,
-        sram_macros  = True)
+        sram_macros  = True,
+        with_ethernet = True)
     builder = Builder(soc, output_dir=str(pathlib.Path(build_dir).resolve()))
     builder.build(build_name=TOP_NAME, run=False)
     gateware = pathlib.Path(builder.gateware_dir).resolve()

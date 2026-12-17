@@ -29,6 +29,8 @@ SPDX-License-Identifier: Apache-2.0
 
 from migen import (Array, Case, Cat, ClockDomainsRenamer, FSM, If, Module, Mux, NextState,
                    NextValue, Signal, log2_int)
+from migen import Memory
+from migen.fhdl.specials import READ_FIRST
 from migen.genlib.cdc import MultiReg
 
 from evampire_rtl.ethernet.rgmii import PREAMBLE, SFD
@@ -61,10 +63,12 @@ class GrayFIFO(Module):
     two) entries of ``width`` bits, written in ``cd_w`` and read in
     ``cd_r``. The write and read pointers cross between the clocks in Gray
     code through two flip-flops each (port-logic.rst), so a pointer read
-    while it changes is either its old or its new value. The storage is
-    registers; the oldest entry is on ``dout`` while ``readable``."""
+    while it changes is either its old or its new value. The storage is a
+    memory, written in ``cd_w`` and read without a clock, so that the resource
+    report counts it with the chip's other memories; the oldest entry is on
+    ``dout`` while ``readable``."""
 
-    def __init__(self, width, depth, cd_w, cd_r):
+    def __init__(self, width, depth, cd_w, cd_r, name=None):
         bits = log2_int(depth)
         self.din = Signal(width)
         self.we = Signal()
@@ -73,7 +77,13 @@ class GrayFIFO(Module):
         self.re = Signal()
         self.readable = Signal()
 
-        storage = Array(Signal(width, name=f"entry{i}") for i in range(depth))
+        storage = Memory(width, depth, name=name)
+        # The write port can read too: Migen's simulator cannot lower a
+        # port that only writes. Synthesis removes the read, which nothing
+        # uses.
+        wr = storage.get_port(write_capable=True, mode=READ_FIRST, clock_domain=cd_w)
+        rd = storage.get_port(async_read=True, clock_domain=cd_r)
+        self.specials += storage, wr, rd
         # Pointers with one bit more than the address: full and empty differ
         # in that bit.
         w_bin, r_bin = Signal(bits + 1), Signal(bits + 1)
@@ -95,8 +105,12 @@ class GrayFIFO(Module):
         ]
         w_next = Signal(bits + 1)
         self.comb += w_next.eq(w_bin + 1)
+        self.comb += [
+            wr.adr.eq(w_bin[:bits]),
+            wr.dat_w.eq(self.din),
+            wr.we.eq(self.we & ~full),
+        ]
         getattr(self.sync, cd_w).__iadd__(If(self.we & ~full,
-            storage[w_bin[:bits]].eq(self.din),
             w_bin.eq(w_next),
             w_gray.eq(to_gray(w_next)),
         ))
@@ -104,7 +118,8 @@ class GrayFIFO(Module):
         # The read side.
         self.comb += [
             self.readable.eq(r_gray != w_gray_in_r),
-            self.dout.eq(storage[r_bin[:bits]]),
+            rd.adr.eq(r_bin[:bits]),
+            self.dout.eq(rd.dat_r),
         ]
         r_next = Signal(bits + 1)
         self.comb += r_next.eq(r_bin + 1)
@@ -120,8 +135,9 @@ class RateMatch(Module):
     a byte that finds the buffer full is lost and the frame's next byte is
     marked as an error."""
 
-    def __init__(self, sink, byte_tick=1, cd_w="eth_rx", cd_r="eth_tx", depth=DEPTH):
-        self.submodules.fifo = fifo = GrayFIFO(8 + 3 + GAP_FIELD, depth, cd_w, cd_r)
+    def __init__(self, sink, byte_tick=1, cd_w="eth_rx", cd_r="eth_tx", depth=DEPTH,
+                 name=None):
+        self.submodules.fifo = fifo = GrayFIFO(8 + 3 + GAP_FIELD, depth, cd_w, cd_r, name)
         lost = Signal()
         # The byte times between the end of one frame and the start of the
         # next (the gap and the preamble, which the receiver removed), kept
