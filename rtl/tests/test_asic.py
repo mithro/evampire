@@ -243,3 +243,18 @@ def test_each_frame_slot_has_a_row_above_the_data_sram():
         "rx_buffer_b.* VDD VSS VDD VSS", "sram_r.* VDD VSS VDD VSS",
         "tx_buffer_b.* VDD VSS VDD VSS"]
     assert len(cfg["MACROS"][asic.MACRO]["instances"]) == 14
+
+
+def test_a_running_flow_of_the_same_core_is_found(monkeypatch):
+    # Two flows in one work directory spoil each other's results, so a run
+    # looks for a container of the same core first, and only of that core.
+    class Done:
+        stdout = ("evampire-asic-serv-123\nevampire-asic-picorv32-9\n"
+                  "evampire-asic-vexriscv2-5\nother\n")
+
+    monkeypatch.setattr(asic.subprocess, "run", lambda *a, **k: Done())
+    assert asic.running_flows("serv") == ["evampire-asic-serv-123"]
+    assert asic.running_flows("vexriscv") == []
+    with pytest.raises(SystemExit, match="already running"):
+        monkeypatch.setattr("sys.argv", ["asic", "--cpu-type", "serv"])
+        asic.main()

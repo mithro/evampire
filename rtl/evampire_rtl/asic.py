@@ -283,6 +283,20 @@ def build(cpu_type=CPU_TYPES[0], build_dir=BUILD_DIR):
     return work
 
 
+def _container_prefix(cpu_type):
+    return f"evampire-asic-{cpu_type}-"
+
+
+def running_flows(cpu_type):
+    """The containers of this core's flows that are running. One can
+    outlive its client when the client is killed without the chance to
+    stop it, and two flows in one work directory spoil each other's
+    results, so a run refuses to start while there is one."""
+    names = subprocess.run(["docker", "ps", "--format", "{{.Names}}"],
+                           capture_output=True, text=True, check=True).stdout.split()
+    return [n for n in names if n.startswith(_container_prefix(cpu_type))]
+
+
 def run(work, log):
     """Run LibreLane's classic flow on ``work`` in the pinned image."""
     # The image's tools need root (its Nix store is root's), so the flow runs
@@ -294,7 +308,7 @@ def run(work, log):
     own = f"chown -R {os.getuid()}:{os.getgid()} /work"
     # The container outlives a docker client that is killed, so it is named,
     # and stopped if this run is interrupted or terminated.
-    name = f"evampire-asic-{pathlib.Path(work).name}-{os.getpid()}"
+    name = f"{_container_prefix(pathlib.Path(work).name)}{os.getpid()}"
     cmd = ["docker", "run", "--rm", "--name", name, "--network=none",
            "-v", f"{work}:/work", IMAGE,
            "sh", "-c", f"({flow}); rc=$?; {own}; exit $rc"]
@@ -325,6 +339,11 @@ def main():
     if args.print_image:
         print(IMAGE)
         return
+    if not args.config_only:
+        others = running_flows(args.cpu_type)
+        if others:
+            raise SystemExit(f"a flow of {args.cpu_type} is already running "
+                             f"({' '.join(others)}); stop it with docker stop first")
     work = build(args.cpu_type)
     print(f"configuration in {work / 'config.json'}")
     if not args.config_only:
