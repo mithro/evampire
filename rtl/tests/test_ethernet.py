@@ -74,13 +74,23 @@ def _clocks(t_phy, speed):
     }
 
 
-def _run(frames, t_phy=T, speed=SPEED_1000, forward=1, hold_a=0):
+def _run(frames, t_phy=T, speed=SPEED_1000, forward=1, hold_a=0, writes=()):
+    """Frames from port A's transceiver, as port B's transceiver receives
+    them. ``writes`` are later writes of the control register, each
+    ``(sys cycle, value)``. ``_run.errors`` holds, for each frame received,
+    the indices of its bytes received with an error."""
     dut = _Bench(speed)
-    got, done = [], {"tx": False}
+    got, errors, done = [], [], {"tx": False}
 
     def firmware():
         # Port B's hold is released; port A's as given (bits 3 and 4).
         yield dut.eth.control.storage.eq(forward | (speed << 1) | (hold_a << 3))
+        now = 0
+        for cycle, value in writes:
+            while now < cycle:
+                yield
+                now += 1
+            yield dut.eth.control.storage.eq(value)
         for _ in range(4):
             yield
 
@@ -104,13 +114,16 @@ def _run(frames, t_phy=T, speed=SPEED_1000, forward=1, hold_a=0):
         done["tx"] = True
 
     def transceiver_b():
-        current = []
+        current, current_errors = [], []
         while not done["tx"]:
             if (yield dut.phy_rx.source.valid):
+                if (yield dut.phy_rx.source.error):
+                    current_errors.append(len(current))
                 current.append((yield dut.phy_rx.source.data))
                 if (yield dut.phy_rx.source.last):
                     got.append(current)
-                    current = []
+                    errors.append(current_errors)
+                    current, current_errors = [], []
             yield
 
     def level(sig, value):
@@ -127,6 +140,7 @@ def _run(frames, t_phy=T, speed=SPEED_1000, forward=1, hold_a=0):
         "eth_tx": level(dut.level, 1), "eth_tx_n": level(dut.level, 0),
         "phy_b": transceiver_b(),
     }, clocks=_clocks(t_phy, speed), vcd_name=None)
+    _run.errors = errors
     return got
 
 
@@ -166,3 +180,48 @@ def test_a_held_port_forwards_nothing():
     stays empty and none of its frames reach port B."""
     rng = random.Random(5)
     assert _run([_frame(rng, 64)], hold_a=1) == []
+
+
+def test_a_hold_during_a_frame_ends_it_with_an_error():
+    """Port A held for a moment while one of its frames crosses (its link
+    dropping and coming back): that frame reaches B cut short and ending
+    with an error, and the next frame crosses whole."""
+    rng = random.Random(6)
+    frames = [_frame(rng, 300), _frame(rng, 64)]
+    on = 1 | (SPEED_1000 << 1)
+    # The first frame crosses from about system cycle 25 to 180; the second
+    # starts after 185.
+    out = _run(frames, writes=[(100, on | (1 << 3)), (110, on)])
+    assert len(out) == 2
+    assert out[0] == frames[0][:len(out[0]) - 1] + out[0][-1:]
+    assert len(out[0]) < len(frames[0])
+    assert _run.errors[0] == [len(out[0]) - 1]
+    assert out[1] == frames[1] and _run.errors[1] == []
+
+
+def test_speed_is_taken_only_once_stable():
+    """A speed that reads differently for one clock (two bits caught half
+    changed) is never passed on; a new speed is, two clocks after it
+    settles."""
+    class _Dut(Module):
+        def __init__(self):
+            self.clock_domains.cd_sys = ClockDomain("sys")
+            self.clock_domains.cd_eth_tx = ClockDomain("eth_tx")
+            self.value = Signal(2, reset=SPEED_1000)
+            self.out = EthernetPorts._stable(self, self.value, "eth_tx", "speed_test")
+
+    dut = _Dut()
+    seen = []
+
+    def drive():
+        for value in [SPEED_1000] * 4 + [3] + [SPEED_1000] * 6 + [SPEED_100] * 8:
+            yield dut.value.eq(value)
+            seen.append((yield dut.out))
+            yield
+        for _ in range(4):
+            seen.append((yield dut.out))
+            yield
+
+    run_simulation(dut, drive(), clocks={"sys": 10, "eth_tx": 10}, vcd_name=None)
+    assert 3 not in seen
+    assert seen[-1] == SPEED_100

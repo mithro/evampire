@@ -18,8 +18,10 @@ Registers (CSRs), in the ``sys`` domain:
   (bits 3, 4), set at reset, which keep each port's rate-matching buffer
   empty and its forwarding idle. The firmware sets them from what it reads
   over MDIO (docs/ethernet/rgmii/speed-policy.rst): a port is held while
-  its link is down, so that its buffer starts empty, whatever its receive
-  clock did meanwhile.
+  MDIO shows its link down, so that its buffer starts empty, whatever its
+  receive clock did meanwhile. The buffer's write side is emptied only
+  while that clock runs, so the hold is released on MDIO's link, never on
+  ``status``, whose link bits come from the receive clock's domain.
 * ``status``: ``link_a``, ``link_b`` (bits 0, 1), each port's link bit from
   RGMII's in-band status, through a two-flip-flop synchroniser.
 
