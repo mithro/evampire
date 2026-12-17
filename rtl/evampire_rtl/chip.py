@@ -48,6 +48,14 @@ _IO = [
     # The two RGMII ports (docs/ethernet/rgmii/io-cells.rst) and the 125 MHz
     # reference clock of their transmit side.
     ("eth_clk125", 0, Pins(1)),
+    # MDC and MDIO, shared by both transceivers. MDIO's I/O cell takes the
+    # output, its enable and the input separately.
+    ("mdio", 0,
+        Subsignal("mdc", Pins(1)),
+        Subsignal("mdio_o", Pins(1)),
+        Subsignal("mdio_oe", Pins(1)),
+        Subsignal("mdio_i", Pins(1)),
+    ),
 ] + [
     ("eth", i,
         Subsignal("rx_clk", Pins(1)),

@@ -27,7 +27,7 @@ SPDX-License-Identifier: Apache-2.0
 
 from litex.gen import LiteXModule
 from litex.soc.interconnect.csr import CSRField, CSRStatus, CSRStorage
-from migen import Cat, ClockDomain, Module, ResetSignal, Signal
+from migen import ClockDomain, Module, ResetSignal, Signal
 from migen.genlib.cdc import MultiReg
 
 from evampire_rtl.ethernet.forward import ForwardFramer, RateMatch, TxArbiter
@@ -89,7 +89,9 @@ class EthernetPorts(LiteXModule):
             setattr(self.submodules, f"arb_{p}", arb)
             setattr(self.submodules, f"tx_{p}", tx)
 
-        self.comb += self.status.status.eq(Cat(links["a"], links["b"]))
+        # CSRStatus makes its value from its fields, so the fields are driven.
+        self.comb += [self.status.fields.link_a.eq(links["a"]),
+                      self.status.fields.link_b.eq(links["b"])]
 
         # Each port's frames go out of the other.
         self.framer_ab = ForwardFramer(self.buf["a"], self.arb["b"], timing.byte_ce, forward)
