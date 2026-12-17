@@ -1,0 +1,23 @@
+// How a run on an Acorn at fpgas.online reaches the board: ssh to the
+// Raspberry Pi 5 that carries the card, and from the Pi the card's JTAG,
+// UART and two spare pins. Two columns, readable on a narrow screen.
+digraph fpga_setup {
+    layout=neato
+    splines=false
+    node [shape=box, style="rounded,filled", fillcolor="#ffffff", fontname="sans-serif", fontsize=11, width=2.3, height=0.55]
+    edge [fontname="sans-serif", fontsize=10]
+
+    here   [label="Workstation:\nfpga.py, acorn.py", pos="1.6,6!"]
+    broker [label="fpgas.online broker:\nclaim, in-use check", pos="4.4,6!"]
+    pi     [label="Raspberry Pi 5\n(welland site)", pos="1.6,4.4!", fillcolor="#e8f0fe"]
+    camera [label="Camera over the card\n(HLS stream)", pos="4.4,4.4!"]
+    fpga   [label="Acorn CLE-215+:\nArtix-7 200T", pos="1.6,2!", fillcolor="#e6f4ea"]
+    flash  [label="Card's flash: the\nsite's design (untouched)", pos="1.6,0!"]
+    links  [shape=plaintext, style="", fontsize=10, width=2.4, label="JTAG: GPIO 10, 9, 11, 8\lUART: GPIO 14, 15 to J2, K2\lspare: GPIO 3, 4 to J5, H5\lPCIe (M.2)\l", pos="3.6,3.2!"]
+
+    here -> broker [dir=both]
+    here -> pi [label="  ssh, scp"]
+    camera -> here [label="video"]
+    pi -> fpga [dir=both]
+    flash -> fpga [style=dashed, label="  loads at reset"]
+}

@@ -1,0 +1,25 @@
+// What the FPGA holds: the same system on chip as the simulation and the
+// chip, clocked from the card's oscillator, with the program's SPI flash
+// built in block RAM on internal wires.
+digraph fpga_inside {
+    layout=neato
+    splines=false
+    node [shape=box, style="rounded,filled", fillcolor="#ffffff", fontname="sans-serif", fontsize=11, width=2.3, height=0.55]
+    edge [fontname="sans-serif", fontsize=10]
+
+    osc   [label="200 MHz oscillator\n(card)", pos="0,6!"]
+    pll   [label="PLL: 50 MHz\nsystem clock", pos="3.2,6!"]
+    soc   [label="EvampireSoC: processor,\nSRAM, UART, SPI flash\ninterface", pos="1.6,4.2!", fillcolor="#e8f0fe", height=0.8]
+    rom   [label="RomFlash: the program\nin block RAM", pos="1.6,2!", fillcolor="#fdebd0"]
+    uart  [label="UART pins K2, J2\n(to the Pi)", pos="4.6,4.2!"]
+    leds  [label="Four user LEDs:\nLED chaser", pos="-1.4,2!"]
+    beat  [label="J5: heartbeat\nH5: running", pos="4.6,2!"]
+
+    osc -> pll
+    pll -> soc
+    soc -> rom [dir=both]
+    spi   [shape=plaintext, style="", fontsize=10, width=1.6, label="SPI: CS, CLK,\nMOSI, MISO", pos="2.45,3.1!"]
+    soc -> uart [dir=both]
+    soc -> leds
+    soc -> beat
+}

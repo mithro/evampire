@@ -71,6 +71,22 @@ These run inside the precheck image, at the versions it holds.
    which compares the netlist extracted from the layout with the design's
    (LVS).
 
+FPGA prototype
+--------------
+
+.. [RTL-FPGAS-ONLINE] `fpgas.online <https://docs.fpgas.online/en/latest/>`__,
+   remote FPGA boards that anyone may use, with the steps for loading a
+   design onto an Acorn ("How to load a design onto an Acorn from its board
+   page").
+
+.. [RTL-OPENXC7] `openXC7 <https://github.com/openXC7>`__, Yosys and
+   nextpnr-xilinx with the Project X-Ray database for Xilinx 7-series
+   FPGAs, as the snap package of its release 0.8.2.
+
+.. [RTL-XILINX-DS180] AMD Xilinx, `7 Series FPGAs Data Sheet: Overview
+   (DS180) <https://docs.amd.com/v/u/en-US/ds180_7Series_Overview>`__, the
+   logic cells of each part.
+
 Processor cores
 ---------------
 

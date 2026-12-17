@@ -1,0 +1,8 @@
+Result,vexriscv,serv,picorv32
+LUTs,2944,2094,5061
+Flip-flops,1620,987,1945
+18 Kb block RAMs,2,11,11
+36 Kb block RAMs,7,1,1
+System clock limit (MHz),95.0,104.8,98.1
+BIOS ran on the Acorn,yes,yes,yes
+"Flash reads, sequential (KiB/s)",279.6,257.9,279.2

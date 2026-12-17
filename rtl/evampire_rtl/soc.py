@@ -17,9 +17,12 @@ import math
 
 from litex.soc.integration.soc import SoCConstant, SoCRegion
 from litex.soc.integration.soc_core import SoCCore
+from litespi.flash_model import LiteSPINORFlashModel
 from litespi.modules import W25Q128JV
 from litespi.opcodes import SpiNorFlashOpCodes
 from litespi.phy.generic import LiteSPIPHY
+
+from migen import Module
 
 from evampire_rtl.sram import Gf180Sram
 
@@ -130,3 +133,18 @@ class EvampireSoC(SoCCore):
             origin = SPIFLASH_ORIGIN + PROGRAM_OFFSET,
             size   = PROGRAM_SIZE,
             linker = True))
+
+
+class FlashChip(Module):
+    """An SPI flash chip inside the design: LiteSPI's pin-level model, which
+    the simulation puts on the SPI flash pins in place of a real chip. (The
+    FPGA build uses ``flash_rom.RomFlash``.)
+
+    A plain Migen module, so that LiteX does not look inside it for
+    registers. LiteX gives the model's memory a register window otherwise,
+    which moves every register after it, so the BIOS compiled for one build
+    would not match another.
+    """
+
+    def __init__(self, pads, init):
+        self.submodules.model = LiteSPINORFlashModel(pads, SPIFLASH_MODULE, init=init)
