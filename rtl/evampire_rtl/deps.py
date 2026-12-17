@@ -275,9 +275,14 @@ def fpga_env(part, deps_dir=DEPS_DIR):
     # A script, not a link: the suite's wrapper finds its libraries from the
     # path it is started by.
     wrapper = yosys_dir / "yosys"
-    wrapper.unlink(missing_ok=True)
-    wrapper.write_text(f'#!/bin/sh\nexec "{ensure_oss_cad_suite(deps) / "yosys"}" "$@"\n')
-    wrapper.chmod(0o755)
+    text = f'#!/bin/sh\nexec "{ensure_oss_cad_suite(deps) / "yosys"}" "$@"\n'
+    if not wrapper.is_file() or wrapper.read_text() != text:
+        # Renamed into place, so that a build running beside this one never
+        # finds it missing or half written.
+        written = yosys_dir / f"yosys.{os.getpid()}"
+        written.write_text(text)
+        written.chmod(0o755)
+        written.replace(wrapper)
     path = os.environ.get("PATH", "").split(os.pathsep)
     for d in (str(yosys_dir), str(openxc7 / "bin")):
         if d not in path:

@@ -8,9 +8,9 @@ nextpnr-xilinx flow, which ``evampire_rtl.deps`` downloads.
 
 The system on chip is the same ``EvampireSoC`` as in the simulation and on
 the chip, at the chip's 50 MHz clock. Its program is in an SPI flash, as on
-the chip; on the FPGA the flash is the same pin-level model of the flash as
-in the simulation (``soc.FlashChip``), in block RAM, connected to the SPI
-flash interface by internal wires. The card's own configuration flash holds
+the chip; on the FPGA the flash is ``RomFlash``, a flash in block RAM that
+answers reads with the same timing as the simulation's model of a flash,
+connected to the SPI flash interface by internal wires. The card's own configuration flash holds
 fpgas.online's design and is not touched.
 
 The UART is on the card's P2 header (FPGA transmit on K2, receive on J2),
