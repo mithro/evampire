@@ -216,6 +216,9 @@ def config(top, sources, macro_names, cpu_type=None):
         # took PicoRV32's 125 MHz paths up to 0.29 ns over at the typical
         # corner after a repair to 0.05 ns.
         "PL_RESIZER_SETUP_SLACK_MARGIN": 0.3,
+        # And hold timing to 0.25 ns, not 0.1 ns: routing took one path of
+        # VexRiscv's SPI flash interface 0.04 ns under at the fast corner.
+        "PL_RESIZER_HOLD_SLACK_MARGIN": 0.25,
         "MACROS": {
             MACRO: {
                 "gds": [f"{ref}/gds/{MACRO}.gds"],
