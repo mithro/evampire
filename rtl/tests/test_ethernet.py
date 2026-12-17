@@ -1,0 +1,160 @@
+"""Both ports, through their pins, in Migen's simulator.
+
+A model of port A's transceiver (an RGMII transmitter in its own clock
+domain, up to 200 ppm from evampire's) sends frames into port A's pins; a
+model of port B's transceiver (an RGMII receiver) reads port B's pins. The
+frames must come out of port B unchanged. The registers are set as the
+firmware would set them.
+
+Time is in tenths of a picosecond, so that 200 ppm of 8 ns is a whole number.
+
+SPDX-License-Identifier: Apache-2.0
+"""
+
+import random
+
+import pytest
+from migen import ClockDomain, Module, Record, Signal, passive, run_simulation
+
+from evampire_rtl.ethernet.core import EthernetPorts
+from evampire_rtl.ethernet.forward import LLDP_ADDRESS
+from evampire_rtl.ethernet.rgmii import (PREAMBLE, SFD, SPEED_100, SPEED_1000,
+                                         RGMIIRx, RGMIITx, TxTiming)
+
+T = 80000          # 8 ns
+SKEW = T // 4      # the transceiver's clock delay, in the middle of each half cycle
+
+
+def _pins():
+    return Record([("tx_clk", 1), ("tx_ctl", 1), ("tx_data", 4),
+                   ("rx_ctl", 1), ("rx_data", 4)])
+
+
+class _Bench(Module):
+    def __init__(self, speed):
+        for name in ("sys", "eth_tx", "eth_tx_n", "eth_rx_a", "eth_rx_a_n",
+                     "eth_rx_b", "eth_rx_b_n", "phy_a", "phy_a_n", "phy_b", "phy_b_n"):
+            setattr(self.clock_domains, f"cd_{name}", ClockDomain(name))
+        self.pins = {"a": _pins(), "b": _pins()}
+        self.level = Signal()       # evampire's transmit clock level
+        self.phy_level = Signal()   # port A's transceiver's
+        self.submodules.eth = EthernetPorts(self.pins, tx_level=self.level)
+
+        # Port A's transceiver sends into port A.
+        self.phy_speed = Signal(2, reset=speed)
+        self.submodules.phy_timing = TxTiming(self.phy_speed, cd="phy_a")
+        phy_pins = Record([("tx_clk", 1), ("tx_ctl", 1), ("tx_data", 4)])
+        self.submodules.phy_tx = RGMIITx(phy_pins, self.phy_timing, cd="phy_a",
+                                         cd_n="phy_a_n", level=self.phy_level)
+        self.comb += [
+            self.pins["a"].rx_ctl.eq(phy_pins.tx_ctl),
+            self.pins["a"].rx_data.eq(phy_pins.tx_data),
+        ]
+        # Port B's transceiver reads port B.
+        rx_pads = Record([("rx_ctl", 1), ("rx_data", 4)])
+        self.comb += [rx_pads.rx_ctl.eq(self.pins["b"].tx_ctl),
+                      rx_pads.rx_data.eq(self.pins["b"].tx_data)]
+        self.phy_rx_speed = Signal(2, reset=speed)
+        self.submodules.phy_rx = RGMIIRx(rx_pads, cd="phy_b", cd_n="phy_b_n",
+                                         speed=self.phy_rx_speed)
+
+
+def _clocks(t_phy, speed):
+    """A clock's first rising edge comes half a period less its phase from
+    the start (Migen), so a negative phase delays it."""
+    t_rxc = {SPEED_1000: 1, SPEED_100: 5}[speed]
+    return {
+        "sys": (T * 2, 0),
+        "eth_tx": (T, 0), "eth_tx_n": (T, T // 2),
+        "phy_a": (t_phy, 0), "phy_a_n": (t_phy, t_phy // 2),
+        # Port A's receive clock is its transceiver's, delayed; port B's
+        # transceiver samples evampire's output the same way.
+        "eth_rx_a": (t_phy * t_rxc, -SKEW), "eth_rx_a_n": (t_phy * t_rxc, -SKEW - t_phy * t_rxc // 2),
+        "phy_b": (T * t_rxc, -SKEW), "phy_b_n": (T * t_rxc, -SKEW - T * t_rxc // 2),
+    }
+
+
+def _run(frames, t_phy=T, speed=SPEED_1000, forward=1):
+    dut = _Bench(speed)
+    got, done = [], {"tx": False}
+
+    def firmware():
+        yield dut.eth.control.storage.eq(forward | (speed << 1))
+        for _ in range(4):
+            yield
+
+    def transceiver_a():
+        for _ in range(40):
+            yield
+        for frame in frames:
+            for byte in [PREAMBLE] * 7 + [SFD] + frame:
+                yield dut.phy_tx.valid.eq(1)
+                yield dut.phy_tx.data.eq(byte)
+                while not (yield dut.phy_timing.byte_ce):
+                    yield
+                yield
+            yield dut.phy_tx.valid.eq(0)
+            for _ in range(12):
+                while not (yield dut.phy_timing.byte_ce):
+                    yield
+                yield
+        for _ in range(60 if speed == SPEED_1000 else 600):
+            yield
+        done["tx"] = True
+
+    def transceiver_b():
+        current = []
+        while not done["tx"]:
+            if (yield dut.phy_rx.source.valid):
+                current.append((yield dut.phy_rx.source.data))
+                if (yield dut.phy_rx.source.last):
+                    got.append(current)
+                    current = []
+            yield
+
+    def level(sig, value):
+        @passive
+        def gen():
+            while True:
+                yield sig.eq(value)
+                yield
+        return gen()
+
+    run_simulation(dut, {
+        "sys": firmware(),
+        "phy_a": [transceiver_a(), level(dut.phy_level, 1)], "phy_a_n": level(dut.phy_level, 0),
+        "eth_tx": level(dut.level, 1), "eth_tx_n": level(dut.level, 0),
+        "phy_b": transceiver_b(),
+    }, clocks=_clocks(t_phy, speed), vcd_name=None)
+    return got
+
+
+def _frame(rng, n, dest=None):
+    dest = list(dest or [0x02, 0, 0, 0, 0, 1])
+    return dest + [rng.randrange(256) for _ in range(n - 6)]
+
+
+@pytest.mark.parametrize("t_phy", [T, T - T // 5000, T + T // 5000])
+def test_frames_cross_from_a_to_b(t_phy):
+    """At 1000 Mbit/s, with port A's transceiver at 125 MHz or 200 ppm
+    either side of it."""
+    rng = random.Random(1)
+    frames = [_frame(rng, 64), _frame(rng, 300)]
+    assert _run(frames, t_phy=t_phy) == frames
+
+
+def test_lldp_stays_off_port_b():
+    rng = random.Random(2)
+    keep, lldp = _frame(rng, 64), _frame(rng, 64, LLDP_ADDRESS)
+    assert _run([lldp, keep]) == [keep]
+
+
+def test_nothing_crosses_with_forwarding_off():
+    rng = random.Random(3)
+    assert _run([_frame(rng, 64)], forward=0) == []
+
+
+def test_frames_cross_at_100_mbits():
+    rng = random.Random(4)
+    frames = [_frame(rng, 64)]
+    assert _run(frames, speed=SPEED_100) == frames

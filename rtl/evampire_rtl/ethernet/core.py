@@ -1,0 +1,95 @@
+"""The two Ethernet ports and the forwarding path between them, with the
+registers that the processor's firmware sets.
+
+Clock domains, which the caller creates (docs/ethernet/rgmii/clock-domains):
+
+* ``eth_tx`` (and ``eth_tx_n``, its falling edge): the 125 MHz transmit
+  clock, which runs both ports' transmit sides and the forwarding logic;
+* ``eth_rx_a``, ``eth_rx_b`` (and ``*_n``): each port's receive clock
+  (RXC, from its transceiver), which runs its receive side and the write
+  side of its rate-matching buffer;
+* ``sys``: the processor's clock, in which the registers are.
+
+Registers (CSRs), in the ``sys`` domain:
+
+* ``control``: ``forward`` (bit 0), forwarding between the ports on; and
+  ``speed`` (bits 1-2), both ports' speed: 0 is 10, 1 is 100 and 2 is 1000
+  Mbit/s, the coding of RGMII's in-band status. The firmware sets them from
+  what it reads over MDIO (docs/ethernet/rgmii/speed-policy.rst).
+* ``status``: ``link_a``, ``link_b`` (bits 0, 1), each port's link bit from
+  RGMII's in-band status, through a two-flip-flop synchroniser.
+
+Each port's output selector also takes frames from the processor
+(``proc_a``, ``proc_b``); the processor's transmit path connects there.
+
+SPDX-License-Identifier: Apache-2.0
+"""
+
+from litex.gen import LiteXModule
+from litex.soc.interconnect.csr import CSRField, CSRStatus, CSRStorage
+from migen import Cat, Signal
+from migen.genlib.cdc import MultiReg
+
+from evampire_rtl.ethernet.forward import ForwardFramer, RateMatch, TxArbiter
+from evampire_rtl.ethernet.rgmii import SPEED_1000, RGMIIRx, RGMIITx, TxTiming
+
+PORTS = ("a", "b")
+
+
+class EthernetPorts(LiteXModule):
+    """``pads`` maps "a" and "b" to records with ``tx_clk``, ``tx_ctl``,
+    ``tx_data`` (4), ``rx_ctl`` and ``rx_data`` (4). ``tx_level`` is for
+    Migen's simulator only (see ``rgmii.DDROutput``)."""
+
+    def __init__(self, pads, tx_level=None):
+        self.control = CSRStorage(fields=[
+            CSRField("forward", size=1, reset=0,
+                     description="Forwarding between the ports on."),
+            CSRField("speed", size=2, reset=SPEED_1000,
+                     description="Both ports' speed: 0 is 10, 1 is 100, 2 is 1000 Mbit/s."),
+        ])
+        self.status = CSRStatus(fields=[
+            CSRField("link_a", size=1, description="Port A's link, from in-band status."),
+            CSRField("link_b", size=1, description="Port B's link, from in-band status."),
+        ])
+
+        # The register's bits, used directly rather than through its fields,
+        # whose connection LiteX makes only inside a SoC's register bank.
+        ctl_forward = self.control.storage[0]
+        ctl_speed = self.control.storage[1:3]
+        links = {}
+
+        # The registers in the 125 MHz domain.
+        forward, speed = Signal(), Signal(2, reset=SPEED_1000)
+        self.specials += [
+            MultiReg(ctl_forward, forward, "eth_tx"),
+            MultiReg(ctl_speed, speed, "eth_tx", reset=SPEED_1000),
+        ]
+        self.timing = timing = TxTiming(speed)
+        self.forward = forward
+        self.speed = speed
+
+        self.rx, self.buf, self.arb, self.tx = {}, {}, {}, {}
+        for p in PORTS:
+            cd_rx = f"eth_rx_{p}"
+            rx_speed = Signal(2, reset=SPEED_1000, name=f"speed_{p}")
+            self.specials += MultiReg(ctl_speed, rx_speed, cd_rx, reset=SPEED_1000)
+            rx = RGMIIRx(pads[p], cd=cd_rx, cd_n=f"{cd_rx}_n", speed=rx_speed)
+            buf = RateMatch(rx.source, rx.byte_tick, cd_w=cd_rx, cd_r="eth_tx")
+            arb = TxArbiter(timing.byte_ce)
+            tx = RGMIITx(pads[p], timing, level=tx_level)
+            self.comb += [tx.valid.eq(arb.valid), tx.data.eq(arb.data), tx.error.eq(arb.error)]
+            link = Signal(name=f"link_{p}")
+            self.specials += MultiReg(rx.link, link)
+            links[p] = link
+            self.rx[p], self.buf[p], self.arb[p], self.tx[p] = rx, buf, arb, tx
+            setattr(self.submodules, f"rx_{p}", rx)
+            setattr(self.submodules, f"buf_{p}", buf)
+            setattr(self.submodules, f"arb_{p}", arb)
+            setattr(self.submodules, f"tx_{p}", tx)
+
+        self.comb += self.status.status.eq(Cat(links["a"], links["b"]))
+
+        # Each port's frames go out of the other.
+        self.framer_ab = ForwardFramer(self.buf["a"], self.arb["b"], timing.byte_ce, forward)
+        self.framer_ba = ForwardFramer(self.buf["b"], self.arb["a"], timing.byte_ce, forward)
