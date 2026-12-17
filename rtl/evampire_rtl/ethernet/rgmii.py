@@ -262,28 +262,39 @@ class TxTiming(Module):
         self.clk_1, self.clk_2 = Signal(), Signal()
         sync = getattr(self.sync, cd)
 
-        self.comb += self.gig.eq(speed == SPEED_1000)
+        # The speed's decodes are registers, a clock behind speed, which
+        # changes only while nothing is sent.
+        is_100 = Signal()
         # Cycles per nibble, minus one: 4 (100 Mbit/s) or 49 (10 Mbit/s).
-        last = Signal(6)
-        self.comb += last.eq(Mux(speed == SPEED_100, 4, 49))
+        last = Signal(6, reset=49)
+        sync += [
+            self.gig.eq(speed == SPEED_1000),
+            is_100.eq(speed == SPEED_100),
+            last.eq(Mux(speed == SPEED_100, 4, 49)),
+        ]
         count = Signal(6)
         nib = Signal()
-        sync += If(self.gig,
-            count.eq(0), nib.eq(0),
+        count_n = Signal(6)
+        nib_n = Signal()
+        self.comb += If(self.gig,
+            count_n.eq(0), nib_n.eq(0),
         ).Elif(count == last,
-            count.eq(0), nib.eq(~nib),
+            count_n.eq(0), nib_n.eq(~nib),
         ).Else(
-            count.eq(count + 1),
+            count_n.eq(count + 1), nib_n.eq(nib),
         )
-        self.comb += [
-            self.high_nibble.eq(nib),
-            self.byte_ce.eq(self.gig | ((count == last) & nib)),
+        # byte_ce is a register too, set a clock ahead to what
+        # gig | (count == last & nib) will be, since it reaches every block
+        # of the 125 MHz domain.
+        sync += [
+            count.eq(count_n), nib.eq(nib_n),
+            self.byte_ce.eq((speed == SPEED_1000)
+                            | ((count_n == Mux(speed == SPEED_100, 4, 49)) & nib_n)),
         ]
+        self.comb += self.high_nibble.eq(nib)
         # TXC: high for the first half of each nibble's cycles. With 5
         # cycles per nibble the edge falls in the middle of cycle 2 (10 half
         # cycles: 5 high, 5 low); with 50, between cycles 24 and 25.
-        is_100 = Signal()
-        self.comb += is_100.eq(speed == SPEED_100)
         self.comb += If(is_100,
             self.clk_1.eq(count <= 2),
             self.clk_2.eq(count <= 1),
