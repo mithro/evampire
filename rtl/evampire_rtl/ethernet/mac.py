@@ -536,6 +536,29 @@ class ProcessorTx(LiteXModule):
                 NextValue(done, req_seen), NextState("IDLE"),
             ),
         )
+        # Registered comparisons of the byte count, one byte ahead, so that
+        # the choice of each byte starts at flip-flops rather than at an
+        # 11-bit comparison: "cur" for the byte at nbytes, "nxt" for the
+        # byte after it. The length does not change while a frame is sent.
+        data_cur = Signal()            # nbytes < length
+        data_nxt = Signal()            # nbytes + 1 < length
+        short_cur = Signal()           # nbytes < 60
+        short_nxt = Signal()           # nbytes + 1 < 60
+        first_b = Signal()             # nbytes == 0
+        advance = Signal()
+        nb2 = Signal(12)
+        self.comb += nb2.eq(nbytes + 2)
+        sync = getattr(self.sync, cd)
+        sync += [
+            If(fsm.ongoing("ASK"),
+                data_cur.eq(len_cd != 0), data_nxt.eq(len_cd > 1),
+                short_cur.eq(1), short_nxt.eq(1), first_b.eq(1),
+            ).Elif(advance,
+                data_cur.eq(data_nxt), data_nxt.eq(nb2 < len_cd),
+                short_cur.eq(short_nxt), short_nxt.eq(nb2 < MIN_PAYLOAD),
+                first_b.eq(0),
+            ),
+        ]
         fsm.act("ASK",
             NextValue(pass_req, ~pass_req), NextValue(popped, 0), NextValue(nbytes, 0),
             NextValue(in_word, 0), NextState("FILL"),
@@ -560,8 +583,8 @@ class ProcessorTx(LiteXModule):
         padding = Signal()
         in_fcs = Signal()
         self.comb += [
-            in_frame.eq(fsm.ongoing("SEND") & (nbytes < len_cd)),
-            padding.eq(fsm.ongoing("SEND") & (nbytes >= len_cd) & (nbytes < MIN_PAYLOAD)),
+            in_frame.eq(fsm.ongoing("SEND") & data_cur),
+            padding.eq(fsm.ongoing("SEND") & ~data_cur & short_cur),
             in_fcs.eq(fsm.ongoing("FCS")),
             If(in_frame,
                 If(in_word != 0,
@@ -581,7 +604,8 @@ class ProcessorTx(LiteXModule):
             ),
             crc.data.eq(out_data),
             crc.ce.eq(arb["take"] & out_valid & (in_frame | padding)),
-            crc.first.eq(nbytes == 0),
+            crc.first.eq(first_b),
+            advance.eq(fsm.ongoing("SEND") & ~arb["abort"] & arb["take"] & out_valid),
         ]
         for i, a in enumerate(arbs):
             self.comb += [
@@ -602,7 +626,7 @@ class ProcessorTx(LiteXModule):
                         NextValue(word, cross.dout), NextValue(in_word, 2),
                     ),
                 ),
-                If((nbytes + 1 >= len_cd) & (nbytes + 1 >= MIN_PAYLOAD),
+                If(~data_nxt & ~short_nxt,
                     NextValue(fcs, crc.value_next), NextValue(fcs_i, 0), NextState("FCS"),
                 ),
             ),
