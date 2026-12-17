@@ -53,12 +53,20 @@ def loopback_pads():
     }
 
 
-def add_loopback(soc, pads, transceivers):
+def add_loopback(soc, pads, transceivers, rx_clock=None):
     """Wire the ports to each other, and put the transceiver models on the
-    MDIO line, which is low while anything drives it low (a pull-up)."""
+    MDIO line, which is low while anything drives it low (a pull-up).
+
+    ``rx_clock`` is the receive clock of both ports: the system clock by
+    default. Sampling the pins on the very clock that switches their
+    double-data-rate multiplexers is a race; a simulator resolves it the
+    same way every time, but hardware does not, so on an FPGA it must be
+    the system clock delayed by a quarter of a cycle, as a transceiver's
+    internal delay puts RXC in the middle of the data."""
     a, b = pads["a"], pads["b"]
+    clk = ClockSignal("sys") if rx_clock is None else rx_clock
     soc.comb += [
-        a.rx_clk.eq(ClockSignal("sys")), b.rx_clk.eq(ClockSignal("sys")),
+        a.rx_clk.eq(clk), b.rx_clk.eq(clk),
         a.rx_ctl.eq(b.tx_ctl), a.rx_data.eq(b.tx_data),
         b.rx_ctl.eq(a.tx_ctl), b.rx_data.eq(a.tx_data),
     ]

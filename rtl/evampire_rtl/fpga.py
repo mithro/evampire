@@ -34,7 +34,7 @@ from litex.soc.cores.clock import S7PLL
 from litex.soc.cores.led import LedChaser
 from litex.soc.integration.builder import Builder
 from litex_boards.platforms import sqrl_acorn
-from migen import ClockDomain, Record, Signal
+from migen import ClockDomain, ClockSignal, Record, Signal
 
 from evampire_rtl import chip, deps
 from evampire_rtl.ethernet.loopback import TRANSCEIVERS, add_loopback, loopback_pads
@@ -135,7 +135,7 @@ class _CRG(LiteXModule):
     """The system clock from the 200 MHz oscillator; reset until the PLL
     locks."""
 
-    def __init__(self, platform, sys_clk_freq):
+    def __init__(self, platform, sys_clk_freq, loop_clock=False):
         # The SoC's reset register drives this.
         self.rst = Signal()
         self.cd_sys = ClockDomain()
@@ -144,6 +144,11 @@ class _CRG(LiteXModule):
         clk200 = platform.request("clk200")
         pll.register_clkin(clk200, 200e6)
         pll.create_clkout(self.cd_sys, sys_clk_freq)
+        if loop_clock:
+            # The Ethernet loopback's receive clock: the system clock a
+            # quarter of a cycle late (ethernet.loopback.add_loopback).
+            self.cd_eth_loop = ClockDomain()
+            pll.create_clkout(self.cd_eth_loop, sys_clk_freq, phase=90)
         platform.add_false_path_constraints(self.cd_sys.clk, pll.clkin)
 
 
@@ -156,14 +161,14 @@ def _soc(cpu_type, flash_init, firmware=False):
     pads = Record([("cs_n", 1), ("clk", 1), ("mosi", 1), ("miso", 1)])
     eth_pads = loopback_pads() if firmware else None
     soc = EvampireSoC(p,
-        crg           = _CRG(p, SYS_CLK_FREQ),
+        crg           = _CRG(p, SYS_CLK_FREQ, loop_clock=firmware),
         sys_clk_freq  = SYS_CLK_FREQ,
         cpu_type      = cpu_type,
         uart_baudrate = UART_BAUD,
         spiflash_pads = pads,
         ethernet_pads = eth_pads)
     if firmware:
-        add_loopback(soc, eth_pads, TRANSCEIVERS)
+        add_loopback(soc, eth_pads, TRANSCEIVERS, rx_clock=ClockSignal("eth_loop"))
     soc.flash = RomFlash(pads, flash_init)
     soc.leds = LedChaser(pads=p.request_all("user_led"), sys_clk_freq=SYS_CLK_FREQ)
     gpio = p.request("p2_gpio")
