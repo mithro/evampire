@@ -116,7 +116,11 @@ For each chosen port in turn, A first, the slot's words cross to the
 125 MHz clock. Once the first eight words are there, the path asks that
 port's output selector for the line (:doc:`ethernet`). Once granted, it
 gives the frame's bytes, then zeros up to 60 bytes, the shortest frame
-without its checksum, then the checksum, low byte first. The output
+without its checksum, then the checksum, low byte first. The bytes pass
+through two registers on the way, so that the selector's request for a
+byte, which depends on the port's speed, reaches only them in one 125 MHz
+cycle; the 8 bytes of preamble that follow the grant give time to fill
+them. The output
 selector adds the preamble and start frame delimiter, and sends a
 processor frame only in a gap between forwarded frames. ``status`` shows
 ``busy`` until every chosen port has sent the frame. If a port's output
