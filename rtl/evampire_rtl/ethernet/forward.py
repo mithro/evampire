@@ -134,13 +134,21 @@ class GrayFIFO(Module):
             self.level_w.eq((w_bin - r_bin_in_w)[:bits + 1]),
             self.room2.eq(self.level_w <= depth - 2),
         ]
+        # The full flag is a register, worked out a clock ahead from the
+        # write pointer it will have, so that the write enable, which
+        # reaches every entry, starts at a flip-flop. Its view of the read
+        # pointer is a clock older, which can only make it say full when
+        # an entry has just been freed, never the other way.
         full = Signal()
+        w_next = Signal(bits + 1)
+        w_after = Signal(bits + 1)
         self.comb += [
-            full.eq(w_gray == (r_gray_in_w ^ (0b11 << (bits - 1)))),
+            w_next.eq(w_bin + 1),
+            w_after.eq(Mux(self.we & ~full, w_next, w_bin)),
             self.writable.eq(~full),
         ]
-        w_next = Signal(bits + 1)
-        self.comb += w_next.eq(w_bin + 1)
+        getattr(self.sync, cd_w).__iadd__(full.eq(
+            ~self.clear_w & ((w_after ^ (w_after >> 1)) == (r_gray_in_w ^ (0b11 << (bits - 1))))))
         self.comb += [
             wr.adr.eq(w_bin[:bits]),
             wr.dat_w.eq(self.din),
@@ -346,15 +354,17 @@ class ForwardFramer(Module):
 
         # Every byte read from the buffer, for the processor's receive path,
         # which so sees every frame, those dropped here included.
+        # Registered, so that the receive path's logic starts at flip-flops
+        # rather than at the end of this framer's.
         self.tap = tap = Record([("valid", 1), ("data", 8), ("first", 1), ("last", 1),
                                  ("error", 1)])
-        self.comb += [
+        getattr(self.sync, cd).__iadd__([
             tap.valid.eq(buf.re & buf.readable),
             tap.data.eq(buf.data),
             tap.first.eq(buf.first),
             tap.last.eq(buf.last),
             tap.error.eq(buf.error),
-        ]
+        ])
 
         da = [Signal(8, name=f"da{i}") for i in range(6)]
         da_err = [Signal(name=f"da_err{i}") for i in range(6)]
