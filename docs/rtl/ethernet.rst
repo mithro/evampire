@@ -70,8 +70,8 @@ buffer, and sends that byte 8 byte times later, so about 17 bytes wait
 in the buffer, the framer holding the other 6. The receive and transmit
 clocks may differ by up to 200 ppm (:ref:`arch-rate-matching`), so a
 9000-byte frame drifts by under 2 bytes either way within the frame.
-Over a run of frames the drift would add up, but the gap rule of
-:ref:`rtl-eth-gap` takes it back.
+Over a run of frames the drift would add up; the gap rule of
+:ref:`rtl-eth-gap` takes it back, within the limit given there.
 
 A byte that finds the buffer full is lost, and the next byte of its
 frame carries an error flag, so the output ends the frame with an error
@@ -186,13 +186,23 @@ Copying the gap keeps the output in step with the input frame by frame,
 but not with a receive clock faster than the transmit clock: each frame
 then adds a fraction of a byte to the buffer, which a long run of frames
 would fill. So while the buffer holds more than 6 entries, against the
-5 it holds as a frame is granted the line in step, the next frame goes out
+5 it holds as a frame is granted the line in step at 1000 Mbit/s (about 1
+at 100 and 10 Mbit/s), the next frame goes out
 after the shortest gap, 8 byte times, whatever it arrived with. A sender
 leaves 20 bytes of gap and preamble between frames on average, the output
 then 16, so the buffer empties back towards its usual level. Over a long
 run of 1518-byte frames at the normal gap, with the receive clock 200 ppm
 fast, the buffer peaks at 25 of its 32 entries, and ninety such frames all
 come out whole.
+
+The rule has a limit. The output cannot send a frame with less than 16
+bytes of gap and preamble ahead of it, so input frames that keep coming at
+the shortest gap, 16 bytes apart, leave it no room to take back a faster
+receive clock: at 200 ppm a run of sixty 1518-byte frames overflows the
+buffer from about the 32nd, and those frames go out ending with an error.
+A sender leaves a 12-byte gap; the 8-byte gap is the most a gap may shrink
+on its way to a receiver (:ref:`rgmii-gap`), not a rate a sender keeps
+up, so frames arriving that way frame after frame should not occur.
 
 .. wavedrom::
    :name: fig-rtl-eth-gap
@@ -244,11 +254,15 @@ The firmware reads each transceiver's speed and link over MDIO and sets
      - 3, 4
      - ``hold_a``, ``hold_b``: keep the port's rate-matching buffer
        empty and its frames from being forwarded, while its link is down.
-       Set at reset.
+       Set at reset. The firmware releases a port's hold only once MDIO
+       shows its link up, so that its receive clock has run while held:
+       the buffer's write side is emptied only by that clock.
    * - ``status``
      - 0, 1
      - ``link_a``, ``link_b``: each port's link bit from RGMII's in-band
-       status (:ref:`rgmii-in-band`).
+       status (:ref:`rgmii-in-band`). Meaningless until that port's
+       receive clock has run, so the hold is released on MDIO's link, not
+       on these.
 
 Management interface
 --------------------
@@ -329,7 +343,9 @@ largest difference two ends may have.
      - Both ports through their pins, with models of the two
        transceivers: frames from A to B at 1000 Mbit/s with A's clock
        at 125 MHz and 200 ppm either side, at 100 Mbit/s, LLDP kept off
-       B, nothing forwarded while off, and nothing from a held port.
+       B, nothing forwarded while off, nothing from a held port, a frame
+       cut short with an error by a hold during it and the next frame
+       whole, and a speed that reads wrongly for one clock never taken.
 
 Cost on gf180mcu
 ----------------
@@ -349,6 +365,11 @@ Open questions
   idle line and a 12-byte gap, and a forwarded frame takes the line first,
   so a run of forwarded frames at the shortest gaps can hold off an LLDP
   frame for as long as it lasts.
+* Frames that arrive at the shortest gap for a long run with a receive
+  clock faster than the transmit clock, which overflow the buffer
+  (:ref:`rtl-eth-gap`). Sending a preamble shorter than 8 bytes after
+  such a frame would make room, but receivers may need the full preamble
+  (:ref:`rgmii-preamble-shrink`).
 * The timing of the RGMII pins. The place and route
   (:doc:`asic-flow`) times the logic behind them at 125 MHz, but not the
   pins themselves: the skew between each port's clock and data that RGMII

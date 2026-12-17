@@ -223,7 +223,12 @@ class TxArbiter(Module):
     """A port's output selector, in ``cd``. Sources ask with ``*_start``;
     once granted they give bytes (``*_valid``, ``*_data``, ``*_error``,
     ``*_last``) whenever ``*_take`` is high, the last with ``*_last``. The
-    output (``valid``, ``data``, ``error``) goes to ``rgmii.RGMIITx``."""
+    output (``valid``, ``data``, ``error``) goes to ``rgmii.RGMIITx``.
+
+    A source with no byte when one is taken has its frame ended there, with
+    an error, and ``*_abort`` pulses: the source must then drop the rest
+    of that frame, not ask for the line again to send it: it would go out
+    as a frame without its start, the destination address among it."""
 
     def __init__(self, byte_ce, cd="eth_tx"):
         self.fwd_gap = Signal(max=GAP_BYTES + 1, reset=GAP_BYTES)
