@@ -35,3 +35,6 @@ Executing booted program at 0x20010008
 
 evampire firmware (C)
 A up 1000 full, B up 1000 full; forwarding on, 1000 Mbit/s
+LLDP out of A: 60 bytes received on B, as sent
+LLDP out of B: 60 bytes received on A, as sent
+LLDP self-test done

@@ -98,6 +98,35 @@ decision out and writes ``forward`` and ``speed``. It prints each change
 on the UART, for example
 ``A up 1000 full, B up 1000 full; forwarding on, 1000 Mbit/s``.
 
+LLDP self-test
+--------------
+
+Once forwarding is on, each firmware checks the processor's own frame
+paths (:doc:`processor-frames`) on the test benches, the simulation and
+the FPGA build, where each port's output is wired to the other's input.
+:numref:`fig-rtl-fw-lldp` shows the first half. The firmware sets its
+receive address to the LLDP address, ``01-80-C2-00-00-0E``, and sends a
+33-byte LLDP frame (:std:`IEEE 802.1AB <802.1AB>`) out of port A: a chassis
+ID, a port ID naming the port, a time to live and the end. The frame comes
+back on port B, where the forwarding path does not forward it, as it never
+forwards LLDP, and the receive path takes it. The firmware compares the
+60 bytes it receives, the frame padded with zeros, with what it sent,
+then does the same from B to A, and prints
+``LLDP out of A: 60 bytes received on B, as sent``.
+
+.. graphviz:: firmware-lldp.dot
+   :name: fig-rtl-fw-lldp
+   :caption: The LLDP self-test, out of port A and back on port B.
+   :alt: The firmware gives an LLDP frame for port A to the transmit path,
+         which sends it out of port A's output. That is wired to port B's
+         input, whose framer from B to A does not forward the LLDP frame;
+         the receive path, set to the LLDP address, takes it from the
+         framer's tap and gives the firmware 60 bytes from port B.
+
+A frame to any other address would not do: with the ports wired to each
+other, the forwarding path would send it back out of the port it came in
+on, round and round.
+
 C and Rust
 ----------
 
@@ -160,7 +189,8 @@ that are up.
        full duplex and turns forwarding on. On VexRiscv, in both
        languages: with port B's partner at 100 Mbit/s at most, the
        firmware restricts port A to 100 Mbit/s, then turns forwarding on
-       at 100 Mbit/s.
+       at 100 Mbit/s. On every core and in both languages, the LLDP
+       self-test: each port's frame back on the other port, as sent.
 
 Both firmwares also run on an Acorn at fpgas.online, with the same
 Ethernet ports and transceiver models inside the FPGA, and print the same

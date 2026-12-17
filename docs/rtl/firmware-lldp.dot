@@ -1,0 +1,22 @@
+// The LLDP self-test: a frame out of port A comes back on port B, through
+// the processor's transmit and receive paths, without being forwarded.
+digraph lldp {
+    layout=neato
+    splines=false
+    node [shape=box, style="rounded,filled", fillcolor="#ffffff", fontname="sans-serif", fontsize=11, width=1.9, height=0.6]
+    edge [fontname="sans-serif", fontsize=10]
+
+    fw     [label="firmware", pos="0,1.5!", fillcolor="#e6f4ea"]
+    tx     [label="transmit path", pos="3,2.5!", fillcolor="#e8f0fe"]
+    porta  [label="port A output", pos="6,2.5!"]
+    portb  [label="port B input", pos="6,0.5!"]
+    framer [label="framer B to A:\nLLDP, not forwarded", pos="3,0.5!", fillcolor="#fde7e7"]
+    rx     [label="receive path:\nLLDP address", pos="0,0!", fillcolor="#e8f0fe", width=1.7]
+
+    fw -> tx [label="LLDP frame,\nport A"]
+    tx -> porta
+    porta -> portb [label="wired"]
+    portb -> framer
+    framer -> rx [label="tap"]
+    rx -> fw [label="60 bytes,\nport B"]
+}

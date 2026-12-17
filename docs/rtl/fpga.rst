@@ -156,8 +156,14 @@ The Acorn has no Ethernet, so the firmware build (``fpga.py --firmware c``
 or ``rust``) wires both Ethernet ports inside the FPGA, each one's output
 to the other's input, and puts the transceiver models of :doc:`ethernet`
 on the MDIO line, as the simulation does (:numref:`fig-rtl-fpga-loopback`).
-The ports run on the system clock. The flash holds the BIOS and, 64 KiB
-in, the firmware, which the BIOS boots (:doc:`firmware`).
+The ports transmit on the system clock and receive on the system clock
+delayed by a quarter of a cycle, which the FPGA's PLL makes, as a
+transceiver's internal delay puts its receive clock in the middle of the
+data. On the system clock itself the receive side would sample the pins as
+the transmit side's double-data-rate multiplexers switch them: the
+simulation resolves that race the same way every time, but the board did
+not, and no frame came back. The flash holds the BIOS and, 64 KiB in, the
+firmware, which the BIOS boots (:doc:`firmware`).
 
 .. graphviz:: fpga-loopback.dot
    :name: fig-rtl-fpga-loopback
@@ -177,8 +183,8 @@ one. As one memory of about 70 000 bytes, most of them the 0xff of the
 gap, it took 17 block RAMs, and the Acorn printed nothing at all, though
 the same design runs in Verilator; as two it takes 7 and 5 smaller ones,
 and both firmwares run. :numref:`lst-rtl-fpga-firmware` is what the board
-printed with the C firmware; the Rust firmware's run printed the same
-decision.
+printed with the C firmware, its LLDP self-test included (:doc:`firmware`);
+the Rust firmware's run printed the same lines.
 
 .. literalinclude:: fpga/firmware-c.txt
    :name: lst-rtl-fpga-firmware
