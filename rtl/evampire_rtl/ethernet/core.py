@@ -12,10 +12,14 @@ Clock domains, which the caller creates (docs/ethernet/rgmii/clock-domains):
 
 Registers (CSRs), in the ``sys`` domain:
 
-* ``control``: ``forward`` (bit 0), forwarding between the ports on; and
+* ``control``: ``forward`` (bit 0), forwarding between the ports on;
   ``speed`` (bits 1-2), both ports' speed: 0 is 10, 1 is 100 and 2 is 1000
-  Mbit/s, the coding of RGMII's in-band status. The firmware sets them from
-  what it reads over MDIO (docs/ethernet/rgmii/speed-policy.rst).
+  Mbit/s, the coding of RGMII's in-band status; and ``hold_a``, ``hold_b``
+  (bits 3, 4), set at reset, which keep each port's rate-matching buffer
+  empty and its forwarding idle. The firmware sets them from what it reads
+  over MDIO (docs/ethernet/rgmii/speed-policy.rst): a port is held while
+  its link is down, so that its buffer starts empty, whatever its receive
+  clock did meanwhile.
 * ``status``: ``link_a``, ``link_b`` (bits 0, 1), each port's link bit from
   RGMII's in-band status, through a two-flip-flop synchroniser.
 
@@ -27,7 +31,7 @@ SPDX-License-Identifier: Apache-2.0
 
 from litex.gen import LiteXModule
 from litex.soc.interconnect.csr import CSRField, CSRStatus, CSRStorage
-from migen import ClockDomain, Module, ResetSignal, Signal
+from migen import ClockDomain, If, Module, ResetSignal, Signal
 from migen.genlib.cdc import MultiReg
 
 from evampire_rtl.ethernet.forward import ForwardFramer, RateMatch, TxArbiter
@@ -47,6 +51,10 @@ class EthernetPorts(LiteXModule):
                      description="Forwarding between the ports on."),
             CSRField("speed", size=2, reset=SPEED_1000,
                      description="Both ports' speed: 0 is 10, 1 is 100, 2 is 1000 Mbit/s."),
+            CSRField("hold_a", size=1, reset=1,
+                     description="Hold port A's receive buffer empty."),
+            CSRField("hold_b", size=1, reset=1,
+                     description="Hold port B's receive buffer empty."),
         ])
         self.status = CSRStatus(fields=[
             CSRField("link_a", size=1, description="Port A's link, from in-band status."),
@@ -57,14 +65,13 @@ class EthernetPorts(LiteXModule):
         # whose connection LiteX makes only inside a SoC's register bank.
         ctl_forward = self.control.storage[0]
         ctl_speed = self.control.storage[1:3]
+        ctl_hold = {"a": self.control.storage[3], "b": self.control.storage[4]}
         links = {}
 
         # The registers in the 125 MHz domain.
-        forward, speed = Signal(), Signal(2, reset=SPEED_1000)
-        self.specials += [
-            MultiReg(ctl_forward, forward, "eth_tx"),
-            MultiReg(ctl_speed, speed, "eth_tx", reset=SPEED_1000),
-        ]
+        forward = Signal()
+        self.specials += MultiReg(ctl_forward, forward, "eth_tx")
+        speed = self._stable(ctl_speed, "eth_tx", "speed_tx")
         self.timing = timing = TxTiming(speed)
         self.forward = forward
         self.speed = speed
@@ -72,11 +79,19 @@ class EthernetPorts(LiteXModule):
         self.rx, self.buf, self.arb, self.tx = {}, {}, {}, {}
         for p in PORTS:
             cd_rx = f"eth_rx_{p}"
-            rx_speed = Signal(2, reset=SPEED_1000, name=f"speed_{p}")
-            self.specials += MultiReg(ctl_speed, rx_speed, cd_rx, reset=SPEED_1000)
+            rx_speed = self._stable(ctl_speed, cd_rx, f"speed_{p}")
             rx = RGMIIRx(pads[p], cd=cd_rx, cd_n=f"{cd_rx}_n", speed=rx_speed)
             buf = RateMatch(rx.source, rx.byte_tick, cd_w=cd_rx, cd_r="eth_tx",
                             name=f"rate_match_{p}")
+            # The hold empties the buffer from both sides: the write side
+            # in the receive clock, once it runs, and the read side.
+            hold_w = Signal(reset=1, name=f"hold_w_{p}")
+            hold_r = Signal(reset=1, name=f"hold_r_{p}")
+            self.specials += [
+                MultiReg(ctl_hold[p], hold_w, cd_rx, reset=1),
+                MultiReg(ctl_hold[p], hold_r, "eth_tx", reset=1),
+            ]
+            self.comb += [buf.clear_w.eq(hold_w), buf.clear_r.eq(hold_r)]
             arb = TxArbiter(timing.byte_ce)
             tx = RGMIITx(pads[p], timing, level=tx_level)
             self.comb += [tx.valid.eq(arb.valid), tx.data.eq(arb.data), tx.error.eq(arb.error)]
@@ -96,6 +111,23 @@ class EthernetPorts(LiteXModule):
         # Each port's frames go out of the other.
         self.framer_ab = ForwardFramer(self.buf["a"], self.arb["b"], timing.byte_ce, forward)
         self.framer_ba = ForwardFramer(self.buf["b"], self.arb["a"], timing.byte_ce, forward)
+        self.comb += [self.framer_ab.clear.eq(self.buf["a"].clear_r),
+                      self.framer_ba.clear.eq(self.buf["b"].clear_r)]
+
+    def _stable(self, value, cd, name):
+        """``value`` (from the ``sys`` domain) in ``cd``: through two
+        flip-flops, and then taken only when it has been the same for two
+        clocks, so that a change of several bits, which the flip-flops may
+        catch half made, never shows a value that was not written."""
+        synced = Signal(len(value), reset=SPEED_1000, name=f"{name}_sync")
+        last = Signal(len(value), reset=SPEED_1000, name=f"{name}_last")
+        out = Signal(len(value), reset=SPEED_1000, name=name)
+        self.specials += MultiReg(value, synced, cd, reset=SPEED_1000)
+        getattr(self.sync, cd).__iadd__([
+            last.eq(synced),
+            If(synced == last, out.eq(synced)),
+        ])
+        return out
 
 
 class EthernetClocks(Module):
