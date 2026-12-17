@@ -602,21 +602,55 @@ class ProcessorTx(LiteXModule):
                 out_data.eq(Array([fcs[0:8], fcs[8:16], fcs[16:24], fcs[24:32]])[fcs_i]),
                 out_last.eq(fcs_i == 3),
             ),
+        ]
+        # Two bytes between this logic and the output selector, so that the
+        # selector's take, which depends on the port's speed, reaches only
+        # these registers. The selector sends 8 bytes of preamble after its
+        # grant, time enough to fill both before it takes the first.
+        buf_data = Array(Signal(8, name=f"txbuf{i}_data") for i in range(2))
+        buf_last = Array(Signal(name=f"txbuf{i}_last") for i in range(2))
+        buf_n = Signal(2)
+        room = Signal()
+        push = Signal()
+        pop = Signal()
+        self.comb += [
+            room.eq(buf_n != 2),
+            push.eq((fsm.ongoing("SEND") | fsm.ongoing("FCS")) & ~arb["abort"]
+                    & out_valid & room),
+            pop.eq(arb["take"] & (buf_n != 0)),
             crc.data.eq(out_data),
-            crc.ce.eq(arb["take"] & out_valid & (in_frame | padding)),
+            crc.ce.eq(push & (in_frame | padding)),
             crc.first.eq(first_b),
-            advance.eq(fsm.ongoing("SEND") & ~arb["abort"] & arb["take"] & out_valid),
+            advance.eq(fsm.ongoing("SEND") & push),
+        ]
+        sync += [
+            If(arb["abort"],
+                buf_n.eq(0),
+            ).Elif(push & ~pop,
+                buf_data[buf_n[0]].eq(out_data), buf_last[buf_n[0]].eq(out_last),
+                buf_n.eq(buf_n + 1),
+            ).Elif(pop & ~push,
+                buf_data[0].eq(buf_data[1]), buf_last[0].eq(buf_last[1]),
+                buf_n.eq(buf_n - 1),
+            ).Elif(pop & push,
+                If(buf_n == 1,
+                    buf_data[0].eq(out_data), buf_last[0].eq(out_last),
+                ).Else(
+                    buf_data[0].eq(buf_data[1]), buf_last[0].eq(buf_last[1]),
+                    buf_data[1].eq(out_data), buf_last[1].eq(out_last),
+                ),
+            ),
         ]
         for i, a in enumerate(arbs):
             self.comb += [
-                a.proc_valid.eq(out_valid & (which == i)),
-                a.proc_data.eq(out_data),
-                a.proc_last.eq(out_last),
+                a.proc_valid.eq((buf_n != 0) & (which == i)),
+                a.proc_data.eq(buf_data[0]),
+                a.proc_last.eq(buf_last[0]),
             ]
         fsm.act("SEND",
             If(arb["abort"],
                 NextValue(aborted, aborted | Mux(which, 0b10, 0b01)), NextState("DRAIN"),
-            ).Elif(arb["take"] & out_valid,
+            ).Elif(push,
                 NextValue(nbytes, nbytes + 1),
                 If(in_frame,
                     If(in_word != 0,
@@ -634,16 +668,18 @@ class ProcessorTx(LiteXModule):
         fsm.act("FCS",
             If(arb["abort"],
                 NextValue(aborted, aborted | Mux(which, 0b10, 0b01)), NextState("DRAIN"),
-            ).Elif(arb["take"],
+            ).Elif(push,
                 NextValue(fcs_i, fcs_i + 1),
                 If(fcs_i == 3, NextState("DRAIN")),
             ),
         )
         # The rest of this pass's words, which the frame did not use or an
         # abort left.
+        # The pass ends once the two bytes have gone, too, since they are
+        # routed to this pass's port.
         fsm.act("DRAIN",
             If(popped == words_cd,
-                NextState("NEXT"),
+                If(buf_n == 0, NextState("NEXT")),
             ).Elif(cross.readable,
                 cross.re.eq(1), NextValue(popped, popped + 1),
             ),
