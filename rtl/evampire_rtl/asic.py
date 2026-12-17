@@ -211,6 +211,11 @@ def config(top, sources, macro_names, cpu_type=None):
         "FP_SIZING": "absolute",
         "DIE_AREA": [0, 0, DIE[0], DIE[1]],
         "PL_TARGET_DENSITY_PCT": 40,
+        # Repair setup timing after clock-tree synthesis to 0.3 ns, not
+        # 0.05 ns, beyond the limit: on the 3.2 mm block the routed wires
+        # took PicoRV32's 125 MHz paths up to 0.29 ns over at the typical
+        # corner after a repair to 0.05 ns.
+        "PL_RESIZER_SETUP_SLACK_MARGIN": 0.3,
         "MACROS": {
             MACRO: {
                 "gds": [f"{ref}/gds/{MACRO}.gds"],
