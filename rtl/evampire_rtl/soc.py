@@ -83,6 +83,11 @@ class EvampireSoC(SoCCore):
     the SPI flash pins; by default they are the platform's ``spiflash`` pins,
     and a simulation passes its own, connected to a flash model.
 
+    ``ethernet_pads``, if given, adds the two Ethernet ports and their
+    management interface: a dict with ``a`` and ``b`` (each port's RGMII
+    pins), ``clk125`` (the transmit clock) and ``mdio`` (``ethernet_pins``
+    gives them from a platform's pins).
+
     With ``sram_macros``, the data SRAM is built from the foundry's SRAM
     macros (``evampire_rtl.sram``), as on the chip; otherwise it is LiteX's
     SRAM, which every simulator and FPGA can run.
@@ -94,7 +99,7 @@ class EvampireSoC(SoCCore):
                  uart_name="serial",
                  spiflash_pads=None,
                  sram_macros=False,
-                 with_ethernet=False,
+                 ethernet_pads=None,
                  **kwargs):
         self.crg = crg
         SoCCore.__init__(self, platform,
@@ -115,16 +120,16 @@ class EvampireSoC(SoCCore):
                 size   = sram_size,
                 mode   = "rwx"))
 
-        if with_ethernet:
+        if ethernet_pads is not None:
             # The two RGMII ports and the forwarding path between them
             # (evampire_rtl.ethernet).
-            pads = {p: platform.request("eth", i) for i, p in enumerate(ETH_PORTS)}
-            self.ethclk = EthernetClocks(platform.request("eth_clk125"), pads)
+            pads = {p: ethernet_pads[p] for p in ETH_PORTS}
+            self.ethclk = EthernetClocks(ethernet_pads["clk125"], pads)
             self.ethernet = EthernetPorts(pads)
             # MDC and MDIO, which the firmware drives bit by bit. The name
             # gives the registers the names the LiteX BIOS's MDIO commands
             # use (evampire_rtl.ethernet.mdio).
-            self.ethphy_mdio = MdioBitbang(platform.request("mdio"))
+            self.ethphy_mdio = MdioBitbang(ethernet_pads["mdio"])
 
         if spiflash_pads is None:
             spiflash_pads = platform.request("spiflash")
@@ -148,6 +153,15 @@ class EvampireSoC(SoCCore):
             origin = SPIFLASH_ORIGIN + PROGRAM_OFFSET,
             size   = PROGRAM_SIZE,
             linker = True))
+
+
+def ethernet_pins(platform):
+    """The Ethernet pins of ``platform`` (``eth`` 0 and 1, ``eth_clk125`` and
+    ``mdio``), as ``EvampireSoC`` takes them."""
+    pads = {p: platform.request("eth", i) for i, p in enumerate(ETH_PORTS)}
+    pads["clk125"] = platform.request("eth_clk125")
+    pads["mdio"] = platform.request("mdio")
+    return pads
 
 
 class FlashChip(Module):
