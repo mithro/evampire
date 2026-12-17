@@ -41,3 +41,13 @@ def test_bios_reaches_prompt(cpu_type):
     output = sim.run(binary, until="litex>", timeout=TIMEOUTS[cpu_type])
     assert "BIOS CRC passed" in output
     assert f"CPU:\t\t{BANNER_NAMES[cpu_type]}" in output
+
+
+@pytest.mark.parametrize("cpu_type", ["vexriscv"])
+def test_bios_reaches_prompt_from_rom_flash(cpu_type):
+    """The same boot with the FPGA build's flash, RomFlash, in place of
+    LiteSPI's model."""
+    binary = sim.build(BUILD_DIR / f"{cpu_type}-rom", cpu_type, flash="rom")
+    output = sim.run(binary, until="litex>", timeout=TIMEOUTS[cpu_type])
+    assert "BIOS CRC passed" in output
+    assert f"CPU:\t\t{BANNER_NAMES[cpu_type]}" in output

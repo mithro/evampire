@@ -137,8 +137,8 @@ class EvampireSoC(SoCCore):
 
 class FlashChip(Module):
     """An SPI flash chip inside the design: LiteSPI's pin-level model, which
-    the simulation and the FPGA build put on the SPI flash pins in place of a
-    real chip.
+    the simulation puts on the SPI flash pins in place of a real chip. (The
+    FPGA build uses ``flash_rom.RomFlash``.)
 
     A plain Migen module, so that LiteX does not look inside it for
     registers. LiteX gives the model's memory a register window otherwise,

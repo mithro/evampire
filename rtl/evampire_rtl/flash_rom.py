@@ -19,8 +19,9 @@ and the clock cycles are the same.
 
 The clocked read takes one system clock: the port is given the address as
 the last address bit arrives, and the following address while each byte is
-sent, so the next byte is always ready. That needs an SPI clock of at least
-4 system clocks, which the system on chip's ``SPIFLASH_MIN_DIVISOR`` gives.
+sent, so the next byte is always ready. LiteSPI's PHY reads it correctly
+with an SPI clock of 4 or more system clocks, the system on chip's
+``SPIFLASH_MIN_DIVISOR``.
 
 SPDX-License-Identifier: Apache-2.0
 """

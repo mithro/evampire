@@ -7,7 +7,7 @@ digraph fpga_setup {
     node [shape=box, style="rounded,filled", fillcolor="#ffffff", fontname="sans-serif", fontsize=11, width=2.3, height=0.55]
     edge [fontname="sans-serif", fontsize=10]
 
-    here   [label="Workstation or CI:\nfpga.py, acorn.py", pos="1.6,6!"]
+    here   [label="Workstation:\nfpga.py, acorn.py", pos="1.6,6!"]
     broker [label="fpgas.online broker:\nclaim, in-use check", pos="4.4,6!"]
     pi     [label="Raspberry Pi 5\n(welland site)", pos="1.6,4.4!", fillcolor="#e8f0fe"]
     camera [label="Camera over the card\n(HLS stream)", pos="4.4,4.4!"]

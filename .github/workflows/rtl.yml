@@ -126,7 +126,7 @@ jobs:
           path: |
             rtl/build/deps/openxc7-*
             rtl/build/deps/chipdb-*
-          key: rtl-openxc7-${{ hashFiles('rtl/evampire_rtl/deps.py', 'rtl/evampire_rtl/fpga.py') }}
+          key: rtl-openxc7-${{ hashFiles('rtl/evampire_rtl/deps.py') }}
 
       - name: Build the bitstream
         working-directory: rtl

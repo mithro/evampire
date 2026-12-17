@@ -24,7 +24,7 @@ one ``fpgas-welland-<host>`` entry per Pi, the site's password and an askpass
 script that reads it), as the site's skill describes.
 
 Usage: uv run python -m evampire_rtl.acorn BITSTREAM [--host pi-sw2-p41]
-       [--commands "ident" "help"] [--log OUT.txt]
+       [--commands "ident" "help"] [--log OUT.json] [--transcript OUT.txt]
 
 SPDX-License-Identifier: Apache-2.0
 """
@@ -34,6 +34,7 @@ import json
 import os
 import pathlib
 import re
+import shlex
 import subprocess
 
 FO_DIR = pathlib.Path(os.environ.get("XDG_CONFIG_HOME", pathlib.Path.home() / ".config")) / "fpgas-online"
@@ -47,6 +48,12 @@ JTAG_PINS = "10:9:11:8"
 
 DEFAULT_HOSTS = [f"pi-sw2-p{p}" for p in (41, 42, 43, 44, 46, 47)]
 
+# How long a claim lasts, and the most a run may take within it: the load
+# takes about a minute and a half, and the site's design as long again.
+CLAIM_MINUTES = 20
+RUN_TIMEOUT_S = 15 * 60
+MAX_HOLD_S = 5 * 60
+
 # The remote part, run with sh on the Pi. It prints markers that ``run``
 # reads; everything else it prints is the board's own output (untrusted).
 _REMOTE = r"""
@@ -54,11 +61,49 @@ set -u
 up=$HOME/Uploads
 bit=$up/evampire.bit
 uart=$up/evampire-uart.txt
+restored=$up/evampire-restore.txt
+reader=
+restored_once=
+chip0=$(readlink /dev/gpiochip0 || echo none)
+# Put the board back as it was found: the site's design loaded, the card on
+# the PCIe bus, /dev/gpiochip0 as it was and no files left. Run on every
+# exit, including an interrupted one or a dropped connection; it writes to a
+# file, which the end of the script prints, so a closed connection cannot
+# stop it half way.
+restore() {{
+  [ -n "$restored_once" ] && return
+  restored_once=1
+  trap '' HUP INT TERM PIPE
+  [ -n "$reader" ] && kill $reader
+  {{
+    openFPGALoader --cable libgpiod --pins {pins} {ready} > $up/restore-load.txt 2>&1
+    echo "@@ restore: $(grep -a -E 'done [01]' $up/restore-load.txt | tail -1)"
+    # The card's PCIe link can take some seconds to train after the load.
+    for i in $(seq 15); do
+      echo 1 | sudo tee /sys/bus/pci/rescan > /dev/null
+      sleep 1
+      [ -e /sys/bus/pci/devices/{slot} ] && break
+    done
+    echo "@@ card after: $(lspci -nn -s {slot} | head -1)"
+    if [ "$chip0" = none ]; then sudo rm -f /dev/gpiochip0
+    elif [ "$(readlink /dev/gpiochip0)" != "$chip0" ]; then sudo ln -sfn "$chip0" /dev/gpiochip0
+    fi
+  }} > $restored 2>&1
+  rm -f $bit $up/load.txt $up/restore-load.txt
+}}
 echo "@@ card before: $(lspci -nn -s {slot} | head -1)"
+rp1=$(sudo gpiodetect | awk '/pinctrl-rp1/ {{print $1; exit}}')
+if [ -z "$rp1" ]; then
+  echo "@@ abort: no pinctrl-rp1 GPIO chip"
+  rm -f $bit
+  exit 1
+fi
+# An interrupted run also removes the texts that a finished one prints.
+trap 'restore; rm -f $uart $restored; exit 1' HUP INT TERM PIPE
+trap 'restore; rm -f $uart $restored' EXIT
 if [ -e /sys/bus/pci/devices/{slot} ]; then
   echo 1 | sudo tee /sys/bus/pci/devices/{slot}/remove > /dev/null
 fi
-rp1=$(sudo gpiodetect | awk '/pinctrl-rp1/ {{print $1; exit}}')
 if [ "$(readlink -f /dev/gpiochip0)" != "/dev/$rp1" ]; then
   sudo ln -sfn /dev/$rp1 /dev/gpiochip0
 fi
@@ -74,9 +119,6 @@ openFPGALoader --cable libgpiod --pins {pins} $bit > $up/load.txt 2>&1
 echo "@@ load-exit: $?"
 echo "@@ load-seconds: $(( $(date +%s) - t0 ))"
 echo "@@ load: $(grep -a -E 'done [01]' $up/load.txt | tail -1)"
-echo "@@ loader output begin"
-cat $up/load.txt
-echo "@@ loader output end"
 echo "@@ uart users: $(fuser /dev/ttyAMA0 2>&1)"
 sleep {boot}
 for c in {commands}; do
@@ -94,21 +136,18 @@ timeout 4 gpiomon -n 8 $rp1 3 2>&1 || timeout 4 gpiomon --num-events=8 -c $rp1 3
 echo "@@ edges end"
 sleep {listen}
 kill $reader
+reader=
 sleep {hold}
+restore
+trap - EXIT
+cat $restored
+rm -f $restored
+# The board's own output comes last: nothing after it is read as a marker.
 echo "@@ uart begin"
 cat $uart
 echo
 echo "@@ uart end"
-openFPGALoader --cable libgpiod --pins {pins} {ready} > $up/restore.txt 2>&1
-echo "@@ restore: $(grep -a -E 'done [01]' $up/restore.txt | tail -1)"
-# The card's PCIe link can take some seconds to train after the load.
-for i in $(seq 15); do
-  echo 1 | sudo tee /sys/bus/pci/rescan > /dev/null
-  sleep 1
-  [ -e /sys/bus/pci/devices/{slot} ] && break
-done
-echo "@@ card after: $(lspci -nn -s {slot} | head -1)"
-rm -f $bit $uart $up/load.txt $up/restore.txt
+rm -f $uart
 """
 
 
@@ -150,9 +189,19 @@ def _record(host, video, seconds):
     """Start recording the camera over ``host``'s card (welland's HLS stream
     of it) into ``video``; returns the ffmpeg process."""
     url = f"https://welland.fpgas.online/live/{host}.m3u8"
-    return subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-t", str(seconds),
-                             "-i", url, "-c", "copy", str(video)],
-                            stdout=subprocess.DEVNULL, stderr=open(f"{video}.log", "w"))
+    with open(f"{video}.log", "w") as log:
+        return subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-t", str(seconds),
+                                 "-i", url, "-c", "copy", str(video)],
+                                stdout=subprocess.DEVNULL, stderr=log)
+
+
+def remote_script(commands=("ident", "help"), boot_s=3, listen_s=15, hold_s=0):
+    """The shell script that runs on the Pi."""
+    if hold_s > MAX_HOLD_S:
+        raise ValueError(f"--hold is at most {MAX_HOLD_S} s, within the claim")
+    return _REMOTE.format(slot=PCI_SLOT, pins=JTAG_PINS, ready=READY_DESIGN, hold=hold_s,
+                          baud=115200, listen=listen_s, boot=boot_s,
+                          commands=" ".join(shlex.quote(c) for c in commands))
 
 
 def run(bitstream, host, commands=("ident", "help"), boot_s=3, listen_s=15,
@@ -169,22 +218,24 @@ def run(bitstream, host, commands=("ident", "help"), boot_s=3, listen_s=15,
                     f"fpgas-welland-{host}:Uploads/evampire.bit"],
                    env=_ssh_env(), check=True)
     recorder = _record(host, video, 120 + hold_s) if video else None
-    script = _REMOTE.format(slot=PCI_SLOT, pins=JTAG_PINS, ready=READY_DESIGN, hold=hold_s,
-                            baud=115200, listen=listen_s,
-                            boot=boot_s,
-                            commands=" ".join(f"'{c}'" for c in commands))
+    script = remote_script(commands, boot_s, listen_s, hold_s)
     # Bytes, not text: text mode would turn the UART's carriage returns into
     # line feeds, and a byte that is not UTF-8 (the line as the FPGA starts)
     # would stop the decoding.
-    out = _ssh(host, "sh -s", input=script.encode(), capture_output=True)
+    # Ends well before the claim does; the script restores the board itself
+    # when ssh is cut.
+    out = _ssh(host, "sh -s", input=script.encode(), capture_output=True,
+               timeout=RUN_TIMEOUT_S)
     if recorder is not None:
         recorder.terminate()
         recorder.wait()
     text = out.stdout.decode(errors="replace")
     result = {"host": host, "exit": out.returncode}
-    for key in ("card before", "gpiochip0", "load-exit", "load-seconds", "load", "uart users",
-                "restore", "card after"):
-        m = re.search(rf"^@@ {key}: (.*)$", text, re.M)
+    # Markers come only from before the board's own UART text.
+    head = text.split("\n@@ uart begin\n", 1)[0]
+    for key in ("abort", "card before", "gpiochip0", "load-exit", "load-seconds", "load",
+                "uart users", "restore", "card after"):
+        m = re.search(rf"^@@ {key}: (.*)$", head, re.M)
         result[key] = m.group(1).strip() if m else None
     m = re.search(r"^@@ uart begin\n(.*?)^@@ uart end", text, re.M | re.S)
     result["uart"] = m.group(1) if m else ""
@@ -216,7 +267,8 @@ def main():
                         help="write the UART text here, without colour codes")
     args = parser.parse_args()
     for host in args.host or DEFAULT_HOSTS:
-        claim_id = claim(host, "evampire RTL: load the SoC and read its UART")
+        claim_id = claim(host, "evampire RTL: load the SoC and read its UART",
+                         minutes=CLAIM_MINUTES)
         if claim_id is None:
             continue
         try:

@@ -95,3 +95,19 @@ def test_transcript_strips_colour_and_line_noise():
     from evampire_rtl.acorn import transcript
     raw = "\ufffd\r\n\x1b[1mCPU\x1b[0m:\t\tSERV @ 50MHz\r\n\r\n\x1b[92;1mlitex\x1b[0m> \r\n"
     assert transcript(raw) == "CPU:\t\tSERV @ 50MHz\n\nlitex> \n"
+
+
+def test_remote_script_is_valid_shell():
+    import subprocess
+    from evampire_rtl import acorn
+    script = acorn.remote_script(commands=("ident", "it's"))
+    subprocess.run(["sh", "-n"], input=script, text=True, check=True)
+    # The board is put back on every exit, before its own output is printed.
+    assert "trap 'restore; rm -f $uart $restored' EXIT" in script
+    assert script.index("restore\ntrap - EXIT") < script.index('echo "@@ uart begin"')
+
+
+def test_hold_is_bounded_by_the_claim():
+    from evampire_rtl import acorn
+    with pytest.raises(ValueError):
+        acorn.remote_script(hold_s=acorn.MAX_HOLD_S + 1)

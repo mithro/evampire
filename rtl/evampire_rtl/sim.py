@@ -28,8 +28,7 @@ from migen import Record
 
 from evampire_rtl import deps
 from evampire_rtl.flash_rom import RomFlash
-from evampire_rtl.soc import (CPU_TYPES, PROGRAM_OFFSET, PROGRAM_SIZE, FlashChip,
-                              SPIFLASH_MODULE, EvampireSoC)
+from evampire_rtl.soc import CPU_TYPES, PROGRAM_OFFSET, PROGRAM_SIZE, EvampireSoC, FlashChip
 
 # Colour and cursor codes, such as the ones around the BIOS prompt.
 _ANSI_ESCAPE = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
