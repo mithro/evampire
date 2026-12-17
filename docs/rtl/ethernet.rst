@@ -49,8 +49,9 @@ from both sides, in each side's own clock, until the firmware releases
 it.
 
 At 100 and 10 Mbit/s the transmit side still runs at 125 MHz and moves
-on a clock enable, ``byte_ce``, high one cycle in 10 or in 100. The
-receive side assembles bytes from nibbles and marks each new byte with
+on a clock enable, ``byte_ce``, high one cycle in 10 or in 100. It
+reaches every block of that clock, so it comes straight from a
+flip-flop, set a clock ahead. The receive side assembles bytes from nibbles and marks each new byte with
 ``byte_tick``. The same forwarding logic therefore serves every speed
 (:ref:`rgmii-10-100-logic`).
 
