@@ -24,11 +24,11 @@ from litex.build.sim import SimPlatform
 from litex.build.sim import verilator as litex_verilator
 from litex.build.sim.config import SimConfig
 from litex.soc.integration.builder import Builder
-from migen import ClockSignal, Record, Signal
+from migen import Record
 
 from evampire_rtl import deps
-from evampire_rtl.ethernet.mdio import MdioTransceiverModel
-from evampire_rtl.firmware import FIRMWARE_ADDRESS, FIRMWARE_OFFSET, LANGUAGES
+from evampire_rtl.ethernet.loopback import TRANSCEIVERS, add_loopback, loopback_pads
+from evampire_rtl.firmware import FIRMWARE_OFFSET, LANGUAGES, boot_firmware
 from evampire_rtl.firmware import build as firmware_build
 from evampire_rtl.flash_rom import RomFlash
 from evampire_rtl.soc import CPU_TYPES, PROGRAM_OFFSET, PROGRAM_SIZE, EvampireSoC, FlashChip
@@ -53,45 +53,20 @@ _IO = [
 ]
 
 
-# Transceiver models for the simulation's MDIO bus, by address: port A's at
-# 1 and port B's at 2. Each starts with clause 22 registers of a link that
-# is up, with auto-negotiation done, and the identifiers of a DP83867 (A)
-# and a KSZ9031RNX (B).
-def transceiver(ident, partner_1000=True):
-    """The registers of a transceiver whose link is up, to a partner that
-    offers 10 and 100 Mbit/s, and 1000 Mbit/s too with ``partner_1000``."""
-    return {
-        0: 0x1140,                      # auto-negotiation on, full duplex
-        1: 0x796D,                      # link up, auto-negotiation complete
-        2: ident[0], 3: ident[1],
-        4: 0x01E1,                      # advertises 10 and 100, both duplexes
-        5: 0x45E1,                      # the partner's 10 and 100 abilities
-        9: 0x0300,                      # advertises 1000, both duplexes
-        10: 0x0C00 if partner_1000 else 0x0000,   # the partner's 1000
-    }
-
-
-DP83867 = (0x2000, 0xA231)
-KSZ9031 = (0x0022, 0x1622)
-TRANSCEIVERS = {1: transceiver(DP83867), 2: transceiver(KSZ9031)}
-
-
 def _soc(cpu_type, flash_init, trace=False, flash="litespi", ethernet=None,
          firmware=False):
     """The SoC on the simulation platform, with a flash model on its SPI
     flash pins that holds ``flash_init``.
 
     ``ethernet`` (a dict like ``TRANSCEIVERS``) adds both Ethernet ports and
-    MDIO, with a model of each transceiver on the MDIO line. The ports run
-    on the system clock, and each one's output is wired to the other's
-    input. With ``firmware``, the BIOS boots the firmware at
+    MDIO, wired as ``ethernet.loopback`` describes. With ``firmware``, the BIOS boots the firmware at
     ``firmware.FIRMWARE_ADDRESS`` instead of stopping at its prompt.
     """
     platform = SimPlatform("SIM", _IO)
     # The SPI flash pins stay inside the simulation: the flash model drives
     # MISO, so they are not ports of the simulated top.
     pads = Record([("cs_n", 1), ("clk", 1), ("mosi", 1), ("miso", 1)])
-    eth_pads = _ethernet_pads() if ethernet is not None else None
+    eth_pads = loopback_pads() if ethernet is not None else None
     soc = EvampireSoC(platform,
         crg           = CRG(platform.request("sys_clk")),
         sys_clk_freq  = SYS_CLK_FREQ,
@@ -102,55 +77,19 @@ def _soc(cpu_type, flash_init, trace=False, flash="litespi", ethernet=None,
     # LiteSPI's model by default; "rom" is the flash of the FPGA build.
     soc.flash = (RomFlash if flash == "rom" else FlashChip)(pads, flash_init)
     if ethernet is not None:
-        _add_ethernet(soc, eth_pads, ethernet)
+        add_loopback(soc, eth_pads, ethernet)
     if trace:
         # LiteX writes the waveform only while this sim_trace signal is set.
         platform.add_debug(soc, reset=1)
     soc.add_config("BIOS_NO_DELAYS")
     if firmware:
-        # Straight to the firmware in the flash, without waiting for a
-        # serial upload, which takes minutes to simulate.
-        soc.add_constant("FLASH_BOOT_ADDRESS", FIRMWARE_ADDRESS)
-        soc.add_constant("SERIAL_BOOT_DISABLE")
+        boot_firmware(soc)
     else:
         # Without a boot medium the BIOS waits seconds of simulated time for
         # a serial upload. Go straight to the prompt, keeping the BIOS's
         # checksum test.
         soc.add_config("BIOS_NO_BOOT")
     return soc
-
-
-def _ethernet_pads():
-    """The Ethernet pins, inside the simulation: each port's output wired
-    to the other's input, and every clock the system clock."""
-    def port():
-        return Record([("rx_clk", 1), ("rx_ctl", 1), ("rx_data", 4),
-                       ("tx_clk", 1), ("tx_ctl", 1), ("tx_data", 4)])
-    return {
-        "a": port(), "b": port(),
-        "clk125": ClockSignal("sys"),
-        "mdio": Record([("mdc", 1), ("mdio_o", 1), ("mdio_oe", 1), ("mdio_i", 1)]),
-    }
-
-
-def _add_ethernet(soc, pads, transceivers):
-    """Wire the ports to each other, and put the transceiver models on the
-    MDIO line, which is low while anything drives it low (a pull-up)."""
-    a, b = pads["a"], pads["b"]
-    soc.comb += [
-        a.rx_clk.eq(ClockSignal("sys")), b.rx_clk.eq(ClockSignal("sys")),
-        a.rx_ctl.eq(b.tx_ctl), a.rx_data.eq(b.tx_data),
-        b.rx_ctl.eq(a.tx_ctl), b.rx_data.eq(a.tx_data),
-    ]
-    mdio = pads["mdio"]
-    line = Signal()
-    models = [MdioTransceiverModel(mdio.mdc, line, address, regs)
-              for address, regs in transceivers.items()]
-    low = mdio.mdio_oe & ~mdio.mdio_o
-    for m in models:
-        low = low | (m.drive_oe & ~m.drive_o)
-    soc.submodules += models
-    soc.comb += [line.eq(~low), mdio.mdio_i.eq(line)]
 
 
 def build(build_dir, cpu_type=CPU_TYPES[0], jobs=os.cpu_count(), trace_cycles=0,

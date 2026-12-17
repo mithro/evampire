@@ -13,6 +13,7 @@ import pathlib
 import pytest
 
 from evampire_rtl import sim
+from evampire_rtl.ethernet.loopback import DP83867, KSZ9031, transceiver
 from evampire_rtl.firmware import LANGUAGES
 from evampire_rtl.soc import CPU_TYPES
 
@@ -43,8 +44,8 @@ def test_firmware_restricts_the_faster_port_vexriscv(language):
     """Port B's partner offers only 10 and 100 Mbit/s: the firmware takes
     1000 Mbit/s out of port A's advertisement, and once port A has come up
     again at 100 Mbit/s it turns forwarding on at that speed."""
-    transceivers = {1: sim.transceiver(sim.DP83867),
-                    2: sim.transceiver(sim.KSZ9031, partner_1000=False)}
+    transceivers = {1: transceiver(DP83867),
+                    2: transceiver(KSZ9031, partner_1000=False)}
     binary = sim.build(BUILD_DIR / f"vexriscv-{language}-slow", "vexriscv",
                        ethernet=transceivers, firmware=language)
     output = sim.run(binary, until="forwarding on, 100 Mbit/s", timeout=TIMEOUTS["vexriscv"])

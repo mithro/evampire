@@ -18,7 +18,6 @@ SPDX-License-Identifier: Apache-2.0
 """
 
 import json
-import os
 import pathlib
 import re
 import shutil
@@ -41,6 +40,13 @@ HEADER_SIZE = 8
 # The registers the Rust firmware uses, by their names in csr.json.
 RUST_CSRS = ("uart_rxtx", "uart_txfull", "ethphy_mdio_w", "ethphy_mdio_r",
              "ethernet_control")
+
+
+def boot_firmware(soc):
+    """Make the BIOS of ``soc`` boot the firmware from the flash at once,
+    without first waiting for a program over the UART."""
+    soc.add_constant("FLASH_BOOT_ADDRESS", FIRMWARE_ADDRESS)
+    soc.add_constant("SERIAL_BOOT_DISABLE")
 
 
 def image(code):
