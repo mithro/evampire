@@ -33,9 +33,10 @@ SPDX-License-Identifier: Apache-2.0
 
 from litex.gen import LiteXModule
 from litex.soc.interconnect.csr import CSRField, CSRStatus, CSRStorage
-from migen import ClockDomain, If, Module, ResetSignal, Signal
+from migen import ClockDomain, Module, ResetSignal, Signal
 from migen.genlib.cdc import MultiReg
 
+from evampire_rtl.ethernet.cdc import stable
 from evampire_rtl.ethernet.forward import ForwardFramer, RateMatch, TxArbiter
 from evampire_rtl.ethernet.rgmii import SPEED_1000, RGMIIRx, RGMIITx, TxTiming
 
@@ -117,19 +118,8 @@ class EthernetPorts(LiteXModule):
                       self.framer_ba.clear.eq(self.buf["b"].clear_r)]
 
     def _stable(self, value, cd, name):
-        """``value`` (from the ``sys`` domain) in ``cd``: through two
-        flip-flops, and then taken only when it has been the same for two
-        clocks, so that a change of several bits, which the flip-flops may
-        catch half made, never shows a value that was not written."""
-        synced = Signal(len(value), reset=SPEED_1000, name=f"{name}_sync")
-        last = Signal(len(value), reset=SPEED_1000, name=f"{name}_last")
-        out = Signal(len(value), reset=SPEED_1000, name=name)
-        self.specials += MultiReg(value, synced, cd, reset=SPEED_1000)
-        getattr(self.sync, cd).__iadd__([
-            last.eq(synced),
-            If(synced == last, out.eq(synced)),
-        ])
-        return out
+        """``cdc.stable`` for this module."""
+        return stable(self, value, cd, name, reset=SPEED_1000)
 
 
 class EthernetClocks(Module):

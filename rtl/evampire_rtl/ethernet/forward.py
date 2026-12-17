@@ -98,6 +98,11 @@ class GrayFIFO(Module):
         # that the arithmetic from the synchronised pointer does not add to
         # the paths of what reads it.
         self.level = Signal(bits + 2)
+        # Entries held as the write side sees it, in cd_w: those written,
+        # less those the read side had read two cd_w clocks ago, so never
+        # fewer than are held. room2 says two more can be written.
+        self.level_w = Signal(bits + 2)
+        self.room2 = Signal()
 
         storage = Memory(width, depth, name=name)
         # The write port can read too: Migen's simulator cannot lower a
@@ -120,6 +125,15 @@ class GrayFIFO(Module):
             return b ^ (b >> 1)
 
         # The write side.
+        r_bits = [r_gray_in_w[bits]]
+        for i in reversed(range(bits)):
+            r_bits.insert(0, r_bits[0] ^ r_gray_in_w[i])
+        r_bin_in_w = Signal(bits + 1)
+        self.comb += [
+            r_bin_in_w.eq(Cat(*r_bits)),
+            self.level_w.eq((w_bin - r_bin_in_w)[:bits + 1]),
+            self.room2.eq(self.level_w <= depth - 2),
+        ]
         full = Signal()
         self.comb += [
             full.eq(w_gray == (r_gray_in_w ^ (0b11 << (bits - 1)))),
