@@ -249,6 +249,13 @@
      "NR5_1p4|BLq|corner"
     ],
     "record": "annulus128.json"
+   },
+   {
+    "cases": 1,
+    "commit": "23cdcb0bd04dc90deb1c462f45e35ce15987e3b7",
+    "image": "ghcr.io/mithro/gf180-tcad-tcad-dev@sha256:fe34752893b8078bb9053875fd43d4b45b75ca757d75150b2dca4b9ada9c0c44",
+    "not_converged": [],
+    "record": "annulus128b.json"
    }
   ],
   "repository": "mithro/gf180-tcad, experiments/hv-junction",
@@ -37070,6 +37077,11 @@
       112.58
      ]
     ]
+   },
+   "BLq": {
+    "corner": 110.4,
+    "edge": null,
+    "ring_v": []
    }
   },
   "NR5_2": {
