@@ -547,17 +547,20 @@ class ProcessorTx(LiteXModule):
         short_nxt = Signal()           # nbytes + 1 < 60
         first_b = Signal()             # nbytes == 0
         advance = Signal()
+        # nbytes + 2, counted beside nbytes (both start in ASK and move on
+        # advance), so that its comparisons start at flip-flops, not at
+        # an adder.
         nb2 = Signal(12)
-        self.comb += nb2.eq(nbytes + 2)
         sync = getattr(self.sync, cd)
         sync += [
             If(fsm.ongoing("ASK"),
                 data_cur.eq(len_cd != 0), data_nxt.eq(len_cd > 1),
                 short_cur.eq(1), short_nxt.eq(1), first_b.eq(1),
+                nb2.eq(2),
             ).Elif(advance,
                 data_cur.eq(data_nxt), data_nxt.eq(nb2 < len_cd),
                 short_cur.eq(short_nxt), short_nxt.eq(nb2 < MIN_PAYLOAD),
-                first_b.eq(0),
+                first_b.eq(0), nb2.eq(nb2 + 1),
             ),
         ]
         fsm.act("ASK",
