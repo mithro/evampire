@@ -43,8 +43,10 @@ DATA_DIR = pathlib.Path(__file__).resolve().parent / "asic_data"
 # The clock period, in ns: the 50 MHz that chip.py builds the BIOS for.
 CLOCK_PERIOD_NS = 1e9 / chip.SYS_CLK_FREQ
 
-# The block, in µm. The macros are 431.86 µm by 484.88 µm (their LEF).
-DIE = (2000, 2000)
+# The block, in µm. The macros are 431.86 µm by 484.88 µm (their LEF): the
+# data SRAM's two rows of four, then a row for each frame slot, and the
+# logic above them.
+DIE = (2000, 3200)
 MACRO_SIZE = (431.86, 484.88)
 MACRO_ORIGIN = (60, 60)
 MACRO_GAP = (40, 40)
@@ -62,11 +64,41 @@ MACRO_LIB_CORNERS = {
 }
 
 
-def _macro_instances(names):
-    """Place the macros named ``sram_r<row>_b<lane>`` in rows of lanes."""
-    instances = {}
+def _macro_rows(names):
+    """The row and lane of each macro: the data SRAM's
+    (``sram_r<row>_b<lane>``) in its own rows, then each other memory's
+    (``<memory>_b<lane>``) in a row of its own, in name order."""
+    places = {}
+    sram_rows = 0
+    others = {}
     for name in names:
-        row, lane = map(int, re.fullmatch(r"sram_r(\d+)_b(\d+)", name).groups())
+        m = re.fullmatch(r"sram_r(\d+)_b(\d+)", name)
+        if m:
+            row, lane = map(int, m.groups())
+            places[name] = (row, lane)
+            sram_rows = max(sram_rows, row + 1)
+            continue
+        m = re.fullmatch(r"(\w+?)_b(\d+)", name)
+        if m is None:
+            raise ValueError(f"an SRAM macro named {name}, which names no memory")
+        others.setdefault(m.group(1), []).append((int(m.group(2)), name))
+    for i, memory in enumerate(sorted(others)):
+        for lane, name in others[memory]:
+            places[name] = (sram_rows + i, lane)
+    return places
+
+
+def macro_groups(names):
+    """The memories that the macros form, by name: ``sram`` and the
+    others' names."""
+    return sorted({"sram" if re.fullmatch(r"sram_r\d+_b\d+", n) else
+                   re.fullmatch(r"(\w+?)_b\d+", n).group(1) for n in names})
+
+
+def _macro_instances(names):
+    """Place the macros in rows of lanes (``_macro_rows``)."""
+    instances = {}
+    for name, (row, lane) in sorted(_macro_rows(names).items()):
         x = MACRO_ORIGIN[0] + lane * (MACRO_SIZE[0] + MACRO_GAP[0])
         y = MACRO_ORIGIN[1] + row * (MACRO_SIZE[1] + MACRO_GAP[1])
         if (x + MACRO_SIZE[0] + MACRO_KEEPOUT > DIE[0]
@@ -190,7 +222,9 @@ def config(top, sources, macro_names, cpu_type=None):
                 "instances": instances,
             },
         },
-        "PDN_MACRO_CONNECTIONS": ["sram_r.* VDD VSS VDD VSS"],
+        "PDN_MACRO_CONNECTIONS": [
+            f"{'sram_r' if g == 'sram' else g + '_b'}.* VDD VSS VDD VSS"
+            for g in macro_groups(macro_names)],
         # LibreLane's grid script, which also connects Metal4 straps to the
         # macros' Metal3 power pins (asic_data/pdn_cfg.tcl).
         "PDN_CFG": "dir::pdn_cfg.tcl",
@@ -231,7 +265,7 @@ def build(cpu_type=CPU_TYPES[0], build_dir=BUILD_DIR):
     for init in built.gateware_dir.glob("*.init"):
         shutil.copyfile(init, src / init.name)
     top_text = (src / built.sources[-1]).read_text()
-    macro_names = sorted(re.findall(rf"\b{MACRO}\s+(sram_r\d+_b\d+)\s*\(", top_text))
+    macro_names = sorted(re.findall(rf"\b{MACRO}\s+(\w+)\s*\(", top_text))
     if not macro_names:
         raise RuntimeError("no SRAM macros found in the chip's Verilog")
     for name in ("pdn_cfg.tcl", "evampire.sdc"):

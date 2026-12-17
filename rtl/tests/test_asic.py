@@ -229,4 +229,17 @@ def test_run_check_fails_on_an_antenna_violation(tmp_path):
 
 def test_macros_that_do_not_fit_are_an_error():
     with pytest.raises(ValueError):
-        asic._macro_instances([f"sram_r{r}_b0" for r in range(4)])
+        asic._macro_instances([f"sram_r{r}_b0" for r in range(8)])
+
+
+def test_each_frame_slot_has_a_row_above_the_data_sram():
+    names = NAMES + [f"rx_buffer_b{b}" for b in range(3)] + [f"tx_buffer_b{b}" for b in range(3)]
+    rows = asic._macro_rows(names)
+    assert {rows[f"rx_buffer_b{b}"] for b in range(3)} == {(2, 0), (2, 1), (2, 2)}
+    assert {rows[f"tx_buffer_b{b}"] for b in range(3)} == {(3, 0), (3, 1), (3, 2)}
+    assert asic.macro_groups(names) == ["rx_buffer", "sram", "tx_buffer"]
+    cfg = asic.config("evampire", ["evampire.v"], names)
+    assert sorted(cfg["PDN_MACRO_CONNECTIONS"]) == [
+        "rx_buffer_b.* VDD VSS VDD VSS", "sram_r.* VDD VSS VDD VSS",
+        "tx_buffer_b.* VDD VSS VDD VSS"]
+    assert len(cfg["MACROS"][asic.MACRO]["instances"]) == 14
