@@ -19,10 +19,10 @@
 <line x1="380.0" y1="24" x2="380.0" y2="146" stroke="#ddd"/>
 <text x="380.0" y="20" text-anchor="middle">4</text>
 <text x="72" y="47.0" text-anchor="end">vexriscv</text>
-<rect x="80.0" y="30" width="29.9" height="26" fill="#4e79a7"/>
-<rect x="109.9" y="30" width="235.6" height="26" fill="#f28e2b"/>
-<rect x="345.5" y="30" width="0.3" height="26" fill="#bab0ac"/>
-<text x="351.8" y="47.0">3.5</text>
+<rect x="80.0" y="30" width="29.8" height="26" fill="#4e79a7"/>
+<rect x="109.8" y="30" width="235.6" height="26" fill="#f28e2b"/>
+<rect x="345.4" y="30" width="0.3" height="26" fill="#bab0ac"/>
+<text x="351.7" y="47.0">3.5</text>
 <text x="72" y="89.0" text-anchor="end">serv</text>
 <rect x="80.0" y="72" width="23.5" height="26" fill="#4e79a7"/>
 <rect x="103.5" y="72" width="236.2" height="26" fill="#f28e2b"/>

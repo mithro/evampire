@@ -24,7 +24,7 @@ logic_area_um2 = 401067
 ram_bits = 60768
 rom_bits = 63
 logic_flops = 2634
-logic_area_um2 = 312971
+logic_area_um2 = 322791
 
 [picorv32]
 ram_bits = 60768
