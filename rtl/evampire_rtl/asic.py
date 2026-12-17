@@ -219,6 +219,12 @@ def config(top, sources, macro_names, cpu_type=None):
         # And hold timing to 0.25 ns, not 0.1 ns: routing took one path of
         # VexRiscv's SPI flash interface 0.04 ns under at the fast corner.
         "PL_RESIZER_HOLD_SLACK_MARGIN": 0.25,
+        # Repair setup timing once more after global routing, with the
+        # wires' estimated parasitics: on the 3.2 mm block a repair before
+        # routing alone left PicoRV32's 125 MHz clock at 120.6 MHz at the
+        # typical corner, a different set of paths each run.
+        "RUN_POST_GRT_RESIZER_TIMING": True,
+        "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.1,
         "MACROS": {
             MACRO: {
                 "gds": [f"{ref}/gds/{MACRO}.gds"],
