@@ -32,6 +32,10 @@ Languages and tools
    <https://github.com/xpack-dev-tools/riscv-none-elf-gcc-xpack>`__, the
    ``riscv-none-elf-gcc`` that compiles the BIOS.
 
+.. [RTL-LITEETH] `LiteEth <https://github.com/enjoy-digital/liteeth>`__,
+   the LiteX Ethernet cores, whose MDIO block the BIOS's MDIO commands are
+   written for.
+
 .. [RTL-LITESPI] `LiteSPI <https://github.com/litex-hub/litespi>`__, the
    LiteX cores for SPI flash: the interface the processor reads its program
    through, and the pin-level flash model the simulation uses.

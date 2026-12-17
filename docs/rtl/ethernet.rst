@@ -5,12 +5,14 @@ Ethernet forwarding path
 
 The forwarding path of the RTL carries every :term:`frame` received on
 one RGMII port out of the other, as :ref:`req-forwarding` requires, and
-drops LLDP frames. It is in ``rtl/evampire_rtl/ethernet/``: ``rgmii.py``
+drops LLDP frames. The firmware sets it up and reads the transceivers
+over MDC and MDIO. It is in ``rtl/evampire_rtl/ethernet/``: ``rgmii.py``
 holds each port's receive and transmit sides, ``forward.py`` the
 rate-matching buffers, the forwarding decision and the output selectors,
 and ``core.py`` puts two ports together with their registers. The
 processor's own receive and transmit paths are not built yet; the output
-selectors already have their input.
+selectors already have their input. ``mdio.py`` holds the management
+interface.
 
 Blocks and clocks
 -----------------
@@ -199,6 +201,43 @@ firmware reads each transceiver's speed over MDIO and sets ``speed`` and
      - ``link_a``, ``link_b``: each port's link bit from RGMII's in-band
        status (:ref:`rgmii-in-band`).
 
+Management interface
+--------------------
+
+The firmware reads and sets the transceivers over MDC and MDIO
+(:doc:`../ethernet/rgmii/mdio`), bit by bit, through the block
+``ethphy_mdio`` in ``rtl/evampire_rtl/ethernet/mdio.py``.
+:numref:`fig-rtl-eth-mdio` shows it. Its register ``w`` holds MDC, the
+enable of MDIO's driver and the bit it drives, and its register ``r``
+gives MDIO as read, through two flip-flops. The registers have the names
+and the layout of LiteEth's MDIO block [RTL-LITEETH]_, so the LiteX
+BIOS's ``mdio_read``, ``mdio_write`` and ``mdio_dump`` commands drive it
+unchanged.
+
+.. graphviz:: ethernet-mdio.dot
+   :name: fig-rtl-eth-mdio
+   :caption: MDC and MDIO, driven by the firmware, with the two
+             transceiver models of the simulation.
+   :alt: The firmware, such as the BIOS's mdio_read command, writes the
+         register block ethphy_mdio, whose register w holds mdc, oe and w
+         and whose register r holds r. ethphy_mdio drives mdc to the
+         transceiver models at addresses 1 and 2, and mdio_o and mdio_oe
+         to the MDIO line with its pull-up. The models drive the line when
+         they answer. The line comes back as mdio_i through two flip-flops
+         to register r.
+
+The chip has four pins for it: MDC, and MDIO's output, output enable and
+input, which its I/O cell joins into one three-state pad. The firmware
+sets the pace, so MDC needs no divider. The BIOS's loops give a
+clock far slower than the 2.5 MHz limit (:ref:`rgmii-mdc-rate`).
+
+``MdioTransceiverModel`` is a transceiver's management interface, built
+as logic so that it runs both in Migen's simulator and in the Verilated
+SoC. It holds 32 registers, answers read frames addressed to it, and
+takes write frames. With ``sim.py --mdio`` the simulation carries two
+models, at addresses 1 and 2, holding the identifier registers of a
+DP83867 and a KSZ9031RNX.
+
 Tests
 -----
 
@@ -225,6 +264,15 @@ largest difference two ends may have.
        gaps of 16, 20 and over, twenty frames at the shortest gap at a
        constant delay of 14 byte times, and the rules for processor
        frames.
+   * - ``test_mdio.py``
+     - The BIOS's MDIO sequence, written in Python, against two
+       transceiver models on one line: reads from each address, all ones
+       from an absent address, and a write reaching only its
+       transceiver.
+   * - ``test_sim_boot.py``
+     - In Verilator, the BIOS's ``mdio_read`` command typed at its
+       prompt reads the identifiers of both models, and 0xffff from an
+       absent address.
    * - ``test_ethernet.py``
      - Both ports through their pins, with models of the two
        transceivers: frames from A to B at 1000 Mbit/s with A's clock
@@ -237,8 +285,8 @@ Cost on gf180mcu
 The two buffers hold 1088 bits, which :doc:`resources` lists as
 ``rate_match_a`` and ``rate_match_b``. They are built from flip-flops,
 about 0.07 mm² together, because they are too small for the foundry's
-SRAM macros. The rest of the path adds about 475 flip-flops and
-0.054 mm² of logic to every core.
+SRAM macros. The rest of the path and the management interface add 489
+flip-flops and about 0.056 mm² of logic to every core.
 
 Open questions
 --------------
