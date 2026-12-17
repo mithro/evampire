@@ -10,9 +10,9 @@ over MDC and MDIO. It is in ``rtl/evampire_rtl/ethernet/``: ``rgmii.py``
 holds each port's receive and transmit sides, ``forward.py`` the
 rate-matching buffers, the forwarding decision and the output selectors,
 and ``core.py`` puts two ports together with their registers. The
-processor's own receive and transmit paths are not built yet; the output
-selectors already have their input. ``mdio.py`` holds the management
-interface.
+processor's own receive and transmit paths, in ``mac.py``, take what the
+framers read and use the output selectors' second input
+(:doc:`processor-frames`). ``mdio.py`` holds the management interface.
 
 Blocks and clocks
 -----------------
@@ -34,8 +34,8 @@ clock, where everything else runs (:ref:`rgmii-clock-domains`).
          forward framer from A to B, then transmit arbiter B and
          transmitter B. The bottom row is the same from port B to port A.
          The control and status registers, in the processor clock, give
-         both framers the forward bit. A dashed box for processor frames,
-         not yet built, feeds both arbiters.
+         both framers the forward bit. The processor's transmit path feeds
+         both arbiters.
 
 ``EthernetClocks`` makes the clock domains from the chip's pins:
 ``eth_tx`` from the 125 MHz reference, ``eth_rx_a`` and ``eth_rx_b`` from
@@ -359,8 +359,6 @@ flip-flops and about 0.063 mm² of logic to every core.
 Open questions
 --------------
 
-* The processor's receive and transmit paths, which connect to the
-  output selectors' second input.
 * Frames from the processor under load. A processor frame waits for an
   idle line and a 12-byte gap, and a forwarded frame takes the line first,
   so a run of forwarded frames at the shortest gaps can hold off an LLDP

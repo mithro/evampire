@@ -21,7 +21,7 @@ digraph ethernet_path {
     txa   [label="RGMIITx A", pos="8.8,0!", fillcolor="#e8f0fe"]
 
     regs  [label="control, status\n(processor clock)", pos="4.4,1.5!", fillcolor="#e6f4ea"]
-    proc  [label="processor frames\n(not yet built)", pos="6.6,1.5!", style="rounded,dashed"]
+    proc  [label="processor's\ntransmit path", pos="6.6,1.5!", fillcolor="#e6f4ea"]
 
     rxa -> bufa -> fab -> arbb -> txb
     rxb -> bufb -> fba -> arba -> txa
