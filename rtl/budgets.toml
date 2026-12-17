@@ -18,13 +18,13 @@
 ram_bits = 35200
 rom_bits = 63
 logic_flops = 1980
-logic_area_um2 = 254532
+logic_area_um2 = 262181
 
 [serv]
 ram_bits = 35328
 rom_bits = 63
-logic_flops = 1326
-logic_area_um2 = 165726
+logic_flops = 1382
+logic_area_um2 = 174934
 
 [picorv32]
 ram_bits = 35328

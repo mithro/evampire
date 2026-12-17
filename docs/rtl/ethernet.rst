@@ -42,7 +42,11 @@ clock, where everything else runs (:ref:`rgmii-clock-domains`).
 the two RXC pins, and for each its inverse, whose flip-flops capture
 and drive the falling-edge half of each byte. Each domain takes the
 processor's reset through two of its own flip-flops, so the reset is
-released on that domain's clock.
+released on that domain's clock. A receive clock comes from its
+transceiver and may not run during that reset, so each port also has a
+hold bit (:ref:`rtl-eth-registers`), which empties that port's buffer
+from both sides, in each side's own clock, until the firmware releases
+it.
 
 At 100 and 10 Mbit/s the transmit side still runs at 125 MHz and moves
 on a clock enable, ``byte_ce``, high one cycle in 10 or in 100. The
@@ -65,21 +69,30 @@ starts its preamble 15 byte times after a frame's first byte enters the
 buffer, and sends that byte 8 byte times later, so about 17 bytes wait
 in the buffer, the framer holding the other 6. The receive and transmit
 clocks may differ by up to 200 ppm (:ref:`arch-rate-matching`), so a
-9000-byte frame drifts by under 2 bytes either way, well inside the
-buffer's 32 entries.
+9000-byte frame drifts by under 2 bytes either way within the frame.
+Over a run of frames the drift would add up, but the gap rule of
+:ref:`rtl-eth-gap` takes it back.
 
 A byte that finds the buffer full is lost, and the next byte of its
 frame carries an error flag, so the output ends the frame with an error
-and the next receiver drops it.
+and the next receiver drops it. If the lost byte is the frame's last,
+the frame ends instead where the next frame's first byte begins
+(:ref:`rtl-eth-decision`).
+
+At 10 and 100 Mbit/s a frame that ends on half a byte loses the half,
+and its last byte carries an error flag.
+
+.. _rtl-eth-decision:
 
 Forwarding decision
 -------------------
 
 ``ForwardFramer`` reads a frame from the buffer and decides what to do
-with it. :numref:`fig-rtl-eth-framer` shows its states. It waits two
-byte times after a frame's first byte arrives, as slack against a read
-clock faster than the write clock. It then reads the six bytes of the
-destination address before anything is sent. A frame to the LLDP address
+with it. :numref:`fig-rtl-eth-framer` shows its states. It waits two to
+three byte times after a frame's first byte arrives, as slack against a
+read clock faster than the write clock. It then reads the six bytes of
+the destination address, with each byte's error flag, before anything is
+sent. A frame to the LLDP address
 ``01-80-C2-00-00-0E`` is dropped (:ref:`req-forwarding`), and so is
 every frame while the ``forward`` bit is clear, which the firmware
 clears while the two ports' speeds differ (:ref:`rgmii-policy`).
@@ -87,24 +100,39 @@ clears while the two ports' speeds differ (:ref:`rgmii-policy`).
 .. graphviz:: ethernet-framer.dot
    :name: fig-rtl-eth-framer
    :caption: The states of the forwarding framer.
-   :alt: State diagram. IDLE goes to SLACK, of two byte times, on a frame's
-         first byte, or straight to ADDRESS when the next frame is already
-         waiting. SLACK goes to ADDRESS, which reads six bytes, then to
-         DECIDE. DECIDE goes to SEND_ADDRESS then SEND when the output
-         grants the line, or to DISCARD when forwarding is off, the frame is
-         LLDP, or the output refuses. SEND and DISCARD return to IDLE after
-         the frame's last byte.
+   :alt: State diagram. IDLE throws away bytes that start no frame, and
+         goes to SLACK, of two byte times, on a frame's first byte, or
+         straight to ADDRESS when the next frame is already waiting. SLACK
+         goes to ADDRESS, which reads six bytes, then to DECIDE, or back to
+         IDLE if the frame ends or the next one starts first. DECIDE goes to
+         SEND_ADDRESS then SEND when the output grants the line, or to
+         DISCARD when forwarding is off, the frame is LLDP, or the output
+         refuses. SEND returns to IDLE after the frame's last byte, or when
+         the output ends the frame early; DISCARD after the last byte or at
+         the next frame's first.
 
 Otherwise the framer asks the other port's output selector for the line.
-Once granted, it gives the six address bytes it holds and then the rest
-of the frame from the buffer, one byte each time the transmitter takes
-one. A dropped frame is read out at the rate it arrives.
+Once granted, it gives the six address bytes it holds, with their error
+flags, and then the rest of the frame from the buffer, one byte each time
+the transmitter takes one. A dropped frame is read out at the rate it
+arrives.
+
+A frame ends at its byte marked last. If that byte was lost, the next
+frame's first byte ends it, and the framer gives no byte in its place;
+if the buffer runs dry, as when a link fails during a frame, there is no
+byte to give either. In both cases the output selector sends one byte
+with an error and ends the frame there, so that a frame never holds the
+line without an end, and the next receiver drops it. The rest of a frame
+that ran dry is then read out and dropped, up to its last byte or the
+next frame's first.
 
 When the next frame is already in the buffer as one ends, the framer
 skips the two byte times of slack: the frame's bytes are already behind
 it. Without that, the framer needs more byte times between frames than
 the shortest gap allows, and the buffer would fill by a byte with every
 frame of a long run.
+
+.. _rtl-eth-gap:
 
 Output selector and gap
 -----------------------
@@ -154,6 +182,17 @@ bytes have :math:`g_\mathrm{in} = 16` and go out with
 :math:`g_\mathrm{out} = 8`, so the output keeps pace with the input.
 :numref:`fig-rtl-eth-gap` shows the second case.
 
+Copying the gap keeps the output in step with the input frame by frame,
+but not with a receive clock faster than the transmit clock: each frame
+then adds a fraction of a byte to the buffer, which a long run of frames
+would fill. So while the buffer holds more than 12 entries, against the
+5 it holds as a frame is granted the line in step, the next frame goes out
+after the shortest gap, 8 byte times, whatever it arrived with. A sender
+leaves 20 bytes of gap and preamble between frames on average, the output
+then 16, so the buffer empties back to its usual level. Ninety
+1518-byte frames at the normal gap, with the receive clock 200 ppm fast,
+all come out whole.
+
 .. wavedrom::
    :name: fig-rtl-eth-gap
    :alt: Timing diagram. On the input, frame N ends, then 8 idle byte times,
@@ -172,14 +211,18 @@ bytes have :math:`g_\mathrm{in} = 16` and go out with
      "config": { "hscale": 1 }
    }
 
+.. _rtl-eth-registers:
+
 Registers
 ---------
 
 The processor sets the path through two registers, listed in
 :numref:`tab-rtl-eth-registers`. They are in the processor's clock, and
 each bit crosses into the clock that uses it through two flip-flops. The
-firmware reads each transceiver's speed over MDIO and sets ``speed`` and
-``forward`` to match (:ref:`rgmii-policy`).
+two bits of ``speed`` are taken only once they have read the same for
+two clock cycles, so a change never shows a value that was not written.
+The firmware reads each transceiver's speed and link over MDIO and sets
+``speed``, ``forward`` and the hold bits to match (:ref:`rgmii-policy`).
 
 .. list-table:: Registers of the forwarding path
    :name: tab-rtl-eth-registers
@@ -196,6 +239,11 @@ firmware reads each transceiver's speed over MDIO and sets ``speed`` and
      - 2 to 1
      - ``speed``: both ports' speed; 0 is 10, 1 is 100 and 2 is
        1000 Mbit/s, the coding of RGMII's in-band status. 2 at reset.
+   * - ``control``
+     - 3, 4
+     - ``hold_a``, ``hold_b``: keep the port's rate-matching buffer
+       empty and its frames from being forwarded, while its link is down.
+       Set at reset.
    * - ``status``
      - 0, 1
      - ``link_a``, ``link_b``: each port's link bit from RGMII's in-band
@@ -256,14 +304,17 @@ largest difference two ends may have.
    * - ``test_rgmii.py``
      - A transmitter looped back to a receiver at 10, 100 and
        1000 Mbit/s: frames unchanged, the error flag, short preambles
-       and the clock delay of the transceiver.
+       and the clock delay of the transceiver; at 100 Mbit/s, a frame
+       ending on half a byte ends with an error.
    * - ``test_forward.py``
      - The buffer, framer and output selector on bytes: frames unchanged
        with a full preamble, LLDP and forwarding off dropped, a
-       9000-byte frame at 200 ppm either way, the output gap for input
-       gaps of 16, 20 and over, twenty frames at the shortest gap at a
-       constant delay of 15 byte times, and the rules for processor
-       frames.
+       9000-byte frame at 200 ppm either way, sixty 1518-byte frames with
+       the receive clock 200 ppm fast, the output gap for input gaps of
+       16, 20 and over, twenty frames at the shortest gap at a constant
+       delay of 15 byte times, an error in the destination address, a
+       frame that lost its end and one cut short, and the rules for
+       processor frames.
    * - ``test_mdio.py``
      - The BIOS's MDIO sequence, written in Python, against two
        transceiver models on one line: reads from each address, all ones
@@ -277,7 +328,7 @@ largest difference two ends may have.
      - Both ports through their pins, with models of the two
        transceivers: frames from A to B at 1000 Mbit/s with A's clock
        at 125 MHz and 200 ppm either side, at 100 Mbit/s, LLDP kept off
-       B and nothing forwarded while off.
+       B, nothing forwarded while off, and nothing from a held port.
 
 Cost on gf180mcu
 ----------------
@@ -285,16 +336,18 @@ Cost on gf180mcu
 The two buffers hold 1088 bits, which :doc:`resources` lists as
 ``rate_match_a`` and ``rate_match_b``. They are built from flip-flops,
 about 0.07 mm² together, because they are too small for the foundry's
-SRAM macros. The rest of the path and the management interface add 491
-flip-flops and about 0.056 mm² of logic to every core.
+SRAM macros. The rest of the path and the management interface add 529
+flip-flops and about 0.062 mm² of logic to every core.
 
 Open questions
 --------------
 
-* Emptying a rate-matching buffer when its link goes down, which
-  :ref:`rgmii-clock-domains` calls for. The buffer is not yet emptied.
 * The processor's receive and transmit paths, which connect to the
   output selectors' second input.
+* Frames from the processor under load. A processor frame waits for an
+  idle line and a 12-byte gap, and a forwarded frame takes the line first,
+  so a run of forwarded frames at the shortest gaps can hold off an LLDP
+  frame for as long as it lasts.
 * The timing of the RGMII pins. The place and route
   (:doc:`asic-flow`) times the logic behind them at 125 MHz, but not the
   pins themselves: the skew between each port's clock and data that RGMII
