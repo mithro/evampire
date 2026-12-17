@@ -1,4 +1,4 @@
 CPU,RAM (bits),ROM (bits),Logic cells,Logic flip-flops,Logic area (mm²)
-vexriscv,60640,63,14004,3147,0.392
-serv,60768,63,11158,2512,0.307
-picorv32,60768,63,17500,3460,0.459
+vexriscv,60640,63,14083,3192,0.395
+serv,60768,63,11278,2557,0.312
+picorv32,60768,63,17560,3505,0.462
