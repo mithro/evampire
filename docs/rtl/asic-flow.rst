@@ -4,21 +4,22 @@ Place and route on gf180mcu
 ===========================
 
 The RTL is placed and routed on gf180mcuD as a hard block of 2.0 mm by
-1.5 mm, with its 4 KiB data SRAM built from eight of the foundry's SRAM
+2.0 mm, with its 4 KiB data SRAM built from eight of the foundry's SRAM
 macros. LibreLane [RTL-LIBRELANE]_ runs the whole flow, from Yosys
 synthesis to the sign-off checks, inside wafer.space's precheck image
 [RTL-WS-PRECHECK]_, pinned by its digest, so that the tools and the PDK are
-the versions that wafer.space checks a design with. The block has no pads
-and none of the Ethernet or power blocks yet; it shows that the system on
-chip of :doc:`index` can be built, and measures its timing and area after
-routing for each processor core.
+the versions that wafer.space checks a design with. The block holds the
+processor and the Ethernet forwarding path of :doc:`ethernet`, but no pads
+and none of the power blocks yet. It shows that the system on chip of
+:doc:`index` can be built, and measures its timing and area after routing
+for each processor core.
 
 The flow
 --------
 
 :numref:`fig-rtl-asic-flow` shows the steps. ``evampire_rtl/chip.py``
 writes the chip's Verilog, as for :doc:`resources`, and
-``evampire_rtl/asic.py`` writes the LibreLane configuration: the clock,
+``evampire_rtl/asic.py`` writes the LibreLane configuration: the clocks,
 the block size, where each SRAM macro goes, and the settings of
 :numref:`tab-rtl-asic-settings`. LibreLane's classic flow then synthesises
 the design to the 7-track 5 V standard cells
@@ -44,9 +45,9 @@ Netgen [RTL-NETGEN]_ compares it with the netlist.
 
 ``make -C rtl asic`` needs Docker, and downloads the image (about 11 GB)
 the first time. On a workstation with 88 threads, running two cores at
-once, each core took between half an hour (SERV) and an hour (VexRiscv).
-Of that, 15 to 22 minutes is the design-rule check of the eight macros,
-and up to half an hour the timing repair after the clock tree.
+once, each core took between 41 minutes (SERV) and 55 minutes
+(VexRiscv). Of that, 18 to 25 minutes is the design-rule check, and up to
+20 minutes the timing repair after the clock tree.
 The run fails if a sign-off check of :ref:`rtl-asic-signoff` fails, if
 setup timing fails at the typical corner, or if hold timing fails at any
 corner (LibreLane's defaults); setup at the slow and fast corners is only
@@ -60,12 +61,14 @@ core on every pull request that changes the RTL.
 
    * - Setting
      - Why
-   * - Block 2.0 mm × 1.5 mm, placement density 40 %
-     - Room for the eight macros (1.675 mm²) and the logic; not yet made
-       as small as it could be.
-   * - Clock period 20 ns
-     - The 50 MHz that the BIOS is built for; the clock of the chip is not
-       chosen yet (:ref:`rtl-asic-timing`).
+   * - Block 2.0 mm × 2.0 mm, placement density 40 %
+     - Room for the eight macros (1.675 mm²) and the logic. At 2.0 mm by
+       1.5 mm, with the Ethernet path, the placement was 84 % full and the
+       clock tree's buffers could not be placed.
+   * - ``PNR_SDC_FILE``, ``SIGNOFF_SDC_FILE``: ``asic_data/evampire.sdc``
+     - Four clocks instead of LibreLane's one (:ref:`rtl-asic-timing`).
+       ``CLOCK_PERIOD``, 20 ns, is the processor's: the 50 MHz that the
+       BIOS is built for; the clock of the chip is not chosen yet.
    * - ``PDN_CFG``: LibreLane's power grid script with one connection added
      - The macros' power pins are on Metal3, which the default grid does
        not reach (:ref:`rtl-asic-power`).
@@ -98,9 +101,9 @@ along its bottom edge.
 
 .. figure:: asic/floorplan.svg
    :name: fig-rtl-asic-floorplan
-   :alt: Three rectangles of 2.0 by 1.5 millimetres, one per core:
+   :alt: Three squares of 2.0 by 2.0 millimetres, one per core:
          VexRiscv, SERV and PicoRV32. In each, eight orange SRAM macros fill
-         the lower two thirds in two rows of four. Blue squares, darker where
+         the lower half in two rows of four. Blue squares, darker where
          there are more logic cells, cover the strip above the macros and
          the narrow channels between and round them.
 
@@ -235,11 +238,22 @@ problem after synthesis, instead.
 Timing
 ------
 
+The block has four clocks, which ``asic_data/evampire.sdc`` declares:
+the processor's clock, at 20 ns, and three Ethernet clocks at 8 ns
+(125 MHz), the transmit clock and each port's receive clock. Every
+crossing between them goes through synchronisers or the rate-matching
+buffers, so the constraints declare them unrelated, and no path between
+two of them is timed. The pins of the processor's UART, SPI flash and
+MDIO get 20 % of the processor's period on either side, as LibreLane's
+own constraints do. The RGMII pins are not timed: what RGMII asks of them
+is the skew between each port's clock and data at the chip's pins, which
+the pads will set, and the block has none (:ref:`rtl-ethernet`).
+
 OpenROAD checks the timing at the nine corners of
 :numref:`tab-rtl-asic-corners`: three process, temperature and voltage
 corners of the standard cells and the macros, each with three extractions
-of the wiring. :numref:`fig-rtl-asic-timing` shows the setup slack at
-each process corner for a 20 ns clock.
+of the wiring. :numref:`fig-rtl-asic-timing` shows the worst setup slack,
+over all four clocks, at each process corner.
 
 .. list-table:: The timing corners of LibreLane for gf180mcuD
    :name: tab-rtl-asic-corners
@@ -270,13 +284,15 @@ each process corner for a 20 ns clock.
          core has positive slack; at the slow corner the bars fall below
          zero.
 
-   Setup slack of each core at each process corner, for a 20 ns clock.
+   Worst setup slack of each core at each process corner, over the
+   processor's 20 ns clock and the Ethernet clocks' 8 ns.
 
-A negative slack means the path is too slow for that clock. A
-single-cycle path that misses by its slack meets a period longer by the
-same amount, so the ``Clock at ss`` column of
-:numref:`tab-rtl-asic-results` is the fastest clock that the slow corner
-allows. Hold slack is positive at every corner for every core. The macros themselves are
+A negative slack means the path is too slow for its clock.
+:numref:`tab-rtl-asic-results` gives, for the slow and typical corners,
+the fastest clock that the processor's paths meet and the fastest that
+every Ethernet clock's paths meet, from OpenROAD's report of each clock;
+the targets are 50 MHz and 125 MHz. Hold slack is positive at every
+corner for every core. The macros themselves are
 not the limit: their Liberty files give a shortest cycle of 6.6 ns at the
 typical corner and 11.9 ns at the slow one.
 
@@ -310,6 +326,11 @@ Open questions
 * The clock of the chip. At 20 ns the typical and fast corners pass and
   the slow corner, at 125 °C, does not; whether the chip must meet timing
   at 125 °C depends on where it is used.
+* The Ethernet path at the slow corner. It meets 125 MHz at the typical
+  and fast corners, but not at the slow one
+  (:numref:`tab-rtl-asic-results`). If the chip must forward at
+  1000 Mbit/s at 125 °C, the forwarding logic needs shorter paths, with
+  more register stages.
 * The core voltage. The flow uses the 5 V standard cells and macros; the
   3.3 V ones are slower (the macros' shortest cycle is 9.2 ns at the
   typical 3.3 V corner).
