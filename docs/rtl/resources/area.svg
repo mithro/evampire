@@ -24,15 +24,15 @@
 <rect x="355.1" y="30" width="0.3" height="26" fill="#bab0ac"/>
 <text x="361.4" y="47.0">3.7</text>
 <text x="72" y="89.0" text-anchor="end">serv</text>
-<rect x="80.0" y="72" width="27.9" height="26" fill="#4e79a7"/>
-<rect x="107.9" y="72" width="241.3" height="26" fill="#f28e2b"/>
-<rect x="349.1" y="72" width="0.3" height="26" fill="#bab0ac"/>
-<text x="355.4" y="89.0">3.6</text>
+<rect x="80.0" y="72" width="28.1" height="26" fill="#4e79a7"/>
+<rect x="108.1" y="72" width="241.3" height="26" fill="#f28e2b"/>
+<rect x="349.3" y="72" width="0.3" height="26" fill="#bab0ac"/>
+<text x="355.6" y="89.0">3.6</text>
 <text x="72" y="131.0" text-anchor="end">picorv32</text>
-<rect x="80.0" y="114" width="39.5" height="26" fill="#4e79a7"/>
-<rect x="119.5" y="114" width="241.3" height="26" fill="#f28e2b"/>
-<rect x="360.7" y="114" width="0.3" height="26" fill="#bab0ac"/>
-<text x="367.0" y="131.0">3.7</text>
+<rect x="80.0" y="114" width="39.4" height="26" fill="#4e79a7"/>
+<rect x="119.4" y="114" width="241.3" height="26" fill="#f28e2b"/>
+<rect x="360.6" y="114" width="0.3" height="26" fill="#bab0ac"/>
+<text x="366.9" y="131.0">3.7</text>
 <text x="230" y="170" text-anchor="middle">Area (mm²)</text>
 <rect x="80" y="180" width="12" height="12" fill="#4e79a7"/>
 <text x="96" y="190">Logic</text>
