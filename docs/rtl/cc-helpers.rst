@@ -34,8 +34,9 @@ of level, the value of a 16-bit counter of the processor's clock and the
 new level go into a :term:`FIFO` of ``depth`` entries, 16 by default. The
 firmware reads ``status`` for the number of entries waiting, then ``data``
 that many times. Each entry stays in ``data`` until a read takes it, so a
-read always gets the entry it shows. How long the firmware may leave the
-FIFO unread for a given depth is on :ref:`usbpd-helpers`.
+read always gets the entry it shows; a read while no entry is shown takes
+nothing. How long the firmware may leave the FIFO unread for a given depth
+is on :ref:`usbpd-helpers`.
 
 An edge that finds the FIFO full is lost and sets ``overflow``, which stays
 set until the firmware writes ``clear``, which also empties the FIFO. The
@@ -104,16 +105,17 @@ For :math:`f_\text{sys}` = 50 MHz and :math:`d` = 82:
    f_\text{bit} = \frac{50 \times 10^{6}}{2 \times 83}
                 = 301.2 \times 10^{3}\ \text{bit/s}
 
-That is inside 270 kbit/s to 330 kbit/s (:pd:`Table 5.9`). Each edge lands
-on a cycle of the processor's clock, so the edge timing is that clock's
-period, 20 ns at 50 MHz. The rate is a whole fraction of the clock, so at
-50 MHz the nearest to the nominal 300 kbit/s is 301.2 kbit/s, 0.4 % fast:
-outside the 0.25 % of pBitRate (:pd:`Table 5.10`) unless the clock is
-chosen for it, an open question below.
+That is inside 270 kbit/s to 330 kbit/s (:pd:`Table 5.9`). The rate is the
+same for the whole message, as pBitRate requires (:ref:`usbpd-transmitter`).
+Each edge lands on a cycle of the processor's clock, so the edge timing is
+that clock's period, 20 ns at 50 MHz.
 
 If the FIFO is empty when a word is due, the message stops there and
-``underrun`` is set; a word written while the FIFO is full is lost and sets
-``overrun``. Both stay set until the next start.
+``underrun`` is set; words written after that are dropped, so that none of
+them goes out with the next message. A word written while the FIFO is full
+is lost and sets ``overrun``. Both stay set until the next start, and
+writing ``clear`` empties the FIFO and clears them, which the firmware does
+before each message.
 
 Registers
 ---------
@@ -146,6 +148,8 @@ full names begin with ``cc1_`` or ``cc2_``.
      - Half bits to send after ``start``.
    * - ``shifter_start``
      - Writing 1 starts sending.
+   * - ``shifter_clear``
+     - Writing 1 empties the FIFO and clears ``underrun`` and ``overrun``.
    * - ``shifter_status``
      - ``busy`` (bit 0); ``room`` (bits 8 to 1), words the FIFO can take;
        ``underrun`` (bit 9); ``overrun`` (bit 10).
@@ -184,9 +188,19 @@ which run in Migen's simulator with a 50 MHz processor's clock.
        for exactly the message.
    * - Underrun
      - A message longer than the words written stops, with ``underrun``.
+   * - Overrun
+     - A word written to a full FIFO sets ``overrun``; ``clear`` empties
+       the FIFO and clears it.
+   * - A stopped message
+     - A word written after an underrun is dropped, and after ``clear`` the
+       next message sends exactly its own half bits; ``tx`` is low whenever
+       the shift register is not sending.
    * - Overflow and clear
      - Edges beyond the FIFO's depth set ``overflow``; ``clear`` empties the
        FIFO and clears it.
+   * - A read at the load
+     - A read of ``data`` in any cycle near the one that loads a new entry
+       never takes that entry unread.
 
 Cost on gf180mcu
 ----------------
@@ -218,8 +232,6 @@ Open questions
 
 * Which helpers the chip keeps, once the processor core and its clock are
   chosen (:ref:`usbpd-helpers`), and the depths of both FIFOs.
-* The processor's clock: a whole fraction of it sets the bit rate, and at
-  50 MHz the nearest to 300 kbit/s is 0.4 % fast.
 * Whether the GoodCRC reply needs a hardware helper, which depends on the
   firmware meeting the 195 µs deadline (:ref:`usbpd-goodcrc-deadline`).
 * The firmware that drives the helpers, in C and Rust, which is not
