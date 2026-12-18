@@ -32,6 +32,11 @@ SIGNATURES = [(0, 0), (1, 1), (2, 2), (3, 3), (4, 4), (4, 0), (4, 1), (4, 2), (4
 # (docs/power/poe/sequence.rst, tab-poe-events); no class event gives
 # class 0.
 EVENT_LIMIT = [0, 3, 4, 4, 6, 8]
+# The shortest class event, in milliseconds (docs/power/poe/sequence.rst):
+# an event that ends at the turn-on voltage counts only if it lasted this
+# long, so that the rise to the operating voltage through the class range
+# is not taken for one.
+MIN_EVENT_MS = 6
 
 
 def sample_layout(channels):
@@ -153,7 +158,8 @@ class PdClassifier(LiteXModule):
     class event it shows the signature for the class in ``request`` and the
     event's number (``SIGNATURES``); it counts an event when the voltage
     falls back to the mark range, and shows the mark load there. At the
-    turn-on voltage it turns the isolation switch on and holds the count.
+    turn-on voltage it turns the isolation switch on and holds the count;
+    a class event that ends there counts if it lasted ``MIN_EVENT_MS``.
     Below the reset threshold it forgets everything. ``status`` gives the
     number of class events, the class they assign (the lower of the
     request and ``EVENT_LIMIT``), and the length of the first class event in
@@ -186,27 +192,38 @@ class PdClassifier(LiteXModule):
         powered = Signal()
         was_class = Signal()
         first_ms = Signal(8)
+        event_ms = Signal(8)  # the length of the class event so far
         ms_cycles = max(1, round(clk_freq / 1000))
         prescale = Signal(max=ms_cycles)
         in_class = Signal()
-        self.comb += in_class.eq(above_class & ~powered)
+        ended = Signal()
+        counted = Signal()
+        self.comb += [
+            in_class.eq(above_class & ~powered),
+            ended.eq(was_class & ~in_class),
+            # Back in the mark range, or at the turn-on voltage after a
+            # whole class event.
+            counted.eq(ended & (~above_class | (event_ms >= MIN_EVENT_MS))),
+        ]
 
         self.sync += [
             was_class.eq(in_class),
             If(~above_reset,
-                events.eq(0), powered.eq(0), first_ms.eq(0), prescale.eq(0),
+                events.eq(0), powered.eq(0), first_ms.eq(0), event_ms.eq(0),
+                prescale.eq(0), was_class.eq(0),
             ).Else(
                 If(above_on, powered.eq(1)),
-                # An event ends when the voltage falls back to the mark range.
-                If(was_class & ~above_class & ~powered & (events != MAX_EVENTS),
-                   events.eq(events + 1)),
-                If(in_class & (events == 0),
-                    If(prescale == ms_cycles - 1,
-                        prescale.eq(0),
-                        If(first_ms != 255, first_ms.eq(first_ms + 1)),
-                    ).Else(
-                        prescale.eq(prescale + 1),
-                    ),
+                If(counted & (events != MAX_EVENTS),
+                    events.eq(events + 1),
+                    If(events == 0, first_ms.eq(event_ms)),
+                ),
+                If(~in_class,
+                    event_ms.eq(0), prescale.eq(0),
+                ).Elif(prescale == ms_cycles - 1,
+                    prescale.eq(0),
+                    If(event_ms != 255, event_ms.eq(event_ms + 1)),
+                ).Else(
+                    prescale.eq(prescale + 1),
                 ),
             ),
         ]

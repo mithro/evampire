@@ -227,6 +227,33 @@ def test_the_first_class_event_is_timed(first_ms):
     assert seen["first_ms"] == min(first_ms, 255)
 
 
+@pytest.mark.parametrize("last_ms, counted", ((10, True), (6, True), (5, False), (0, False)))
+def test_a_class_event_that_ends_at_turn_on(last_ms, counted):
+    """docs/power/poe/powered-device.rst: Type 1 and Type 2 equipment may
+    power up straight after its last class event. That event counts if it
+    lasted the shortest class event, 6 ms; a shorter one is the rise to
+    the operating voltage through the class range."""
+    dut = _Bench()
+    pd = dut.ports.pd0
+    pad = dut.pads.classifiers[0]
+    log = {}
+
+    def bench():
+        yield from pd.request.write(1)
+        yield pad.above_reset.eq(1)
+        yield from _settle(5 * MS)
+        yield pad.above_class.eq(1)
+        yield from _settle(last_ms * MS + 3)
+        yield pad.above_on.eq(1)
+        yield from _settle(2 * MS)
+        log["status"] = yield from pd.status.read()
+
+    run_simulation(dut, bench())
+    s = log["status"]
+    assert s & 7 == (1 if counted else 0)
+    assert (s >> 4) & 0xF == (1 if counted else 0)
+
+
 def test_a_reset_forgets_the_events():
     dut = _Bench()
     pd = dut.ports.pd0
