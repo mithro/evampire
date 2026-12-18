@@ -1,11 +1,10 @@
 Power port helpers
 ==================
 
-The power ports have three helpers in the processor's clock: registers that
-hold the latest measurement of each channel, the logic of each port's
-power switch, which trips by itself on a fault or an overcurrent, and the
-start-up sequencer of each Ethernet port that can be a
-:term:`powered device`. They hold only the logic of the
+The power ports have three helpers in the processor's clock. Registers
+hold the latest measurement of each channel; each port's power switch
+trips by itself on a fault or an overcurrent; and each Ethernet port that
+can be a :term:`powered device` has a start-up sequencer. They hold only the logic of the
 :ref:`power negotiation interface <arch-power-negotiation>`: the
 converter that measures, the comparators and the switches are analogue
 circuits outside them. The code is ``rtl/evampire_rtl/power/ports.py``,
@@ -51,7 +50,9 @@ comparator, whatever the processor's clock; the response the switch needs
 is on :doc:`/power/poe/monitoring`. The same signal, after two flip-flops,
 trips the switch, which then stays off after the fault has gone until the
 firmware writes ``clear`` (:numref:`fig-rtl-power-trip`). A fault while
-the switch is off does not trip it.
+the switch is off does not trip it. A fault shorter than a clock cycle
+turns the switch off while it lasts, but the flip-flops may miss it, so it
+may leave no trip and no record.
 
 .. wavedrom::
    :caption: A fault turns the switch off at once and trips it; the switch
@@ -74,7 +75,8 @@ the switch is off does not trip it.
 
 The switch also trips when ``limit_samples`` current samples in a row are
 above ``limit``, which the firmware sets for the port's class or contract;
-a sample at or below the limit starts the count again. The largest limit,
+a sample at or below the limit starts the count again, and the count
+runs only while the switch is enabled. The largest limit,
 4095, never trips, and is the value after reset. ``status`` says whether
 the fault or the limit tripped the switch. The time to trip on an
 overcurrent follows from the sample rate of the current channel:
@@ -115,45 +117,58 @@ Start-up sequencer
 
 ``PdClassifier`` is the state logic of a powered-device controller
 (:doc:`/power/poe/pd-controller`): it answers detection and classification
-before the processor runs (:doc:`/power/poe/startup`). Three comparators
+before the processor runs (:doc:`/power/poe/startup`). Four comparators
 on the port's input voltage drive it: ``above_reset`` (2.81 V to 6.9 V),
-``above_class`` (10.1 V to 14.5 V) and ``above_on`` (the turn-on voltage).
-Each crosses into the processor's clock through two flip-flops. It drives
+``above_class`` (10.1 V to 14.5 V), ``above_class_top`` (the top of the
+class range, 20.5 V) and ``above_on``, which rises at the turn-on voltage
+and, through its hysteresis, falls at the turn-off voltage. Each crosses
+into the processor's clock through two flip-flops. It drives
 ``det_en``, the detection signature; ``cls_en`` and ``sig``, the class
 current regulator and the class signature, 0 to 4; ``mark_en``, the mark
 load; and ``iso_on``, the isolation switch (:numref:`fig-rtl-pd-sequence`).
 
 .. wavedrom::
-   :caption: The sequencer through detection, two class events and
-             turn-on, for a requested class of 6, schematic.
+   :caption: The sequencer through detection, two class events, turn-on
+             and a fall below the turn-off voltage, for a requested class
+             of 6, schematic.
    :name: fig-rtl-pd-sequence
    :alt: Timing diagram. The input goes through detection, class event 1,
-         mark, class event 2, mark and turn-on. det_en is high in detection
-         only. cls_en is high in each class event, with sig 4 in both.
-         mark_en is high in each mark. The event count goes 0, 1, 2 at the
-         end of each class event. iso_on rises at turn-on.
+         mark, class event 2, mark, turn-on, and a fall below the turn-off
+         voltage into the class range. det_en is high in detection only.
+         cls_en is high in each class event, with sig 4 in both. mark_en is
+         high in each mark. The event count goes 0, 1, 2 at the end of each
+         class event. iso_on rises at turn-on. Below the turn-off voltage
+         iso_on falls, the count returns to 0, and cls_en rises again with
+         sig 4.
 
    {"signal": [
-     {"name": "input", "wave": "=.=..=.=.=.=..", "data": ["detection", "class 1", "mark", "class 2", "mark", "on"]},
-     {"name": "det_en", "wave": "1.0..........."},
-     {"name": "cls_en", "wave": "0.1..0.1.0...."},
-     {"name": "sig", "wave": "x.=..x.=.x....", "data": ["4", "4"]},
-     {"name": "mark_en", "wave": "0....1.0.1.0.."},
-     {"name": "events", "wave": "=....=...=....", "data": ["0", "1", "2"]},
-     {"name": "iso_on", "wave": "0..........1.."}
+     {"name": "input", "wave": "=.=..=.=.=.=..=.", "data": ["detection", "class 1", "mark", "class 2", "mark", "on", "off"]},
+     {"name": "det_en", "wave": "1.0............."},
+     {"name": "cls_en", "wave": "0.1..0.1.0....1."},
+     {"name": "sig", "wave": "x.=..x.=.x....=.", "data": ["4", "4", "4"]},
+     {"name": "mark_en", "wave": "0....1.0.1.0...."},
+     {"name": "events", "wave": "=....=...=....=.", "data": ["0", "1", "2", "0"]},
+     {"name": "iso_on", "wave": "0..........1..0."}
    ],
    "config": {"hscale": 1}}
 
-It shows the detection signature until the first class event. In each
-class event it shows the signature for the class in ``request`` and the
-event's number, from :numref:`tab-poe-request`. It counts an event when the
-voltage falls back to the mark range, and shows the mark load there. At the
-turn-on voltage it turns the isolation switch on and keeps the count until
-the voltage falls below the reset threshold, where it forgets everything.
-Type 1 and Type 2 equipment may power up straight after its last class
-event (:doc:`/power/poe/powered-device`); that event counts if it lasted
-6 ms, the shortest class event (:doc:`/power/poe/sequence`), so that the
-rise through the class range to the operating voltage is not counted.
+It shows the detection signature from 0 V until the first class event,
+since the detection range starts at 2.7 V, below the highest reset
+threshold. In each class event it shows the signature for the class in
+``request`` and the event's number, from :numref:`tab-poe-request`, with
+the class current regulator off above the class range. Between events it
+shows the mark load. At the turn-on voltage it turns the isolation switch
+on and keeps the count. Below the turn-off voltage, or below the reset
+threshold, it turns the switch off and forgets the count, as in idle
+(:doc:`/power/poe/powered-device`).
+
+An event counts when it ends, back in the mark range or at the turn-on
+voltage, since Type 1 and Type 2 equipment may power up straight after its
+last class event (:doc:`/power/poe/powered-device`). It must have lasted
+3 ms, half the shortest class event of 6 ms (:doc:`/power/poe/sequence`).
+An event of 6 ms then counts with margin for the comparators and the
+clock, while a glitch, or the rise through the class range to the
+operating voltage, does not.
 
 ``status`` gives the firmware what the sequencer learnt. ``assigned`` is
 the lower of the request and the highest class that the number of events
@@ -256,16 +271,34 @@ tests use a 10 kHz clock, so that a millisecond is ten cycles.
    * - The first event's length
      - 6, 30, 75, 88, 105 and 300 ms read as themselves, up to 255.
    * - An event ending at turn-on
-     - An event of 6 ms or more that ends at the turn-on voltage counts;
-       one of 5 ms or less does not.
+     - An event of 10 ms, 5.8 ms or 3.3 ms that ends at the turn-on
+       voltage counts; one of 2.7 ms or one clock does not.
+   * - A glitch
+     - Rises of one clock into the class range during a mark event are not
+       counted.
+   * - A request above 8
+     - Requests of 9, 12 and 15 show the signatures of class 8 and are
+       assigned class 8.
+   * - Detection below the reset threshold
+     - The detection signature is shown at 0 V.
+   * - The class range's top
+     - The class current regulator turns off above the class range.
+   * - Turn-off
+     - A fall below the turn-off voltage turns the isolation switch off
+       and forgets the count.
    * - A reset
      - A fall below the reset threshold forgets the events and shows the
        detection signature again.
+   * - The sample count
+     - ``measure_count`` wraps after 65 535.
+   * - Clear and the limit while off
+     - Writing 0 to ``clear`` clears nothing; current samples above the
+       limit do not trip a switch that is off.
 
 Cost on gf180mcu
 ----------------
 
-The helpers hold no memory. They add 327 flip-flops and about 0.043 mm²
+The helpers hold no memory. They add 331 flip-flops and about 0.043 mm²
 of logic to each core (:doc:`resources`). The sequencer's signatures and
 class limits are comparisons, not tables, so that synthesis builds them
 from logic rather than read-only memories.
@@ -304,3 +337,9 @@ Open questions
   negotiate (:doc:`/power/poe/startup`).
 * Whether to build Autoclass, which drops to class signature 0 during the
   first class event (:doc:`/power/poe/powered-device`).
+* How fast the input falls through the class range after the power is
+  removed: a fall that takes 3 ms or more counts as a class event, which
+  stays counted if the next detection does not go below the reset
+  threshold.
+* Whether the comparators need a digital filter as well as their
+  hysteresis, against a dip out of the class range during a class event.
