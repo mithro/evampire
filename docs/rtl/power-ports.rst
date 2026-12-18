@@ -120,8 +120,8 @@ Start-up sequencer
 before the processor runs (:doc:`/power/poe/startup`). Four comparators
 on the port's input voltage drive it: ``above_reset`` (2.81 V to 6.9 V),
 ``above_class`` (10.1 V to 14.5 V), ``above_class_top`` (the top of the
-class range, 20.5 V) and ``above_on``, which rises at the turn-on voltage
-and, through its hysteresis, falls at the turn-off voltage. Each crosses
+class range, 20.5 V) and ``above_on``. The last rises at the turn-on
+voltage and, through its hysteresis, falls at the turn-off voltage. Each crosses
 into the processor's clock through two flip-flops. It drives
 ``det_en``, the detection signature; ``cls_en`` and ``sig``, the class
 current regulator and the class signature, 0 to 4; ``mark_en``, the mark
@@ -162,13 +162,22 @@ on and keeps the count. Below the turn-off voltage, or below the reset
 threshold, it turns the switch off and forgets the count, as in idle
 (:doc:`/power/poe/powered-device`).
 
-An event counts when it ends, back in the mark range or at the turn-on
-voltage, since Type 1 and Type 2 equipment may power up straight after its
-last class event (:doc:`/power/poe/powered-device`). It must have lasted
-3 ms, half the shortest class event of 6 ms (:doc:`/power/poe/sequence`).
-An event of 6 ms then counts with margin for the comparators and the
-clock, while a glitch, or the rise through the class range to the
-operating voltage, does not.
+A class event is the time in the class range, between ``above_class``
+and ``above_class_top``. It counts when it ends if it lasted 3 ms, half the
+shortest class event of 6 ms (:doc:`/power/poe/sequence`), so that an
+event of 6 ms counts with margin for the comparators and the clock, while
+a glitch does not.
+
+An event that ends back in the mark range always counts. One that ends by
+rising out of the class range, towards the turn-on voltage, counts only if
+it is the first. Equipment that issues one class event may power up
+straight after it (:doc:`/power/poe/powered-device`); with two or more,
+the last class event is followed by a mark event (:numref:`fig-poe-states`).
+So however slowly the voltage rises from the last mark event to the
+turn-on voltage, it adds no event and cannot raise the assigned class. At
+worst, a slow rise with no classification at all counts as one event,
+which assigns at most class 3, 13 W, the same power as class 0
+at the powered device (:numref:`tab-poe-classes`).
 
 ``status`` gives the firmware what the sequencer learnt. ``assigned`` is
 the lower of the request and the highest class that the number of events
@@ -285,7 +294,17 @@ tests use a 10 kHz clock, so that a millisecond is ten cycles.
      - The class current regulator turns off above the class range.
    * - Turn-off
      - A fall below the turn-off voltage turns the isolation switch off
-       and forgets the count.
+       and forgets the count and ``first_ms``.
+   * - A slow rise to turn-on
+     - After four class events, a rise of 1, 4 or 8 ms through the class
+       range to the turn-on voltage adds no event, and class 6 stays
+       assigned for a request of 8.
+   * - A sag above the class range
+     - A fall below the turn-off voltage that stays above the class range
+       counts no class event when the voltage recovers.
+   * - The limit count while off
+     - Disabling the switch forgets the count of samples above the
+       limit.
    * - A reset
      - A fall below the reset threshold forgets the events and shows the
        detection signature again.
@@ -338,8 +357,12 @@ Open questions
 * Whether to build Autoclass, which drops to class signature 0 during the
   first class event (:doc:`/power/poe/powered-device`).
 * How fast the input falls through the class range after the power is
-  removed: a fall that takes 3 ms or more counts as a class event, which
-  stays counted if the next detection does not go below the reset
-  threshold.
+  removed. A fall that takes 3 ms or more counts as a class event, which
+  stays counted until the voltage falls below the reset threshold; until
+  then the sequencer shows the mark load, not the detection signature, so
+  a detection that stays above the reset threshold fails.
 * Whether the comparators need a digital filter as well as their
-  hysteresis, against a dip out of the class range during a class event.
+  hysteresis. A dip out of the class range during a class event splits it
+  in two: the count rises by one, and ``first_ms`` holds the length of the
+  first part only, so that the firmware can take Type 3 or Type 4
+  equipment for Type 1 or Type 2.
