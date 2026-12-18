@@ -162,8 +162,10 @@ on and keeps the count. Below the turn-off voltage, or below the reset
 threshold, it turns the switch off and forgets the count, as in idle
 (:doc:`/power/poe/powered-device`).
 
-A class event is the time in the class range, between ``above_class``
-and ``above_class_top``. It counts when it ends if it lasted 3 ms, half the
+A class event lasts from the rise above the class threshold to the fall
+back below it, or to the turn-on voltage. Time above the class range
+neither ends it nor counts towards its length, so a spike above the range
+does not split it. It counts when it ends if it lasted 3 ms, half the
 shortest class event of 6 ms (:doc:`/power/poe/sequence`), so that an
 event of 6 ms counts with margin for the comparators and the clock, while
 a glitch does not.
@@ -172,7 +174,8 @@ An event that ends back in the mark range always counts. One that ends by
 rising out of the class range, towards the turn-on voltage, counts only if
 it is the first. Equipment that issues one class event may power up
 straight after it (:doc:`/power/poe/powered-device`); with two or more,
-the last class event is followed by a mark event (:numref:`fig-poe-states`).
+the last class event is followed by a mark event (:numref:`fig-poe-states`,
+:numref:`tab-poe-step-times`).
 So however slowly the voltage rises from the last mark event to the
 turn-on voltage, it adds no event and cannot raise the assigned class. At
 worst, a slow rise with no classification at all counts as one event,
@@ -299,6 +302,11 @@ tests use a 10 kHz clock, so that a millisecond is ten cycles.
      - After four class events, a rise of 1, 4 or 8 ms through the class
        range to the turn-on voltage adds no event, and class 6 stays
        assigned for a request of 8.
+   * - A spike above the class range
+     - A spike of one clock above the class range, 40 ms into a first
+       class event of 90 ms or 10 ms into a second of 12 ms, neither
+       splits nor loses the event: two events, class 4, and the first
+       event's whole length.
    * - A sag above the class range
      - A fall below the turn-off voltage that stays above the class range
        counts no class event when the voltage recovers.
