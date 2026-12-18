@@ -67,7 +67,8 @@ def test_a_fault_turns_the_switch_off_at_once_and_trips_it():
     log = {}
 
     def bench():
-        yield from sw.enable.write(1)
+        for i in range(PORTS):
+            yield from getattr(dut.ports, f"switch{i}").enable.write(1)
         yield from _settle()
         log["on"] = yield pad.on
         yield pad.fault.eq(1)
@@ -92,7 +93,7 @@ def test_a_fault_turns_the_switch_off_at_once_and_trips_it():
     # status: on, fault, by_fault, by_limit.
     assert log["status"] == 0b0100
     assert log["cleared"] == 1
-    assert log["others"] == [0, 0]
+    assert log["others"] == [1, 1]
 
 
 def test_a_fault_while_off_does_not_trip():
@@ -227,12 +228,15 @@ def test_the_first_class_event_is_timed(first_ms):
     assert seen["first_ms"] == min(first_ms, 255)
 
 
-@pytest.mark.parametrize("last_ms, counted", ((10, True), (6, True), (5, False), (0, False)))
-def test_a_class_event_that_ends_at_turn_on(last_ms, counted):
+@pytest.mark.parametrize("cycles, counted", ((10 * MS, True), (6 * MS - 2, True),
+                                            (3 * MS + 3, True), (3 * MS - 3, False),
+                                            (1, False)))
+def test_a_class_event_that_ends_at_turn_on(cycles, counted):
     """docs/power/poe/powered-device.rst: Type 1 and Type 2 equipment may
     power up straight after its last class event. That event counts if it
-    lasted the shortest class event, 6 ms; a shorter one is the rise to
-    the operating voltage through the class range."""
+    lasted 3 ms, half the shortest class event, so that one a little
+    shorter than 6 ms still counts; a shorter one is the rise to the
+    operating voltage through the class range."""
     dut = _Bench()
     pd = dut.ports.pd0
     pad = dut.pads.classifiers[0]
@@ -243,7 +247,7 @@ def test_a_class_event_that_ends_at_turn_on(last_ms, counted):
         yield pad.above_reset.eq(1)
         yield from _settle(5 * MS)
         yield pad.above_class.eq(1)
-        yield from _settle(last_ms * MS + 3)
+        yield from _settle(cycles)
         yield pad.above_on.eq(1)
         yield from _settle(2 * MS)
         log["status"] = yield from pd.status.read()
@@ -264,9 +268,9 @@ def test_a_reset_forgets_the_events():
         yield pad.above_reset.eq(1)
         for _ in range(2):
             yield pad.above_class.eq(1)
-            yield from _settle(20)
+            yield from _settle(4 * MS)
             yield pad.above_class.eq(0)
-            yield from _settle(20)
+            yield from _settle(4 * MS)
         log["before"] = (yield from pd.status.read()) & 7
         yield pad.above_reset.eq(0)
         yield from _settle()
@@ -279,3 +283,157 @@ def test_a_reset_forgets_the_events():
     assert log["before"] == 2
     assert log["after"] == 0
     assert log["det"] == 1
+
+
+def test_the_sample_count_wraps():
+    """``measure_count`` wraps after 65 535 samples rather than stopping."""
+    dut = _Bench()
+    log = {}
+
+    def bench():
+        yield dut.pads.samples.valid.eq(1)
+        for _ in range(65536 + 3):
+            yield
+        yield dut.pads.samples.valid.eq(0)
+        yield from _settle()
+        log["count"] = yield from dut.ports.measure.count.read()
+
+    run_simulation(dut, bench())
+    assert log["count"] == 3
+
+
+def test_writing_0_to_clear_does_not_clear():
+    dut = _Bench()
+    sw = dut.ports.switch0
+    log = {}
+
+    def bench():
+        yield from sw.enable.write(1)
+        yield dut.pads.switches[0].fault.eq(1)
+        yield from _settle()
+        yield dut.pads.switches[0].fault.eq(0)
+        yield from _settle()
+        yield from sw.clear.write(0)
+        yield from _settle()
+        log["after 0"] = yield dut.pads.switches[0].on
+        yield from sw.clear.write(1)
+        yield from _settle()
+        log["after 1"] = yield dut.pads.switches[0].on
+
+    run_simulation(dut, bench())
+    assert log == {"after 0": 0, "after 1": 1}
+
+
+def test_the_current_limit_does_not_trip_a_switch_that_is_off():
+    dut = _Bench()
+    sw = dut.ports.switch0
+    log = {}
+
+    def bench():
+        yield from sw.limit.write(10)
+        for _ in range(3):
+            yield from _sample(dut.pads, 1, 20)
+        yield from sw.enable.write(1)
+        yield from _settle()
+        log["on"] = yield dut.pads.switches[0].on
+        log["status"] = yield from sw.status.read()
+
+    run_simulation(dut, bench())
+    assert log["on"] == 1
+    assert log["status"] == 0b0001
+
+
+def _pd_bench():
+    dut = _Bench()
+    return dut, dut.ports.pd0, dut.pads.classifiers[0]
+
+
+def test_the_detection_signature_is_shown_below_the_reset_threshold():
+    """docs/power/poe/powered-device.rst: the detection range starts at
+    2.7 V, below the highest reset threshold, 6.9 V."""
+    dut, pd, pad = _pd_bench()
+    log = {}
+
+    def bench():
+        yield from _settle()
+        log["det"] = yield pad.det_en
+
+    run_simulation(dut, bench())
+    assert log["det"] == 1
+
+
+def test_a_fall_below_the_turn_off_voltage_turns_the_switch_off():
+    """docs/power/poe/powered-device.rst (fig-poe-pd-states): from powered,
+    a fall below the turn-off voltage returns to idle."""
+    dut, pd, pad = _pd_bench()
+    log = {}
+
+    def bench():
+        yield pad.above_reset.eq(1)
+        yield pad.above_class.eq(1)
+        yield from _settle(10 * MS)
+        yield pad.above_class.eq(0)
+        yield from _settle(8 * MS)
+        yield pad.above_class.eq(1)
+        yield pad.above_on.eq(1)
+        yield from _settle(2 * MS)
+        log["on"] = yield pad.iso_on
+        log["before"] = (yield from pd.status.read()) & 0xF
+        # Below the turn-off voltage, still above the class range.
+        yield pad.above_on.eq(0)
+        yield from _settle(4)
+        log["off"] = yield pad.iso_on
+        log["after"] = (yield from pd.status.read()) & 0xF
+
+    run_simulation(dut, bench())
+    assert log["on"] == 1
+    assert log["before"] == 0b1001    # powered, one event
+    assert log["off"] == 0
+    assert log["after"] == 0
+
+
+def test_the_class_regulator_is_off_above_the_class_range():
+    """docs/power/poe/pd-controller.rst: the class current regulator is off
+    above the class range."""
+    dut, pd, pad = _pd_bench()
+    log = {}
+
+    def bench():
+        yield pad.above_reset.eq(1)
+        yield pad.above_class.eq(1)
+        yield from _settle(2 * MS)
+        log["in range"] = yield pad.cls_en
+        yield pad.above_class_top.eq(1)
+        yield from _settle(4)
+        log["above"] = yield pad.cls_en
+
+    run_simulation(dut, bench())
+    assert log == {"in range": 1, "above": 0}
+
+
+def test_a_glitch_into_the_class_range_is_not_an_event():
+    dut, pd, pad = _pd_bench()
+    log = {}
+
+    def bench():
+        yield pad.above_reset.eq(1)
+        yield pad.above_class.eq(1)
+        yield from _settle(10 * MS)
+        yield pad.above_class.eq(0)
+        yield from _settle(4 * MS)
+        for _ in range(3):
+            yield pad.above_class.eq(1)
+            yield
+            yield pad.above_class.eq(0)
+            yield from _settle(2 * MS)
+        log["events"] = (yield from pd.status.read()) & 7
+
+    run_simulation(dut, bench())
+    assert log["events"] == 1
+
+
+@pytest.mark.parametrize("request_value", (9, 12, 15))
+def test_a_request_above_8_requests_8(request_value):
+    seen = _pd_run(request_value, 5)
+    assert seen["sig"] == [(1, 4), (1, 4), (1, 3), (1, 3), (1, 3)]
+    assert seen["assigned"] == 8

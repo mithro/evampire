@@ -32,11 +32,12 @@ SIGNATURES = [(0, 0), (1, 1), (2, 2), (3, 3), (4, 4), (4, 0), (4, 1), (4, 2), (4
 # (docs/power/poe/sequence.rst, tab-poe-events); no class event gives
 # class 0.
 EVENT_LIMIT = [0, 3, 4, 4, 6, 8]
-# The shortest class event, in milliseconds (docs/power/poe/sequence.rst):
-# an event that ends at the turn-on voltage counts only if it lasted this
-# long, so that the rise to the operating voltage through the class range
-# is not taken for one.
-MIN_EVENT_MS = 6
+# The shortest time above the class threshold, in milliseconds, that
+# counts as a class event: half the shortest class event, 6 ms
+# (docs/power/poe/sequence.rst), so that an event of 6 ms counts with
+# margin, while a glitch, or the rise through the class range to the
+# operating voltage, does not.
+MIN_EVENT_MS = 3
 
 
 def sample_layout(channels):
@@ -75,8 +76,10 @@ class PowerSwitch(LiteXModule):
     ``fault`` is the fast fault comparator's output, which turns the switch
     off through gates alone, with no clock, and then trips it. The switch
     also trips when ``limit_samples`` current samples in a row are above
-    ``limit``. Once tripped it stays off until the firmware writes
-    ``clear``; ``status`` says which trip it was.
+    ``limit``. Neither trips the switch while ``enable`` is low. Once
+    tripped it stays off until the firmware writes ``clear``; ``status``
+    says which trip it was. A fault shorter than a clock cycle turns the
+    switch off while it lasts, but may not trip it.
 
     ``current`` is the stream of samples and ``channel`` the channel of
     this port's current.
@@ -123,9 +126,13 @@ class PowerSwitch(LiteXModule):
                 by_fault.eq(0), by_limit.eq(0), over.eq(0),
             ).Else(
                 If(fault_now & self.enable.storage, by_fault.eq(1)),
-                If(sample,
+                # The count stops mattering once the switch trips, at 255
+                # at the latest, so it needs no limit of its own.
+                If(~self.enable.storage,
+                    over.eq(0),
+                ).Elif(sample,
                     If(above,
-                        If(over != 255, over.eq(over + 1)),
+                        over.eq(over + 1),
                         If(over + 1 >= self.limit_samples.storage, by_limit.eq(1)),
                     ).Else(
                         over.eq(0),
@@ -140,12 +147,14 @@ def classifier_layout():
 
     Inputs, from comparators on the port's input voltage: ``above_reset``
     (above the reset threshold, 2.81 V to 6.9 V), ``above_class`` (above the
-    class event threshold, 10.1 V to 14.5 V) and ``above_on`` (above the
-    turn-on voltage). Outputs: ``det_en`` (the detection signature),
+    class event threshold, 10.1 V to 14.5 V), ``above_class_top`` (above
+    the top of the class range, 20.5 V) and ``above_on`` (high above the
+    turn-on voltage, low again below the turn-off voltage: one comparator
+    with hysteresis). Outputs: ``det_en`` (the detection signature),
     ``cls_en`` and ``sig`` (the class current regulator and the class
     signature, 0 to 4, it draws), ``mark_en`` (the mark load) and ``iso_on``
     (the isolation switch)."""
-    return [("above_reset", 1), ("above_class", 1), ("above_on", 1),
+    return [("above_reset", 1), ("above_class", 1), ("above_class_top", 1), ("above_on", 1),
             ("det_en", 1), ("cls_en", 1), ("sig", 3), ("mark_en", 1), ("iso_on", 1)]
 
 
@@ -156,11 +165,13 @@ class PdClassifier(LiteXModule):
 
     It shows the detection signature until the first class event. In each
     class event it shows the signature for the class in ``request`` and the
-    event's number (``SIGNATURES``); it counts an event when the voltage
-    falls back to the mark range, and shows the mark load there. At the
-    turn-on voltage it turns the isolation switch on and holds the count;
-    a class event that ends there counts if it lasted ``MIN_EVENT_MS``.
-    Below the reset threshold it forgets everything. ``status`` gives the
+    event's number (``SIGNATURES``), with the class current regulator off
+    above the class range. An event counts when it ends, back in the mark
+    range or at the turn-on voltage, if it lasted ``MIN_EVENT_MS``; the
+    sequencer shows the mark load between events. At the turn-on voltage it
+    turns the isolation switch on and holds the count. Below the turn-off
+    voltage, or below the reset threshold, it turns the switch off and
+    forgets everything, as in idle. ``status`` gives the
     number of class events, the class they assign (the lower of the
     request and ``EVENT_LIMIT``), and the length of the first class event in
     milliseconds, from which the firmware can tell the type of the power
@@ -181,10 +192,12 @@ class PdClassifier(LiteXModule):
 
         above_reset = Signal()
         above_class = Signal()
+        above_top = Signal()
         above_on = Signal()
         self.specials += [
             MultiReg(pads.above_reset, above_reset),
             MultiReg(pads.above_class, above_class),
+            MultiReg(pads.above_class_top, above_top),
             MultiReg(pads.above_on, above_on),
         ]
 
@@ -196,19 +209,21 @@ class PdClassifier(LiteXModule):
         ms_cycles = max(1, round(clk_freq / 1000))
         prescale = Signal(max=ms_cycles)
         in_class = Signal()
-        ended = Signal()
         counted = Signal()
+        idle = Signal()
         self.comb += [
             in_class.eq(above_class & ~powered),
-            ended.eq(was_class & ~in_class),
-            # Back in the mark range, or at the turn-on voltage after a
-            # whole class event.
-            counted.eq(ended & (~above_class | (event_ms >= MIN_EVENT_MS))),
+            # A class event ends back in the mark range or at the turn-on
+            # voltage.
+            counted.eq(was_class & ~in_class & (event_ms >= MIN_EVENT_MS)),
+            # Below the reset threshold, or below the turn-off voltage once
+            # on.
+            idle.eq(~above_reset | (powered & ~above_on)),
         ]
 
         self.sync += [
             was_class.eq(in_class),
-            If(~above_reset,
+            If(idle,
                 events.eq(0), powered.eq(0), first_ms.eq(0), event_ms.eq(0),
                 prescale.eq(0), was_class.eq(0),
             ).Else(
@@ -243,8 +258,8 @@ class PdClassifier(LiteXModule):
             limit.eq(Mux(events >= 5, 8, Mux(events == 4, 6, Mux(events >= 2, 4,
                      Mux(events == 1, 3, 0))))),
             assigned.eq(Mux(request_now < limit, request_now, limit)),
-            pads.det_en.eq(above_reset & ~above_class & (events == 0) & ~powered),
-            pads.cls_en.eq(in_class),
+            pads.det_en.eq(~above_class & (events == 0) & ~powered),
+            pads.cls_en.eq(in_class & ~above_top),
             pads.sig.eq(Mux(events < 2, first, later)),
             pads.mark_en.eq(above_reset & ~above_class & (events != 0) & ~powered),
             pads.iso_on.eq(powered),

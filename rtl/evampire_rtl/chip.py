@@ -95,6 +95,7 @@ _IO = [
     ("poe_pd", i,
         Subsignal("above_reset", Pins(1)),
         Subsignal("above_class", Pins(1)),
+        Subsignal("above_class_top", Pins(1)),
         Subsignal("above_on", Pins(1)),
         Subsignal("det_en", Pins(1)),
         Subsignal("cls_en", Pins(1)),
