@@ -520,3 +520,40 @@ def test_disabling_the_switch_forgets_the_count_above_the_limit():
 
     run_simulation(dut, bench())
     assert log["on"] == 1
+
+
+@pytest.mark.parametrize("event, spike_ms, length_ms", ((0, 40, 90), (1, 10, 12)))
+def test_a_spike_above_the_class_range_does_not_split_an_event(event, spike_ms, length_ms):
+    """A one-clock spike above the top of the class range, in the first
+    class event or near the end of the second, neither splits the event
+    nor loses it: two events assign class 4 for a request of 8, and the
+    first event's length is read whole."""
+    dut, pd, pad = _pd_bench()
+    log = {}
+
+    def bench():
+        yield from pd.request.write(8)
+        yield pad.above_reset.eq(1)
+        for n in range(2):
+            ms = 90 if n == 0 else 12
+            yield pad.above_class.eq(1)
+            if n == event:
+                yield from _settle(spike_ms * MS)
+                yield pad.above_class_top.eq(1)
+                yield
+                yield pad.above_class_top.eq(0)
+                yield from _settle((ms - spike_ms) * MS)
+            else:
+                yield from _settle(ms * MS)
+            yield pad.above_class.eq(0)
+            yield from _settle(8 * MS)
+        yield pad.above_class.eq(1)
+        yield pad.above_on.eq(1)
+        yield from _settle(2 * MS)
+        log["status"] = yield from pd.status.read()
+
+    run_simulation(dut, bench())
+    s = log["status"]
+    assert s & 7 == 2
+    assert (s >> 4) & 0xF == 4
+    assert (s >> 8) & 0xFF in (89, 90)

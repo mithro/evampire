@@ -165,8 +165,10 @@ class PdClassifier(LiteXModule):
 
     It shows the detection signature until the first class event. In each
     class event it shows the signature for the class in ``request`` and the
-    event's number (``SIGNATURES``); time above the class range is not
-    part of a class event. An event counts when it ends, if it lasted
+    event's number (``SIGNATURES``), with the class current regulator off
+    above the class range. Time above the range neither ends a class event
+    nor counts towards its length, so that a spike above the range does
+    not split one. An event counts when it ends, if it lasted
     ``MIN_EVENT_MS``: always when the voltage falls back to the mark range,
     but when it rises out of the class range, towards the turn-on voltage,
     only if it is the first. Only equipment that issues a single class
@@ -216,7 +218,7 @@ class PdClassifier(LiteXModule):
         counted = Signal()
         idle = Signal()
         self.comb += [
-            in_class.eq(above_class & ~above_top & ~powered),
+            in_class.eq(above_class & ~powered),
             # A class event ends back in the mark range, or, if it is the
             # first, above the class range on the way to the turn-on
             # voltage.
@@ -240,6 +242,8 @@ class PdClassifier(LiteXModule):
                 ),
                 If(~in_class,
                     event_ms.eq(0), prescale.eq(0),
+                ).Elif(above_top,
+                    # Above the class range: the count waits.
                 ).Elif(prescale == ms_cycles - 1,
                     prescale.eq(0),
                     If(event_ms != 255, event_ms.eq(event_ms + 1)),
@@ -265,7 +269,7 @@ class PdClassifier(LiteXModule):
                      Mux(events == 1, 3, 0))))),
             assigned.eq(Mux(request_now < limit, request_now, limit)),
             pads.det_en.eq(~above_class & (events == 0) & ~powered),
-            pads.cls_en.eq(in_class),
+            pads.cls_en.eq(in_class & ~above_top),
             pads.sig.eq(Mux(events < 2, first, later)),
             pads.mark_en.eq(above_reset & ~above_class & (events != 0) & ~powered),
             pads.iso_on.eq(powered),
