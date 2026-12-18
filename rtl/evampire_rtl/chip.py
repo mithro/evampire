@@ -20,7 +20,8 @@ from litex.build.io import CRG
 from litex.soc.integration.builder import Builder
 
 from evampire_rtl import deps
-from evampire_rtl.soc import CC_LINES, CPU_TYPES, EvampireSoC, cc_pins, ethernet_pins
+from evampire_rtl.soc import (CC_LINES, CPU_TYPES, PD_PORTS, POWER_PORTS, EvampireSoC,
+                              cc_pins, ethernet_pins, power_pins)
 
 # The system clock frequency the chip is built for. The processor's clock is
 # not decided (see docs/requirements.rst); this value only sets the BIOS's
@@ -73,6 +74,34 @@ _IO = [
         Subsignal("tx", Pins(1)),
         Subsignal("tx_en", Pins(1)),
     ) for i in range(1, CC_LINES + 1)
+] + [
+    # The measurements, from the analogue-to-digital converter: a sample
+    # and its channel, taken while valid (evampire_rtl.power.ports).
+    ("adc", 0,
+        Subsignal("valid", Pins(1)),
+        Subsignal("channel", Pins(3)),
+        Subsignal("data", Pins(12)),
+    ),
+] + [
+    # Each power port's switch, and its fast fault comparator.
+    ("power_switch", i,
+        Subsignal("on", Pins(1)),
+        Subsignal("fault", Pins(1)),
+    ) for i in range(POWER_PORTS)
+] + [
+    # The start-up sequencer of each Ethernet port that can be a powered
+    # device: its voltage comparators, and the signatures and switch it
+    # drives.
+    ("poe_pd", i,
+        Subsignal("above_reset", Pins(1)),
+        Subsignal("above_class", Pins(1)),
+        Subsignal("above_on", Pins(1)),
+        Subsignal("det_en", Pins(1)),
+        Subsignal("cls_en", Pins(1)),
+        Subsignal("sig", Pins(3)),
+        Subsignal("mark_en", Pins(1)),
+        Subsignal("iso_on", Pins(1)),
+    ) for i in range(PD_PORTS)
 ]
 
 TOP_NAME = "evampire"
@@ -144,7 +173,8 @@ def build(build_dir, cpu_type=CPU_TYPES[0]):
         cpu_type     = cpu_type,
         sram_macros  = True,
         ethernet_pads = ethernet_pins(platform),
-        cc_pads      = cc_pins(platform))
+        cc_pads      = cc_pins(platform),
+        power_pads   = power_pins(platform))
     builder = Builder(soc, output_dir=str(pathlib.Path(build_dir).resolve()))
     builder.build(build_name=TOP_NAME, run=False)
     gateware = pathlib.Path(builder.gateware_dir).resolve()
