@@ -78,7 +78,10 @@ For each frame it:
 
 These steps take three clocks, so that each fits the 125 MHz clock on
 gf180mcu: one to choose the port and follow the frame, one to check and
-pack its bytes, and one to write them into the crossing. The bytes cross
+pack its bytes, and one to write them into the crossing. The length checks
+are registers kept with the byte count, and the checksum is compared in
+the third clock, when the CRC register holds the value after the frame's
+last byte. The bytes cross
 to the processor's clock three at a time, through a Gray-coded buffer of
 16 entries, the last word with the verdict. The buffer holds at most 15,
 so that the entry it writes next is always free and is written without
