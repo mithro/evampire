@@ -21,11 +21,11 @@
 <text x="72" y="47.0" text-anchor="end">vexriscv</text>
 <rect x="80.0" y="30" width="34.4" height="26" fill="#4e79a7"/>
 <rect x="114.4" y="30" width="240.6" height="26" fill="#f28e2b"/>
-<rect x="355.0" y="30" width="0.3" height="26" fill="#bab0ac"/>
-<text x="361.3" y="47.0">3.7</text>
+<rect x="355.1" y="30" width="0.3" height="26" fill="#bab0ac"/>
+<text x="361.4" y="47.0">3.7</text>
 <text x="72" y="89.0" text-anchor="end">serv</text>
-<rect x="80.0" y="72" width="27.9" height="26" fill="#4e79a7"/>
-<rect x="107.9" y="72" width="241.3" height="26" fill="#f28e2b"/>
+<rect x="80.0" y="72" width="28.0" height="26" fill="#4e79a7"/>
+<rect x="108.0" y="72" width="241.3" height="26" fill="#f28e2b"/>
 <rect x="349.2" y="72" width="0.3" height="26" fill="#bab0ac"/>
 <text x="355.5" y="89.0">3.6</text>
 <text x="72" y="131.0" text-anchor="end">picorv32</text>
