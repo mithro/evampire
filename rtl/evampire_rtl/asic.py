@@ -210,7 +210,12 @@ def config(top, sources, macro_names, cpu_type=None):
         "SIGNOFF_SDC_FILE": "dir::evampire.sdc",
         "FP_SIZING": "absolute",
         "DIE_AREA": [0, 0, DIE[0], DIE[1]],
-        "PL_TARGET_DENSITY_PCT": 40,
+        # Cells packed to 65 % rather than 40 %: on the 3.2 mm block at 40 %
+        # every run missed 125 MHz on a different few paths, mostly wire
+        # (VexRiscv at 119.5 MHz with the CC helpers), and long Metal2 runs
+        # broke the antenna rule. At 65 % VexRiscv reached 131.8 MHz and
+        # PicoRV32 136.4 MHz, both clean.
+        "PL_TARGET_DENSITY_PCT": 65,
         # Repair setup timing after clock-tree synthesis to 0.3 ns, not
         # 0.05 ns, beyond the limit: on the 3.2 mm block the routed wires
         # took PicoRV32's 125 MHz paths up to 0.29 ns over at the typical
@@ -256,16 +261,18 @@ def config(top, sources, macro_names, cpu_type=None):
         # three: on the 3.2 mm block three passes took SERV from 88
         # violations to 10, 3, and left 2.
         "DRT_ANTENNA_REPAIR_ITERS": 6,
-        # Diodes beside the sinks of nets longer than 300 µm, placed before
-        # routing: without them a net or two was always left, on SERV
+        # Diodes beside the sinks of nets longer than 200 µm, placed before
+        # routing: without them a net or two was always left, such as SERV's
         # cpu_tx_length1[0] at 1.09 times the limit, a straight Metal2 run
         # to one flip-flop that six repair passes, a 60 % or 80 % repair
         # margin after global routing, or jumpers alone did not fix (the
-        # diodes those repairs add join the net above Metal2). They come to
-        # about 9 000 diodes on SERV and 11 000 on VexRiscv, about 0.05 mm²;
-        # at 90 µm they came to 48 500.
+        # diodes those repairs add join the net above Metal2). At 300 µm one
+        # net of VexRiscv was still left at 65 % density, a register of the
+        # processor's clock to its synchroniser. At 200 µm they come to
+        # about 20 000 diodes on VexRiscv and 22 500 on PicoRV32, about
+        # 0.1 mm².
         "RUN_HEURISTIC_DIODE_INSERTION": True,
-        "HEURISTIC_ANTENNA_THRESHOLD": 300,
+        "HEURISTIC_ANTENNA_THRESHOLD": 200,
         # Sign-off DRC is KLayout's, the deck the wafer.space precheck runs.
         # Magic's deck flags about 20 000 shapes inside the foundry's SRAM
         # macros that KLayout's passes, and takes 12 minutes to do so.
