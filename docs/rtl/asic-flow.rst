@@ -45,7 +45,7 @@ Netgen [RTL-NETGEN]_ compares it with the netlist.
 
 ``make -C rtl asic`` needs Docker, and downloads the image (about 11 GB)
 the first time. On a workstation with 88 threads, running all three
-cores at once, each core took between 102 minutes (PicoRV32) and 103
+cores at once, each core took between 89 minutes (SERV) and 125
 minutes (VexRiscv). Of that, 35 to 45 minutes is the design-rule check,
 and about 40 minutes the two timing repairs, after the clock tree and
 after global routing.
