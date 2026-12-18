@@ -53,7 +53,8 @@ names.
    * - ``evampire_rtl/power/``
      - The timing helpers of each CC line of the USB Type-C port, and a
        model of a USB Power Delivery packet on the line
-       (:doc:`cc-helpers`).
+       (:doc:`cc-helpers`); the measurements, the power switches and the
+       Power over Ethernet start-up sequencer (:doc:`power-ports`).
    * - ``firmware/``, ``evampire_rtl/firmware.py``
      - The firmware, in C and in Rust, and its build (:doc:`firmware`).
    * - ``evampire_rtl/sram.py``
@@ -216,6 +217,7 @@ Open questions
    ethernet
    processor-frames
    cc-helpers
+   power-ports
    firmware
    resources
    fpga

@@ -1,0 +1,26 @@
+digraph power_ports {
+  layout=neato;
+  splines=false;
+  node [shape=box, style="rounded,filled", fillcolor="#e8f0fe", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+
+  adc    [label="analogue-to-digital\nconverter (analogue)", fillcolor="#fff3d6", pos="0,3!"];
+  meas   [label="measurements:\nlatest sample of\neach channel, count", pos="3.4,3!"];
+  limit  [label="current limit:\nN samples in a row\nabove the limit", pos="3.4,1.6!"];
+  trip   [label="trip latch\nby_fault, by_limit", pos="6.4,1.6!"];
+  gate   [label="on = enable and\nnot tripped and\nnot fault", pos="6.4,0.2!"];
+  fault  [label="fast fault\ncomparator (analogue)", fillcolor="#fff3d6", pos="0,0.2!"];
+  sw     [label="power switch\n(analogue)", fillcolor="#fff3d6", pos="9.4,0.2!"];
+  cpu    [label="processor", fillcolor="#e6f4ea", pos="9.4,3!"];
+
+  adc -> meas [label="samples"];
+  adc -> limit [label="current"];
+  meas -> cpu;
+  limit -> trip;
+  fault -> trip [label="two flip-flops"];
+  fault -> gate [label="no clock"];
+  trip -> gate;
+  gate -> sw [label="on"];
+  cpu -> limit [label="limit"];
+  cpu -> trip [label="clear"];
+}
