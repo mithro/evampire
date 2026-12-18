@@ -1,0 +1,23 @@
+digraph cc_helpers {
+  layout=neato;
+  splines=false;
+  node [shape=box, style="rounded,filled", fillcolor="#e8f0fe", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+
+  comp   [label="CC comparator\n(analogue)", fillcolor="#fff3d6", pos="0,2!"];
+  sync   [label="two flip-flops", pos="2.2,2!"];
+  edge_d [label="edge detect", pos="4.2,2!"];
+  count  [label="free-running\ncounter, 16 bits", pos="4.2,3.2!"];
+  capf   [label="capture FIFO\nD entries of 17 bits", pos="6.6,2!"];
+  capreg [label="status, data", pos="8.8,2!"];
+  cpu    [label="processor", fillcolor="#e6f4ea", pos="10.8,1!"];
+  txreg  [label="divider, data,\nlength, start", pos="8.8,0!"];
+  txf    [label="transmit FIFO\n8 words of 32 bits", pos="6.6,0!"];
+  shift  [label="shift register,\none half bit per\ndivider + 1 cycles", pos="4.2,0!"];
+  drv    [label="BMC driver\n(analogue)", fillcolor="#fff3d6", pos="0,0!"];
+
+  comp -> sync -> edge_d -> capf -> capreg -> cpu;
+  count -> capf [label="time"];
+  cpu -> txreg -> txf -> shift;
+  shift -> drv [label="tx, tx_en"];
+}

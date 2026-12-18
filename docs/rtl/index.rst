@@ -50,6 +50,10 @@ names.
      - The two RGMII ports and the forwarding path between them
        (:doc:`ethernet`), and the processor's own receive and transmit
        paths (:doc:`processor-frames`).
+   * - ``evampire_rtl/power/``
+     - The timing helpers of each CC line of the USB Type-C port, and a
+       model of a USB Power Delivery packet on the line
+       (:doc:`cc-helpers`).
    * - ``firmware/``, ``evampire_rtl/firmware.py``
      - The firmware, in C and in Rust, and its build (:doc:`firmware`).
    * - ``evampire_rtl/sram.py``
@@ -211,6 +215,7 @@ Open questions
    spi-flash
    ethernet
    processor-frames
+   cc-helpers
    firmware
    resources
    fpga
