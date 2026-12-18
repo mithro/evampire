@@ -165,10 +165,14 @@ class PdClassifier(LiteXModule):
 
     It shows the detection signature until the first class event. In each
     class event it shows the signature for the class in ``request`` and the
-    event's number (``SIGNATURES``), with the class current regulator off
-    above the class range. An event counts when it ends, back in the mark
-    range or at the turn-on voltage, if it lasted ``MIN_EVENT_MS``; the
-    sequencer shows the mark load between events. At the turn-on voltage it
+    event's number (``SIGNATURES``); time above the class range is not
+    part of a class event. An event counts when it ends, if it lasted
+    ``MIN_EVENT_MS``: always when the voltage falls back to the mark range,
+    but when it rises out of the class range, towards the turn-on voltage,
+    only if it is the first. Only equipment that issues a single class
+    event powers up straight from it; after more, the last mark event comes
+    first, so a rise from it is not taken for an event. The sequencer shows
+    the mark load between events. At the turn-on voltage it
     turns the isolation switch on and holds the count. Below the turn-off
     voltage, or below the reset threshold, it turns the switch off and
     forgets everything, as in idle. ``status`` gives the
@@ -212,10 +216,12 @@ class PdClassifier(LiteXModule):
         counted = Signal()
         idle = Signal()
         self.comb += [
-            in_class.eq(above_class & ~powered),
-            # A class event ends back in the mark range or at the turn-on
+            in_class.eq(above_class & ~above_top & ~powered),
+            # A class event ends back in the mark range, or, if it is the
+            # first, above the class range on the way to the turn-on
             # voltage.
-            counted.eq(was_class & ~in_class & (event_ms >= MIN_EVENT_MS)),
+            counted.eq(was_class & ~in_class & (event_ms >= MIN_EVENT_MS)
+                       & (~above_class | (events == 0))),
             # Below the reset threshold, or below the turn-off voltage once
             # on.
             idle.eq(~above_reset | (powered & ~above_on)),
@@ -259,7 +265,7 @@ class PdClassifier(LiteXModule):
                      Mux(events == 1, 3, 0))))),
             assigned.eq(Mux(request_now < limit, request_now, limit)),
             pads.det_en.eq(~above_class & (events == 0) & ~powered),
-            pads.cls_en.eq(in_class & ~above_top),
+            pads.cls_en.eq(in_class),
             pads.sig.eq(Mux(events < 2, first, later)),
             pads.mark_en.eq(above_reset & ~above_class & (events != 0) & ~powered),
             pads.iso_on.eq(powered),

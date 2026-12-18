@@ -378,17 +378,19 @@ def test_a_fall_below_the_turn_off_voltage_turns_the_switch_off():
         yield pad.above_on.eq(1)
         yield from _settle(2 * MS)
         log["on"] = yield pad.iso_on
-        log["before"] = (yield from pd.status.read()) & 0xF
+        log["before"] = yield from pd.status.read()
         # Below the turn-off voltage, still above the class range.
         yield pad.above_on.eq(0)
         yield from _settle(4)
         log["off"] = yield pad.iso_on
-        log["after"] = (yield from pd.status.read()) & 0xF
+        log["after"] = yield from pd.status.read()
 
     run_simulation(dut, bench())
     assert log["on"] == 1
-    assert log["before"] == 0b1001    # powered, one event
+    # powered, one event, class 3 assigned for a request of 4, 10 ms.
+    assert log["before"] == (10 << 8) | (3 << 4) | 0b1001
     assert log["off"] == 0
+    # Everything forgotten, first_ms too.
     assert log["after"] == 0
 
 
@@ -437,3 +439,84 @@ def test_a_request_above_8_requests_8(request_value):
     seen = _pd_run(request_value, 5)
     assert seen["sig"] == [(1, 4), (1, 4), (1, 3), (1, 3), (1, 3)]
     assert seen["assigned"] == 8
+
+
+@pytest.mark.parametrize("rise_ms", (1, 4, 8))
+def test_a_slow_rise_from_the_last_mark_is_not_an_event(rise_ms):
+    """After four class events, a rise through the class range to the
+    turn-on voltage, however slow, adds no event: the class stays the 6 that
+    four events assign, never 8."""
+    dut, pd, pad = _pd_bench()
+    log = {}
+
+    def bench():
+        yield from pd.request.write(8)
+        yield pad.above_reset.eq(1)
+        for n in range(4):
+            yield pad.above_class.eq(1)
+            yield from _settle((90 if n == 0 else 10) * MS)
+            yield pad.above_class.eq(0)
+            yield from _settle(8 * MS)
+        yield pad.above_class.eq(1)
+        yield from _settle(rise_ms * MS)
+        yield pad.above_class_top.eq(1)
+        yield from _settle(MS)
+        yield pad.above_on.eq(1)
+        yield from _settle(2 * MS)
+        log["status"] = yield from pd.status.read()
+
+    run_simulation(dut, bench())
+    assert log["status"] & 7 == 4
+    assert (log["status"] >> 4) & 0xF == 6
+
+
+def test_time_above_the_class_range_is_not_a_class_event():
+    """A sag below the turn-off voltage that stays above the class range
+    returns to idle, and counts no class event when the voltage recovers."""
+    dut, pd, pad = _pd_bench()
+    log = {}
+
+    def bench():
+        yield pad.above_reset.eq(1)
+        for _ in range(2):
+            yield pad.above_class.eq(1)
+            yield from _settle(10 * MS)
+            yield pad.above_class.eq(0)
+            yield from _settle(8 * MS)
+        yield pad.above_class.eq(1)
+        yield pad.above_class_top.eq(1)
+        yield pad.above_on.eq(1)
+        yield from _settle(2 * MS)
+        yield pad.above_on.eq(0)
+        yield from _settle(20 * MS)
+        yield pad.above_on.eq(1)
+        yield from _settle(2 * MS)
+        log["status"] = yield from pd.status.read()
+        log["iso"] = yield pad.iso_on
+
+    run_simulation(dut, bench())
+    assert log["iso"] == 1
+    # powered, no events, class 0, first_ms 0.
+    assert log["status"] == 0b1000
+
+
+def test_disabling_the_switch_forgets_the_count_above_the_limit():
+    dut = _Bench()
+    sw = dut.ports.switch0
+    log = {}
+
+    def bench():
+        yield from sw.limit.write(100)
+        yield from sw.limit_samples.write(3)
+        yield from sw.enable.write(1)
+        for _ in range(2):
+            yield from _sample(dut.pads, 1, 200)
+        yield from sw.enable.write(0)
+        yield from _settle()
+        yield from sw.enable.write(1)
+        yield from _sample(dut.pads, 1, 200)
+        yield from _settle()
+        log["on"] = yield dut.pads.switches[0].on
+
+    run_simulation(dut, bench())
+    assert log["on"] == 1
