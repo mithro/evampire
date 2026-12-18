@@ -210,12 +210,15 @@ def config(top, sources, macro_names, cpu_type=None):
         "SIGNOFF_SDC_FILE": "dir::evampire.sdc",
         "FP_SIZING": "absolute",
         "DIE_AREA": [0, 0, DIE[0], DIE[1]],
-        # Cells packed to 65 % rather than 40 %: on the 3.2 mm block at 40 %
+        # Cells packed to 60 % rather than 40 %: on the 3.2 mm block at 40 %
         # every run missed 125 MHz on a different few paths, mostly wire
         # (VexRiscv at 119.5 MHz with the CC helpers), and long Metal2 runs
-        # broke the antenna rule. At 65 %, with the diodes below, all three
-        # cores pass, each above 125 MHz (docs/rtl/asic/results.csv).
-        "PL_TARGET_DENSITY_PCT": 65,
+        # broke the antenna rule. At 65 %, with the power port helpers, the
+        # placer could not legalise four of VexRiscv's cells after the clock
+        # tree; at 55 % VexRiscv missed 125 MHz. At 60 %, with the diodes
+        # below, all three cores pass, each above 125 MHz
+        # (docs/rtl/asic/results.csv).
+        "PL_TARGET_DENSITY_PCT": 60,
         # Repair setup timing after clock-tree synthesis to 0.3 ns, not
         # 0.05 ns, beyond the limit: on the 3.2 mm block the routed wires
         # took PicoRV32's 125 MHz paths up to 0.29 ns over at the typical

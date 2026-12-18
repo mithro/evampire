@@ -67,11 +67,13 @@ core on every pull request that changes the RTL.
        1.5 mm, with the Ethernet path and the eight data macros alone, the
        placement was 84 % full and the clock tree's buffers could not be
        placed.
-   * - ``PL_TARGET_DENSITY_PCT`` 65 %
+   * - ``PL_TARGET_DENSITY_PCT`` 60 %
      - The cells are packed closer than LibreLane's 40 % would put them, so
        that wires are short. At 40 % on this block each run missed 125 MHz
        at the typical corner on a different few paths, mostly wire, and long
-       Metal2 runs broke the antenna rule.
+       Metal2 runs broke the antenna rule. At 55 % VexRiscv missed
+       125 MHz, and at 65 % the placer could not legalise four of its cells
+       after the clock tree.
    * - ``PNR_SDC_FILE``, ``SIGNOFF_SDC_FILE``: ``asic_data/evampire.sdc``
      - Four clocks instead of LibreLane's one (:ref:`rtl-asic-timing`).
        ``CLOCK_PERIOD``, 20 ns, is the processor's: the 50 MHz that the
