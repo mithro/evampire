@@ -1,0 +1,254 @@
+"""The power port helpers (measurements, switches, the Power over Ethernet
+start-up sequencer), in Migen's simulator.
+
+SPDX-License-Identifier: Apache-2.0
+"""
+
+import pytest
+from migen import ClockDomain, Module, run_simulation
+
+from evampire_rtl.power.ports import EVENT_LIMIT, SIGNATURES, PowerPorts, ports_record
+
+PORTS = 3
+# A slow clock for the sequencer, so that a millisecond is 10 cycles.
+CLK_FREQ = 10_000
+MS = CLK_FREQ // 1000
+
+
+class _Bench(Module):
+    def __init__(self):
+        self.clock_domains.cd_sys = ClockDomain("sys")
+        self.pads = ports_record(PORTS, 1)
+        self.submodules.ports = PowerPorts(self.pads, CLK_FREQ)
+
+
+def _sample(pads, channel, value):
+    yield pads.samples.channel.eq(channel)
+    yield pads.samples.data.eq(value)
+    yield pads.samples.valid.eq(1)
+    yield
+    yield pads.samples.valid.eq(0)
+    yield
+
+
+def _settle(n=4):
+    for _ in range(n):
+        yield
+
+
+def test_each_channel_keeps_its_latest_sample():
+    dut = _Bench()
+    m = dut.ports.measure
+    seen = {}
+
+    def bench():
+        for channel, value in ((0, 0x123), (5, 0xABC), (0, 0x456), (7, 0xFFF)):
+            yield from _sample(dut.pads, channel, value)
+        yield from _settle()
+        for k in range(2 * (PORTS + 1)):
+            seen[k] = yield from m.values[k].read()
+        seen["count"] = yield from m.count.read()
+
+    run_simulation(dut, bench())
+    assert seen[0] == 0x456
+    assert seen[5] == 0xABC
+    assert seen[7] == 0xFFF
+    assert seen[1] == 0
+    assert seen["count"] == 4
+
+
+def test_a_fault_turns_the_switch_off_at_once_and_trips_it():
+    """``on`` falls in the same clock as ``fault`` rises, through gates
+    alone, and stays low after the fault ends until the firmware clears
+    the trip."""
+    dut = _Bench()
+    sw = dut.ports.switch1
+    pad = dut.pads.switches[1]
+    log = {}
+
+    def bench():
+        yield from sw.enable.write(1)
+        yield from _settle()
+        log["on"] = yield pad.on
+        yield pad.fault.eq(1)
+        yield  # the fault reaches the output before the next clock edge
+        log["during"] = yield pad.on
+        yield from _settle()
+        yield pad.fault.eq(0)
+        yield from _settle()
+        log["after"] = yield pad.on
+        log["status"] = yield from sw.status.read()
+        yield from sw.clear.write(1)
+        yield from _settle()
+        log["cleared"] = yield pad.on
+        log["others"] = []
+        for i in (0, 2):
+            log["others"].append((yield dut.pads.switches[i].on))
+
+    run_simulation(dut, bench())
+    assert log["on"] == 1
+    assert log["during"] == 0
+    assert log["after"] == 0
+    # status: on, fault, by_fault, by_limit.
+    assert log["status"] == 0b0100
+    assert log["cleared"] == 1
+    assert log["others"] == [0, 0]
+
+
+def test_a_fault_while_off_does_not_trip():
+    dut = _Bench()
+    sw = dut.ports.switch0
+    log = {}
+
+    def bench():
+        yield dut.pads.switches[0].fault.eq(1)
+        yield from _settle()
+        yield dut.pads.switches[0].fault.eq(0)
+        yield from _settle()
+        yield from sw.enable.write(1)
+        yield from _settle()
+        log["on"] = yield dut.pads.switches[0].on
+
+    run_simulation(dut, bench())
+    assert log["on"] == 1
+
+
+def test_the_current_limit_trips_after_samples_in_a_row():
+    """With a limit of 100 and three samples: two above and one at the
+    limit do not trip; three above in a row do. Samples of other channels
+    do not count."""
+    dut = _Bench()
+    sw = dut.ports.switch2
+    current = 2 * 2 + 1
+    log = []
+
+    def bench():
+        yield from sw.limit.write(100)
+        yield from sw.limit_samples.write(3)
+        yield from sw.enable.write(1)
+        for channel, value in ((current, 101), (current, 200), (current, 100),
+                               (current, 150), (current, 150), (4, 0), (1, 0)):
+            yield from _sample(dut.pads, channel, value)
+            log.append((yield dut.pads.switches[2].on))
+        yield from _sample(dut.pads, current, 101)
+        log.append((yield dut.pads.switches[2].on))
+        yield from _settle()
+        log.append((yield from sw.status.read()))
+
+    run_simulation(dut, bench())
+    assert log[:7] == [1, 1, 1, 1, 1, 1, 1]
+    assert log[7] == 0
+    # status: off, no fault, tripped by the limit.
+    assert log[8] == 0b1000
+
+
+def test_the_largest_limit_never_trips():
+    dut = _Bench()
+    sw = dut.ports.switch0
+    log = {}
+
+    def bench():
+        yield from sw.enable.write(1)
+        for _ in range(3):
+            yield from _sample(dut.pads, 1, 4095)
+        log["on"] = yield dut.pads.switches[0].on
+
+    run_simulation(dut, bench())
+    assert log["on"] == 1
+
+
+def _pd_run(request, events, first_ms=90, mark_ms=8, event_ms=10):
+    """Drive the sequencer's comparators through detection, ``events``
+    class events with mark events between them, and turn-on; return what
+    it showed in each step and its status."""
+    dut = _Bench()
+    pd = dut.ports.pd0
+    pad = dut.pads.classifiers[0]
+    seen = {"det": [], "sig": [], "mark": []}
+
+    def wait(ms):
+        for _ in range(ms * MS):
+            yield
+
+    def bench():
+        yield from pd.request.write(request)
+        # Detection: above the reset threshold, below the class threshold.
+        yield pad.above_reset.eq(1)
+        yield from wait(5)
+        seen["det"].append((yield pad.det_en))
+        for n in range(events):
+            yield pad.above_class.eq(1)
+            yield from wait(first_ms if n == 0 else event_ms)
+            seen["sig"].append(((yield pad.cls_en), (yield pad.sig)))
+            yield pad.above_class.eq(0)
+            yield from wait(mark_ms)
+            seen["mark"].append(((yield pad.mark_en), (yield pad.det_en)))
+        yield pad.above_class.eq(1)
+        yield pad.above_on.eq(1)
+        yield from wait(2)
+        seen["iso"] = yield pad.iso_on
+        seen["cls_on"] = yield pad.cls_en
+        seen["status"] = yield from pd.status.read()
+
+    run_simulation(dut, bench())
+    s = seen["status"]
+    seen["events"] = s & 7
+    seen["powered"] = (s >> 3) & 1
+    seen["assigned"] = (s >> 4) & 0xF
+    seen["first_ms"] = (s >> 8) & 0xFF
+    return seen
+
+
+@pytest.mark.parametrize("request_class", range(9))
+@pytest.mark.parametrize("events", range(6))
+def test_the_sequencer_shows_the_signatures_and_assigns_the_class(request_class, events):
+    """docs/power/poe/powered-device.rst (tab-poe-request) and
+    docs/power/poe/sequence.rst (tab-poe-events): the signature of the
+    requested class in events 1 and 2 and from event 3 on, and the lower
+    of the request and the events' limit."""
+    seen = _pd_run(request_class, events)
+    first, later = SIGNATURES[request_class]
+    assert seen["det"] == [1]
+    assert seen["sig"] == [(1, first if n < 2 else later) for n in range(events)]
+    assert seen["mark"] == [(1, 0)] * events
+    assert seen["iso"] == 1
+    assert seen["cls_on"] == 0
+    assert seen["events"] == events
+    assert seen["powered"] == 1
+    assert seen["assigned"] == min(request_class, EVENT_LIMIT[events])
+
+
+@pytest.mark.parametrize("first_ms", (6, 30, 75, 88, 105, 300))
+def test_the_first_class_event_is_timed(first_ms):
+    """docs/power/poe/sequence.rst: the first class event is 6 ms to 75 ms
+    long from Type 1 and Type 2 power sourcing equipment and 88 ms to
+    105 ms from Types 3 and 4; the count stops at 255."""
+    seen = _pd_run(4, 2, first_ms=first_ms)
+    assert seen["first_ms"] == min(first_ms, 255)
+
+
+def test_a_reset_forgets_the_events():
+    dut = _Bench()
+    pd = dut.ports.pd0
+    pad = dut.pads.classifiers[0]
+    log = {}
+
+    def bench():
+        yield pad.above_reset.eq(1)
+        for _ in range(2):
+            yield pad.above_class.eq(1)
+            yield from _settle(20)
+            yield pad.above_class.eq(0)
+            yield from _settle(20)
+        log["before"] = (yield from pd.status.read()) & 7
+        yield pad.above_reset.eq(0)
+        yield from _settle()
+        yield pad.above_reset.eq(1)
+        yield from _settle()
+        log["after"] = (yield from pd.status.read()) & 7
+        log["det"] = yield pad.det_en
+
+    run_simulation(dut, bench())
+    assert log["before"] == 2
+    assert log["after"] == 0
+    assert log["det"] == 1
