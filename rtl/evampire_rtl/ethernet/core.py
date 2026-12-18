@@ -123,7 +123,8 @@ class EthernetPorts(LiteXModule):
             # port's framer reads, A then B, and sends through both ports'
             # output selectors. With macros, each slot is SRAM macros.
             self.cpu_rx = ProcessorRx([self.framer_ab.tap, self.framer_ba.tap],
-                                      macros=macros)
+                                      macros=macros,
+                                      clears=[self.framer_ab.clear, self.framer_ba.clear])
             self.cpu_tx = ProcessorTx([self.arb["a"], self.arb["b"]], timing.byte_ce,
                                       macros=macros)
 

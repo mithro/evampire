@@ -38,7 +38,8 @@ class _RxBench(Module):
         self.clock_domains.cd_sys = ClockDomain("sys")
         self.clock_domains.cd_eth_tx = ClockDomain("eth_tx")
         self.taps = [Record(tap_layout()), Record(tap_layout())]
-        self.submodules.rx = ProcessorRx(self.taps)
+        self.clears = [Signal(), Signal()]
+        self.submodules.rx = ProcessorRx(self.taps, clears=self.clears)
 
 
 def _rx(arrivals, address=OUR, mask=2**48 - 1, read_after=None, release=True):
@@ -241,3 +242,160 @@ def test_a_frame_goes_out_of_both_ports():
     rng = random.Random(12)
     f = _frame(rng, 100)
     assert _tx(f, 0b11) == {0: [_on_wire(f)], 1: [_on_wire(f)]}
+
+
+def _rx_raw(line_gen, t_sys, cycles_after=4000):
+    """Run the receive bench with ``line_gen(dut)`` driving the 125 MHz
+    side, the processor's clock at ``t_sys`` ns. The processor reads each
+    frame that becomes ready, then releases it. Returns the frames read and
+    the dropped count at the end."""
+    dut = _RxBench()
+    got = []
+    done = {"line": False}
+
+    def line():
+        yield from line_gen(dut)
+        for _ in range(cycles_after):
+            yield
+        done["line"] = True
+
+    def cpu():
+        yield from dut.rx.address.write(int.from_bytes(OUR, "little"))
+        while not done["line"]:
+            status = yield from dut.rx.status.read()
+            ready, port, length = status & 1, (status >> 1) & 1, (status >> 2) & 0x7FF
+            if ready:
+                data = b""
+                while len(data) < length:
+                    for _ in range(4):
+                        yield
+                    word = yield from dut.rx.data.read()
+                    data += struct.pack("<I", word)
+                got.append((port, data[:length]))
+                yield dut.rx.release.re.eq(1)
+                yield
+                yield dut.rx.release.re.eq(0)
+            for _ in range(4):
+                yield
+        status = yield from dut.rx.status.read()
+        got.append(("dropped", status >> 13))
+
+    run_simulation(dut, {"eth_tx": line(), "sys": cpu()},
+                   clocks={"eth_tx": T_ETH, "sys": t_sys}, vcd_name=None)
+    return got
+
+
+def _give(tap, data, gaps=None, last=True):
+    """Give ``data`` on ``tap``, one byte a clock, or with ``gaps[i]``
+    idle clocks before byte i; ``last`` false leaves the frame without its
+    end."""
+    for i, b in enumerate(data):
+        for _ in range((gaps or {}).get(i, 0)):
+            yield tap.valid.eq(0)
+            yield
+        yield tap.valid.eq(1)
+        yield tap.data.eq(b)
+        yield tap.first.eq(i == 0)
+        yield tap.last.eq(last and i == len(data) - 1)
+        yield tap.error.eq(0)
+        yield
+    yield tap.valid.eq(0)
+
+
+def _lost_word_run(burst, delay):
+    """A 64-byte frame (60 and its checksum, so its last byte starts a
+    word) whose first bytes come one every 61 clocks and whose last
+    ``burst`` come back to back, into a processor clock of 400 ns, so slow
+    that the crossing fills near the frame's end. The processor polls the
+    status with one clock between polls, and reads a ready frame. Returns
+    the frame sent and the frames read."""
+    f = _frame(random.Random(burst), 60)
+    data = _with_fcs(f)
+    dut = _RxBench()
+    got = []
+    done = {"line": False}
+
+    def line():
+        for _ in range(40 + delay):
+            yield
+        tap = dut.taps[0]
+        for i, b in enumerate(data):
+            yield tap.valid.eq(1)
+            yield tap.data.eq(b)
+            yield tap.first.eq(i == 0)
+            yield tap.last.eq(i == len(data) - 1)
+            yield
+            if i < len(data) - burst:
+                yield tap.valid.eq(0)
+                for _ in range(60):
+                    yield
+        yield tap.valid.eq(0)
+        for _ in range(6000):
+            yield
+        done["line"] = True
+
+    def cpu():
+        yield from dut.rx.address.write(int.from_bytes(OUR, "little"))
+        while not done["line"]:
+            status = yield from dut.rx.status.read()
+            ready, length = status & 1, (status >> 2) & 0x7FF
+            if ready:
+                d = b""
+                while len(d) < length:
+                    for _ in range(4):
+                        yield
+                    word = yield from dut.rx.data.read()
+                    d += struct.pack("<I", word)
+                got.append(d[:length])
+                yield dut.rx.release.re.eq(1)
+                yield
+                yield dut.rx.release.re.eq(0)
+            yield
+
+    run_simulation(dut, {"eth_tx": line(), "sys": cpu()},
+                   clocks={"eth_tx": T_ETH, "sys": 400}, vcd_name=None)
+    return f, got
+
+
+def test_a_frame_that_loses_a_word_in_a_full_crossing_is_never_good():
+    """The crossing to a slow processor fills as the frame ends. Whatever
+    the phase of the two clocks, the processor gets the frame whole or not
+    at all: a frame that lost a word, even the one just before its end
+    entry, is bad. (At a delay of 42 clocks that word was lost and the
+    frame was once handed over three bytes short.)"""
+    dropped = 0
+    for delay in range(0, 50, 2):
+        f, got = _lost_word_run(46, delay)
+        assert got in ([], [f]), (delay, [g.hex() for g in got])
+        dropped += not got
+    # The crossing did fill: at some phases the frame was lost.
+    assert dropped > 0
+
+
+def test_a_cleared_port_ends_its_frame_for_the_other_port():
+    """Port A's framer gives part of a frame, then its port is held, which
+    empties the framer without the frame's end. Port B's frames must still
+    reach the processor."""
+    rng = random.Random(12)
+    a = _with_fcs(_frame(rng, 100))
+    b1, b2 = _frame(rng, 64), _frame(rng, 70)
+
+    def line(dut):
+        for _ in range(40):
+            yield
+        yield from _give(dut.taps[0], a[:40], last=False)
+        for _ in range(20):
+            yield
+        yield dut.clears[0].eq(1)
+        for _ in range(10):
+            yield
+        yield dut.clears[0].eq(0)
+        for _ in range(20):
+            yield
+        yield from _give(dut.taps[1], _with_fcs(b1))
+        for _ in range(1500):
+            yield
+        yield from _give(dut.taps[1], _with_fcs(b2))
+
+    got = _rx_raw(line, t_sys=T_SYS)
+    assert [g for g in got if g[0] != "dropped"] == [(1, b1), (1, b2)]

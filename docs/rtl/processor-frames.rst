@@ -86,15 +86,20 @@ waiting on the full flag, which would otherwise reach every entry in the
 same clock. The words fill
 the slot as they come, and the slot is given to the processor only if the
 verdict is good; otherwise the next frame writes over it. A good frame
-that finds the slot full is dropped and counted.
+that finds the slot full is dropped and counted. A frame that loses an
+entry because the crossing is full is bad, even when the entry lost is the
+one just before its end. A frame whose port is held while it is under way
+ends there, as bad, so that the other port's frames are not held up
+waiting for its end.
 
 The processor reads the ``status`` register until ``ready`` is set, then
 reads the ``data`` register once for every four bytes of ``length``, and
 writes ``release``, which empties the slot for the next frame. The data
 register changes only between reads, so each read takes exactly the four
-bytes it shows. Hardware refills it from the slot within three clock
-cycles of a read, quicker than the processor can read again through the
-register bus.
+bytes it shows. Hardware refills it from the slot, three bytes every two
+clock cycles, so reads must be at least six processor clock cycles apart:
+a quicker read gets the same four bytes again, and nothing marks them. The
+firmware, which runs from the SPI flash, reads far less often than that.
 
 Transmit path
 -------------
@@ -164,8 +169,9 @@ the same for two cycles, as ``speed`` is (:ref:`rtl-eth-registers`).
      - A write adds four bytes to the frame, the first in bits 7 to 0.
    * - ``tx_control``
      - ``length`` (bits 10 to 0), the frame's bytes without the checksum,
-       at most 1518; ``ports`` (bits 12 and 11), bit 11 for A and bit 12
-       for B.
+       at most 1518, which the hardware does not check: it sends any length
+       up to the slot's 1536 bytes, and a receiver drops a frame longer than
+       1518; ``ports`` (bits 12 and 11), bit 11 for A and bit 12 for B.
    * - ``tx_start``
      - A write sends the frame.
    * - ``tx_status``
@@ -187,11 +193,14 @@ simulator with the 125 MHz clock and a 50 MHz processor clock.
      - What it checks
    * - ``test_mac.py``
      - Receive: a frame to the processor's address, frames from both ports
-       with their port, every length from 60 to 1518 bytes, other
-       addresses refused, the mask selecting group addresses, bad
-       checksums, errors, short and long frames dropped, and a full slot
-       dropping and counting. Transmit: a short frame padded with its
-       checksum, a 1514-byte frame, and a frame out of both ports.
+       with their port, lengths of 60 to 63 bytes (0, 1 and 2 bytes in the
+       last word) and 1518, other addresses refused, the mask selecting
+       group addresses, bad checksums, errors, short and long frames
+       dropped, a full slot dropping and counting, a frame that loses
+       entries in a full crossing never handed over, and a port held
+       during a frame not holding up the other port. Transmit: a short
+       frame padded with its checksum, a 1514-byte frame, and a frame out
+       of both ports.
    * - ``test_ethernet.py``
      - Through the pins, with the transceiver models: a frame to the
        processor's address both crosses to port B and reaches the

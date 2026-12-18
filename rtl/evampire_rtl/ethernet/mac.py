@@ -130,9 +130,11 @@ def _entry_layout():
 
 class ProcessorRx(LiteXModule):
     """The receive path. ``taps`` holds one ``tap_layout`` record per
-    port, in ``cd``."""
+    port, in ``cd``; ``clears``, one signal per port in ``cd``, is high
+    while that port's framer is emptied (its hold), which ends a frame of
+    that port under way as one that lost its end."""
 
-    def __init__(self, taps, cd="eth_tx", macros=False):
+    def __init__(self, taps, cd="eth_tx", macros=False, clears=None):
         self.address = CSRStorage(48, description="The address to receive, first byte in bits 7-0.")
         self.mask = CSRStorage(48, reset=2**48 - 1,
                                description="The address bits that must match.")
@@ -163,7 +165,10 @@ class ProcessorRx(LiteXModule):
         # Stage 0: the byte this cycle, from the frame's port, or the first
         # byte of a frame on either port when none is under way. A first
         # byte while a frame is under way means that frame lost its end:
-        # stage 0 then marks it aborted and drops the new frame.
+        # stage 0 then marks it aborted and drops the new frame. So does a
+        # clear of the frame's port, whose framer then gives no more of it:
+        # without that, the other port's frames would wait for this port's
+        # next frame.
         in_frame = Signal()
         port = Signal()
         new_port = Signal()
@@ -177,9 +182,12 @@ class ProcessorRx(LiteXModule):
         starting = Signal()
         lost_end = Signal()
         byte = Signal()
+        cleared = Signal()
+        if clears is not None:
+            self.comb += cleared.eq(Array(clears)[port])
         self.comb += [
             starting.eq(~in_frame & cur.valid & cur.first),
-            lost_end.eq(in_frame & cur.valid & cur.first),
+            lost_end.eq(in_frame & ((cur.valid & cur.first) | cleared)),
             byte.eq((starting | (in_frame & ~lost_end)) & cur.valid),
         ]
         # What stage 0 hands to stage 1.
@@ -220,9 +228,13 @@ class ProcessorRx(LiteXModule):
         # The address bytes are the first six; the check counts only there.
         in_address = Signal()
         self.comb += in_address.eq(first | (count < 6))
+        # An entry lost in the crossing this cycle (stage 2) makes the frame
+        # bad from the next; its end entry, made in this same cycle, must
+        # already count it.
+        lost_now = Signal()
         good = Signal()
         self.comb += good.eq(
-            Mux(first, 1, match) & (byte_ok | ~in_address) & ~bad & ~s1.error
+            Mux(first, 1, match) & (byte_ok | ~in_address) & ~bad & ~lost_now & ~s1.error
             & (crc.next == CRC_RESIDUE)
             & (total >= MIN_FRAME) & (total <= MAX_FRAME))
 
@@ -257,7 +269,8 @@ class ProcessorRx(LiteXModule):
         push2 = Signal()
         end2 = Signal()
         sync += [entry2.eq(entry.raw_bits()), push2.eq(push), end2.eq(entry.end)]
-        self.comb += [cross.din.eq(entry2), cross.we.eq(push2)]
+        self.comb += [cross.din.eq(entry2), cross.we.eq(push2),
+                      lost_now.eq(push2 & ~cross.writable & ~end2)]
         sync += [
             If(push, started.eq(1)),
             If(s1.abort | (s1.byte & s1.last),
@@ -278,7 +291,7 @@ class ProcessorRx(LiteXModule):
                     ),
                 ),
             ),
-            If(push2 & ~cross.writable & ~end2, bad.eq(1)),
+            If(lost_now, bad.eq(1)),
         ]
 
         # The processor's side.
