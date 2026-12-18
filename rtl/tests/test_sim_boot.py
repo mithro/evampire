@@ -59,7 +59,7 @@ def test_bios_reads_the_transceivers_over_mdio(cpu_type):
     through MdioBitbang, reads the identifier registers of the two
     transceiver models, each at its address, and an absent address reads
     as all ones from the pull-up."""
-    binary = sim.build(BUILD_DIR / f"{cpu_type}-mdio", cpu_type, mdio=True)
+    binary = sim.build(BUILD_DIR / f"{cpu_type}-mdio", cpu_type, ethernet=sim.TRANSCEIVERS)
     commands = ["mdio_read 1 2", "mdio_read 1 3", "mdio_read 2 3", "mdio_read 5 2"]
     output = sim.run(binary, until="litex>", timeout=4 * TIMEOUTS[cpu_type],
                      commands=commands)

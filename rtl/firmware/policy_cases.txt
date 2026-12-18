@@ -1,0 +1,35 @@
+# Cases of the port speed policy (docs/ethernet/rgmii/speed-policy.rst),
+# which the C and the Rust firmware both pass (tests/test_firmware.py).
+#
+# One case per line:
+#
+#   link_a speed_a full_a link_b speed_b full_b restricted_a restricted_b
+#     : forward speed action_a action_b restricted_a restricted_b
+#
+# speed: 0 is 10, 1 is 100 and 2 is 1000 Mbit/s; it is the speed both ports
+# are set to (the speed of the port that is up, 2 while neither is).
+# action: 0 none, 1 restrict to 100 Mbit/s, 2 restrict to 10 Mbit/s, 3
+# restore the full advertisement; each restarts autonegotiation.
+
+# Both down, nothing restricted.
+0 0 0 0 0 0 0 0 : 0 2 0 0 0 0
+# One up: forwarding off, both ports at its speed.
+1 1 1 0 0 0 0 0 : 0 1 0 0 0 0
+0 0 0 1 0 1 0 0 : 0 0 0 0 0 0
+# Both up at the same speed in full duplex: forwarding on.
+1 2 1 1 2 1 0 0 : 1 2 0 0 0 0
+1 1 1 1 1 1 0 0 : 1 1 0 0 0 0
+1 0 1 1 0 1 0 0 : 1 0 0 0 0 0
+# A half-duplex link: forwarding off, nothing changed.
+1 1 0 1 1 1 0 0 : 0 1 0 0 0 0
+1 2 1 1 1 0 0 0 : 0 2 0 0 0 0
+# Different speeds: the faster port is restricted to the slower speed.
+1 2 1 1 1 1 0 0 : 0 1 1 0 1 0
+1 0 1 1 2 1 0 0 : 0 0 0 2 0 1
+1 1 1 1 0 1 0 0 : 0 0 2 0 1 0
+# After the restriction both run at the slower speed: forwarding on.
+1 1 1 1 1 1 1 0 : 1 1 0 0 1 0
+# A link goes down while a port is restricted: restore it.
+1 1 1 0 0 0 1 0 : 0 1 3 0 0 0
+0 0 0 1 1 1 1 0 : 0 1 3 0 0 0
+0 0 0 0 0 0 0 1 : 0 2 0 3 0 0

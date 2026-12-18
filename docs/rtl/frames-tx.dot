@@ -1,0 +1,23 @@
+// The processor's transmit path: the registers it writes, the slot, the
+// crossing, and the bytes given to a port's output selector.
+digraph tx {
+    layout=neato
+    splines=false
+    node [shape=box, style="rounded,filled", fillcolor="#ffffff", fontname="sans-serif", fontsize=11, width=1.9, height=0.6]
+    edge [fontname="sans-serif", fontsize=10]
+
+    cpu    [label="processor", pos="0,1.2!"]
+    regs   [label="data, control,\nstart, status", pos="3.4,1.2!", fillcolor="#e6f4ea"]
+    slot   [label="slot: 512 x 24 bits\n(3 SRAM macros)", pos="6.8,1.2!", fillcolor="#fde7e7"]
+    cross  [label="crossing\n16 entries", pos="6.8,-0.4!", fillcolor="#fff4d6"]
+    gen    [label="frame bytes, zeros\nto 60, checksum", pos="3.4,-0.4!", height=0.7]
+    arba   [label="output selector A", pos="0,0.2!", fillcolor="#e8f0fe"]
+    arbb   [label="output selector B", pos="0,-1!", fillcolor="#e8f0fe"]
+
+    cpu -> regs [label="4 bytes\na write"]
+    regs -> slot
+    slot -> cross [label="each pass"]
+    cross -> gen
+    gen -> arba [label="port A"]
+    gen -> arbb [label="port B"]
+}

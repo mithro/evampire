@@ -10,9 +10,9 @@ over MDC and MDIO. It is in ``rtl/evampire_rtl/ethernet/``: ``rgmii.py``
 holds each port's receive and transmit sides, ``forward.py`` the
 rate-matching buffers, the forwarding decision and the output selectors,
 and ``core.py`` puts two ports together with their registers. The
-processor's own receive and transmit paths are not built yet; the output
-selectors already have their input. ``mdio.py`` holds the management
-interface.
+processor's own receive and transmit paths, in ``mac.py``, take what the
+framers read and use the output selectors' second input
+(:doc:`processor-frames`). ``mdio.py`` holds the management interface.
 
 Blocks and clocks
 -----------------
@@ -34,8 +34,8 @@ clock, where everything else runs (:ref:`rgmii-clock-domains`).
          forward framer from A to B, then transmit arbiter B and
          transmitter B. The bottom row is the same from port B to port A.
          The control and status registers, in the processor clock, give
-         both framers the forward bit. A dashed box for processor frames,
-         not yet built, feeds both arbiters.
+         both framers the forward bit. The processor's transmit path feeds
+         both arbiters.
 
 ``EthernetClocks`` makes the clock domains from the chip's pins:
 ``eth_tx`` from the 125 MHz reference, ``eth_rx_a`` and ``eth_rx_b`` from
@@ -49,8 +49,9 @@ from both sides, in each side's own clock, until the firmware releases
 it.
 
 At 100 and 10 Mbit/s the transmit side still runs at 125 MHz and moves
-on a clock enable, ``byte_ce``, high one cycle in 10 or in 100. The
-receive side assembles bytes from nibbles and marks each new byte with
+on a clock enable, ``byte_ce``, high one cycle in 10 or in 100. It
+reaches every block of that clock, so it comes straight from a
+flip-flop, set a clock ahead. The receive side assembles bytes from nibbles and marks each new byte with
 ``byte_tick``. The same forwarding logic therefore serves every speed
 (:ref:`rgmii-10-100-logic`).
 
@@ -330,6 +331,11 @@ largest difference two ends may have.
        delay of 15 byte times, an error in the destination address, a
        frame that lost its end and one cut short, and the rules for
        processor frames.
+   * - ``test_grayfifo.py``
+     - The Gray-coded buffer between two clocks, with and without a spare
+       entry: overfilled, it keeps its oldest entries intact; with random
+       writes and reads, either clock faster, every entry arrives once and
+       in order.
    * - ``test_mdio.py``
      - The BIOS's MDIO sequence, written in Python, against two
        transceiver models on one line: reads from each address, all ones
@@ -359,8 +365,6 @@ flip-flops and about 0.063 mm² of logic to every core.
 Open questions
 --------------
 
-* The processor's receive and transmit paths, which connect to the
-  output selectors' second input.
 * Frames from the processor under load. A processor frame waits for an
   idle line and a 12-byte gap, and a forwarded frame takes the line first,
   so a run of forwarded frames at the shortest gaps can hold off an LLDP

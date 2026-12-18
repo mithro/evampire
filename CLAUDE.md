@@ -67,8 +67,9 @@ must stop the push.
 `rtl/` is a `uv` project. It needs Verilator and the libevent, json-c and
 zlib development headers; the SRAM test needs Icarus Verilog (it is skipped
 without it), and `make asic` needs Docker. It downloads the rest into `rtl/build`: a pinned
-RISC-V GCC (xPack `riscv-none-elf-gcc`), picolibc, the OSS CAD Suite (Yosys
-for `make resources`, about 0.7 GB) and the gf180mcu PDK libraries (about
+RISC-V GCC (xPack `riscv-none-elf-gcc`), picolibc, a pinned Rust release
+(through rustup, for the Rust firmware), the OSS CAD Suite (Yosys for
+`make resources`, about 0.7 GB) and the gf180mcu PDK libraries (about
 2 GB, for `make resources`).
 
 ```sh
@@ -77,6 +78,7 @@ make -C rtl sim CPU=serv    # build one CPU and run it to the BIOS prompt
 make -C rtl resources       # memory and logic on gf180mcu, against budgets
 make -C rtl fpga            # every CPU's bitstream for the SQRL Acorn, with openXC7
 make -C rtl fpga-boards     # and a run of each on an Acorn at fpgas.online
+make -C rtl fpga-firmware   # both firmwares (rtl/firmware) on an Acorn
 make -C rtl asic            # place and route every CPU with LibreLane (30-60 min each)
 ```
 
@@ -100,6 +102,10 @@ make -C rtl asic            # place and route every CPU with LibreLane (30-60 mi
   describes) and rewrites `docs/rtl/fpga/`, the UART transcripts and the
   results. CI builds the bitstreams only; rerun it and commit
   `docs/rtl/fpga/` after a change that affects the FPGA build.
+- The firmware is in `rtl/firmware/`, once in C and once in Rust, with the
+  same behaviour; both pass `rtl/firmware/policy_cases.txt`. A change to
+  one changes the other, and `make -C rtl fpga-firmware` rewrites the
+  board transcripts in `docs/rtl/fpga/`.
 - `docs/rtl/` documents the RTL. A change to the RTL updates its page in
   the same pull request.
 

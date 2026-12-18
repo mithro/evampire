@@ -4,8 +4,8 @@ Place and route on gf180mcu
 ===========================
 
 The RTL is placed and routed on gf180mcuD as a hard block of 2.0 mm by
-2.0 mm, with its 4 KiB data SRAM built from eight of the foundry's SRAM
-macros. LibreLane [RTL-LIBRELANE]_ runs the whole flow, from Yosys
+3.2 mm, with its 4 KiB data SRAM built from eight of the foundry's SRAM
+macros and the two frame slots of :doc:`processor-frames` from three each. LibreLane [RTL-LIBRELANE]_ runs the whole flow, from Yosys
 synthesis to the sign-off checks, inside wafer.space's precheck image
 [RTL-WS-PRECHECK]_, pinned by its digest, so that the tools and the PDK are
 the versions that wafer.space checks a design with. The block holds the
@@ -45,9 +45,10 @@ Netgen [RTL-NETGEN]_ compares it with the netlist.
 
 ``make -C rtl asic`` needs Docker, and downloads the image (about 11 GB)
 the first time. On a workstation with 88 threads, running all three
-cores at once, each core took between 45 minutes (SERV) and 65 minutes
-(VexRiscv). Of that, 18 to 25 minutes is the design-rule check, and up to
-half an hour the timing repair after the clock tree.
+cores at once, each core took between 87 minutes (SERV) and 116
+minutes (VexRiscv). Of that, 35 to 45 minutes is the design-rule check,
+and about 40 minutes the two timing repairs, after the clock tree and
+after global routing.
 The run fails if a sign-off check of :ref:`rtl-asic-signoff` fails, if
 setup timing fails at the typical corner, or if hold timing fails at any
 corner (LibreLane's defaults); setup at the slow and fast corners is only
@@ -61,10 +62,11 @@ core on every pull request that changes the RTL.
 
    * - Setting
      - Why
-   * - Block 2.0 mm × 2.0 mm, placement density 40 %
-     - Room for the eight macros (1.675 mm²) and the logic. At 2.0 mm by
-       1.5 mm, with the Ethernet path, the placement was 84 % full and the
-       clock tree's buffers could not be placed.
+   * - Block 2.0 mm × 3.2 mm, placement density 40 %
+     - Room for the fourteen macros (2.93 mm²) and the logic. At 2.0 mm by
+       1.5 mm, with the Ethernet path and the eight data macros alone, the
+       placement was 84 % full and the clock tree's buffers could not be
+       placed.
    * - ``PNR_SDC_FILE``, ``SIGNOFF_SDC_FILE``: ``asic_data/evampire.sdc``
      - Four clocks instead of LibreLane's one (:ref:`rtl-asic-timing`).
        ``CLOCK_PERIOD``, 20 ns, is the processor's: the 50 MHz that the
@@ -80,10 +82,27 @@ core on every pull request that changes the RTL.
        top cells, which LibreLane's render of the layout rejects.
    * - ``RUN_MAGIC_DRC``: off
      - The design-rule check is KLayout's (:ref:`rtl-asic-signoff`).
-   * - ``GRT_ANTENNA_REPAIR_MARGIN`` 20 %, ``GRT_ANTENNA_REPAIR_ITERS`` 5
+   * - ``PL_RESIZER_SETUP_SLACK_MARGIN`` 0.3 ns,
+       ``PL_RESIZER_HOLD_SLACK_MARGIN`` 0.25 ns
+     - Timing repair before routing aims that far inside the limits, not
+       0.05 ns and 0.1 ns, so that the longer wires after routing still
+       meet them: with the defaults, routing took paths of the 125 MHz
+       clocks up to 0.29 ns over at the typical corner, and one hold path
+       0.04 ns under at the fast one.
+   * - ``RUN_POST_GRT_RESIZER_TIMING``, ``GRT_RESIZER_SETUP_SLACK_MARGIN``
+       0.1 ns
+     - Timing is repaired again after global routing, with the wires'
+       estimated parasitics. Without it, the paths that missed 125 MHz at
+       the typical corner after routing were a different few in each run.
+   * - ``GRT_ANTENNA_REPAIR_MARGIN`` 20 %, ``GRT_ANTENNA_REPAIR_ITERS`` 5,
+       ``DRT_ANTENNA_REPAIR_ITERS`` 6
      - Antenna repair aims further below the limit, in more passes, than
        the defaults (10 %, three passes), which can leave a net just over
        its limit.
+   * - ``RUN_HEURISTIC_DIODE_INSERTION``, ``HEURISTIC_ANTENNA_THRESHOLD``
+       300 µm
+     - A diode beside each sink of a net longer than 300 µm, placed before
+       routing (:ref:`rtl-asic-signoff`).
    * - ``ERROR_ON_SYNTH_CHECKS``: off for VexRiscv
      - Three wires in its Verilog are never driven; ``asic.py`` checks the
        synthesis instead (:ref:`rtl-asic-signoff`).
@@ -92,20 +111,21 @@ Floorplan
 ---------
 
 :numref:`fig-rtl-asic-floorplan` shows the block for each core. The eight
-macros sit in two rows of four, 60 µm from the bottom and left edges and
-40 µm apart, and the logic fills the strip above them and the channels
-between them. Each macro,
+data macros sit in two rows of four, 60 µm from the bottom and left edges
+and 40 µm apart; above them, the receive slot's three macros fill a row,
+then the transmit slot's three. The logic fills the strip above the macros
+and the channels between them. Each macro,
 :cell:`sram512x8m8wm1 <gf180mcu_fd_ip_sram__sram512x8m8wm1>`, is
 431.86 µm by 484.88 µm (its LEF), and has all its signal pins on Metal2
 along its bottom edge.
 
 .. figure:: asic/floorplan.svg
    :name: fig-rtl-asic-floorplan
-   :alt: Three squares of 2.0 by 2.0 millimetres, one per core:
-         VexRiscv, SERV and PicoRV32. In each, eight orange SRAM macros fill
-         the lower half in two rows of four. Blue squares, darker where
-         there are more logic cells, cover the strip above the macros and
-         the narrow channels between and round them.
+   :alt: Three rectangles of 2.0 by 3.2 millimetres, one per core:
+         VexRiscv, SERV and PicoRV32. In each, orange SRAM macros fill the
+         lower two thirds: two rows of four, then two rows of three. Blue
+         squares, darker where there are more logic cells, cover the strip
+         above the macros and the channels between and round them.
 
    The block of each core: the SRAM macros, and the logic cells in each
    50 µm square.
@@ -213,6 +233,19 @@ they are larger than the logic of :numref:`tab-rtl-resources-summary`,
 which leaves every memory out. The setup slack at each process corner is
 the worst over the three wiring extractions (minimum, nominal and maximum
 parasitics), and the hold slack is the worst over all nine corners.
+
+The logic cells include the antenna diodes. The antenna rule limits the
+metal joined to a transistor's gate while the chip is made, as a ratio of
+the metal's area to the gate's: on Metal2 a fixed 400. OpenROAD's repairs,
+after global routing and in detailed routing, left a net or two over it
+on the 3.2 mm block whatever their settings: on SERV, a straight Metal2
+run of about 160 µm to one flip-flop's input, at 1.09 times the limit.
+The diodes those repairs add join such a net above Metal2, so they do not
+count against its Metal2 run, and once a net has one the repair adds no
+jumper. A diode beside each sink of a net longer than 300 µm, placed
+before routing, joins the net at the sink and cleared every violation:
+about 9 000 diodes on SERV and 11 000 on VexRiscv, about 0.05 mm². A
+threshold of 90 µm cleared them too, with 48 500 diodes on VexRiscv.
 
 The design-rule check is KLayout's run of the PDK's rule deck, the check
 that wafer.space's precheck runs. Magic's design-rule check, which

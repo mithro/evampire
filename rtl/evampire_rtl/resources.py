@@ -180,6 +180,21 @@ def _cell_area(liberty, cell):
     return float(match.group(1))
 
 
+def macro_groups(verilog):
+    """The SRAM macros of the chip's Verilog, by memory: a dict of a
+    memory's name to (rows, lanes). The data SRAM's macros are named
+    ``sram_r<row>_b<lane>`` (``sram.py``), the others ``<name>_b<lane>``
+    (``ethernet/mac.py``)."""
+    found = {}
+    for inst in re.findall(rf"\b{MACRO}\s+(\w+)\s*\(", verilog):
+        m = re.fullmatch(r"(\w+?)_r(\d+)_b(\d+)", inst) or re.fullmatch(r"(\w+?)()_b(\d+)", inst)
+        if m is None:
+            raise RuntimeError(f"an SRAM macro named {inst}, which names no memory")
+        found.setdefault(m.group(1), set()).add((m.group(2), m.group(3)))
+    return {name: (len({r for r, _ in cells}), len({b for _, b in cells}))
+            for name, cells in sorted(found.items())}
+
+
 def measure(cpu_type, build_dir=BUILD_DIR):
     """Build the chip for one CPU and return its resource report as a dict."""
     variant = pdk.ensure_pdk()
@@ -229,13 +244,19 @@ def measure(cpu_type, build_dir=BUILD_DIR):
         memories.append(entry)
     if macro_count:
         depth, width_um, height_um = macros[MACRO.split("__")[1]]
-        bits = macro_count * depth * 8
-        memories.append({
-            "name": f"sram ({macro_count} macros)", "depth": bits // 32,
-            "width": 32, "bits": bits, "read_ports": 1, "write_ports": 1,
-            "rom": False, "flop_area_um2": round(bits * flop_area),
-            "sram_macros": {MACRO.split("__")[1]: macro_count},
-            "sram_area_um2": round(macro_count * width_um * height_um)})
+        groups = macro_groups((work / built.sources[-1]).read_text())
+        if sum(rows * lanes for rows, lanes in groups.values()) != macro_count:
+            raise RuntimeError(f"{macro_count} macros synthesised, but their instance names "
+                               f"give {groups}")
+        for name, (rows, lanes) in groups.items():
+            count = rows * lanes
+            bits = count * depth * 8
+            memories.append({
+                "name": f"{name} ({count} macros)", "depth": rows * depth,
+                "width": 8 * lanes, "bits": bits, "read_ports": 1, "write_ports": 1,
+                "rom": False, "flop_area_um2": round(bits * flop_area),
+                "sram_macros": {MACRO.split("__")[1]: count},
+                "sram_area_um2": round(count * width_um * height_um)})
         memories.sort(key=lambda m: (-m["bits"], m["name"]))
     return {
         "cpu_type": cpu_type,

@@ -1,0 +1,24 @@
+// The processor's receive path: what each forwarding framer reads, the
+// checks on the 125 MHz clock, the crossing, and the slot the processor
+// reads.
+digraph rx {
+    layout=neato
+    splines=false
+    node [shape=box, style="rounded,filled", fillcolor="#ffffff", fontname="sans-serif", fontsize=11, width=1.9, height=0.6]
+    edge [fontname="sans-serif", fontsize=10]
+
+    tapa   [label="framer A to B\n(bytes it reads)", pos="0,2!", fillcolor="#e8f0fe"]
+    tapb   [label="framer B to A\n(bytes it reads)", pos="0,0.4!", fillcolor="#e8f0fe"]
+    check  [label="one frame at a time:\naddress and mask,\nchecksum, length", pos="3,1.2!", height=0.9]
+    cross  [label="crossing\n16 entries", pos="6.8,1.2!", fillcolor="#fff4d6"]
+    slot   [label="slot: 512 x 24 bits\n(3 SRAM macros)", pos="10.4,1.2!", fillcolor="#fde7e7"]
+    regs   [label="status, data,\nrelease", pos="10.4,-0.6!", fillcolor="#e6f4ea"]
+    cpu    [label="processor", pos="6.8,-0.6!"]
+
+    tapa -> check
+    tapb -> check
+    check -> cross [label="3 bytes a word,\nthen the verdict"]
+    cross -> slot [label="kept if good"]
+    slot -> regs [label="4 bytes a read"]
+    regs -> cpu [dir=both]
+}

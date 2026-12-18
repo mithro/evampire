@@ -1,0 +1,22 @@
+// The firmware's loop: read both transceivers, resolve, apply the policy,
+// act on it, set the forwarding register.
+digraph loop {
+    layout=neato
+    splines=false
+    node [shape=box, style="rounded,filled", fillcolor="#ffffff", fontname="sans-serif", fontsize=11, width=2.2, height=0.6]
+    edge [fontname="sans-serif", fontsize=10]
+
+    start   [label="advertise every\nfull-duplex speed", pos="0,3!", fillcolor="#e6f4ea"]
+    read    [label="read registers\n1, 4, 5, 9, 10\nof each transceiver", pos="3.2,3!"]
+    resolve [label="resolve each port's\nlink, speed, duplex", pos="6.4,3!"]
+    step    [label="policy step", pos="6.4,1!", fillcolor="#e8f0fe"]
+    act     [label="restrict or restore\na port's advertisement", pos="3.2,1!"]
+    reg     [label="write forward\nand speed", pos="0,1!", fillcolor="#fff4d6"]
+
+    start -> read
+    read -> resolve
+    resolve -> step
+    step -> act [label="an action"]
+    act -> reg
+    reg -> read [label="again"]
+}

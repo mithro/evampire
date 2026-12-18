@@ -60,3 +60,15 @@ def test_budgets_fail_when_exceeded(tmp_path):
     assert len(failures) == 2
     assert "ram_bits is 11" in failures[0]
     assert "logic_area_um2 is 41" in failures[1]
+
+
+def test_macro_groups_by_instance_name():
+    """The data SRAM's macros (sram_r<row>_b<lane>) and the frame slots'
+    (<name>_b<lane>) are counted as separate memories."""
+    from evampire_rtl.resources import macro_groups
+    from evampire_rtl.sram import MACRO
+    verilog = "\n".join(f"{MACRO} {name} (" for name in
+                        [f"sram_r{r}_b{b}" for r in range(2) for b in range(4)]
+                        + [f"rx_buffer_b{b}" for b in range(3)]
+                        + [f"tx_buffer_b{b}" for b in range(3)])
+    assert macro_groups(verilog) == {"rx_buffer": (1, 3), "sram": (2, 4), "tx_buffer": (1, 3)}

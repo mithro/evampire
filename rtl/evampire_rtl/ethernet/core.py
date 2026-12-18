@@ -33,10 +33,12 @@ SPDX-License-Identifier: Apache-2.0
 
 from litex.gen import LiteXModule
 from litex.soc.interconnect.csr import CSRField, CSRStatus, CSRStorage
-from migen import ClockDomain, If, Module, ResetSignal, Signal
+from migen import ClockDomain, Module, ResetSignal, Signal
 from migen.genlib.cdc import MultiReg
 
+from evampire_rtl.ethernet.cdc import stable
 from evampire_rtl.ethernet.forward import ForwardFramer, RateMatch, TxArbiter
+from evampire_rtl.ethernet.mac import ProcessorRx, ProcessorTx
 from evampire_rtl.ethernet.rgmii import SPEED_1000, RGMIIRx, RGMIITx, TxTiming
 
 PORTS = ("a", "b")
@@ -47,7 +49,7 @@ class EthernetPorts(LiteXModule):
     ``tx_data`` (4), ``rx_ctl`` and ``rx_data`` (4). ``tx_level`` is for
     Migen's simulator only (see ``rgmii.DDROutput``)."""
 
-    def __init__(self, pads, tx_level=None):
+    def __init__(self, pads, tx_level=None, processor=True, macros=False):
         self.control = CSRStorage(fields=[
             CSRField("forward", size=1, reset=0,
                      description="Forwarding between the ports on."),
@@ -116,20 +118,19 @@ class EthernetPorts(LiteXModule):
         self.comb += [self.framer_ab.clear.eq(self.buf["a"].clear_r),
                       self.framer_ba.clear.eq(self.buf["b"].clear_r)]
 
+        if processor:
+            # The processor's own paths (mac.py): it receives what each
+            # port's framer reads, A then B, and sends through both ports'
+            # output selectors. With macros, each slot is SRAM macros.
+            self.cpu_rx = ProcessorRx([self.framer_ab.tap, self.framer_ba.tap],
+                                      macros=macros,
+                                      clears=[self.framer_ab.clear, self.framer_ba.clear])
+            self.cpu_tx = ProcessorTx([self.arb["a"], self.arb["b"]], timing.byte_ce,
+                                      macros=macros)
+
     def _stable(self, value, cd, name):
-        """``value`` (from the ``sys`` domain) in ``cd``: through two
-        flip-flops, and then taken only when it has been the same for two
-        clocks, so that a change of several bits, which the flip-flops may
-        catch half made, never shows a value that was not written."""
-        synced = Signal(len(value), reset=SPEED_1000, name=f"{name}_sync")
-        last = Signal(len(value), reset=SPEED_1000, name=f"{name}_last")
-        out = Signal(len(value), reset=SPEED_1000, name=name)
-        self.specials += MultiReg(value, synced, cd, reset=SPEED_1000)
-        getattr(self.sync, cd).__iadd__([
-            last.eq(synced),
-            If(synced == last, out.eq(synced)),
-        ])
-        return out
+        """``cdc.stable`` for this module."""
+        return stable(self, value, cd, name, reset=SPEED_1000)
 
 
 class EthernetClocks(Module):

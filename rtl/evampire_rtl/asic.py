@@ -43,8 +43,10 @@ DATA_DIR = pathlib.Path(__file__).resolve().parent / "asic_data"
 # The clock period, in ns: the 50 MHz that chip.py builds the BIOS for.
 CLOCK_PERIOD_NS = 1e9 / chip.SYS_CLK_FREQ
 
-# The block, in µm. The macros are 431.86 µm by 484.88 µm (their LEF).
-DIE = (2000, 2000)
+# The block, in µm. The macros are 431.86 µm by 484.88 µm (their LEF): the
+# data SRAM's two rows of four, then a row for each frame slot, and the
+# logic above them.
+DIE = (2000, 3200)
 MACRO_SIZE = (431.86, 484.88)
 MACRO_ORIGIN = (60, 60)
 MACRO_GAP = (40, 40)
@@ -62,11 +64,41 @@ MACRO_LIB_CORNERS = {
 }
 
 
-def _macro_instances(names):
-    """Place the macros named ``sram_r<row>_b<lane>`` in rows of lanes."""
-    instances = {}
+def _macro_rows(names):
+    """The row and lane of each macro: the data SRAM's
+    (``sram_r<row>_b<lane>``) in its own rows, then each other memory's
+    (``<memory>_b<lane>``) in a row of its own, in name order."""
+    places = {}
+    sram_rows = 0
+    others = {}
     for name in names:
-        row, lane = map(int, re.fullmatch(r"sram_r(\d+)_b(\d+)", name).groups())
+        m = re.fullmatch(r"sram_r(\d+)_b(\d+)", name)
+        if m:
+            row, lane = map(int, m.groups())
+            places[name] = (row, lane)
+            sram_rows = max(sram_rows, row + 1)
+            continue
+        m = re.fullmatch(r"(\w+?)_b(\d+)", name)
+        if m is None:
+            raise ValueError(f"an SRAM macro named {name}, which names no memory")
+        others.setdefault(m.group(1), []).append((int(m.group(2)), name))
+    for i, memory in enumerate(sorted(others)):
+        for lane, name in others[memory]:
+            places[name] = (sram_rows + i, lane)
+    return places
+
+
+def macro_groups(names):
+    """The memories that the macros form, by name: ``sram`` and the
+    others' names."""
+    return sorted({"sram" if re.fullmatch(r"sram_r\d+_b\d+", n) else
+                   re.fullmatch(r"(\w+?)_b\d+", n).group(1) for n in names})
+
+
+def _macro_instances(names):
+    """Place the macros in rows of lanes (``_macro_rows``)."""
+    instances = {}
+    for name, (row, lane) in sorted(_macro_rows(names).items()):
         x = MACRO_ORIGIN[0] + lane * (MACRO_SIZE[0] + MACRO_GAP[0])
         y = MACRO_ORIGIN[1] + row * (MACRO_SIZE[1] + MACRO_GAP[1])
         if (x + MACRO_SIZE[0] + MACRO_KEEPOUT > DIE[0]
@@ -179,6 +211,20 @@ def config(top, sources, macro_names, cpu_type=None):
         "FP_SIZING": "absolute",
         "DIE_AREA": [0, 0, DIE[0], DIE[1]],
         "PL_TARGET_DENSITY_PCT": 40,
+        # Repair setup timing after clock-tree synthesis to 0.3 ns, not
+        # 0.05 ns, beyond the limit: on the 3.2 mm block the routed wires
+        # took PicoRV32's 125 MHz paths up to 0.29 ns over at the typical
+        # corner after a repair to 0.05 ns.
+        "PL_RESIZER_SETUP_SLACK_MARGIN": 0.3,
+        # And hold timing to 0.25 ns, not 0.1 ns: routing took one path of
+        # VexRiscv's SPI flash interface 0.04 ns under at the fast corner.
+        "PL_RESIZER_HOLD_SLACK_MARGIN": 0.25,
+        # Repair setup timing once more after global routing, with the
+        # wires' estimated parasitics: on the 3.2 mm block a repair before
+        # routing alone left PicoRV32's 125 MHz clock at 120.6 MHz at the
+        # typical corner, a different set of paths each run.
+        "RUN_POST_GRT_RESIZER_TIMING": True,
+        "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.1,
         "MACROS": {
             MACRO: {
                 "gds": [f"{ref}/gds/{MACRO}.gds"],
@@ -190,7 +236,9 @@ def config(top, sources, macro_names, cpu_type=None):
                 "instances": instances,
             },
         },
-        "PDN_MACRO_CONNECTIONS": ["sram_r.* VDD VSS VDD VSS"],
+        "PDN_MACRO_CONNECTIONS": [
+            f"{'sram_r' if g == 'sram' else g + '_b'}.* VDD VSS VDD VSS"
+            for g in macro_groups(macro_names)],
         # LibreLane's grid script, which also connects Metal4 straps to the
         # macros' Metal3 power pins (asic_data/pdn_cfg.tcl).
         "PDN_CFG": "dir::pdn_cfg.tcl",
@@ -202,6 +250,20 @@ def config(top, sources, macro_names, cpu_type=None):
         # passes: with the defaults one net was left 0.05 % over.
         "GRT_ANTENNA_REPAIR_MARGIN": 20,
         "GRT_ANTENNA_REPAIR_ITERS": 5,
+        # The detailed router repairs them again, in up to six passes, not
+        # three: on the 3.2 mm block three passes took SERV from 88
+        # violations to 10, 3, and left 2.
+        "DRT_ANTENNA_REPAIR_ITERS": 6,
+        # Diodes beside the sinks of nets longer than 300 µm, placed before
+        # routing: without them a net or two was always left, on SERV
+        # cpu_tx_length1[0] at 1.09 times the limit, a straight Metal2 run
+        # to one flip-flop that six repair passes, a 60 % or 80 % repair
+        # margin after global routing, or jumpers alone did not fix (the
+        # diodes those repairs add join the net above Metal2). They come to
+        # about 9 000 diodes on SERV and 11 000 on VexRiscv, about 0.05 mm²;
+        # at 90 µm they came to 48 500.
+        "RUN_HEURISTIC_DIODE_INSERTION": True,
+        "HEURISTIC_ANTENNA_THRESHOLD": 300,
         # Sign-off DRC is KLayout's, the deck the wafer.space precheck runs.
         # Magic's deck flags about 20 000 shapes inside the foundry's SRAM
         # macros that KLayout's passes, and takes 12 minutes to do so.
@@ -231,7 +293,7 @@ def build(cpu_type=CPU_TYPES[0], build_dir=BUILD_DIR):
     for init in built.gateware_dir.glob("*.init"):
         shutil.copyfile(init, src / init.name)
     top_text = (src / built.sources[-1]).read_text()
-    macro_names = sorted(re.findall(rf"\b{MACRO}\s+(sram_r\d+_b\d+)\s*\(", top_text))
+    macro_names = sorted(re.findall(rf"\b{MACRO}\s+(\w+)\s*\(", top_text))
     if not macro_names:
         raise RuntimeError("no SRAM macros found in the chip's Verilog")
     for name in ("pdn_cfg.tcl", "evampire.sdc"):
@@ -239,6 +301,20 @@ def build(cpu_type=CPU_TYPES[0], build_dir=BUILD_DIR):
     (work / "config.json").write_text(
         json.dumps(config(built.top, built.sources, macro_names, cpu_type), indent=2) + "\n")
     return work
+
+
+def _container_prefix(cpu_type):
+    return f"evampire-asic-{cpu_type}-"
+
+
+def running_flows(cpu_type):
+    """The containers of this core's flows that are running. One can
+    outlive its client when the client is killed without the chance to
+    stop it, and two flows in one work directory spoil each other's
+    results, so a run refuses to start while there is one."""
+    names = subprocess.run(["docker", "ps", "--format", "{{.Names}}"],
+                           capture_output=True, text=True, check=True).stdout.split()
+    return [n for n in names if n.startswith(_container_prefix(cpu_type))]
 
 
 def run(work, log):
@@ -252,7 +328,7 @@ def run(work, log):
     own = f"chown -R {os.getuid()}:{os.getgid()} /work"
     # The container outlives a docker client that is killed, so it is named,
     # and stopped if this run is interrupted or terminated.
-    name = f"evampire-asic-{pathlib.Path(work).name}-{os.getpid()}"
+    name = f"{_container_prefix(pathlib.Path(work).name)}{os.getpid()}"
     cmd = ["docker", "run", "--rm", "--name", name, "--network=none",
            "-v", f"{work}:/work", IMAGE,
            "sh", "-c", f"({flow}); rc=$?; {own}; exit $rc"]
@@ -283,6 +359,11 @@ def main():
     if args.print_image:
         print(IMAGE)
         return
+    if not args.config_only:
+        others = running_flows(args.cpu_type)
+        if others:
+            raise SystemExit(f"a flow of {args.cpu_type} is already running "
+                             f"({' '.join(others)}); stop it with docker stop first")
     work = build(args.cpu_type)
     print(f"configuration in {work / 'config.json'}")
     if not args.config_only:

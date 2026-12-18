@@ -147,6 +147,52 @@ changes in LiteX's build for them.
      - ``nextpnr-xilinx`` checks every clock against one target, and LiteX
        gives it the highest constraint, the oscillator's.
 
+.. _rtl-fpga-firmware:
+
+Firmware on the board
+---------------------
+
+The Acorn has no Ethernet, so the firmware build (``fpga.py --firmware c``
+or ``rust``) wires both Ethernet ports inside the FPGA, each one's output
+to the other's input, and puts the transceiver models of :doc:`ethernet`
+on the MDIO line, as the simulation does (:numref:`fig-rtl-fpga-loopback`).
+The ports transmit on the system clock and receive on the system clock
+delayed by a quarter of a cycle, which the FPGA's PLL makes, as a
+transceiver's internal delay puts its receive clock in the middle of the
+data. On the system clock itself the receive side would sample the pins as
+the transmit side's double-data-rate multiplexers switch them: the
+simulation resolves that race the same way every time, but the board did
+not, and no frame came back. The flash holds the BIOS and, 64 KiB in, the
+firmware, which the BIOS boots (:doc:`firmware`).
+
+.. graphviz:: fpga-loopback.dot
+   :name: fig-rtl-fpga-loopback
+   :caption: The firmware build on the Acorn: the flash with the BIOS and
+             the firmware, and the Ethernet ports and transceiver models
+             inside the FPGA.
+   :alt: RomFlash, holding the BIOS at 0 and the firmware at 64 KiB, feeds
+         the processor over SPI. The processor writes to the UART to the
+         Pi on K2 and J2, and to the registers ethphy_mdio and ethernet
+         control. Those drive MDC and MDIO to the transceiver models at
+         addresses 1 and 2, and forward and speed to both ports, A and B,
+         whose outputs are wired to each other's inputs.
+
+``RomFlash`` keeps each part of the flash that holds data, the BIOS and
+the firmware, in a memory of its own, and reads 0xff between them without
+one. As one memory of about 70 000 bytes, most of them the 0xff of the
+gap, it took 17 block RAMs, and the Acorn printed nothing at all, though
+the same design runs in Verilator; as two it takes 7 and 5 smaller ones,
+and both firmwares run. :numref:`lst-rtl-fpga-firmware` is what the board
+printed with the C firmware, its LLDP self-test included (:doc:`firmware`);
+the Rust firmware's run printed the same lines.
+
+.. literalinclude:: fpga/firmware-c.txt
+   :name: lst-rtl-fpga-firmware
+   :caption: The UART of an Acorn running the C firmware with VexRiscv,
+             from the BIOS's boot to the firmware's decision.
+   :language: text
+   :start-at: --=========== Initialization
+
 Results
 -------
 
@@ -174,6 +220,7 @@ identifier reads ``-`` on the board and in the simulation alike.
 
    make -C rtl fpga          # every core's bitstream
    make -C rtl fpga-boards   # and a run of each on an Acorn
+   make -C rtl fpga-firmware # both firmwares, built and run on an Acorn
 
 ``make -C rtl fpga`` downloads openXC7 and builds the Acorn's chip
 database the first time, which takes about ten minutes, then each core in
@@ -189,7 +236,7 @@ Alternatives
 * **The site's other boards.** Its Arty A7 and NeTV2 boards are not
   offered (their checks fail or they are missing). Its Fomu and Tiny Tapeout FPGA boards carry
   an iCE40UP5K with 5280 logic cells, which leaves little room for the
-  Ethernet blocks still to come; the Acorn's FPGA has 215 360, about 40
+  Ethernet blocks; the Acorn's FPGA has 215 360, about 40
   times as many [RTL-XILINX-DS180]_.
 * **The card's own flash.** Writing the program there would replace the
   site's design, which every other visitor relies on.

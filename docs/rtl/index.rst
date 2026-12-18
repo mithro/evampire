@@ -48,7 +48,10 @@ names.
        data SRAM built from the foundry's SRAM macros.
    * - ``evampire_rtl/ethernet/``
      - The two RGMII ports and the forwarding path between them
-       (:doc:`ethernet`).
+       (:doc:`ethernet`), and the processor's own receive and transmit
+       paths (:doc:`processor-frames`).
+   * - ``firmware/``, ``evampire_rtl/firmware.py``
+     - The firmware, in C and in Rust, and its build (:doc:`firmware`).
    * - ``evampire_rtl/sram.py``
      - ``Gf180Sram``: the data SRAM as eight SRAM macros behind a Wishbone
        slave (:doc:`asic-flow`).
@@ -207,6 +210,8 @@ Open questions
 
    spi-flash
    ethernet
+   processor-frames
+   firmware
    resources
    fpga
    asic-flow

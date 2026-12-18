@@ -24,10 +24,12 @@ from litex.build.sim import SimPlatform
 from litex.build.sim import verilator as litex_verilator
 from litex.build.sim.config import SimConfig
 from litex.soc.integration.builder import Builder
-from migen import Record, Signal
+from migen import Record
 
 from evampire_rtl import deps
-from evampire_rtl.ethernet.mdio import MdioBitbang, MdioTransceiverModel
+from evampire_rtl.ethernet.loopback import TRANSCEIVERS, add_loopback, loopback_pads
+from evampire_rtl.firmware import FIRMWARE_OFFSET, LANGUAGES, boot_firmware
+from evampire_rtl.firmware import build as firmware_build
 from evampire_rtl.flash_rom import RomFlash
 from evampire_rtl.soc import CPU_TYPES, PROGRAM_OFFSET, PROGRAM_SIZE, EvampireSoC, FlashChip
 
@@ -51,59 +53,47 @@ _IO = [
 ]
 
 
-# The transceivers that the simulation's MDIO bus holds with ``mdio``: their
-# addresses and the registers they start with, the identifier registers 2
-# and 3 of a DP83867 and of a KSZ9031RNX.
-MDIO_TRANSCEIVERS = {1: {2: 0x2000, 3: 0xA231}, 2: {2: 0x0022, 3: 0x1622}}
-
-
-def _soc(cpu_type, flash_init, trace=False, flash="litespi", mdio=False):
+def _soc(cpu_type, flash_init, trace=False, flash="litespi", ethernet=None,
+         firmware=False):
     """The SoC on the simulation platform, with a flash model on its SPI
-    flash pins that holds ``flash_init``. With ``mdio``, it also has the
-    MDIO pins, with a model of each transceiver of ``MDIO_TRANSCEIVERS`` on
-    them."""
+    flash pins that holds ``flash_init``.
+
+    ``ethernet`` (a dict like ``TRANSCEIVERS``) adds both Ethernet ports and
+    MDIO, wired as ``ethernet.loopback`` describes. With ``firmware``, the BIOS boots the firmware at
+    ``firmware.FIRMWARE_ADDRESS`` instead of stopping at its prompt.
+    """
     platform = SimPlatform("SIM", _IO)
     # The SPI flash pins stay inside the simulation: the flash model drives
     # MISO, so they are not ports of the simulated top.
     pads = Record([("cs_n", 1), ("clk", 1), ("mosi", 1), ("miso", 1)])
+    eth_pads = loopback_pads() if ethernet is not None else None
     soc = EvampireSoC(platform,
         crg           = CRG(platform.request("sys_clk")),
         sys_clk_freq  = SYS_CLK_FREQ,
         cpu_type      = cpu_type,
         uart_name     = "sim",
-        spiflash_pads = pads)
+        spiflash_pads = pads,
+        ethernet_pads = eth_pads)
     # LiteSPI's model by default; "rom" is the flash of the FPGA build.
     soc.flash = (RomFlash if flash == "rom" else FlashChip)(pads, flash_init)
-    if mdio:
-        _add_mdio(soc)
+    if ethernet is not None:
+        add_loopback(soc, eth_pads, ethernet)
     if trace:
         # LiteX writes the waveform only while this sim_trace signal is set.
         platform.add_debug(soc, reset=1)
-    # Without a boot medium the BIOS waits seconds of simulated time for a
-    # serial upload, which takes minutes to simulate. Go straight to the
-    # prompt, keeping the BIOS's checksum test.
-    soc.add_config("BIOS_NO_BOOT")
     soc.add_config("BIOS_NO_DELAYS")
+    if firmware:
+        boot_firmware(soc)
+    else:
+        # Without a boot medium the BIOS waits seconds of simulated time for
+        # a serial upload. Go straight to the prompt, keeping the BIOS's
+        # checksum test.
+        soc.add_config("BIOS_NO_BOOT")
     return soc
 
 
-def _add_mdio(soc):
-    """The SoC's MDIO block and the transceiver models, on one line with a
-    pull-up: low while any of them drives it low."""
-    pads = Record([("mdc", 1), ("mdio_o", 1), ("mdio_oe", 1), ("mdio_i", 1)])
-    soc.ethphy_mdio = MdioBitbang(pads)
-    line = Signal()
-    models = [MdioTransceiverModel(pads.mdc, line, address, regs)
-              for address, regs in MDIO_TRANSCEIVERS.items()]
-    low = pads.mdio_oe & ~pads.mdio_o
-    for m in models:
-        low = low | (m.drive_oe & ~m.drive_o)
-    soc.submodules += models
-    soc.comb += [line.eq(~low), pads.mdio_i.eq(line)]
-
-
 def build(build_dir, cpu_type=CPU_TYPES[0], jobs=os.cpu_count(), trace_cycles=0,
-          trace_from=0, flash="litespi", mdio=False):
+          trace_from=0, flash="litespi", ethernet=None, firmware=None):
     """Build the simulation and return the path of its binary.
 
     The flash model holds the BIOS, which is compiled by the build itself, so
@@ -117,15 +107,21 @@ def build(build_dir, cpu_type=CPU_TYPES[0], jobs=os.cpu_count(), trace_cycles=0,
     bios_bin = build_dir / "software" / "bios" / "bios.bin"
     # Both passes build the same SoC, so that the BIOS in the flash matches
     # the registers of the simulated one.
-    Builder(_soc(cpu_type, flash_init=[], trace=trace, flash=flash, mdio=mdio),
-            output_dir=str(build_dir),
+    options = dict(trace=trace, flash=flash, ethernet=ethernet, firmware=bool(firmware))
+    Builder(_soc(cpu_type, flash_init=[], **options), output_dir=str(build_dir),
+            csr_json=str(build_dir / "csr.json"),
             compile_gateware=False).build(run=False, build=False)
     bios = bios_bin.read_bytes()
     if len(bios) > PROGRAM_SIZE:
         raise RuntimeError(f"the BIOS is {len(bios)} bytes, more than the "
                            f"{PROGRAM_SIZE} bytes set aside in the flash")
-    soc = _soc(cpu_type, flash_init=bytes(PROGRAM_OFFSET) + bios, trace=trace, flash=flash,
-               mdio=mdio)
+    flash_init = bytes(PROGRAM_OFFSET) + bios
+    if firmware:
+        # The firmware, built against the first pass's software tree, after
+        # the BIOS.
+        flash_init = (flash_init.ljust(FIRMWARE_OFFSET, b"\xff")
+                      + firmware_build(build_dir, firmware))
+    soc = _soc(cpu_type, flash_init=flash_init, **options)
     sim_config = SimConfig()
     sim_config.add_clocker("sys_clk", freq_hz=SYS_CLK_FREQ)
     sim_config.add_module("serial2console", "serial")
@@ -227,13 +223,17 @@ def main():
     parser.add_argument("--timeout", type=float, default=600)
     parser.add_argument("--flash", default="litespi", choices=["litespi", "rom"],
                         help="the flash model: LiteSPI's, or the FPGA build's RomFlash")
-    parser.add_argument("--mdio", action="store_true",
-                        help="add the MDIO pins and two transceiver models")
+    parser.add_argument("--ethernet", action="store_true",
+                        help="add the Ethernet ports, MDIO and two transceiver models")
+    parser.add_argument("--firmware", choices=LANGUAGES,
+                        help="boot this firmware from the flash (implies --ethernet)")
     parser.add_argument("--command", action="append", default=[],
                         help="a command to type at the BIOS prompt (repeatable)")
     args = parser.parse_args()
     binary = build(pathlib.Path(args.build_dir) / args.cpu_type, args.cpu_type,
-                   flash=args.flash, mdio=args.mdio)
+                   flash=args.flash,
+                   ethernet=TRANSCEIVERS if args.ethernet or args.firmware else None,
+                   firmware=args.firmware)
     print(run(binary, args.until, args.timeout, args.command))
 
 

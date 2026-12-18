@@ -1,0 +1,40 @@
+        __   _ __      _  __
+       / /  (_) /____ | |/_/
+      / /__/ / __/ -_)>  <
+     /____/_/\__/\__/_/|_|
+   Build your hardware, easily!
+
+ (c) Copyright 2012-2026 Enjoy-Digital
+ (c) Copyright 2007-2015 M-Labs
+
+ BIOS CRC passed (c72af788)
+
+ LiteX git sha1: --------
+
+--================ SoC =================--
+CPU:		VexRiscv_Min @ 50MHz
+BUS:		wishbone 32-bit data/32-bit addr
+CSR:		32-bit data big ordering
+ROM:		64.0KiB
+SRAM:		4.0KiB
+FLASH:		16.0MiB
+
+--=========== Initialization ===========--
+
+Initializing w25q128jv SPI Flash @0x20000000...
+Memspeed at 0x20000000 (Sequential, 4.0KiB)...
+   Read speed: 279.6KiB/s
+Memspeed at 0x20000000 (Random, 4.0KiB)...
+   Read speed: 50.3KiB/s
+
+--================ Boot ================--
+Booting from flash...
+Executing booted program at 0x20010008
+
+--============== Liftoff! ==============--
+
+evampire firmware (Rust)
+A up 1000 full, B up 1000 full; forwarding on, 1000 Mbit/s
+LLDP out of A: 60 bytes received on B, as sent
+LLDP out of B: 60 bytes received on A, as sent
+LLDP self-test done
