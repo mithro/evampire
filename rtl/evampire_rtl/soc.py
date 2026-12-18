@@ -27,6 +27,7 @@ from migen import Module
 from evampire_rtl.ethernet.core import PORTS as ETH_PORTS
 from evampire_rtl.ethernet.core import EthernetClocks, EthernetPorts
 from evampire_rtl.ethernet.mdio import MdioBitbang
+from evampire_rtl.power.cc import CcHelpers
 from evampire_rtl.sram import Gf180Sram
 
 # The cores built and tested by CI. The first is the default.
@@ -74,6 +75,11 @@ def spiflash_divisor(sys_clk_freq, clk_freq=SPIFLASH_CLK_FREQ):
     return divisor + divisor % 2
 
 
+# The CC lines of the chip's one USB Type-C port: CC1 and CC2, each with
+# its own comparator and BMC driver (docs/power/usb-pd/analogue.rst).
+CC_LINES = 2
+
+
 class EvampireSoC(SoCCore):
     """The processor, its SRAM, a UART and the SPI flash, on any LiteX
     platform.
@@ -88,6 +94,11 @@ class EvampireSoC(SoCCore):
     pins), ``clk125`` (the transmit clock) and ``mdio`` (``ethernet_pins``
     gives them from a platform's pins).
 
+    ``cc_pads``, if given, adds the timing helpers of each CC line of the
+    USB Type-C port (``evampire_rtl.power.cc``), named ``cc1``, ``cc2``
+    and so on: a list with each line's ``rx``, ``tx`` and ``tx_en``
+    (``cc_pins`` gives them from a platform's pins).
+
     With ``sram_macros``, the data SRAM is built from the foundry's SRAM
     macros (``evampire_rtl.sram``), as on the chip; otherwise it is LiteX's
     SRAM, which every simulator and FPGA can run.
@@ -100,6 +111,7 @@ class EvampireSoC(SoCCore):
                  spiflash_pads=None,
                  sram_macros=False,
                  ethernet_pads=None,
+                 cc_pads=None,
                  **kwargs):
         self.crg = crg
         SoCCore.__init__(self, platform,
@@ -130,6 +142,9 @@ class EvampireSoC(SoCCore):
             # gives the registers the names the LiteX BIOS's MDIO commands
             # use (evampire_rtl.ethernet.mdio).
             self.ethphy_mdio = MdioBitbang(ethernet_pads["mdio"])
+
+        for i, pads in enumerate(cc_pads or []):
+            setattr(self, f"cc{i + 1}", CcHelpers(pads))
 
         if spiflash_pads is None:
             spiflash_pads = platform.request("spiflash")
@@ -162,6 +177,12 @@ def ethernet_pins(platform):
     pads["clk125"] = platform.request("eth_clk125")
     pads["mdio"] = platform.request("mdio")
     return pads
+
+
+def cc_pins(platform):
+    """The CC pins of ``platform`` (``cc`` 0 to ``CC_LINES`` - 1), as
+    ``EvampireSoC`` takes them."""
+    return [platform.request("cc", i) for i in range(CC_LINES)]
 
 
 class FlashChip(Module):
