@@ -14,7 +14,7 @@ SPDX-License-Identifier: Apache-2.0
 
 from litex.gen import LiteXModule
 from litex.soc.interconnect.csr import CSRField, CSRStatus, CSRStorage
-from migen import Array, If, Mux, Record, Signal
+from migen import If, Mux, Record, Signal
 from migen.genlib.cdc import MultiReg
 
 # The width of a measurement, in bits.
@@ -231,15 +231,21 @@ class PdClassifier(LiteXModule):
         request_now = Signal(4)
         self.comb += request_now.eq(Mux(self.request.storage > MAX_CLASS, MAX_CLASS,
                                         self.request.storage))
-        first = Array(s for s, _ in SIGNATURES)
-        later = Array(s for _, s in SIGNATURES)
-        limit = Array(EVENT_LIMIT)
+        # SIGNATURES and EVENT_LIMIT, as comparisons rather than tables, so
+        # that synthesis builds them from logic, not read-only memories.
+        first = Signal(3)
+        later = Signal(3)
+        limit = Signal(4)
         assigned = Signal(4)
         self.comb += [
-            assigned.eq(Mux(request_now < limit[events], request_now, limit[events])),
+            first.eq(Mux(request_now >= 4, 4, request_now)),
+            later.eq(Mux(request_now >= 5, request_now - 5, first)),
+            limit.eq(Mux(events >= 5, 8, Mux(events == 4, 6, Mux(events >= 2, 4,
+                     Mux(events == 1, 3, 0))))),
+            assigned.eq(Mux(request_now < limit, request_now, limit)),
             pads.det_en.eq(above_reset & ~above_class & (events == 0) & ~powered),
             pads.cls_en.eq(in_class),
-            pads.sig.eq(Mux(events < 2, first[request_now], later[request_now])),
+            pads.sig.eq(Mux(events < 2, first, later)),
             pads.mark_en.eq(above_reset & ~above_class & (events != 0) & ~powered),
             pads.iso_on.eq(powered),
             self.status.fields.events.eq(events),
