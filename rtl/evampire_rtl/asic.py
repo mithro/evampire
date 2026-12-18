@@ -222,9 +222,11 @@ def config(top, sources, macro_names, cpu_type=None):
         # Repair setup timing once more after global routing, with the
         # wires' estimated parasitics: on the 3.2 mm block a repair before
         # routing alone left PicoRV32's 125 MHz clock at 120.6 MHz at the
-        # typical corner, a different set of paths each run.
+        # typical corner, a different set of paths each run. It aims 0.3 ns
+        # inside the limit: at 0.1 ns, VexRiscv with the CC helpers of
+        # the USB Type-C port kept one path, mostly wire, at 123.1 MHz.
         "RUN_POST_GRT_RESIZER_TIMING": True,
-        "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.1,
+        "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.3,
         "MACROS": {
             MACRO: {
                 "gds": [f"{ref}/gds/{MACRO}.gds"],
