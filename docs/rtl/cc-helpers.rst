@@ -110,12 +110,12 @@ same for the whole message, as pBitRate requires (:ref:`usbpd-transmitter`).
 Each edge lands on a cycle of the processor's clock, so the edge timing is
 that clock's period, 20 ns at 50 MHz.
 
-If the FIFO is empty when a word is due, the message stops there and
-``underrun`` is set; words written after that are dropped, so that none of
-them goes out with the next message. A word written while the FIFO is full
-is lost and sets ``overrun``. Both stay set until the next start, and
-writing ``clear`` empties the FIFO and clears them, which the firmware does
-before each message.
+If the FIFO is empty when a word is due, or at the start, the message
+stops there and ``underrun`` is set; words written after that are dropped,
+so that none of them goes out with a later message. A word written while
+the FIFO is full is lost and sets ``overrun``. Writing ``clear`` ends any
+message being sent, empties the FIFO and clears both flags. Only ``clear``
+clears ``underrun``, so the firmware writes it before each message.
 
 Registers
 ---------
@@ -149,7 +149,8 @@ full names begin with ``cc1_`` or ``cc2_``.
    * - ``shifter_start``
      - Writing 1 starts sending.
    * - ``shifter_clear``
-     - Writing 1 empties the FIFO and clears ``underrun`` and ``overrun``.
+     - Writing 1 ends any message being sent, empties the FIFO and clears
+       ``underrun`` and ``overrun``.
    * - ``shifter_status``
      - ``busy`` (bit 0); ``room`` (bits 8 to 1), words the FIFO can take;
        ``underrun`` (bit 9); ``overrun`` (bit 10).
@@ -195,6 +196,9 @@ which run in Migen's simulator with a 50 MHz processor's clock.
      - A word written after an underrun is dropped, and after ``clear`` the
        next message sends exactly its own half bits; ``tx`` is low whenever
        the shift register is not sending.
+   * - Clear while sending
+     - ``clear`` ends a message being sent, and none of its words goes out
+       with the next.
    * - Overflow and clear
      - Edges beyond the FIFO's depth set ``overflow``; ``clear`` empties the
        FIFO and clears it.

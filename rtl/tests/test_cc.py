@@ -275,3 +275,45 @@ def test_a_read_strobe_at_the_load_does_not_lose_the_entry():
         assert count in (0, 1), (delay, count)
         if count == 0:
             assert delay >= 4, (delay, "entry lost before it was shown")
+
+
+def test_clear_ends_a_message_being_sent():
+    """clear in the middle of a message ends it, and the next message sends
+    exactly its own half bits, none of the first's."""
+    dut = _Bench()
+    sh = dut.cc.shifter
+    sent = []
+    state = {}
+
+    def firmware():
+        yield from sh.divider.write(1)
+        yield from sh.data.write(0x00000000)
+        yield from sh.data.write(0x00000000)
+        yield from sh.length.write(64)
+        yield from sh.start.write(1)
+        for _ in range(10):
+            yield
+        state["clear"] = len(sent)
+        yield from sh.clear.write(1)
+        for _ in range(4):
+            yield
+        state["idle"] = len(sent)
+        yield from sh.data.write(0xFFFFFFFF)
+        yield from sh.length.write(8)
+        for _ in range(4):
+            yield
+        state["mark"] = len(sent)
+        yield from sh.start.write(1)
+        for _ in range(60):
+            yield
+
+    def line():
+        for _ in range(400):
+            sent.append(((yield dut.pads.tx_en), (yield dut.pads.tx)))
+            yield
+
+    run_simulation(dut, {"sys": [firmware(), line()]}, clocks={"sys": T_SYS})
+    # The first message stopped at clear: the driver is off before the next.
+    assert not any(busy for busy, _ in sent[state["idle"]:state["mark"]])
+    second = [tx for busy, tx in sent[state["mark"]:] if busy]
+    assert second == [1] * 16, second

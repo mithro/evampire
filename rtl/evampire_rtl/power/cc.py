@@ -130,14 +130,16 @@ class HalfBitShifter(LiteXModule):
     ``tx_en`` is high while it sends, so that the CC driver drives the
     line only then; ``tx`` is low otherwise.
 
-    The firmware writes ``divider``, then the first words, then ``length``
-    and ``start``, and goes on filling the FIFO while ``room`` shows space.
-    If the FIFO is empty when a word is due, the message stops there and
-    ``underrun`` is set until the next start, and words written meanwhile
-    are dropped; a word written while the FIFO is full is lost
-    and sets ``overrun`` until the next start. Writing ``clear`` empties
-    the FIFO and clears both, so that no word of an earlier message is
-    sent with the next."""
+    The firmware writes ``clear``, ``divider``, the first words, then
+    ``length`` and ``start``, and goes on filling the FIFO while ``room``
+    shows space. If the FIFO is empty when a word is due, or at the start,
+    the message stops there and ``underrun`` is set; from then on words
+    are dropped, so that none of them goes out with a later message. A
+    word written while the FIFO is full is lost and sets ``overrun``.
+    Writing ``clear`` ends any message being sent, empties the FIFO and
+    clears both flags; only ``clear`` clears ``underrun``, so the firmware
+    writes it before each message.
+    """
 
     def __init__(self, depth=8):
         self.tx = Signal()
@@ -168,7 +170,7 @@ class HalfBitShifter(LiteXModule):
         self.comb += [
             clear.eq(self.clear.re & self.clear.storage[0]),
             # Words written after an underrun belong to the message that
-            # stopped: they are dropped until the next start or clear.
+            # stopped: they are dropped until the next clear.
             fifo.we.eq(self.data.re & ~underrun),
         ]
         word = Signal(WORD_BITS)
@@ -191,11 +193,13 @@ class HalfBitShifter(LiteXModule):
         self.sync += [
             If(start | clear, overrun.eq(0)).Elif(self.data.re & ~fifo.writable, overrun.eq(1)),
             If(clear, underrun.eq(0)),
-            If(start,
+            If(clear,
+                busy.eq(0),
+            ).Elif(start,
                 If(self.length.storage == 0,
                     busy.eq(0),
                 ).Elif(fifo.readable,
-                    busy.eq(1), underrun.eq(0),
+                    busy.eq(1),
                     word.eq(fifo.dout), left_in_word.eq(WORD_BITS - 1),
                     left.eq(self.length.storage - 1), tick.eq(self.divider.storage),
                 ).Else(
