@@ -223,8 +223,15 @@ class ProcessorRx(LiteXModule):
             idx.eq(Mux(first, 0, Mux(count < 6, count, 0))),
             byte_ok.eq(((s1.data ^ addr_bytes[idx]) & mask_bytes[idx]) == 0),
         ]
-        total = Signal(max=2048)
-        self.comb += total.eq(Mux(first, 1, Mux(count == 2047, 2047, count + 1)))
+        # The length checks as registers, kept with count, so that the
+        # verdict starts at flip-flops rather than at 11-bit comparisons:
+        # long_enough is count >= MIN_FRAME - 1, short_enough count <=
+        # MAX_FRAME - 1, so that with this byte the frame is 64 to 1522
+        # bytes long when both are set.
+        long_enough = Signal()
+        short_enough = Signal(reset=1)
+        count_next = Signal(max=2048)
+        self.comb += count_next.eq(Mux(count == 2047, 2047, count + 1))
         # The address bytes are the first six; the check counts only there.
         in_address = Signal()
         self.comb += in_address.eq(first | (count < 6))
@@ -232,11 +239,12 @@ class ProcessorRx(LiteXModule):
         # bad from the next; its end entry, made in this same cycle, must
         # already count it.
         lost_now = Signal()
+        # The verdict but for the checksum, which stage 2 adds: there the CRC
+        # register holds the value after the frame's last byte.
         good = Signal()
         self.comb += good.eq(
             Mux(first, 1, match) & (byte_ok | ~in_address) & ~bad & ~lost_now & ~s1.error
-            & (crc.next == CRC_RESIDUE)
-            & (total >= MIN_FRAME) & (total <= MAX_FRAME))
+            & ~first & long_enough & short_enough)
 
         self.comb += [
             crc.data.eq(s1.data),
@@ -265,22 +273,33 @@ class ProcessorRx(LiteXModule):
         # Stage 2: the entry into the crossing. An entry that finds the
         # crossing full is lost, and its frame is bad, unless it was the
         # frame's end (the next frame's start flag then resets the slot).
-        entry2 = Signal(len(entry.raw_bits()))
+        # The end entry's verdict gains the checksum here: in this cycle the
+        # CRC register holds the value after the frame's last byte (a first
+        # byte of the next frame in stage 1 reaches it only at the clock).
+        entry2 = Record(_entry_layout())
         push2 = Signal()
-        end2 = Signal()
-        sync += [entry2.eq(entry.raw_bits()), push2.eq(push), end2.eq(entry.end)]
-        self.comb += [cross.din.eq(entry2), cross.we.eq(push2),
-                      lost_now.eq(push2 & ~cross.writable & ~end2)]
+        din = Record(_entry_layout())
+        sync += [entry2.raw_bits().eq(entry.raw_bits()), push2.eq(push)]
+        self.comb += [
+            din.raw_bits().eq(entry2.raw_bits()),
+            din.good.eq(entry2.good & (crc.residue == CRC_RESIDUE)),
+            cross.din.eq(din.raw_bits()), cross.we.eq(push2),
+            lost_now.eq(push2 & ~cross.writable & ~entry2.end),
+        ]
         sync += [
             If(push, started.eq(1)),
             If(s1.abort | (s1.byte & s1.last),
                 started.eq(0), phase.eq(0), count.eq(0), bad.eq(0),
+                long_enough.eq(0), short_enough.eq(1),
             ).Elif(s1.byte,
                 If(first,
                     count.eq(1), match.eq(byte_ok),
+                    long_enough.eq(1 >= MIN_FRAME - 1), short_enough.eq(1),
                     bad.eq(s1.error), held.eq(s1.data), phase.eq(1),
                 ).Else(
-                    If(count != 2047, count.eq(count + 1)),
+                    count.eq(count_next),
+                    long_enough.eq(count_next >= MIN_FRAME - 1),
+                    short_enough.eq(count_next <= MAX_FRAME - 1),
                     If(count < 6, match.eq(match & byte_ok)),
                     If(s1.error, bad.eq(1)),
                     If(phase == 2,

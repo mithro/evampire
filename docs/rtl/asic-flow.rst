@@ -45,7 +45,7 @@ Netgen [RTL-NETGEN]_ compares it with the netlist.
 
 ``make -C rtl asic`` needs Docker, and downloads the image (about 11 GB)
 the first time. On a workstation with 88 threads, running all three
-cores at once, each core took between 87 minutes (SERV) and 116
+cores at once, each core took between 89 minutes (SERV) and 125
 minutes (VexRiscv). Of that, 35 to 45 minutes is the design-rule check,
 and about 40 minutes the two timing repairs, after the clock tree and
 after global routing.
@@ -62,11 +62,16 @@ core on every pull request that changes the RTL.
 
    * - Setting
      - Why
-   * - Block 2.0 mm × 3.2 mm, placement density 40 %
+   * - Block 2.0 mm × 3.2 mm
      - Room for the fourteen macros (2.93 mm²) and the logic. At 2.0 mm by
        1.5 mm, with the Ethernet path and the eight data macros alone, the
        placement was 84 % full and the clock tree's buffers could not be
        placed.
+   * - ``PL_TARGET_DENSITY_PCT`` 65 %
+     - The cells are packed closer than LibreLane's 40 % would put them, so
+       that wires are short. At 40 % on this block each run missed 125 MHz
+       at the typical corner on a different few paths, mostly wire, and long
+       Metal2 runs broke the antenna rule.
    * - ``PNR_SDC_FILE``, ``SIGNOFF_SDC_FILE``: ``asic_data/evampire.sdc``
      - Four clocks instead of LibreLane's one (:ref:`rtl-asic-timing`).
        ``CLOCK_PERIOD``, 20 ns, is the processor's: the 50 MHz that the
@@ -90,18 +95,17 @@ core on every pull request that changes the RTL.
        clocks up to 0.29 ns over at the typical corner, and one hold path
        0.04 ns under at the fast one.
    * - ``RUN_POST_GRT_RESIZER_TIMING``, ``GRT_RESIZER_SETUP_SLACK_MARGIN``
-       0.1 ns
+       0.3 ns
      - Timing is repaired again after global routing, with the wires'
-       estimated parasitics. Without it, the paths that missed 125 MHz at
-       the typical corner after routing were a different few in each run.
+       estimated parasitics, to 0.3 ns inside the limit.
    * - ``GRT_ANTENNA_REPAIR_MARGIN`` 20 %, ``GRT_ANTENNA_REPAIR_ITERS`` 5,
        ``DRT_ANTENNA_REPAIR_ITERS`` 6
      - Antenna repair aims further below the limit, in more passes, than
        the defaults (10 %, three passes), which can leave a net just over
        its limit.
    * - ``RUN_HEURISTIC_DIODE_INSERTION``, ``HEURISTIC_ANTENNA_THRESHOLD``
-       300 µm
-     - A diode beside each sink of a net longer than 300 µm, placed before
+       200 µm
+     - A diode beside each sink of a net longer than 200 µm, placed before
        routing (:ref:`rtl-asic-signoff`).
    * - ``ERROR_ON_SYNTH_CHECKS``: off for VexRiscv
      - Three wires in its Verilog are never driven; ``asic.py`` checks the
@@ -242,10 +246,12 @@ on the 3.2 mm block whatever their settings: on SERV, a straight Metal2
 run of about 160 µm to one flip-flop's input, at 1.09 times the limit.
 The diodes those repairs add join such a net above Metal2, so they do not
 count against its Metal2 run, and once a net has one the repair adds no
-jumper. A diode beside each sink of a net longer than 300 µm, placed
-before routing, joins the net at the sink and cleared every violation:
-about 9 000 diodes on SERV and 11 000 on VexRiscv, about 0.05 mm². A
-threshold of 90 µm cleared them too, with 48 500 diodes on VexRiscv.
+jumper. A diode beside each sink of a net longer than 200 µm, placed
+before routing, joins the net at the sink and cleared every violation in
+trial runs: about 20 000 diodes on VexRiscv and 22 500 on PicoRV32, about
+0.1 mm². At 300 µm, with about half as many, one of VexRiscv's nets was
+still left, from a register of the processor's clock to its synchroniser
+in the 125 MHz clock.
 
 The design-rule check is KLayout's run of the PDK's rule deck, the check
 that wafer.space's precheck runs. Magic's design-rule check, which

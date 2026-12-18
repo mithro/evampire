@@ -20,7 +20,7 @@ from litex.build.io import CRG
 from litex.soc.integration.builder import Builder
 
 from evampire_rtl import deps
-from evampire_rtl.soc import CPU_TYPES, EvampireSoC, ethernet_pins
+from evampire_rtl.soc import CC_LINES, CPU_TYPES, EvampireSoC, cc_pins, ethernet_pins
 
 # The system clock frequency the chip is built for. The processor's clock is
 # not decided (see docs/requirements.rst); this value only sets the BIOS's
@@ -65,6 +65,14 @@ _IO = [
         Subsignal("tx_ctl", Pins(1)),
         Subsignal("tx_data", Pins(4)),
     ) for i in range(2)
+] + [
+    # Each CC line of the USB Type-C port: the receiver's comparator output,
+    # and the BMC driver's data and enable (docs/power/usb-pd/analogue.rst).
+    ("cc", i,
+        Subsignal("rx", Pins(1)),
+        Subsignal("tx", Pins(1)),
+        Subsignal("tx_en", Pins(1)),
+    ) for i in range(1, CC_LINES + 1)
 ]
 
 TOP_NAME = "evampire"
@@ -135,7 +143,8 @@ def build(build_dir, cpu_type=CPU_TYPES[0]):
         sys_clk_freq = SYS_CLK_FREQ,
         cpu_type     = cpu_type,
         sram_macros  = True,
-        ethernet_pads = ethernet_pins(platform))
+        ethernet_pads = ethernet_pins(platform),
+        cc_pads      = cc_pins(platform))
     builder = Builder(soc, output_dir=str(pathlib.Path(build_dir).resolve()))
     builder.build(build_name=TOP_NAME, run=False)
     gateware = pathlib.Path(builder.gateware_dir).resolve()
