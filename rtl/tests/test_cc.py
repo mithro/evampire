@@ -172,3 +172,106 @@ def test_edges_beyond_the_fifo_set_overflow_until_cleared():
     assert state["before"] & 0xFF == depth + 1
     assert (state["before"] >> 8) & 1
     assert state["after"] == 0
+
+
+def test_a_word_written_to_a_full_fifo_sets_overrun_until_cleared():
+    depth = 4
+    dut = _Bench(tx_depth=depth)
+    sh = dut.cc.shifter
+    state = {}
+
+    def firmware():
+        for i in range(depth + 1):
+            yield from sh.data.write(i)
+            for _ in range(3):
+                yield
+        for _ in range(3):
+            yield
+        state["full"] = yield from sh.status.read()
+        yield from sh.clear.write(1)
+        for _ in range(3):
+            yield
+        state["cleared"] = yield from sh.status.read()
+
+    run_simulation(dut, {"sys": firmware()}, clocks={"sys": T_SYS})
+    assert (state["full"] >> 10) & 1, "no overrun"
+    assert (state["full"] >> 1) & 0xFF == 0, "the FIFO is not full"
+    assert not (state["cleared"] >> 10) & 1
+    assert (state["cleared"] >> 1) & 0xFF == depth, "clear did not empty the FIFO"
+
+
+def test_no_word_of_a_stopped_message_is_sent_with_the_next():
+    """A message that underran, and a word the firmware wrote after it: the
+    word is dropped, and after clear the next message sends exactly its own
+    half bits. tx is low whenever the shift register is not busy."""
+    dut = _Bench()
+    sh = dut.cc.shifter
+    sent = []
+    state = {}
+
+    def firmware():
+        yield from sh.divider.write(1)
+        yield from sh.data.write(0x00000000)
+        yield from sh.length.write(40)
+        yield from sh.start.write(1)
+        for _ in range(200):
+            yield
+        yield from sh.data.write(0xAAAAAAAA)      # too late: dropped
+        for _ in range(4):
+            yield
+        state["after"] = yield from sh.status.read()
+        yield from sh.clear.write(1)
+        yield from sh.data.write(0xFFFFFFFF)
+        yield from sh.length.write(8)
+        for _ in range(4):
+            yield
+        state["mark"] = len(sent)
+        yield from sh.start.write(1)
+        for _ in range(60):
+            yield
+
+    def line():
+        for _ in range(800):
+            busy = yield dut.pads.tx_en
+            tx = yield dut.pads.tx
+            if not busy:
+                assert tx == 0, "tx high while idle"
+            sent.append((busy, tx))
+            yield
+
+    run_simulation(dut, {"sys": [firmware(), line()]}, clocks={"sys": T_SYS})
+    assert (state["after"] >> 1) & 0xFF == 8, "the late word was queued"
+    # The second message: its 8 half bits, each 2 cycles, all 1.
+    second = [tx for busy, tx in sent[state["mark"]:] if busy]
+    assert second == [1] * 16, second
+
+
+def test_a_read_strobe_at_the_load_does_not_lose_the_entry():
+    """A read of data in any cycle near the one that loads a new entry into
+    it must not take that entry unread."""
+    for delay in range(0, 8):
+        dut = _Bench()
+        cap = dut.cc.capture
+        state = {}
+
+        def bench(delay=delay):
+            for _ in range(10):
+                yield
+            yield dut.far_en.eq(1)
+            yield dut.far.eq(1)
+            for _ in range(delay):
+                yield
+            yield cap.data.we.eq(1)
+            yield
+            yield cap.data.we.eq(0)
+            for _ in range(10):
+                yield
+            state["status"] = yield from cap.status.read()
+
+        run_simulation(dut, {"sys": bench()}, clocks={"sys": T_SYS})
+        count = state["status"] & 0xFF
+        # The strobe either came before the edge reached the FIFO, or took a
+        # shown entry; it never empties data while one is waiting to show.
+        assert count in (0, 1), (delay, count)
+        if count == 0:
+            assert delay >= 4, (delay, "entry lost before it was shown")

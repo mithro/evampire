@@ -115,7 +115,9 @@ class InputCapture(LiteXModule):
         ]
         self.sync += [
             If(fifo.re, shown.eq(fifo.dout), full.eq(1)),
-            If(self.data.we, full.eq(0)),
+            # A read takes the shown entry only if there is one: a read while
+            # none is shown must not cancel the load of the next.
+            If(self.data.we & full, full.eq(0)),
             If(edge & ~fifo.writable, overflow.eq(1)),
             If(clear, full.eq(0), overflow.eq(0)),
         ]
@@ -131,8 +133,11 @@ class HalfBitShifter(LiteXModule):
     The firmware writes ``divider``, then the first words, then ``length``
     and ``start``, and goes on filling the FIFO while ``room`` shows space.
     If the FIFO is empty when a word is due, the message stops there and
-    ``underrun`` is set until the next start; a word written while the
-    FIFO is full is lost and sets ``overrun`` until the next start."""
+    ``underrun`` is set until the next start, and words written meanwhile
+    are dropped; a word written while the FIFO is full is lost
+    and sets ``overrun`` until the next start. Writing ``clear`` empties
+    the FIFO and clears both, so that no word of an earlier message is
+    sent with the next."""
 
     def __init__(self, depth=8):
         self.tx = Signal()
@@ -141,6 +146,7 @@ class HalfBitShifter(LiteXModule):
         self.data = CSRStorage(WORD_BITS, description="A write adds 32 half bits, bit 0 first.")
         self.length = CSRStorage(16, description="Half bits to send after start.")
         self.start = CSRStorage(1, description="Write 1 to start sending.")
+        self.clear = CSRStorage(1, description="Write 1 to empty the FIFO and clear the flags.")
         self.status = CSRStatus(fields=[
             CSRField("busy", size=1, description="Sending."),
             CSRField("room", size=8, description="Words that the FIFO can still take."),
@@ -152,13 +158,19 @@ class HalfBitShifter(LiteXModule):
         self.submodules.fifo = fifo = SyncFifo(WORD_BITS, depth, name="cc_tx")
         self.comb += [
             fifo.din.eq(self.data.storage),
-            fifo.we.eq(self.data.re),
             self.status.fields.room.eq(depth - fifo.level),
         ]
 
         busy = Signal()
         underrun = Signal()
         overrun = Signal()
+        clear = Signal()
+        self.comb += [
+            clear.eq(self.clear.re & self.clear.storage[0]),
+            # Words written after an underrun belong to the message that
+            # stopped: they are dropped until the next start or clear.
+            fifo.we.eq(self.data.re & ~underrun),
+        ]
         word = Signal(WORD_BITS)
         left_in_word = Signal(max=WORD_BITS + 1)  # half bits left in word
         left = Signal(16)                          # half bits left to send
@@ -177,7 +189,8 @@ class HalfBitShifter(LiteXModule):
         # Each half bit lasts divider + 1 cycles; the next is taken from the
         # word, or a new word from the FIFO, when the count reaches 0.
         self.sync += [
-            If(start, overrun.eq(0)).Elif(self.data.re & ~fifo.writable, overrun.eq(1)),
+            If(start | clear, overrun.eq(0)).Elif(self.data.re & ~fifo.writable, overrun.eq(1)),
+            If(clear, underrun.eq(0)),
             If(start,
                 If(self.length.storage == 0,
                     busy.eq(0),
@@ -209,6 +222,7 @@ class HalfBitShifter(LiteXModule):
             take.eq((start & fifo.readable & (self.length.storage != 0))
                     | (busy & due & (left != 0) & (left_in_word == 0) & fifo.readable)),
             fifo.re.eq(take),
+            fifo.reset.eq(clear),
         ]
 
 

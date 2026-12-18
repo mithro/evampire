@@ -72,7 +72,7 @@ _IO = [
         Subsignal("rx", Pins(1)),
         Subsignal("tx", Pins(1)),
         Subsignal("tx_en", Pins(1)),
-    ) for i in range(CC_LINES)
+    ) for i in range(1, CC_LINES + 1)
 ]
 
 TOP_NAME = "evampire"

@@ -180,9 +180,10 @@ def ethernet_pins(platform):
 
 
 def cc_pins(platform):
-    """The CC pins of ``platform`` (``cc`` 0 to ``CC_LINES`` - 1), as
-    ``EvampireSoC`` takes them."""
-    return [platform.request("cc", i) for i in range(CC_LINES)]
+    """The CC pins of ``platform`` (``cc`` 1 to ``CC_LINES``, so that the
+    pins of CC1 are ``cc1_*``, like its registers), as ``EvampireSoC``
+    takes them."""
+    return [platform.request("cc", i) for i in range(1, CC_LINES + 1)]
 
 
 class FlashChip(Module):
