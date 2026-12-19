@@ -44,10 +44,10 @@ Netgen [RTL-NETGEN]_ compares it with the netlist.
    make -C rtl asic      # every core, then the results in docs/rtl/asic
 
 ``make -C rtl asic`` needs Docker, and downloads the image (about 11 GB)
-the first time. On a workstation with 88 threads, running two or three
-cores at once, each core took between 108 minutes (SERV) and 119
-minutes (VexRiscv). Of that, 42 to 50 minutes is the design-rule check,
-and 30 to 48 minutes the two timing repairs, after the clock tree and
+the first time. On a workstation with 88 threads, running the three
+cores at once, each core took between about 93 minutes (SERV) and 108
+minutes (PicoRV32). Of that, 40 to 45 minutes is the design-rule check,
+and about 30 minutes the two timing repairs, after the clock tree and
 after global routing.
 The run fails if a sign-off check of :ref:`rtl-asic-signoff` fails, if
 setup timing fails at the typical corner, or if hold timing fails at any
@@ -76,7 +76,7 @@ core on every pull request that changes the RTL.
        with the largest wire parasitics, short of 125 MHz; at 65 % the
        placer could not legalise four of its cells after the clock tree.
    * - ``PNR_SDC_FILE``, ``SIGNOFF_SDC_FILE``: ``asic_data/evampire.sdc``
-     - Four clocks instead of LibreLane's one (:ref:`rtl-asic-timing`).
+     - Five clocks instead of LibreLane's one (:ref:`rtl-asic-timing`).
        ``CLOCK_PERIOD``, 20 ns, is the processor's: the 50 MHz that the
        BIOS is built for; the clock of the chip is not chosen yet.
    * - ``PDN_CFG``: LibreLane's power grid script with one connection added
@@ -280,22 +280,26 @@ problem after synthesis, instead.
 Timing
 ------
 
-The block has four clocks, which ``asic_data/evampire.sdc`` declares:
-the processor's clock, at 20 ns, and three Ethernet clocks at 8 ns
-(125 MHz), the transmit clock and each port's receive clock. Every
+The block has five clocks, which ``asic_data/evampire.sdc`` declares:
+the processor's clock, at 20 ns, three Ethernet clocks at 8 ns
+(125 MHz), the transmit clock and each port's receive clock, and the USB
+serial port's clock at 20.8 ns (48 MHz, :doc:`usb-serial`). Every
 crossing between them goes through synchronisers or the rate-matching
 buffers, so the constraints declare them unrelated, and no path between
 two of them is timed. The pins of the processor's UART, SPI flash and
 MDIO get 20 % of the processor's period on either side, as LibreLane's
 own constraints do. The RGMII pins are not timed: what RGMII asks of them
 is the skew between each port's clock and data at the chip's pins, which
-the pads will set, and the block has none (:ref:`rtl-ethernet`).
+the pads will set, and the block has none (:ref:`rtl-ethernet`). Nor
+are the pins of the CC lines, the power ports and the USB serial port:
+their inputs come through two-flip-flop synchronisers, and their outputs
+drive analogue circuits that are not designed yet.
 
 OpenROAD checks the timing at the nine corners of
 :numref:`tab-rtl-asic-corners`: three process, temperature and voltage
 corners of the standard cells and the macros, each with three extractions
 of the wiring. :numref:`fig-rtl-asic-timing` shows the worst setup slack,
-over all four clocks, at each process corner.
+over all five clocks, at each process corner.
 
 .. list-table:: The timing corners of LibreLane for gf180mcuD
    :name: tab-rtl-asic-corners
@@ -327,13 +331,15 @@ over all four clocks, at each process corner.
          zero.
 
    Worst setup slack of each core at each process corner, over the
-   processor's 20 ns clock and the Ethernet clocks' 8 ns.
+   processor's 20 ns clock, the Ethernet clocks' 8 ns and the USB clock's
+   20.8 ns.
 
 A negative slack means the path is too slow for its clock.
 :numref:`tab-rtl-asic-results` gives, for the slow and typical corners,
-the fastest clock that the processor's paths meet and the fastest that
-every Ethernet clock's paths meet, from OpenROAD's report of each clock;
-the targets are 50 MHz and 125 MHz. Hold slack is positive at every
+the fastest clock that the processor's paths meet, the fastest that
+every Ethernet clock's paths meet and the fastest that the USB clock's
+paths meet, from OpenROAD's report of each clock; the targets are
+50 MHz, 125 MHz and 48 MHz. Hold slack is positive at every
 corner for every core. The macros themselves are
 not the limit: their Liberty files give a shortest cycle of 6.6 ns at the
 typical corner and 11.9 ns at the slow one.
