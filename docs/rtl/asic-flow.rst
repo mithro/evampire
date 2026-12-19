@@ -44,10 +44,10 @@ Netgen [RTL-NETGEN]_ compares it with the netlist.
    make -C rtl asic      # every core, then the results in docs/rtl/asic
 
 ``make -C rtl asic`` needs Docker, and downloads the image (about 11 GB)
-the first time. On a workstation with 88 threads, running all three
-cores at once, each core took between 89 minutes (SERV) and 125
-minutes (VexRiscv). Of that, 35 to 45 minutes is the design-rule check,
-and about 40 minutes the two timing repairs, after the clock tree and
+the first time. On a workstation with 88 threads, running two or three
+cores at once, each core took between 108 minutes (SERV) and 119
+minutes (VexRiscv). Of that, 42 to 50 minutes is the design-rule check,
+and 30 to 48 minutes the two timing repairs, after the clock tree and
 after global routing.
 The run fails if a sign-off check of :ref:`rtl-asic-signoff` fails, if
 setup timing fails at the typical corner, or if hold timing fails at any
@@ -67,11 +67,14 @@ core on every pull request that changes the RTL.
        1.5 mm, with the Ethernet path and the eight data macros alone, the
        placement was 84 % full and the clock tree's buffers could not be
        placed.
-   * - ``PL_TARGET_DENSITY_PCT`` 65 %
+   * - ``PL_TARGET_DENSITY_PCT`` 60 %
      - The cells are packed closer than LibreLane's 40 % would put them, so
        that wires are short. At 40 % on this block each run missed 125 MHz
        at the typical corner on a different few paths, mostly wire, and long
-       Metal2 runs broke the antenna rule.
+       Metal2 runs broke the antenna rule. In a trial at 55 %, before the
+       power port helpers, VexRiscv reached 124.4 MHz at the typical corner
+       with the largest wire parasitics, short of 125 MHz; at 65 % the
+       placer could not legalise four of its cells after the clock tree.
    * - ``PNR_SDC_FILE``, ``SIGNOFF_SDC_FILE``: ``asic_data/evampire.sdc``
      - Four clocks instead of LibreLane's one (:ref:`rtl-asic-timing`).
        ``CLOCK_PERIOD``, 20 ns, is the processor's: the 50 MHz that the

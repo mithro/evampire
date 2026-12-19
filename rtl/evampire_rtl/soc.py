@@ -28,6 +28,7 @@ from evampire_rtl.ethernet.core import PORTS as ETH_PORTS
 from evampire_rtl.ethernet.core import EthernetClocks, EthernetPorts
 from evampire_rtl.ethernet.mdio import MdioBitbang
 from evampire_rtl.power.cc import CcHelpers
+from evampire_rtl.power.ports import PowerPorts
 from evampire_rtl.sram import Gf180Sram
 
 # The cores built and tested by CI. The first is the default.
@@ -79,6 +80,13 @@ def spiflash_divisor(sys_clk_freq, clk_freq=SPIFLASH_CLK_FREQ):
 # its own comparator and BMC driver (docs/power/usb-pd/analogue.rst).
 CC_LINES = 2
 
+# The power ports: Ethernet ports A and B and the USB Type-C port, each
+# with a switch and a voltage and current measurement; and the Ethernet
+# ports that can be powered devices, each with a start-up sequencer
+# (evampire_rtl.power.ports).
+POWER_PORTS = 3
+PD_PORTS = 2
+
 
 class EvampireSoC(SoCCore):
     """The processor, its SRAM, a UART and the SPI flash, on any LiteX
@@ -99,6 +107,11 @@ class EvampireSoC(SoCCore):
     and so on: a list with each line's ``rx``, ``tx`` and ``tx_en``
     (``cc_pins`` gives them from a platform's pins).
 
+    ``power_pads``, if given, adds the power port helpers
+    (``evampire_rtl.power.ports``), named ``power``: an object with
+    ``samples``, ``switches`` and ``classifiers`` (``power_pins`` gives them
+    from a platform's pins).
+
     With ``sram_macros``, the data SRAM is built from the foundry's SRAM
     macros (``evampire_rtl.sram``), as on the chip; otherwise it is LiteX's
     SRAM, which every simulator and FPGA can run.
@@ -112,6 +125,7 @@ class EvampireSoC(SoCCore):
                  sram_macros=False,
                  ethernet_pads=None,
                  cc_pads=None,
+                 power_pads=None,
                  **kwargs):
         self.crg = crg
         SoCCore.__init__(self, platform,
@@ -145,6 +159,9 @@ class EvampireSoC(SoCCore):
 
         for i, pads in enumerate(cc_pads or []):
             setattr(self, f"cc{i + 1}", CcHelpers(pads))
+
+        if power_pads is not None:
+            self.power = PowerPorts(power_pads, sys_clk_freq)
 
         if spiflash_pads is None:
             spiflash_pads = platform.request("spiflash")
@@ -184,6 +201,21 @@ def cc_pins(platform):
     pins of CC1 are ``cc1_*``, like its registers), as ``EvampireSoC``
     takes them."""
     return [platform.request("cc", i) for i in range(1, CC_LINES + 1)]
+
+
+class _PowerPins:
+    pass
+
+
+def power_pins(platform):
+    """The power pins of ``platform`` (``adc``, ``power_switch`` 0 to
+    ``POWER_PORTS`` - 1 and ``poe_pd`` 0 to ``PD_PORTS`` - 1), as
+    ``EvampireSoC`` takes them."""
+    pads = _PowerPins()
+    pads.samples = platform.request("adc")
+    pads.switches = [platform.request("power_switch", i) for i in range(POWER_PORTS)]
+    pads.classifiers = [platform.request("poe_pd", i) for i in range(PD_PORTS)]
+    return pads
 
 
 class FlashChip(Module):
