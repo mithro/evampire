@@ -23,7 +23,8 @@ Registers (CSRs), in the ``sys`` domain:
   while that clock runs, so the hold is released on MDIO's link, never on
   ``status``, whose link bits come from the receive clock's domain.
 * ``status``: ``link_a``, ``link_b`` (bits 0, 1), each port's link bit from
-  RGMII's in-band status, through a two-flip-flop synchroniser.
+  RGMII's in-band status, or from a byte port's ``link`` pin, through a
+  two-flip-flop synchroniser.
 
 Each port's output selector also takes frames from the processor
 (``proc_a``, ``proc_b``); the processor's transmit path connects there.
@@ -36,20 +37,34 @@ from litex.soc.interconnect.csr import CSRField, CSRStatus, CSRStorage
 from migen import ClockDomain, Module, ResetSignal, Signal
 from migen.genlib.cdc import MultiReg
 
+from evampire_rtl.ethernet.byteport import ByteRx, ByteTx
 from evampire_rtl.ethernet.cdc import stable
 from evampire_rtl.ethernet.forward import ForwardFramer, RateMatch, TxArbiter
 from evampire_rtl.ethernet.mac import ProcessorRx, ProcessorTx
 from evampire_rtl.ethernet.rgmii import SPEED_1000, RGMIIRx, RGMIITx, TxTiming
 
 PORTS = ("a", "b")
+# Each port's interface to its transceiver: RGMII to an external one, or the
+# byte interface of an integrated one (byteport.py).
+RGMII = "rgmii"
+BYTE = "byte"
 
 
 class EthernetPorts(LiteXModule):
-    """``pads`` maps "a" and "b" to records with ``tx_clk``, ``tx_ctl``,
-    ``tx_data`` (4), ``rx_ctl`` and ``rx_data`` (4). ``tx_level`` is for
-    Migen's simulator only (see ``rgmii.DDROutput``)."""
+    """``pads`` maps "a" and "b" to each port's pins. ``interfaces`` maps
+    them to ``RGMII`` (the default) or ``BYTE``: an RGMII port's pins are
+    ``tx_clk``, ``tx_ctl``, ``tx_data`` (4), ``rx_ctl`` and ``rx_data``
+    (4); a byte port's are ``byteport.byte_pins``. Everything behind the
+    port is the same for both. ``tx_level`` is for Migen's simulator only
+    (see ``rgmii.DDROutput``)."""
 
-    def __init__(self, pads, tx_level=None, processor=True, macros=False):
+    def __init__(self, pads, tx_level=None, processor=True, macros=False, interfaces=None):
+        interfaces = dict(interfaces or {})
+        for p in PORTS:
+            interfaces.setdefault(p, RGMII)
+            if interfaces[p] not in (RGMII, BYTE):
+                raise ValueError(f"port {p}: unknown interface {interfaces[p]!r}")
+        self.interfaces = interfaces
         self.control = CSRStorage(fields=[
             CSRField("forward", size=1, reset=0,
                      description="Forwarding between the ports on."),
@@ -61,8 +76,8 @@ class EthernetPorts(LiteXModule):
                      description="Hold port B's receive buffer empty."),
         ])
         self.status = CSRStatus(fields=[
-            CSRField("link_a", size=1, description="Port A's link, from in-band status."),
-            CSRField("link_b", size=1, description="Port B's link, from in-band status."),
+            CSRField("link_a", size=1, description="Port A's link, from its transceiver."),
+            CSRField("link_b", size=1, description="Port B's link, from its transceiver."),
         ])
 
         # The register's bits, used directly rather than through its fields,
@@ -84,7 +99,10 @@ class EthernetPorts(LiteXModule):
         for p in PORTS:
             cd_rx = f"eth_rx_{p}"
             rx_speed = self._stable(ctl_speed, cd_rx, f"speed_{p}")
-            rx = RGMIIRx(pads[p], cd=cd_rx, cd_n=f"{cd_rx}_n", speed=rx_speed)
+            if interfaces[p] == BYTE:
+                rx = ByteRx(pads[p], cd=cd_rx)
+            else:
+                rx = RGMIIRx(pads[p], cd=cd_rx, cd_n=f"{cd_rx}_n", speed=rx_speed)
             buf = RateMatch(rx.source, rx.byte_tick, cd_w=cd_rx, cd_r="eth_tx",
                             name=f"rate_match_{p}")
             # The hold empties the buffer from both sides: the write side
@@ -97,7 +115,10 @@ class EthernetPorts(LiteXModule):
             ]
             self.comb += [buf.clear_w.eq(hold_w), buf.clear_r.eq(hold_r)]
             arb = TxArbiter(timing.byte_ce)
-            tx = RGMIITx(pads[p], timing, level=tx_level)
+            if interfaces[p] == BYTE:
+                tx = ByteTx(pads[p], timing)
+            else:
+                tx = RGMIITx(pads[p], timing, level=tx_level)
             self.comb += [tx.valid.eq(arb.valid), tx.data.eq(arb.data), tx.error.eq(arb.error)]
             link = Signal(name=f"link_{p}")
             self.specials += MultiReg(rx.link, link)
