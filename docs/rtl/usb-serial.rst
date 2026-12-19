@@ -136,7 +136,10 @@ begin with ``usb_``.
        ``rx_clear`` (bit 1): a write with it set empties the receive
        buffer and clears ``overflow`` and ``bus_reset``, once, whatever
        the bit holds afterwards. Write it with ``pullup`` set, 3, so as not
-       to disconnect the device.
+       to disconnect the device. A clear while a packet is arriving keeps
+       the rest of that packet, whose end entry may show a good CRC, so
+       the firmware clears between packets or drops entries up to the
+       next end.
    * - ``rx_status``
      - ``count`` (bits 7 to 0), entries waiting; ``overflow`` (bit 8), a
        byte lost to a full buffer; ``bus_reset`` (bit 9), an SE0 of
