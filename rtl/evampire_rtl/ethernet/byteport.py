@@ -7,9 +7,11 @@ at every speed, so the double-data-rate stages, the nibbles and the
 in-band status of RGMII are not needed.
 
 Receive, in the transceiver's receive clock (the port's ``eth_rx_*``
-domain): ``rx_ce`` is high once per byte time, at idle too; with it come
-``rx_data``, ``rx_dv`` (high from the preamble's first byte to the
-frame's last) and ``rx_er``. ``link`` is the transceiver's link status.
+domain): ``rx_ce`` is high once per byte time, at idle too, and in each
+cycle in which it is high ``rx_data``, ``rx_dv`` (high from the
+preamble's first byte to the frame's last) and ``rx_er`` are taken.
+Between strobes they may hold or change. ``link`` is the transceiver's
+link status.
 
 Transmit, master mode: the transceiver sends with evampire's 125 MHz clock
 (``eth_tx``), so the bytes need no buffer. ``tx_ce`` is high in each cycle
@@ -36,8 +38,10 @@ def byte_pins():
 class ByteRx(Module):
     """The receive side: the same ``source``, ``byte_tick`` and ``link`` as
     ``RGMIIRx``, from ``pads`` (``byte_pins``) in the domain ``cd``. The
-    pins are registered once, then the bytes up to and including the SFD
-    are dropped and each frame's first and last bytes marked."""
+    byte pins are registered when ``rx_ce`` is high and held between
+    strobes, so that data valid stays a level through the frame; then the
+    bytes up to and including the SFD are dropped and each frame's first
+    and last bytes marked."""
 
     def __init__(self, pads, cd="eth_rx"):
         self.source = out = RxBytes()
@@ -46,7 +50,8 @@ class ByteRx(Module):
 
         ce, data, dv, er = Signal(), Signal(8), Signal(), Signal()
         sync += [
-            ce.eq(pads.rx_ce), data.eq(pads.rx_data), dv.eq(pads.rx_dv), er.eq(pads.rx_er),
+            ce.eq(pads.rx_ce),
+            If(pads.rx_ce, data.eq(pads.rx_data), dv.eq(pads.rx_dv), er.eq(pads.rx_er)),
             self.link.eq(pads.link),
         ]
         # The gap between frames is counted in byte times.

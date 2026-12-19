@@ -98,10 +98,10 @@ class EthernetPorts(LiteXModule):
         self.rx, self.buf, self.arb, self.tx = {}, {}, {}, {}
         for p in PORTS:
             cd_rx = f"eth_rx_{p}"
-            rx_speed = self._stable(ctl_speed, cd_rx, f"speed_{p}")
             if interfaces[p] == BYTE:
                 rx = ByteRx(pads[p], cd=cd_rx)
             else:
+                rx_speed = self._stable(ctl_speed, cd_rx, f"speed_{p}")
                 rx = RGMIIRx(pads[p], cd=cd_rx, cd_n=f"{cd_rx}_n", speed=rx_speed)
             buf = RateMatch(rx.source, rx.byte_tick, cd_w=cd_rx, cd_r="eth_tx",
                             name=f"rate_match_{p}")

@@ -337,7 +337,9 @@ processor's paths are the same for both (:ref:`rgmii-byte-interface`).
 
 The transceiver gives one byte per byte time at every speed, with
 ``rx_ce`` high once per byte time, idle too, and ``rx_dv`` and ``rx_er``
-as on GMII. ``ByteRx`` registers the pins and then takes the same step
+as on GMII. ``ByteRx`` takes ``rx_data``, ``rx_dv`` and ``rx_er`` only in
+a cycle in which ``rx_ce`` is high and holds them between strobes, so the
+transceiver may change them between strobes. It then takes the same step
 from bytes to frame bytes as RGMII's receive side, a function that both
 use. The transceiver's link status comes in on its own pin, in place of
 RGMII's in-band status.
@@ -401,11 +403,14 @@ largest difference two ends may have.
        cut short with an error by a hold during it and the next frame
        whole, and a speed that reads wrongly for one clock never taken.
    * - ``test_byteport.py``
-     - Byte ports, with a model of an integrated transceiver at 125 MHz
-       and 200 ppm either side: frames from A to B unchanged at 1000 and
-       100 Mbit/s, from a byte port out of an RGMII port, an error on a
-       received byte sent with it, the link pin in the status register,
-       and an unknown interface refused.
+     - Byte ports, with a model of an integrated transceiver: frames from
+       A to B unchanged at 1000 and 100 Mbit/s with its clock at 125 MHz
+       and 200 ppm either side, and at 10 Mbit/s; a transceiver that drives
+       its pins only with the strobe; a frame without an SFD dropped and
+       the next one whole; from a byte port out of an RGMII port; an error
+       on a received byte sent with it, at 1000 and 100 Mbit/s; the link
+       pin going up and down in the status register; and an unknown
+       interface refused.
 
 Cost on gf180mcu
 ----------------
