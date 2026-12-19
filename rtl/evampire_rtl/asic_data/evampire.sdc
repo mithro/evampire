@@ -15,7 +15,10 @@
 #
 # The block has no pads yet, so each of the processor's inputs and outputs
 # is given IO_DELAY_CONSTRAINT per cent of its clock's period, as base.sdc
-# does. The RGMII pins are left out, below.
+# does. The RGMII pins are left out, below. The pins of the CC lines, the
+# power ports and the USB serial port are not timed: their inputs come
+# through two-flip-flop synchronisers and their outputs drive analogue
+# circuits that are not designed yet.
 #
 # SPDX-License-Identifier: Apache-2.0
 

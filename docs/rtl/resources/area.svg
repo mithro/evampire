@@ -19,15 +19,15 @@
 <line x1="380.0" y1="24" x2="380.0" y2="146" stroke="#ddd"/>
 <text x="380.0" y="20" text-anchor="middle">4</text>
 <text x="72" y="47.0" text-anchor="end">vexriscv</text>
-<rect x="80.0" y="30" width="39.5" height="26" fill="#4e79a7"/>
-<rect x="119.5" y="30" width="242.3" height="26" fill="#f28e2b"/>
-<rect x="361.7" y="30" width="0.3" height="26" fill="#bab0ac"/>
-<text x="368.0" y="47.0">3.8</text>
+<rect x="80.0" y="30" width="39.8" height="26" fill="#4e79a7"/>
+<rect x="119.8" y="30" width="242.3" height="26" fill="#f28e2b"/>
+<rect x="362.0" y="30" width="0.3" height="26" fill="#bab0ac"/>
+<text x="368.3" y="47.0">3.8</text>
 <text x="72" y="89.0" text-anchor="end">serv</text>
-<rect x="80.0" y="72" width="33.1" height="26" fill="#4e79a7"/>
-<rect x="113.1" y="72" width="242.9" height="26" fill="#f28e2b"/>
-<rect x="356.0" y="72" width="0.3" height="26" fill="#bab0ac"/>
-<text x="362.3" y="89.0">3.7</text>
+<rect x="80.0" y="72" width="33.4" height="26" fill="#4e79a7"/>
+<rect x="113.4" y="72" width="242.9" height="26" fill="#f28e2b"/>
+<rect x="356.2" y="72" width="0.3" height="26" fill="#bab0ac"/>
+<text x="362.5" y="89.0">3.7</text>
 <text x="72" y="131.0" text-anchor="end">picorv32</text>
 <rect x="80.0" y="114" width="44.7" height="26" fill="#4e79a7"/>
 <rect x="124.7" y="114" width="242.9" height="26" fill="#f28e2b"/>

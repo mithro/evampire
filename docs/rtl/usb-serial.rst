@@ -38,43 +38,60 @@ own flip-flops.
 Receive deserialiser
 --------------------
 
-``UsbRx`` samples the line state, J, K or SE0, once per bit, two cycles of
-48 MHz after the last change between J and K, so in the middle of the bit
-(:numref:`fig-rtl-usb-sample`). Bit stuffing puts a change at least every
-seven bits, and the phase is set again at each one, so a sender's clock
-error of 0.25 % moves the sample by at most 7 × 83.33 ns × 0.0025, 1.5 ns,
-between changes (:doc:`/usb-serial/timing`).
+``UsbRx`` samples the line state, J, K or SE0, once per bit: one cycle of
+48 MHz after a change between J and K is seen, then every four cycles
+(:numref:`fig-rtl-usb-sample`). A change is seen up to one cycle after it
+happens, so the sample falls 20.8 ns to 41.7 ns after it. That is clear
+of the next change even when it comes 18 ns early, the most the
+receive jitter allows, and of the SE0 of up to 14 ns that a transmitter
+may show at it (:doc:`/usb-serial/timing`).
+
+A change is measured from the last J or K seen, so an SE0 at the change
+does not hide it, and the receiver never samples in the cycle a change is
+seen, so a late change does not give one bit two samples. Bit stuffing
+puts a change at least every seven bits, and the phase is set again at
+each one, so a sender's clock error of 0.25 % moves the sample by at most
+7 × 83.33 ns × 0.0025, 1.5 ns, between changes.
 
 .. wavedrom::
-   :caption: The receiver's sample, two cycles of 48 MHz after a change
-             between J and K, and every four cycles after that,
+   :caption: The receiver's sample, one cycle of 48 MHz after a change
+             between J and K is seen, and every four cycles after that,
              schematic.
    :name: fig-rtl-usb-sample
    :alt: Timing diagram over three bits. The line goes J, K, K. A 48 MHz
          clock has four cycles per bit. The phase counter is 0 one cycle
-         after the change to K, then counts 1, 2, 3, 0. A sample is taken
-         where the counter is 1, two cycles after the change, and every
-         four cycles after that.
+         after the change to K is seen, then counts 1, 2, 3, 0. A sample is
+         taken where the counter is 0, one cycle after the change, and
+         every four cycles after that.
 
    {"signal": [
      {"name": "48 MHz", "wave": "p..........."},
      {"name": "line", "wave": "3...4.......", "data": ["J", "K"]},
      {"name": "phase", "wave": "=....=======", "data": ["…", "0", "1", "2", "3", "0", "1", "2"]},
-     {"name": "sample", "wave": "0.....10..10"}
+     {"name": "sample", "wave": "0....10..10."}
    ],
    "config": {"hscale": 1}}
 
 After SYNC, three or more changes and then a 1, the receiver undoes the
 NRZI coding (a change is a 0), drops the 0 stuffed after six 1s, and
 gives each byte, least significant bit first. A 1 where a stuffed 0 is due
-is an error. An SE0 of two cycles or more, 41.7 ns, ends the packet; an
-SE0 of up to 14 ns between J and K, which a transmitter may show, is
-shorter than a cycle and is not seen (:doc:`/usb-serial/timing`). The
-packet's last entry carries its flags: an error, for a stuffing error or
-bits that do not make whole bytes, and whether the CRC5 and the CRC16 over
-the bytes after the PID leave their residuals
-(:doc:`/usb-serial/signalling`). The firmware takes the CRC5 flag for a
-token and the CRC16 flag for a data packet.
+is an error. A sample on SE0 adds no bit. An SE0 of two cycles or more,
+41.7 ns, ends the packet, so an SE0 of up to 14 ns at a change, which may
+show in one sample, does not.
+
+Up to six bit times without a change before the end of packet are a
+stretched last bit, which a receiver must accept
+(:doc:`/usb-serial/timing`). So bits after the last whole byte that are
+all 1s are dropped without an error, and the CRCs run over whole bytes
+only. The packet's last entry carries its flags: an error, for a
+stuffing error or bits after the last whole byte that are not all 1s,
+and whether the CRC5 and the CRC16 over the whole bytes after the PID
+leave their residuals (:doc:`/usb-serial/signalling`). The firmware takes
+the CRC5 flag for a token and the CRC16 flag for a data packet.
+
+An SE0 of 2.5 µs or more outside a packet is a bus reset, which returns
+the device to its default state (:doc:`/usb-serial/signalling`). The
+receiver sets ``bus_reset`` in ``rx_status`` for the firmware.
 
 Transmit serialiser
 -------------------
@@ -116,11 +133,12 @@ begin with ``usb_``.
      - Meaning
    * - ``control``
      - ``pullup`` (bit 0), the D+ pull-up, which connects the device;
-       ``rx_clear`` (bit 1), which empties the receive buffer and clears
-       ``overflow`` while set.
+       ``rx_clear`` (bit 1): writing 1, however briefly, empties the
+       receive buffer and clears ``overflow`` and ``bus_reset``.
    * - ``rx_status``
      - ``count`` (bits 7 to 0), entries waiting; ``overflow`` (bit 8), a
-       byte lost to a full buffer.
+       byte lost to a full buffer; ``bus_reset`` (bit 9), an SE0 of
+       2.5 µs or more.
    * - ``rx_data``
      - The oldest entry: a byte in bits 7 to 0, or a packet's end, bit 8,
        with ``error`` (bit 9), ``crc5_ok`` (bit 10) and ``crc16_ok``
@@ -137,9 +155,9 @@ Tests
 
 :numref:`tab-rtl-usb-tests` lists the tests, in ``rtl/tests/test_usb.py``,
 which run in Migen's simulator against the model in ``usbmodel.py``. The
-model's CRC16 leaves the residual of :doc:`/usb-serial/signalling` over
-every packet, and its SETUP token to address 0, endpoint 0 is
-``2D 00 10``.
+model gives each change of the line its own time, with jitter, an SE0 at
+the change and a shifted end of packet, and samples the line at
+48 MHz.
 
 .. list-table:: Tests of the USB serial helpers
    :name: tab-rtl-usb-tests
@@ -154,31 +172,51 @@ every packet, and its SETUP token to address 0, endpoint 0 is
        every six, come out whole with no error and good CRC flags. The
        sender's bit time is nominal and 0.25 % either side, at three
        phases against the 48 MHz clock.
+   * - The model's CRCs
+     - Its SETUP token to address 0, endpoint 0 is ``2D 00 10``, its
+       CRC16 of "123456789" is B4C8h, the check value of CRC-16/USB, and
+       its CRC16 leaves the residual of :doc:`/usb-serial/signalling` over
+       random data.
+   * - Timing
+     - Forty random packets at each of the three bit rates, with every
+       change moved by up to 9 ns either way, an SE0 of up to 14 ns at
+       every change between J and K, and the end of packet 2 ns early to
+       5 ns late, at a random phase: each comes out whole.
    * - Bad packets
-     - A wrong CRC16 and a wrong CRC5 are flagged, and seven 1s or a part
-       of a byte are an error.
-   * - A short SE0
-     - An SE0 of one cycle inside a packet does not end it.
+     - A wrong CRC16 and a wrong CRC5 are flagged; seven 1s inside a
+       packet, and a bit with a change after the last whole byte, are an
+       error.
+   * - A short SE0, a stretched last bit
+     - An SE0 of one cycle inside a packet does not end it; one to six
+       bit times without a change before the end are not an error.
+   * - Back-to-back packets, bus reset
+     - A token and its data packet with only the end of packet's J
+       between them are both received; an SE0 of 3 µs is a bus reset and
+       one of 2 µs is not.
    * - Packets sent
-     - Each of the seven packets goes out at four cycles per bit, and the
-       model decodes exactly it from the line; a buffer that runs dry ends
-       the packet and sets ``underrun``.
+     - Each of the seven packets, and one whose last byte ends in six 1s,
+       goes out at four cycles per bit, and the model decodes exactly it
+       from the line; a buffer that runs dry ends the packet and sets
+       ``underrun``.
    * - Loopback
      - Each packet sent, fed back to the receiver, comes out whole.
    * - The registers
      - With the processor's clock at 50 MHz and the USB clock at 48 MHz, a
        DATA0 packet from the host is read from ``rx_data`` with its CRC16
        flag, an ACK written to ``tx_data`` goes out as the model's, and
-       the pull-up follows ``control``.
+       the pull-up follows ``control``. A write of ``rx_clear`` for one
+       cycle empties the buffer and clears ``bus_reset``, and the next
+       packet comes through whole.
 
 Cost on gf180mcu
 ----------------
 
 The two buffers hold 16 × 12 and 16 × 9 bits, 336 bits, which
 :doc:`resources` lists as ``usb_rx`` and ``usb_tx``; their depths are
-parameters of ``UsbSerial``. Both are too small for the foundry's SRAM
-macros, so they are built from flip-flops, about 0.021 mm² together. The
-rest of the helpers adds 229 flip-flops and 0.023 mm² to 0.029 mm² of logic
+parameters of ``UsbSerial``. They are built from flip-flops, about
+0.021 mm² together, about a tenth of the area of the smallest of the
+foundry's SRAM macros. The
+rest of the helpers adds 242 flip-flops and 0.027 mm² to 0.029 mm² of logic
 to each core.
 
 Alternatives

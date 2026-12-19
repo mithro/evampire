@@ -185,7 +185,8 @@ the same design runs in Verilator; as two it takes 7 and 5 smaller ones,
 and both firmwares run. :numref:`lst-rtl-fpga-firmware` is what the board
 printed with the C firmware, its LLDP and its ARP and ping self-tests
 included (:doc:`firmware`). The ARP and ping replies it printed are those
-of the firmware's Python reference, byte for byte, and the Rust firmware's
+of the firmware's Python reference, byte for byte, the ARP reply padded
+with zeros to the 60 bytes of the shortest frame, and the Rust firmware's
 run printed the same lines.
 
 .. literalinclude:: fpga/firmware-c.txt
