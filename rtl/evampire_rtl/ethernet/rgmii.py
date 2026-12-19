@@ -142,37 +142,46 @@ class RGMIIRx(Module):
             b_dv.eq(Mux(gig, dv, nibble_dv)),
         ]
 
-        # At 1000 Mbit/s the stream still holds the preamble: drop bytes up
-        # to and including the SFD.
-        after_sfd = Signal()
-        sync += If(~b_dv,
-            after_sfd.eq(0),
-        ).Elif(b_valid & ~after_sfd & (b_data == SFD) & gig,
-            after_sfd.eq(1),
-        )
-        frame_byte = Signal()
-        self.comb += frame_byte.eq(b_valid & Mux(gig, after_sfd, 1))
+        # At 1000 Mbit/s the stream still holds the preamble.
+        frame_bytes(self, sync, out, b_valid, b_data, b_er, b_dv,
+                    strip=gig, end_error=odd_end & ~gig)
 
-        # Hold each byte one step, so that the last one is marked when the
-        # frame ends (data valid falls).
-        held, held_er, held_first, have = Signal(8), Signal(), Signal(), Signal()
-        started = Signal()
-        sync += [
-            out.valid.eq(0),
-            If(frame_byte,
-                If(have,
-                    out.valid.eq(1), out.data.eq(held), out.error.eq(held_er),
-                    out.first.eq(held_first), out.last.eq(0),
-                ),
-                held.eq(b_data), held_er.eq(b_er),
-                held_first.eq(~started), started.eq(1), have.eq(1),
-            ).Elif(~b_dv & have,
-                out.valid.eq(1), out.data.eq(held), out.error.eq(held_er | (odd_end & ~gig)),
-                out.first.eq(held_first), out.last.eq(1),
-                have.eq(0),
+
+def frame_bytes(module, sync, out, b_valid, b_data, b_er, b_dv, strip, end_error):
+    """The frame's bytes from a byte stream in ``sync``'s domain, into
+    ``out`` (``RxBytes``). ``b_valid`` marks a byte (``b_data``, with
+    ``b_er``), ``b_dv`` is high through the frame. While ``strip`` is high
+    the bytes up to and including the SFD are dropped. The last byte
+    carries an error if ``end_error`` is high when the frame ends."""
+    after_sfd = Signal()
+    sync += If(~b_dv,
+        after_sfd.eq(0),
+    ).Elif(b_valid & ~after_sfd & (b_data == SFD) & strip,
+        after_sfd.eq(1),
+    )
+    frame_byte = Signal()
+    module.comb += frame_byte.eq(b_valid & Mux(strip, after_sfd, 1))
+
+    # Hold each byte one step, so that the last one is marked when the
+    # frame ends (data valid falls).
+    held, held_er, held_first, have = Signal(8), Signal(), Signal(), Signal()
+    started = Signal()
+    sync += [
+        out.valid.eq(0),
+        If(frame_byte,
+            If(have,
+                out.valid.eq(1), out.data.eq(held), out.error.eq(held_er),
+                out.first.eq(held_first), out.last.eq(0),
             ),
-            If(~b_dv, started.eq(0)),
-        ]
+            held.eq(b_data), held_er.eq(b_er),
+            held_first.eq(~started), started.eq(1), have.eq(1),
+        ).Elif(~b_dv & have,
+            out.valid.eq(1), out.data.eq(held), out.error.eq(held_er | end_error),
+            out.first.eq(held_first), out.last.eq(1),
+            have.eq(0),
+        ),
+        If(~b_dv, started.eq(0)),
+    ]
 
 
 class DDROutput(Module):

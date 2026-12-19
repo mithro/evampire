@@ -1,0 +1,24 @@
+digraph ethernet_byteport {
+  layout=neato;
+  splines=false;
+  node [shape=box, style="rounded,filled", fillcolor="#e8f0fe", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+
+  phy_rx  [label="integrated\ntransceiver,\nreceive", fillcolor="#fff3d6", pos="0,2!"];
+  byterx  [label="ByteRx: pins registered,\npreamble and SFD dropped,\nfirst and last marked", pos="3.2,2!"];
+  buf     [label="rate-matching\nbuffer", pos="6.2,2!"];
+  fwd     [label="forwarding logic\n(as for RGMII)", fillcolor="#e6f4ea", pos="8.6,1!"];
+  arb     [label="output\nselector", pos="6.2,0!"];
+  bytetx  [label="ByteTx: byte taken\non byte_ce,\npins registered", pos="3.2,0!"];
+  phy_tx  [label="integrated\ntransceiver,\ntransmit", fillcolor="#fff3d6", pos="0,0!"];
+  slave   [label="transmit buffer\n(slave mode, later)", style="rounded,dashed", fillcolor="white", pos="1.6,-1.2!"];
+
+  phy_rx -> byterx [label="rx_ce, rx_data,\nrx_dv, rx_er"];
+  byterx -> buf [label="receive clock"];
+  buf -> fwd [label="125 MHz"];
+  fwd -> arb;
+  arb -> bytetx;
+  bytetx -> phy_tx [label="tx_ce, tx_data,\ntx_en, tx_er"];
+  bytetx -> slave [style=dashed];
+  slave -> phy_tx [style=dashed, label="recovered\nclock"];
+}

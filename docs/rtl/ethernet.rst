@@ -9,7 +9,9 @@ drops LLDP frames. The firmware sets it up and reads the transceivers
 over MDC and MDIO. It is in ``rtl/evampire_rtl/ethernet/``: ``rgmii.py``
 holds each port's receive and transmit sides, ``forward.py`` the
 rate-matching buffers, the forwarding decision and the output selectors,
-and ``core.py`` puts two ports together with their registers. The
+and ``core.py`` puts two ports together with their registers;
+``byteport.py`` holds the byte interface that replaces RGMII for an
+integrated transceiver. The
 processor's own receive and transmit paths, in ``mac.py``, take what the
 framers read and use the output selectors' second input
 (:doc:`processor-frames`). ``mdio.py`` holds the management interface.
@@ -302,6 +304,54 @@ takes write frames. With ``sim.py --mdio`` the simulation carries two
 models, at addresses 1 and 2, holding the identifier registers of a
 DP83867 and a KSZ9031RNX.
 
+.. _rtl-eth-byteport:
+
+Integrated transceiver
+----------------------
+
+Each port is RGMII, to an external transceiver, or a byte port, to an
+integrated one: ``EthernetPorts`` takes ``interfaces``, which maps each
+port to ``RGMII`` or ``BYTE``. The chip's ports are RGMII. A byte port
+gives the forwarding logic the same bytes, with the same ``first``,
+``last`` and ``error`` flags and the same ``byte_tick``, so the
+rate-matching buffer, the framer, the output selector and the
+processor's paths are the same for both (:ref:`rgmii-byte-interface`).
+:numref:`fig-rtl-eth-byteport` shows a byte port.
+
+.. graphviz:: ethernet-byteport.dot
+   :name: fig-rtl-eth-byteport
+   :caption: A byte port between an integrated transceiver and the
+             forwarding logic; the dashed transmit buffer is needed only
+             in slave mode.
+   :alt: Block diagram. The integrated transceiver's receive side sends
+         rx_ce, rx_data, rx_dv and rx_er to ByteRx, which registers the
+         pins, drops the preamble and SFD and marks the first and last
+         bytes, on the receive clock; the rate-matching buffer takes them
+         to 125 MHz and the forwarding logic, as for RGMII. The output
+         selector feeds ByteTx, which takes a byte on byte_ce and
+         registers the pins tx_ce, tx_data, tx_en and tx_er to the
+         transceiver's transmit side. A dashed transmit buffer between
+         ByteTx and the transceiver, on the recovered clock, is marked
+         slave mode, later.
+   :align: center
+
+The transceiver gives one byte per byte time at every speed, with
+``rx_ce`` high once per byte time, idle too, and ``rx_dv`` and ``rx_er``
+as on GMII. ``ByteRx`` takes ``rx_data``, ``rx_dv`` and ``rx_er`` only in
+a cycle in which ``rx_ce`` is high and holds them between strobes, so the
+transceiver may change them between strobes. It then takes the same step
+from bytes to frame bytes as RGMII's receive side, a function that both
+use. The transceiver's link status comes in on its own pin, in place of
+RGMII's in-band status.
+
+``ByteTx`` takes a byte from the output selector on ``byte_ce`` and puts
+it on registered pins, with ``tx_ce`` high in each cycle that carries a
+new byte. That is master mode, in which the transceiver sends with
+evampire's 125 MHz clock. In slave mode it sends with the clock it
+recovers from the master, so the bytes need a transmit buffer into that
+clock (:doc:`/ethernet/phy-electrical/integration/requirements`); that
+variant is not built yet.
+
 Tests
 -----
 
@@ -352,6 +402,15 @@ largest difference two ends may have.
        B, nothing forwarded while off, nothing from a held port, a frame
        cut short with an error by a hold during it and the next frame
        whole, and a speed that reads wrongly for one clock never taken.
+   * - ``test_byteport.py``
+     - Byte ports, with a model of an integrated transceiver: frames from
+       A to B unchanged at 1000 and 100 Mbit/s with its clock at 125 MHz
+       and 200 ppm either side, and at 10 Mbit/s; a transceiver that drives
+       its pins only with the strobe; a frame without an SFD dropped and
+       the next one whole; from a byte port out of an RGMII port; an error
+       on a received byte sent with it, at 1000 and 100 Mbit/s; the link
+       pin going up and down in the status register; and an unknown
+       interface refused.
 
 Cost on gf180mcu
 ----------------
@@ -365,6 +424,9 @@ flip-flops and about 0.063 mm² of logic to every core.
 Open questions
 --------------
 
+* The transmit buffer of a byte port in slave mode, which crosses from
+  evampire's clock to the transceiver's recovered clock, and its depth
+  (:ref:`rtl-eth-byteport`).
 * Frames from the processor under load. A processor frame waits for an
   idle line and a 12-byte gap, and a forwarded frame takes the line first,
   so a run of forwarded frames at the shortest gaps can hold off an LLDP
