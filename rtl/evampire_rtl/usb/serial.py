@@ -8,15 +8,21 @@ buffers. The firmware does everything above the packet: the PIDs, the
 handshakes, the descriptors and the CDC-ACM requests.
 
 Receive: D+ and D- come in through two flip-flops. The line state (J, K or
-SE0) is sampled once per bit, two cycles after the last change between J
-and K, so in the middle of the bit whatever the sender's clock error
-(docs/usb-serial/timing.rst). After SYNC, the bits are NRZI decoded, the
-stuffed 0 after six 1s is dropped, and the bytes go out least significant
-bit first. An SE0 of two cycles or more (41.7 ns) ends the packet: one of
-14 ns is shorter than a cycle and is not seen. Each packet ends with an
-entry that carries its flags: an error (a seventh 1, or bits that do not
-make whole bytes), and whether the CRC5 and the CRC16 over the bytes after
-the PID leave their residuals (docs/usb-serial/signalling.rst).
+SE0) is sampled once per bit, one cycle after a change between J and K
+is seen, measured from the last J or K seen, so that an SE0 of up to
+14 ns at the change does not hide it (docs/usb-serial/timing.rst). The
+sample falls 20.8 to 41.7 ns after the change, clear of an early next
+change and of the SE0 a transceiver may show before it. After SYNC, the bits are NRZI
+decoded, the stuffed 0 after six 1s is dropped, and the bytes go out least
+significant bit first. A sample on SE0 adds no bit, and an SE0 of two
+cycles or more (41.7 ns) ends the packet. Bits after the last whole byte
+that are all 1s, up to six bit times without a change before the end of
+packet, are dropped without an error. Each packet ends with an entry that
+carries its flags: an error (a seventh 1 inside the packet, or bits that
+do not make whole bytes), and whether the CRC5 and the CRC16 over the
+whole bytes after the PID leave their residuals
+(docs/usb-serial/signalling.rst). An SE0 of 2.5 us or more at idle is a
+bus reset.
 
 Transmit: the firmware writes the packet's bytes, the PID first, marking
 the last. The serialiser sends SYNC, the bytes with a 0 stuffed after six
@@ -41,6 +47,9 @@ CRC5_RESIDUAL = 0b01100
 CRC16_RESIDUAL = 0b1000000000001101
 # Cycles of the 48 MHz clock per bit.
 CYCLES_PER_BIT = 4
+# Cycles of SE0 at idle that make a bus reset: 2.5 us at 48 MHz
+# (docs/usb-serial/signalling.rst).
+RESET_CYCLES = 120
 
 
 def crc_step(reg, bit, width, poly):
@@ -50,11 +59,20 @@ def crc_step(reg, bit, width, poly):
     return shifted ^ ((top ^ bit) * poly)
 
 
+def crc_byte(reg, byte, width, poly):
+    """The value of a CRC register after the 8 bits of ``byte``, least
+    significant first."""
+    for i in range(8):
+        reg = crc_step(reg, byte[i], width, poly)
+    return reg
+
+
 class UsbRx(Module):
     """The receive deserialiser, in the domain ``cd``. ``dp`` and ``dn`` are
     the receivers' outputs. ``valid`` is high for one cycle with each byte
     (``data``) and with the end of each packet (``end``, with ``error``,
-    ``crc5_ok`` and ``crc16_ok``)."""
+    ``crc5_ok`` and ``crc16_ok``). ``bus_reset`` is high while the line has
+    been SE0 for 2.5 us or more outside a packet."""
 
     def __init__(self, dp, dn, cd="usb"):
         self.valid = Signal()
@@ -64,29 +82,39 @@ class UsbRx(Module):
         self.crc5_ok = Signal()
         self.crc16_ok = Signal()
         self.active = Signal()     # inside a packet, after SYNC
+        self.bus_reset = Signal()
         sync = getattr(self.sync, cd)
 
-        line, last = Signal(2), Signal(2)
+        line = Signal(2)
         dp_s, dn_s = Signal(), Signal()
         self.specials += [MultiReg(dp, dp_s, cd), MultiReg(dn, dn_s, cd)]
         self.comb += line.eq(Cat(dn_s, dp_s))
-        sync += last.eq(line)
+        is_jk = Signal()
+        self.comb += is_jk.eq((line == J) | (line == K))
 
-        # SE0 held for two cycles or more.
-        se0_run = Signal(2)
+        # SE0 held for two cycles or more, and for RESET_CYCLES at idle.
+        se0_run = Signal(max=RESET_CYCLES + 1)
         se0 = Signal()
-        sync += If(line == SE0, If(se0_run != 3, se0_run.eq(se0_run + 1))).Else(se0_run.eq(0))
-        self.comb += se0.eq(se0_run >= 2)
+        sync += If(line == SE0,
+            If(se0_run != RESET_CYCLES, se0_run.eq(se0_run + 1)),
+        ).Else(se0_run.eq(0))
+        self.comb += [
+            se0.eq(se0_run >= 2),
+            self.bus_reset.eq((se0_run == RESET_CYCLES) & ~self.active),
+        ]
 
-        # One sample per bit, two cycles after the last change between J
-        # and K.
+        # One sample per bit, one cycle after a change between J and K is
+        # seen, measured from the last J or K seen, and every four cycles
+        # after that; never in the cycle a change is seen, so that a late
+        # change does not give one bit two samples.
+        last_jk = Signal(2, reset=J)
+        sync += If(is_jk, last_jk.eq(line))
         phase = Signal(2)
         sample = Signal()
         data_edge = Signal()
         self.comb += [
-            data_edge.eq((line != last) & ((line == J) | (line == K))
-                         & ((last == J) | (last == K))),
-            sample.eq(phase == 1),
+            data_edge.eq(is_jk & (line != last_jk)),
+            sample.eq((phase == 0) & ~data_edge),
         ]
         sync += If(data_edge, phase.eq(0)).Else(phase.eq(phase + 1))
 
@@ -97,10 +125,16 @@ class UsbRx(Module):
         ones = Signal(3)
         nbits = Signal(3)              # bits of the byte being built
         byte = Signal(8)
-        error = Signal()
+        whole = Signal(8)
         pid_done = Signal()
         crc5 = Signal(5)
         crc16 = Signal(16)
+        # Errors in whole bytes, and in the bits after the last whole byte,
+        # which are dropped if they are all 1s (no change before the end).
+        error = Signal()
+        tail_error = Signal()
+        tail_ones = Signal()
+        self.comb += whole.eq(Cat(byte[1:], bit))
 
         sync += [
             self.valid.eq(0),
@@ -108,13 +142,13 @@ class UsbRx(Module):
                 If(sample,
                     level.eq(line),
                     # SYNC: at least three 0s (changes) then a 1.
-                    If((line == J) | (line == K),
+                    If(is_jk,
                         If(~bit,
                             If(zeros != 7, zeros.eq(zeros + 1)),
                         ).Elif(zeros >= 3,
                             self.active.eq(1), zeros.eq(0), ones.eq(1), nbits.eq(0),
-                            error.eq(0), pid_done.eq(0),
-                            crc5.eq(0x1F), crc16.eq(0xFFFF),
+                            error.eq(0), tail_error.eq(0), tail_ones.eq(1),
+                            pid_done.eq(0), crc5.eq(0x1F), crc16.eq(0xFFFF),
                         ).Else(
                             zeros.eq(0),
                         ),
@@ -123,30 +157,34 @@ class UsbRx(Module):
                     ),
                 ),
             ).Elif(se0,
-                # The end of the packet.
+                # The end of the packet. Bits after the last whole byte that
+                # are all 1s are a stretched last bit, and are dropped.
                 self.active.eq(0), level.eq(J), zeros.eq(0),
                 self.valid.eq(1), self.end.eq(1),
-                self.error.eq(error | (nbits != 0)),
+                self.error.eq(error | ((tail_error | (nbits != 0)) & ~tail_ones)),
                 self.crc5_ok.eq(crc5 == CRC5_RESIDUAL),
                 self.crc16_ok.eq(crc16 == CRC16_RESIDUAL),
-            ).Elif(sample,
+            ).Elif(sample & is_jk,
                 level.eq(line),
+                If(~bit, tail_ones.eq(0)),
                 If(ones == 6,
                     # The stuffed bit: it must be a 0.
-                    If(bit, error.eq(1)),
+                    If(bit, tail_error.eq(1)),
                     ones.eq(0),
                 ).Else(
                     If(bit, ones.eq(ones + 1)).Else(ones.eq(0)),
-                    byte.eq(Cat(byte[1:], bit)),
+                    byte.eq(whole),
                     nbits.eq(nbits + 1),
-                    If(pid_done,
-                        crc5.eq(crc_step(crc5, bit, 5, 0b00101)),
-                        crc16.eq(crc_step(crc16, bit, 16, 0x8005)),
-                    ),
                     If(nbits == 7,
-                        self.valid.eq(1), self.end.eq(0),
-                        self.data.eq(Cat(byte[1:], bit)),
+                        # A whole byte: its errors count, and it goes into
+                        # the CRCs after the PID.
+                        self.valid.eq(1), self.end.eq(0), self.data.eq(whole),
                         pid_done.eq(1),
+                        If(pid_done,
+                            crc5.eq(crc_byte(crc5, whole, 5, 0b00101)),
+                            crc16.eq(crc_byte(crc16, whole, 16, 0x8005)),
+                        ),
+                        error.eq(error | tail_error), tail_error.eq(0), tail_ones.eq(1),
                     ),
                 ),
             ),
@@ -256,18 +294,21 @@ class UsbSerial(LiteXModule):
     11). Transmit: a write of ``tx_data`` adds a byte, with bit 8 set on
     the packet's last; ``tx_status`` gives room, ``busy`` and
     ``underrun``. ``control`` holds the D+ pull-up, which connects the
-    device, and ``rx_clear``, which empties the receive buffer and clears
-    ``overflow`` while set. The domain ``usb`` is the caller's: the clock
+    device; a write of 1 to ``rx_clear`` empties the receive buffer and
+    clears ``overflow`` and ``bus_reset``, a host's SE0 of 2.5 us or more,
+    however briefly the bit is set. The domain ``usb`` is the caller's: the clock
     of ``pads.clk48``."""
 
     def __init__(self, pads, rx_depth=16, tx_depth=16):
         self.control = CSRStorage(fields=[
             CSRField("pullup", size=1, description="Connect: the D+ pull-up on."),
-            CSRField("rx_clear", size=1, description="Empty the receive buffer while set."),
+            CSRField("rx_clear", size=1, description="Write 1 to empty the receive buffer and "
+                     "clear overflow and bus_reset."),
         ])
         self.rx_status = CSRStatus(fields=[
             CSRField("count", size=8, description="Entries waiting."),
             CSRField("overflow", size=1, description="A byte was lost to a full buffer."),
+            CSRField("bus_reset", size=1, description="The host held SE0 for 2.5 us or more."),
         ])
         self.rx_data = CSRStatus(12, description="The oldest entry; a read takes it.")
         self.tx_data = CSRStorage(9, description="A write adds a byte; bit 8 marks the last.")
@@ -282,21 +323,38 @@ class UsbSerial(LiteXModule):
         # Receive.
         self.submodules.rx = rx = UsbRx(pads.d_p_i, pads.d_n_i)
         self.submodules.rx_fifo = rx_fifo = GrayFIFO(12, rx_depth, "usb", "sys", name="usb_rx")
+        # The clear: a write of rx_clear starts it, and it is held in sys
+        # until the usb side has seen it, then released on both sides, the
+        # read side last, so that the two sides' clears always overlap
+        # (GrayFIFO), however short the write.
+        clear_req = Signal()
         clear_usb = Signal()
+        clear_ack = Signal()
+        clear_r = Signal()
         overflow_usb = Signal()
+        reset_usb = Signal()
         overflow = Signal()
+        bus_reset = Signal()
         self.specials += [
-            MultiReg(self.control.storage[1], clear_usb, "usb"),
+            MultiReg(clear_req, clear_usb, "usb"),
+            MultiReg(clear_usb, clear_ack),
             MultiReg(overflow_usb, overflow),
+            MultiReg(reset_usb, bus_reset),
         ]
+        self.sync += If(self.control.storage[1], clear_req.eq(1)).Elif(clear_ack, clear_req.eq(0))
         self.comb += [
+            clear_r.eq(clear_req | clear_ack | self.control.storage[1]),
             rx_fifo.din.eq(Cat(rx.data, rx.end, rx.error, rx.crc5_ok, rx.crc16_ok)),
             rx_fifo.we.eq(rx.valid & ~clear_usb),
             rx_fifo.clear_w.eq(clear_usb),
-            rx_fifo.clear_r.eq(self.control.storage[1]),
+            rx_fifo.clear_r.eq(clear_r),
+            self.rx_status.fields.bus_reset.eq(bus_reset),
         ]
-        self.sync.usb += If(clear_usb, overflow_usb.eq(0)).Elif(
-            rx.valid & ~rx_fifo.writable, overflow_usb.eq(1))
+        self.sync.usb += [
+            If(clear_usb, overflow_usb.eq(0)).Elif(
+                rx.valid & ~rx_fifo.writable, overflow_usb.eq(1)),
+            If(clear_usb, reset_usb.eq(0)).Elif(rx.bus_reset, reset_usb.eq(1)),
+        ]
         # The entry the processor sees: loaded from the buffer while none
         # is shown, taken by a read of rx_data.
         shown = Signal(12)
@@ -310,7 +368,7 @@ class UsbSerial(LiteXModule):
         self.sync += [
             If(rx_fifo.re, shown.eq(rx_fifo.dout), full.eq(1)),
             If(self.rx_data.we & full, full.eq(0)),
-            If(self.control.storage[1], full.eq(0)),
+            If(clear_r, full.eq(0)),
         ]
 
         # Transmit.

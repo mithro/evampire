@@ -92,20 +92,30 @@ def test_a_bad_crc5_is_flagged():
     assert not got[0][2]
 
 
-def test_seven_ones_are_an_error():
-    """A 1 where a stuffed 0 is due (no change after six 1s) is a
-    stuffing error."""
+def _toggle(level):
+    return m.K if level == m.J else m.J
+
+
+def test_seven_ones_inside_a_packet_are_an_error():
+    """A 1 where a stuffed 0 is due (no change after six 1s), followed by
+    more of the packet, is a stuffing error."""
     states = [m.J] * 8 + m.line_states(bytes([m.PID_DATA0]))[:16]
     level = states[-1]
-    states += [level] * 7 + [m.SE0, m.SE0, m.J]
+    states += [level] * 7
+    # Ten changes: whole bytes after the seven 1s.
+    for _ in range(10):
+        level = _toggle(level)
+        states.append(level)
+    states += [m.SE0, m.SE0, m.J]
     got = _receive(m.samples(states))
     assert got and got[0][1]
 
 
 def test_a_part_of_a_byte_is_an_error():
+    """A bit with a change after the last whole byte is not a stretched
+    last bit, and is an error."""
     states = m.line_states(bytes([m.PID_ACK]))
-    states = [m.J] * 8 + states[:-3] + [states[-4] if states[-4] != m.J else m.K,
-                                         m.SE0, m.SE0, m.J]
+    states = [m.J] * 8 + states[:-3] + [_toggle(states[-4]), m.SE0, m.SE0, m.J]
     got = _receive(m.samples(states))
     assert got and got[0][1]
 
@@ -255,3 +265,166 @@ def test_the_registers_take_a_packet_in_and_send_one_out():
     entry = flags["entry"]
     assert not entry & 0x200 and entry & 0x800    # no error, CRC16 good
     assert line[1::4] == m.line_states(bytes([m.PID_ACK]))
+
+
+def test_the_model_crcs_are_those_published():
+    """The SETUP token to address 0, endpoint 0 is 2D 00 10; the CRC16 of
+    "123456789" is CRC-16/USB's check value, B4C8h; and over random data
+    the CRC16 leaves the residual of docs/usb-serial/signalling.rst."""
+    assert m.token(m.PID_SETUP, 0, 0) == bytes.fromhex("2d0010")
+    assert int.from_bytes(m.crc16(b"123456789"), "little") == 0xB4C8
+    rng = random.Random(3)
+    for n in range(40):
+        data = bytes(rng.randrange(256) for _ in range(n))
+        reg = 0xFFFF
+        for b in m.bits_of(data + m.crc16(data)):     # a register that shifts left
+            top = reg >> 15
+            reg = (reg * 2) & 0xFFFF
+            if top ^ b:
+                reg ^= 0x8005
+        assert reg == 0b1000000000001101
+
+
+def _random_packet(rng):
+    if rng.random() < 0.3:
+        return m.token(rng.choice([m.PID_SETUP, m.PID_IN, m.PID_OUT]), rng.randrange(128),
+                       rng.randrange(16))
+    data = bytes(rng.choice([0x00, 0xFF, rng.randrange(256)]) for _ in range(rng.randrange(20)))
+    return m.data_packet(rng.choice([m.PID_DATA0, m.PID_DATA1]), data)
+
+
+@pytest.mark.parametrize("period", [1.0, 1.0025, 0.9975])
+def test_packets_with_jitter_glitches_and_a_late_end_are_received(period):
+    """Forty random packets each, with every change moved by up to 9 ns
+    either way, an SE0 of up to 14 ns at every change between J and K, the
+    end of packet up to 2 ns early or 5 ns late, at a random phase: each
+    comes out whole, with no error and good CRC flags."""
+    rng = random.Random(int(period * 10000))
+    for _ in range(40):
+        packet = _random_packet(rng)
+        states = [m.J] * 8 + m.line_states(packet)
+        sampled = m.timed_samples(states, rng, period=period,
+                                  phase_ns=rng.uniform(0, m.BIT_NS), jitter_ns=9,
+                                  se0_ns=14, eop_shift_ns=rng.uniform(-2, 5))
+        got = _receive(sampled)
+        assert len(got) == 1, packet.hex()
+        data, error, crc5_ok, crc16_ok = got[0]
+        assert data == packet and not error, packet.hex()
+        if packet[0] in (m.PID_DATA0, m.PID_DATA1):
+            assert crc16_ok, packet.hex()
+        else:
+            assert crc5_ok, packet.hex()
+
+
+@pytest.mark.parametrize("extra", range(1, 7))
+def test_a_stretched_last_bit_is_not_an_error(extra):
+    """Up to six bit times without a change before the end of packet are
+    dropped without an error (docs/usb-serial/timing.rst)."""
+    packet = m.data_packet(m.PID_DATA1, b"\x12\x34\x56")
+    states = m.line_states(packet)
+    states = [m.J] * 8 + states[:-3] + [states[-4]] * extra + states[-3:]
+    got = _receive(m.samples(states))
+    assert len(got) == 1
+    data, error, _, crc16_ok = got[0]
+    assert data == packet and not error and crc16_ok
+
+
+def test_back_to_back_packets_are_both_received():
+    """A token and its data packet with no idle between them but the end
+    of packet's J."""
+    first = m.token(m.PID_SETUP, 1, 0)
+    second = m.data_packet(m.PID_DATA0, bytes.fromhex("8006000100004000"))
+    states = [m.J] * 8 + m.line_states(first) + m.line_states(second)
+    got = _receive(m.samples(states))
+    assert [g[0] for g in got] == [first, second]
+    assert not any(g[1] for g in got)
+
+
+@pytest.mark.parametrize("us, reset", [(2.0, False), (3.0, True)])
+def test_a_long_se0_is_a_bus_reset(us, reset):
+    """An SE0 of 2.5 us or more at idle is a bus reset; one of 2 us is
+    not."""
+    dut = _RxBench()
+    seen = {"reset": False}
+    cycles = int(us * 48)
+
+    def drive():
+        for s in [m.J] * 20 + [m.SE0] * cycles + [m.J] * 20:
+            dp, dn = m.LEVELS[s]
+            yield dut.dp.eq(dp)
+            yield dut.dn.eq(dn)
+            yield
+            seen["reset"] |= bool((yield dut.rx.bus_reset))
+
+    run_simulation(dut, {"usb": drive()}, clocks={"usb": 10})
+    assert seen["reset"] == reset
+
+
+def test_a_packet_ending_in_six_ones_is_sent_with_its_stuffed_bit():
+    """The last byte ends in six 1s: the stuffed 0 goes out before the end
+    of packet."""
+    packet = bytes([m.PID_DATA0, 0xFC])
+    line, _ = _send(packet)
+    states = line[1::4]
+    assert states == m.line_states(packet)
+    assert m.decode(states) == [packet]
+
+
+def test_a_short_rx_clear_empties_the_buffer():
+    """With entries waiting, rx_clear set for one cycle of the processor's
+    clock empties the buffer and clears the bus reset flag, and the next
+    packet comes through whole."""
+    dut = _SocBench()
+    usb, pads = dut.usb, dut.pads
+    first = m.data_packet(m.PID_DATA0, b"abcdefgh")
+    second = m.token(m.PID_IN, 5, 1)
+    log = {"phase": 0}
+
+    def host_side():
+        yield pads.d_p_i.eq(1)
+        for _ in range(40):
+            yield
+        # A bus reset, then a packet.
+        for s in [m.SE0] * 150 + [m.J] * 40 + m.samples([m.J] * 8 + m.line_states(first)):
+            dp, dn = m.LEVELS[s]
+            yield pads.d_p_i.eq(dp)
+            yield pads.d_n_i.eq(dn)
+            yield
+        while log["phase"] == 0:
+            yield
+        for s in m.samples([m.J] * 8 + m.line_states(second)) + [m.J] * 400:
+            dp, dn = m.LEVELS[s]
+            yield pads.d_p_i.eq(dp)
+            yield pads.d_n_i.eq(dn)
+            yield
+
+    def firmware():
+        for _ in range(1500):
+            yield
+        log["before"] = yield from usb.rx_status.read()
+        yield usb.control.storage.eq(2)
+        yield usb.control.re.eq(1)
+        yield
+        yield usb.control.storage.eq(0)
+        yield usb.control.re.eq(0)
+        for _ in range(20):
+            yield
+        log["after"] = yield from usb.rx_status.read()
+        log["phase"] = 1
+        got = []
+        for _ in range(3000):
+            if (yield from usb.rx_status.read()) & 0xFF:
+                entry = yield from usb.rx_data.read()
+                if entry & 0x100:
+                    log["end"] = entry
+                    break
+                got.append(entry & 0xFF)
+            yield
+        log["got"] = bytes(got)
+
+    run_simulation(dut, {"usb": host_side(), "sys": firmware()},
+                   clocks={"usb": 21, "sys": 20})
+    assert log["before"] & 0xFF == len(first) + 1
+    assert log["before"] & 0x200            # bus reset seen
+    assert log["after"] == 0                # empty, flags clear
+    assert log["got"] == second and not log["end"] & 0x200 and log["end"] & 0x400

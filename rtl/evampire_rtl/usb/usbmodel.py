@@ -138,3 +138,43 @@ def decode(states):
         while i < n and states[i] == SE0:
             i += 1
     return packets
+
+
+BIT_NS = 1000 / 12            # 83.33 ns at 12 Mbit/s
+SAMPLE_NS = 1000 / 48         # 20.83 ns at 48 MHz
+
+
+def timed_samples(states, rng, period=1.0, phase_ns=0.0, jitter_ns=0.0, se0_ns=0.0,
+                  eop_shift_ns=0.0):
+    """The line state seen at each cycle of 48 MHz when the sender's bit
+    time is ``period`` of the nominal one, its first bit starts
+    ``phase_ns`` after the first sample, each change moves by up to
+    ``jitter_ns`` either way (``rng`` draws it), each change between J and
+    K passes through SE0 for up to ``se0_ns``, and the end of packet's SE0
+    starts ``eop_shift_ns`` late (or early, if negative)."""
+    edges = []          # (time, state from then on)
+    t_bit = BIT_NS * period
+    for i, s in enumerate(states):
+        if i and s == states[i - 1]:
+            continue
+        t = phase_ns + i * t_bit
+        if i:
+            t += rng.uniform(-jitter_ns, jitter_ns)
+            if s == SE0 and states[i - 1] != SE0:
+                t += eop_shift_ns
+            elif s != SE0 and states[i - 1] != SE0 and se0_ns:
+                glitch = rng.uniform(0, se0_ns)
+                edges.append((t - glitch / 2, SE0))
+                t += glitch / 2
+        edges.append((t, s))
+    edges.sort()
+    end = phase_ns + len(states) * t_bit + 4 * BIT_NS
+    out, n, k, cur = [], 0, 0, J
+    while n * SAMPLE_NS < end:
+        t = n * SAMPLE_NS
+        while k < len(edges) and edges[k][0] <= t:
+            cur = edges[k][1]
+            k += 1
+        out.append(cur)
+        n += 1
+    return out
