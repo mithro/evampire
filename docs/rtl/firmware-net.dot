@@ -1,0 +1,22 @@
+// The ARP and ping self-test: the firmware plays a host on port A, its
+// request comes in on port B, the responder answers out of B, and the
+// answer comes back on A. Forwarding is off meanwhile.
+digraph net {
+    layout=neato
+    splines=false
+    node [shape=box, style="rounded,filled", fillcolor="#ffffff", fontname="sans-serif", fontsize=11, width=2.0, height=0.6]
+    edge [fontname="sans-serif", fontsize=10]
+
+    send   [label="firmware as host:\nrequest out of A", pos="0,2!", fillcolor="#e6f4ea"]
+    aout   [label="port A output", pos="3.4,2!"]
+    bin    [label="port B input", pos="6.8,2!"]
+    resp   [label="responder:\nnet.c or lib.rs", pos="6.8,0!", fillcolor="#e6f4ea"]
+    bout   [label="port B output", pos="3.4,0!"]
+    got    [label="firmware as host:\nreply on A, in hex", pos="0,0!", fillcolor="#e6f4ea"]
+
+    send -> aout
+    aout -> bin [label="wired"]
+    bin -> resp [label="receive path"]
+    resp -> bout [label="transmit path"]
+    bout -> got [label="wired to\nport A input"]
+}

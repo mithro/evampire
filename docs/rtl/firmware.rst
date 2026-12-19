@@ -9,7 +9,8 @@ forwarding path at one speed, as the port speed policy
 same behaviour and the same output, so that the choice of language stays
 open (:ref:`rtl-firmware-open`). Both are in ``rtl/firmware/``. The LiteX
 BIOS boots either from the SPI flash, where it runs in place, and it then
-drives MDIO bit by bit through the registers of :ref:`rtl-ethernet`.
+drives MDIO bit by bit through the registers of :ref:`rtl-ethernet`. It
+also answers ARP and ping (:ref:`rtl-firmware-net`).
 
 Boot from the SPI flash
 -----------------------
@@ -127,13 +128,68 @@ A frame to any other address would not do: with the ports wired to each
 other, the forwarding path would send it back out of the port it came in
 on, round and round.
 
+.. _rtl-firmware-net:
+
+ARP and ping
+------------
+
+Each firmware answers ARP requests for the chip's address and ICMP echo
+requests (ping) to it. The chip's addresses are ``02-00-00-00-00-01`` and
+``10.0.0.1``, constants in ``net.c`` and ``lib.rs``. The responder
+answers a request sent to that MAC address or to the broadcast address,
+with well-formed headers and good checksums, out of the port it came in
+on, and ignores every other frame. An echo request must be a whole
+datagram, not a fragment, without IP options and with code 0, and must
+not come from the broadcast address or a multicast one, which a host
+silently discards. An ARP
+reply gives the chip's addresses; an echo reply carries the request's data
+back, with both checksums worked out anew.
+
+The firmware's loop polls the receive path once per pass, from start-up,
+whether or not the links are up, and answers what calls for an answer. It
+keeps only a frame's first 256 bytes, so that its two frame buffers leave
+room for the stack in the 4 KiB data SRAM. A ping of more than 214 bytes
+of data is therefore not answered.
+
+The receive path's address filter takes one address under one mask
+(:doc:`processor-frames`), which cannot select both the chip's address and
+the broadcast address. So the firmware clears the mask and takes every
+frame, and the responder checks the destination itself. The receive path
+holds one frame at a time, so under heavy traffic between the ports a
+request can be lost while the slot holds another frame.
+
+The self-test after the LLDP self-test checks the responder on the test
+benches (:numref:`fig-rtl-fw-net`). The firmware plays a host,
+``02-00-00-00-00-02`` at ``10.0.0.2``, on port A. It sends an ARP request
+for the chip's address out of port A; the request comes in on port B,
+where the responder answers out of B, and the answer comes in on A. It
+then does the same with a ping carrying 32 bytes. It prints each answer
+in hex, ``ARP reply on A: 02 00 ...``, for the test to check. Forwarding
+is off during the self-test: with the ports wired to each other, the
+forwarding path would send every one of these frames round the loop, as
+it would any frame but LLDP.
+
+.. graphviz:: firmware-net.dot
+   :name: fig-rtl-fw-net
+   :caption: The ARP and ping self-test, from the firmware as a host on
+             port A to its responder on port B and back.
+   :alt: The firmware, as a host, sends a request out of port A's output,
+         which is wired to port B's input. The receive path gives it to
+         the responder, net.c or lib.rs. The reply goes through the
+         transmit path out of port B's output, which is wired to port A's
+         input, where the firmware as host receives it and prints it in
+         hex.
+
 C and Rust
 ----------
 
 :numref:`tab-rtl-fw-languages` compares the two firmwares. The policy is
 a function without hardware access in each, ``policy.c`` and ``lib.rs``,
 and both are tested against one table of cases,
-``rtl/firmware/policy_cases.txt``, on the build machine.
+``rtl/firmware/policy_cases.txt``, on the build machine. The same holds
+for the ARP and ping responder, ``net.c`` and ``lib.rs``. Its table of
+cases, ``rtl/firmware/net_cases.txt``, is written by ``net_cases.py`` from
+a Python reference of the responder.
 
 .. list-table:: The two firmwares
    :name: tab-rtl-fw-languages
@@ -157,11 +213,12 @@ and both are tested against one table of cases,
      - LiteX's ``csr.h``
      - ``csr.rs``, written from LiteX's ``csr.json``
    * - Code size, VexRiscv (bytes)
-     - 6208
-     - 3328
+     - 9224
+     - 8320
 
-The C firmware's code is larger mostly because of ``printf``; the Rust
-firmware writes its few messages without formatting.
+The code size is that of ``firmware.bin`` in the simulation build. The C
+firmware's code is larger mostly because of ``printf``; the Rust firmware
+writes its few messages without formatting.
 
 Tests
 -----
@@ -183,6 +240,16 @@ that are up.
      - On the build machine: the C policy, compiled by its C compiler, and
        the Rust policy, with ``cargo test``, against every case of the
        table; the cases cover every action.
+   * - ``test_net.py``
+     - On the build machine: ``net_cases.txt`` is what the reference writes,
+       and the reference's replies have good checksums and go back to the
+       asker. The C and the Rust responders give exactly its reply, or
+       none, in every one of its 38 cases. The cases are requests to the
+       chip's and the broadcast address, and short, long, odd-length and
+       padded frames. They also cover bad checksums, other addresses and
+       protocols, IP options, fragments, a wrong ICMP code, wrong ARP
+       fields, IPv4 lengths that do not fit the frame, and broadcast and
+       multicast sources.
    * - ``test_firmware.py``
      - In Verilator, on every processor core and in both languages: the
        BIOS boots the firmware, which finds both links at 1000 Mbit/s in
@@ -190,7 +257,9 @@ that are up.
        languages: with port B's partner at 100 Mbit/s at most, the
        firmware restricts port A to 100 Mbit/s, then turns forwarding on
        at 100 Mbit/s. On every core and in both languages, the LLDP
-       self-test: each port's frame back on the other port, as sent.
+       self-test: each port's frame back on the other port, as sent; and
+       the ARP and ping self-test: each answer, as received on port A, is
+       the reference's reply to the request, padded to 60 bytes.
 
 Both firmwares also run on an Acorn at fpgas.online, with the same
 Ethernet ports and transceiver models inside the FPGA, and print the same
@@ -204,3 +273,10 @@ Open questions
 * Whether the chip's firmware is written in C or in Rust.
 * Whether the firmware polls the transceivers, as now, or waits for
   their interrupt pins.
+* Whether the receive path's address filter takes the broadcast address
+  as well as its own, so that the firmware need not take every frame
+  (:ref:`rtl-firmware-net`).
+* The chip's IP address, a constant in the firmware, and how it is set:
+  by DHCP, by a stored setting, or from LLDP.
+* The longest frame the firmware answers, set by the room in the data
+  SRAM, whose size is open (:doc:`index`).

@@ -1,5 +1,6 @@
 //! evampire's firmware, in Rust: the port speed policy over MDIO, bit by
-//! bit, as the C firmware (`../c/main.c`) does it, with the same output.
+//! bit, and an ARP and ping responder, as the C firmware (`../c/main.c`)
+//! does them, with the same output.
 //!
 //! The BIOS boots it from the SPI flash, where it runs in place. Its
 //! start-up code below sets the stack, copies the initial data into the SRAM
@@ -15,8 +16,8 @@ use core::panic::PanicInfo;
 use core::ptr::{read_volatile, write_volatile};
 
 use evampire_firmware::{
-    resolve, step, Action, PolicyOut, PortRegs, PortStatus, ADVERTISE_10, ADVERTISE_10_100,
-    BMCR_RESTART_AN, GBCR_1000,
+    checksum, net_reply, resolve, step, Action, PolicyOut, PortRegs, PortStatus, ADVERTISE_10,
+    ADVERTISE_10_100, BMCR_RESTART_AN, GBCR_1000, NET_IP,
 };
 
 mod csr {
@@ -244,6 +245,9 @@ fn put_number(mut n: usize) {
 fn lldp_self_test() {
     csr_write_48(csr::ETHERNET_CPU_RX_ADDRESS, LLDP_ADDRESS);
     csr_write_48(csr::ETHERNET_CPU_RX_MASK, 0xffff_ffff_ffff);
+    // A frame taken before the filter changed may still be waiting.
+    let mut stale = [0u8; FRAME_MIN];
+    while receive_frame(&mut stale, 1).is_some() {}
     let mut frame = LLDP;
     for from in 0..2usize {
         frame[LLDP_PORT_BYTE] = b'A' + from as u8;
@@ -264,7 +268,111 @@ fn lldp_self_test() {
             }
         }
     }
+    csr_write_48(csr::ETHERNET_CPU_RX_MASK, 0);
     puts("LLDP self-test done\n");
+}
+
+/// A host on the test benches, which the self-test below plays.
+const HOST_MAC: [u8; 6] = [0x02, 0x00, 0x00, 0x00, 0x00, 0x02];
+const HOST_IP: [u8; 4] = [10, 0, 0, 2];
+/// The longest frame the responder keeps, without its checksum: the data
+/// SRAM (soc.SRAM_SIZE, 4 KiB) holds the firmware's data and its stack, so
+/// the two frame buffers are kept small. Only a frame's first 256 bytes are
+/// kept, so a ping of more than 214 bytes of data is not answered.
+const FRAME_MAX: usize = 256;
+
+/// The host's ARP request for the chip's address.
+fn host_arp_request(f: &mut [u8]) -> usize {
+    const HEAD: [u8; 22] = [
+        0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x02, 0x00, 0x00, 0x00, 0x00, 0x02,
+        0x08, 0x06, 0x00, 0x01, 0x08, 0x00, 0x06, 0x04, 0x00, 0x01,
+    ];
+    f[..22].copy_from_slice(&HEAD);
+    f[22..28].copy_from_slice(&HOST_MAC);
+    f[28..32].copy_from_slice(&HOST_IP);
+    f[32..38].fill(0);
+    f[38..42].copy_from_slice(&NET_IP);
+    42
+}
+
+/// The host's ICMP echo request to the chip, with 32 bytes of data.
+fn host_ping(f: &mut [u8]) -> usize {
+    const HEAD: [u8; 24] = [
+        0x02, 0x00, 0x00, 0x00, 0x00, 0x01, 0x02, 0x00, 0x00, 0x00, 0x00, 0x02,
+        0x08, 0x00, 0x45, 0x00, 0x00, 60, 0x12, 0x34, 0x00, 0x00, 64, 1,
+    ];
+    f[..24].copy_from_slice(&HEAD);
+    f[24..26].fill(0);
+    f[26..30].copy_from_slice(&HOST_IP);
+    f[30..34].copy_from_slice(&NET_IP);
+    let c = checksum(&f[14..34]);
+    f[24..26].copy_from_slice(&c.to_be_bytes());
+    let icmp = &mut f[34..74];
+    icmp[..8].copy_from_slice(&[8, 0, 0, 0, 0x42, 0x42, 0, 1]); // identifier, sequence number
+    for (i, b) in icmp[8..].iter_mut().enumerate() {
+        *b = i as u8;
+    }
+    let c = checksum(icmp);
+    icmp[2..4].copy_from_slice(&c.to_be_bytes());
+    74
+}
+
+/// Answer the frame in `input`, if it calls for an answer, out of the port
+/// it came in on.
+fn respond(input: &[u8], port: u32, out: &mut [u8]) {
+    let n = net_reply(input, out);
+    if n != 0 {
+        send_frame(&out[..n], 1 << port);
+    }
+}
+
+fn put_hex(b: u8) {
+    const DIGITS: &[u8; 16] = b"0123456789abcdef";
+    putc(DIGITS[(b >> 4) as usize]);
+    putc(DIGITS[(b & 15) as usize]);
+}
+
+/// With each port's output the other's input, the processor plays a host
+/// on port A: it sends a request out of A, which comes in on B, where the
+/// responder answers it out of B, and the answer comes in on A. Forwarding
+/// is off meanwhile, so that a broadcast does not go round the loop, and
+/// the address filter takes every frame.
+fn net_self_test(input: &mut [u8; FRAME_MAX], out: &mut [u8; FRAME_MAX]) {
+    let control = csr_read(csr::ETHERNET_CONTROL);
+    csr_write(csr::ETHERNET_CONTROL, control & !1);
+    csr_write_48(csr::ETHERNET_CPU_RX_MASK, 0);
+    for (which, name) in ["ARP", "ping"].iter().enumerate() {
+        let mut request = [0u8; 80];
+        let n = if which == 1 { host_ping(&mut request) } else { host_arp_request(&mut request) };
+        send_frame(&request[..n], 1 << 0);
+        let mut answered = false;
+        for _ in 0..4 {
+            let Some((length, port)) = receive_frame(input, 100_000) else {
+                break;
+            };
+            let length = length.min(FRAME_MAX);
+            if length >= 6 && input[..6] == HOST_MAC {
+                puts(name);
+                puts(" reply on ");
+                puts(PORT_NAME[port as usize]);
+                puts(":");
+                for b in &input[..length] {
+                    putc(b' ');
+                    put_hex(*b);
+                }
+                puts("\n");
+                answered = true;
+                break;
+            }
+            respond(&input[..length], port, out);
+        }
+        if !answered {
+            puts(name);
+            puts(": no reply\n");
+        }
+    }
+    csr_write(csr::ETHERNET_CONTROL, control);
+    puts("ARP and ping self-test done\n");
 }
 
 /// The transceivers' addresses on the MDIO bus, of ports A and B.
@@ -286,6 +394,9 @@ fn print_port(name: &str, s: &PortStatus) {
 #[unsafe(no_mangle)]
 pub extern "C" fn firmware_main() -> ! {
     puts("\nevampire firmware (Rust)\n");
+    // The address filter takes every frame, for the responder: one address
+    // under one mask cannot select both the chip's and the broadcast address.
+    csr_write_48(csr::ETHERNET_CPU_RX_MASK, 0);
     for phy in PHY_ADDRESS {
         advertise(phy, ADVERTISE_10_100, GBCR_1000);
     }
@@ -294,6 +405,8 @@ pub extern "C" fn firmware_main() -> ! {
     let mut last_out: Option<(bool, u8)> = None;
     let mut written_speed = evampire_firmware::SPEED_1000; // the register's speed at reset
     let mut tested = false;
+    let mut net_in = [0u8; FRAME_MAX];
+    let mut net_out = [0u8; FRAME_MAX];
     loop {
         let mut status = [PortStatus::default(); 2];
         let mut changed = false;
@@ -335,7 +448,12 @@ pub extern "C" fn firmware_main() -> ! {
         }
         if out.forward && !tested {
             lldp_self_test();
+            net_self_test(&mut net_in, &mut net_out);
             tested = true;
+        }
+        if let Some((length, port)) = receive_frame(&mut net_in, 1) {
+            let length = length.min(FRAME_MAX);
+            respond(&net_in[..length], port, &mut net_out);
         }
     }
 }

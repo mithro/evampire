@@ -46,7 +46,8 @@ def test_rust_policy(tmp_path):
     env["CARGO_TARGET_DIR"] = str(tmp_path / "target")
     result = subprocess.run(
         ["cargo", "test", "--locked", "--lib",
-         "--manifest-path", str(SOURCE_DIR / "rust" / "Cargo.toml")],
+         "--manifest-path", str(SOURCE_DIR / "rust" / "Cargo.toml"),
+         "--", "policy_cases", "resolve_picks_the_best_common_mode"],
         env=env, capture_output=True, text=True)
     assert result.returncode == 0, result.stdout + result.stderr
     assert "2 passed" in result.stdout
