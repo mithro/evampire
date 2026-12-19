@@ -133,8 +133,10 @@ begin with ``usb_``.
      - Meaning
    * - ``control``
      - ``pullup`` (bit 0), the D+ pull-up, which connects the device;
-       ``rx_clear`` (bit 1): writing 1 empties the receive buffer and
-       clears ``overflow`` and ``bus_reset``; the bit does not stay set.
+       ``rx_clear`` (bit 1): a write with it set empties the receive
+       buffer and clears ``overflow`` and ``bus_reset``, once, whatever
+       the bit holds afterwards. Write it with ``pullup`` set, 3, so as not
+       to disconnect the device.
    * - ``rx_status``
      - ``count`` (bits 7 to 0), entries waiting; ``overflow`` (bit 8), a
        byte lost to a full buffer; ``bus_reset`` (bit 9), an SE0 of
@@ -206,9 +208,9 @@ the change and a shifted end of packet, and samples the line at
      - With the processor's clock at 50 MHz and the USB clock at 48 MHz, a
        DATA0 packet from the host is read from ``rx_data`` with its CRC16
        flag, an ACK written to ``tx_data`` goes out as the model's, and
-       the pull-up follows ``control``. A write of ``rx_clear`` for one
-       cycle empties the buffer and clears ``bus_reset``, and the next
-       packet comes through whole.
+       the pull-up follows ``control``. One write of ``rx_clear``, never
+       written back to 0, empties the buffer and clears ``bus_reset``, and
+       the next packet comes through whole.
 
 Cost on gf180mcu
 ----------------
@@ -218,7 +220,7 @@ The two buffers hold 16 × 12 and 16 × 9 bits, 336 bits, which
 parameters of ``UsbSerial``. They are built from flip-flops, about
 0.021 mm² together, about a tenth of the area of the smallest of the
 foundry's SRAM macros. The
-rest of the helpers adds 242 flip-flops and 0.026 mm² to 0.030 mm² of logic
+rest of the helpers adds 243 flip-flops and 0.027 mm² to 0.028 mm² of logic
 to each core.
 
 Alternatives

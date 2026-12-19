@@ -387,9 +387,9 @@ def test_a_packet_ending_in_six_ones_is_sent_with_its_stuffed_bit():
 
 
 def test_a_short_rx_clear_empties_the_buffer():
-    """With entries waiting, rx_clear set for one cycle of the processor's
-    clock empties the buffer and clears the bus reset flag, and the next
-    packet comes through whole."""
+    """With entries waiting, one write of rx_clear, with the pull-up, empties
+    the buffer and clears the bus reset flag, and the next packet comes
+    through whole, though the stored bit is never written back to 0."""
     dut = _SocBench()
     usb, pads = dut.usb, dut.pads
     first = m.data_packet(m.PID_DATA0, b"abcdefgh")
@@ -418,14 +418,11 @@ def test_a_short_rx_clear_empties_the_buffer():
         for _ in range(1500):
             yield
         log["before"] = yield from usb.rx_status.read()
-        yield usb.control.storage.eq(2)
-        yield usb.control.re.eq(1)
-        yield
-        yield usb.control.storage.eq(0)
-        yield usb.control.re.eq(0)
+        yield from usb.control.write(3)
         for _ in range(20):
             yield
         log["after"] = yield from usb.rx_status.read()
+        log["stored"] = yield usb.control.storage
         log["phase"] = 1
         got = []
         for _ in range(3000):
@@ -443,4 +440,5 @@ def test_a_short_rx_clear_empties_the_buffer():
     assert log["before"] & 0xFF == len(first) + 1
     assert log["before"] & 0x200            # bus reset seen
     assert log["after"] == 0                # empty, flags clear
+    assert log["stored"] == 3               # the bit was never written back
     assert log["got"] == second and not log["end"] & 0x200 and log["end"] & 0x400

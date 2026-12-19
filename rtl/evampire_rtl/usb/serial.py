@@ -294,7 +294,7 @@ class UsbSerial(LiteXModule):
     11). Transmit: a write of ``tx_data`` adds a byte, with bit 8 set on
     the packet's last; ``tx_status`` gives room, ``busy`` and
     ``underrun``. ``control`` holds the D+ pull-up, which connects the
-    device; a write of 1 to ``rx_clear``, a bit that does not stay set,
+    device; each write with ``rx_clear`` set (write 3, to keep the pull-up)
     empties the receive buffer and clears ``overflow`` and ``bus_reset``,
     a host's SE0 of 2.5 us or more. A byte's entry has bits 11-9 zero. The domain ``usb`` is the caller's: the clock
     of ``pads.clk48``."""
@@ -342,9 +342,9 @@ class UsbSerial(LiteXModule):
             MultiReg(overflow_usb, overflow),
             MultiReg(reset_usb, bus_reset),
         ]
-        self.sync += If(self.control.storage[1], clear_req.eq(1)).Elif(clear_ack, clear_req.eq(0))
+        self.sync += If(self.control.fields.rx_clear, clear_req.eq(1)).Elif(clear_ack, clear_req.eq(0))
         self.comb += [
-            clear_r.eq(clear_req | clear_ack | self.control.storage[1]),
+            clear_r.eq(clear_req | clear_ack | self.control.fields.rx_clear),
             # A byte's entry carries no flags; a packet's end carries them.
             rx_fifo.din.eq(Cat(rx.data, rx.end, rx.error & rx.end, rx.crc5_ok & rx.end,
                                rx.crc16_ok & rx.end)),
