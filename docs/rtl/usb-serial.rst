@@ -133,16 +133,16 @@ begin with ``usb_``.
      - Meaning
    * - ``control``
      - ``pullup`` (bit 0), the D+ pull-up, which connects the device;
-       ``rx_clear`` (bit 1): writing 1, however briefly, empties the
-       receive buffer and clears ``overflow`` and ``bus_reset``.
+       ``rx_clear`` (bit 1): writing 1 empties the receive buffer and
+       clears ``overflow`` and ``bus_reset``; the bit does not stay set.
    * - ``rx_status``
      - ``count`` (bits 7 to 0), entries waiting; ``overflow`` (bit 8), a
        byte lost to a full buffer; ``bus_reset`` (bit 9), an SE0 of
        2.5 µs or more.
    * - ``rx_data``
-     - The oldest entry: a byte in bits 7 to 0, or a packet's end, bit 8,
-       with ``error`` (bit 9), ``crc5_ok`` (bit 10) and ``crc16_ok``
-       (bit 11). A read takes it.
+     - The oldest entry: a byte in bits 7 to 0, with bits 11 to 8 zero, or
+       a packet's end, bit 8, with ``error`` (bit 9), ``crc5_ok``
+       (bit 10) and ``crc16_ok`` (bit 11). A read takes it.
    * - ``tx_data``
      - A write adds a byte; bit 8 marks the packet's last.
    * - ``tx_status``
@@ -188,7 +188,9 @@ the change and a shifted end of packet, and samples the line at
        error.
    * - A short SE0, a stretched last bit
      - An SE0 of one cycle inside a packet does not end it; one to six
-       bit times without a change before the end are not an error.
+       bit times without a change before the end are not an error, also
+       after a stuffed 0 that ends a packet whose last byte ends in six
+       1s.
    * - Back-to-back packets, bus reset
      - A token and its data packet with only the end of packet's J
        between them are both received; an SE0 of 3 µs is a bus reset and
@@ -216,7 +218,7 @@ The two buffers hold 16 × 12 and 16 × 9 bits, 336 bits, which
 parameters of ``UsbSerial``. They are built from flip-flops, about
 0.021 mm² together, about a tenth of the area of the smallest of the
 foundry's SRAM macros. The
-rest of the helpers adds 242 flip-flops and 0.027 mm² to 0.029 mm² of logic
+rest of the helpers adds 242 flip-flops and 0.026 mm² to 0.030 mm² of logic
 to each core.
 
 Alternatives

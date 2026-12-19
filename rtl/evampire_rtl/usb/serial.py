@@ -166,13 +166,13 @@ class UsbRx(Module):
                 self.crc16_ok.eq(crc16 == CRC16_RESIDUAL),
             ).Elif(sample & is_jk,
                 level.eq(line),
-                If(~bit, tail_ones.eq(0)),
                 If(ones == 6,
                     # The stuffed bit: it must be a 0.
                     If(bit, tail_error.eq(1)),
                     ones.eq(0),
                 ).Else(
-                    If(bit, ones.eq(ones + 1)).Else(ones.eq(0)),
+                    # A data 0 ends a stretched last bit; a stuffed 0 does not.
+                    If(bit, ones.eq(ones + 1)).Else(ones.eq(0), tail_ones.eq(0)),
                     byte.eq(whole),
                     nbits.eq(nbits + 1),
                     If(nbits == 7,
@@ -294,16 +294,17 @@ class UsbSerial(LiteXModule):
     11). Transmit: a write of ``tx_data`` adds a byte, with bit 8 set on
     the packet's last; ``tx_status`` gives room, ``busy`` and
     ``underrun``. ``control`` holds the D+ pull-up, which connects the
-    device; a write of 1 to ``rx_clear`` empties the receive buffer and
-    clears ``overflow`` and ``bus_reset``, a host's SE0 of 2.5 us or more,
-    however briefly the bit is set. The domain ``usb`` is the caller's: the clock
+    device; a write of 1 to ``rx_clear``, a bit that does not stay set,
+    empties the receive buffer and clears ``overflow`` and ``bus_reset``,
+    a host's SE0 of 2.5 us or more. A byte's entry has bits 11-9 zero. The domain ``usb`` is the caller's: the clock
     of ``pads.clk48``."""
 
     def __init__(self, pads, rx_depth=16, tx_depth=16):
         self.control = CSRStorage(fields=[
             CSRField("pullup", size=1, description="Connect: the D+ pull-up on."),
-            CSRField("rx_clear", size=1, description="Write 1 to empty the receive buffer and "
-                     "clear overflow and bus_reset."),
+            CSRField("rx_clear", size=1, pulse=True,
+                     description="Write 1 to empty the receive buffer and clear overflow and "
+                     "bus_reset."),
         ])
         self.rx_status = CSRStatus(fields=[
             CSRField("count", size=8, description="Entries waiting."),
@@ -344,7 +345,9 @@ class UsbSerial(LiteXModule):
         self.sync += If(self.control.storage[1], clear_req.eq(1)).Elif(clear_ack, clear_req.eq(0))
         self.comb += [
             clear_r.eq(clear_req | clear_ack | self.control.storage[1]),
-            rx_fifo.din.eq(Cat(rx.data, rx.end, rx.error, rx.crc5_ok, rx.crc16_ok)),
+            # A byte's entry carries no flags; a packet's end carries them.
+            rx_fifo.din.eq(Cat(rx.data, rx.end, rx.error & rx.end, rx.crc5_ok & rx.end,
+                               rx.crc16_ok & rx.end)),
             rx_fifo.we.eq(rx.valid & ~clear_usb),
             rx_fifo.clear_w.eq(clear_usb),
             rx_fifo.clear_r.eq(clear_r),

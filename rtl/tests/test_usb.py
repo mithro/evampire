@@ -252,6 +252,7 @@ def test_the_registers_take_a_packet_in_and_send_one_out():
                 if entry & 0x100:
                     flags["entry"] = entry
                     break
+                assert entry & 0xF00 == 0     # a byte's entry carries no flags
                 got.append(entry & 0xFF)
             yield
         yield from usb.tx_data.write(0x100 | m.PID_ACK)
@@ -327,6 +328,21 @@ def test_a_stretched_last_bit_is_not_an_error(extra):
     assert len(got) == 1
     data, error, _, crc16_ok = got[0]
     assert data == packet and not error and crc16_ok
+
+
+@pytest.mark.parametrize("packet", [bytes.fromhex("69fafc"), bytes.fromhex("4b8dd6e041fc")])
+@pytest.mark.parametrize("extra", range(1, 7))
+def test_a_stretched_last_bit_after_a_stuffed_bit_is_not_an_error(packet, extra):
+    """A packet whose last byte ends in six 1s, so that a stuffed 0 is its
+    last bit on the line (an IN token and a DATA1 packet whose CRCs end so),
+    with a stretched last bit after it."""
+    states = m.line_states(packet)
+    states = [m.J] * 8 + states[:-3] + [states[-4]] * extra + states[-3:]
+    got = _receive(m.samples(states))
+    assert len(got) == 1
+    data, error, crc5_ok, crc16_ok = got[0]
+    assert data == packet and not error
+    assert crc5_ok if len(packet) == 3 else crc16_ok
 
 
 def test_back_to_back_packets_are_both_received():
