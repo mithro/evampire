@@ -55,6 +55,9 @@ names.
        model of a USB Power Delivery packet on the line
        (:doc:`cc-helpers`); the measurements, the power switches and the
        Power over Ethernet start-up sequencer (:doc:`power-ports`).
+   * - ``evampire_rtl/usb/``
+     - The USB serial port's bit-level helpers and a model of USB packets on
+       the line (:doc:`usb-serial`).
    * - ``firmware/``, ``evampire_rtl/firmware.py``
      - The firmware, in C and in Rust, and its build (:doc:`firmware`).
    * - ``evampire_rtl/sram.py``
@@ -218,6 +221,7 @@ Open questions
    processor-frames
    cc-helpers
    power-ports
+   usb-serial
    firmware
    resources
    fpga
