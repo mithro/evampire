@@ -215,7 +215,9 @@ def config(top, sources, macro_names, cpu_type=None):
         # (VexRiscv at 119.5 MHz with the CC helpers), and long Metal2 runs
         # broke the antenna rule. At 65 %, with the power port helpers, the
         # placer could not legalise four of VexRiscv's cells after the clock
-        # tree; at 55 % VexRiscv missed 125 MHz. At 60 %, with the diodes
+        # tree; in a trial at 55 % with the CC helpers, VexRiscv missed
+        # 125 MHz at the typical corner with the largest wire parasitics
+        # (124.4 MHz). At 60 %, with the diodes
         # below, all three cores pass, each above 125 MHz
         # (docs/rtl/asic/results.csv).
         "PL_TARGET_DENSITY_PCT": 60,
