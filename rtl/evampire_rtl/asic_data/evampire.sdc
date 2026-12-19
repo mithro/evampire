@@ -1,10 +1,11 @@
-# Timing constraints of the evampire block: LibreLane's base.sdc, for four
+# Timing constraints of the evampire block: LibreLane's base.sdc, for five
 # clocks instead of one.
 #
 #   clk          the processor's clock, CLOCK_PERIOD (50 MHz)
 #   eth_clk125   the 125 MHz transmit clock of both RGMII ports
 #   eth0_rx_clk  port A's RXC, 125 MHz at 1000 Mbit/s
 #   eth1_rx_clk  port B's RXC
+#   usb_clk48    the USB serial port's 48 MHz clock
 #
 # The clocks are unrelated: every crossing between them goes through
 # two-flip-flop synchronisers or a buffer with Gray-coded pointers
@@ -19,20 +20,23 @@
 # SPDX-License-Identifier: Apache-2.0
 
 set eth_period 8.0
+set usb_period 20.833
 
 create_clock [get_ports clk] -name clk -period $::env(CLOCK_PERIOD)
 create_clock [get_ports eth_clk125] -name eth_clk125 -period $eth_period
 create_clock [get_ports eth0_rx_clk] -name eth0_rx_clk -period $eth_period
 create_clock [get_ports eth1_rx_clk] -name eth1_rx_clk -period $eth_period
-set clocks [get_clocks {clk eth_clk125 eth0_rx_clk eth1_rx_clk}]
+create_clock [get_ports usb_clk48] -name usb_clk48 -period $usb_period
+set clocks [get_clocks {clk eth_clk125 eth0_rx_clk eth1_rx_clk usb_clk48}]
 
 set_clock_groups -asynchronous \
     -group [get_clocks clk] \
     -group [get_clocks eth_clk125] \
     -group [get_clocks eth0_rx_clk] \
-    -group [get_clocks eth1_rx_clk]
+    -group [get_clocks eth1_rx_clk] \
+    -group [get_clocks usb_clk48]
 
-set clock_ports [get_ports {clk eth_clk125 eth0_rx_clk eth1_rx_clk}]
+set clock_ports [get_ports {clk eth_clk125 eth0_rx_clk eth1_rx_clk usb_clk48}]
 set_driving_cell \
     -lib_cell [lindex [split $::env(SYNTH_CLK_DRIVING_CELL) "/"] 0] \
     -pin [lindex [split $::env(SYNTH_CLK_DRIVING_CELL) "/"] 1] \

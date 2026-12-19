@@ -204,7 +204,7 @@ def config(top, sources, macro_names, cpu_type=None):
         # The processor's clock and the three Ethernet clocks, which the
         # constraints (asic_data/evampire.sdc) declare; CLOCK_PERIOD is the
         # processor's.
-        "CLOCK_PORT": ["clk", "eth_clk125", "eth0_rx_clk", "eth1_rx_clk"],
+        "CLOCK_PORT": ["clk", "eth_clk125", "eth0_rx_clk", "eth1_rx_clk", "usb_clk48"],
         "CLOCK_PERIOD": round(CLOCK_PERIOD_NS, 3),
         "PNR_SDC_FILE": "dir::evampire.sdc",
         "SIGNOFF_SDC_FILE": "dir::evampire.sdc",
