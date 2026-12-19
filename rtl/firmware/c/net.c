@@ -96,11 +96,14 @@ static int ping_reply(const uint8_t *in, int len, uint8_t *out, int max)
 		return 0;
 	ihl = (ip[0] & 15) * 4;
 	total = get16(ip + 2);
-	if (ihl < 20 || total < ihl + 8 || ETH_HEADER + total > len || ETH_HEADER + total > max)
+	/* No IP options. */
+	if (ihl != 20 || total < ihl + 8 || ETH_HEADER + total > len || ETH_HEADER + total > max)
 		return 0;
-	/* Good checksums, ICMP, to us, an echo request. */
+	/* Good checksums, ICMP, to us, a whole datagram (no more fragments and
+	 * no offset), an echo request with code 0. */
 	if (net_checksum(ip, ihl) != 0 || ip[9] != 1 || !same(ip + 16, net_ip, 4)
-	    || ip[ihl] != 8 || net_checksum(ip + ihl, total - ihl) != 0)
+	    || (get16(ip + 6) & 0x3fff) != 0
+	    || ip[ihl] != 8 || ip[ihl + 1] != 0 || net_checksum(ip + ihl, total - ihl) != 0)
 		return 0;
 	reply_header(in, out, ETH_IPV4);
 	copy(r, ip, total);

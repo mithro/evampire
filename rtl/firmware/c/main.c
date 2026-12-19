@@ -196,13 +196,18 @@ static void lldp_self_test(void)
 		printf("LLDP out of %c: %d bytes received on %c, %s\n", 'A' + from,
 		       length, 'A' + port, same ? "as sent" : "different");
 	}
+	ethernet_cpu_rx_mask_write(0);
 	printf("LLDP self-test done\n");
 }
 
 /* A host on the test benches, which the self-test below plays. */
 static const uint8_t host_mac[6] = {0x02, 0x00, 0x00, 0x00, 0x00, 0x02};
 static const uint8_t host_ip[4] = {10, 0, 0, 2};
-#define FRAME_MAX 1518
+/* The longest frame the responder takes, without its checksum: the data
+ * SRAM (soc.SRAM_SIZE, 4 KiB) holds the firmware's data and its stack, so
+ * the two frame buffers are kept small. A ping of up to 214 bytes of data
+ * fits; a longer frame is not answered. */
+#define FRAME_MAX 256
 
 static uint8_t net_in[FRAME_MAX], net_out[FRAME_MAX];
 
@@ -336,6 +341,10 @@ int main(void)
 
 	uart_init();
 	printf("\nevampire firmware (C)\n");
+	/* The address filter takes every frame, for the responder: one address
+	 * under one mask cannot select both the chip's and the broadcast
+	 * address. */
+	ethernet_cpu_rx_mask_write(0);
 	for (i = 0; i < 2; i++)
 		advertise(phy_address[i], ADVERTISE_10_100, GBCR_1000);
 
@@ -383,7 +392,7 @@ int main(void)
 			net_self_test();
 			tested = 1;
 		}
-		if (tested) {
+		{
 			int port, length = receive_frame(net_in, FRAME_MAX, &port, 1);
 
 			if (length >= 0)

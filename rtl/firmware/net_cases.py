@@ -39,17 +39,24 @@ def arp(oper, sha, spa, tha, tpa, dst=BROADCAST, src=None):
     return dst + (src or sha) + struct.pack("!H", ETH_ARP) + body
 
 
-def ipv4(src, dst, proto, payload, ttl=64, ident=0x1234, good=True):
-    header = struct.pack("!BBHHHBBH4s4s", 0x45, 0, 20 + len(payload), ident, 0, ttl, proto,
-                         0, src, dst)
+def ipv4(src, dst, proto, payload, ttl=64, ident=0x1234, good=True, version=4, options=b"",
+         ihl=None, frag=0, total=None):
+    """An IPv4 datagram; ``ihl`` and ``total`` override the header's own
+    length and total length, ``frag`` its flags and fragment offset."""
+    if ihl is None:
+        ihl = 5 + len(options) // 4
+    if total is None:
+        total = 20 + len(options) + len(payload)
+    header = struct.pack("!BBHHHBBH4s4s", version << 4 | ihl, 0, total, ident, frag, ttl,
+                         proto, 0, src, dst) + options
     c = checksum(header)
     if not good:
         c ^= 1
     return header[:10] + struct.pack("!H", c) + header[12:] + payload
 
 
-def icmp(kind, ident, seq, data, good=True):
-    msg = struct.pack("!BBHHH", kind, 0, 0, ident, seq) + data
+def icmp(kind, ident, seq, data, good=True, code=0):
+    msg = struct.pack("!BBHHH", kind, code, 0, ident, seq) + data
     c = checksum(msg)
     if not good:
         c ^= 1
@@ -57,17 +64,18 @@ def icmp(kind, ident, seq, data, good=True):
 
 
 def ping(data=bytes(range(32)), dst_mac=MAC, dst_ip=IP, ip_good=True, icmp_good=True, kind=8,
-         proto=1):
-    body = icmp(kind, 0x4242, 1, data, icmp_good)
+         proto=1, code=0, **ip):
+    body = icmp(kind, 0x4242, 1, data, icmp_good, code)
     return dst_mac + HOST_MAC + struct.pack("!H", ETH_IPV4) + ipv4(HOST_IP, dst_ip, proto, body,
-                                                                    good=ip_good)
+                                                                    good=ip_good, **ip)
 
 
 def reply(frame):
     """The reference: the reply to ``frame``, or None. It answers an ARP
     request for ``IP`` and an ICMP echo request to ``IP``, each sent to
     ``MAC`` or to the broadcast address, with well-formed headers and good
-    checksums; anything else gets no reply."""
+    checksums; anything else gets no reply. An echo request must be a whole
+    datagram (not a fragment) without IP options, with ICMP code 0."""
     if len(frame) < 14 or frame[:6] not in (MAC, BROADCAST):
         return None
     kind = struct.unpack("!H", frame[12:14])[0]
@@ -83,12 +91,14 @@ def reply(frame):
             return None
         ihl = (ip[0] & 15) * 4
         total = struct.unpack("!H", ip[2:4])[0]
-        if ihl < 20 or total < ihl + 8 or 14 + total > len(frame):
+        if ihl != 20 or total < ihl + 8 or 14 + total > len(frame):
             return None
         if checksum(ip[:ihl]) != 0 or ip[9] != 1 or ip[16:20] != IP:
             return None
+        if struct.unpack("!H", ip[6:8])[0] & 0x3FFF:    # more fragments, or an offset
+            return None
         msg = ip[ihl:total]
-        if msg[0] != 8 or checksum(msg) != 0:
+        if msg[0] != 8 or msg[1] != 0 or checksum(msg) != 0:
             return None
         header = bytearray(ip[:ihl])
         header[8] = 64                              # time to live
@@ -113,6 +123,11 @@ def cases():
     yield "arp_reply_ignored", arp(2, HOST_MAC, HOST_IP, MAC, IP, dst=MAC)
     yield "arp_short", arp(1, HOST_MAC, HOST_IP, b"\0" * 6, IP)[:41]
     yield "arp_to_another_mac", arp(1, HOST_MAC, HOST_IP, b"\0" * 6, IP, dst=other_mac)
+    good_arp = arp(1, HOST_MAC, HOST_IP, b"\0" * 6, IP)
+    yield "arp_bad_htype", good_arp[:14] + b"\x00\x06" + good_arp[16:]
+    yield "arp_bad_ptype", good_arp[:16] + b"\x86\xdd" + good_arp[18:]
+    yield "arp_bad_hlen", good_arp[:18] + b"\x08" + good_arp[19:]
+    yield "arp_bad_plen", good_arp[:19] + b"\x10" + good_arp[20:]
     yield "ping", ping()
     yield "ping_odd_length", ping(bytes(range(33)))
     yield "ping_no_data", ping(b"")
@@ -125,6 +140,15 @@ def cases():
     yield "ping_bad_icmp_checksum", ping(icmp_good=False)
     yield "echo_reply_ignored", ping(kind=0)
     yield "udp_ignored", ping(proto=17)
+    yield "ping_with_options", ping(options=b"\x01\x01\x01\x00")
+    yield "ping_ihl_too_small", ping(ihl=4)
+    yield "ping_total_past_frame", ping()[:60]
+    yield "ping_total_too_short", ping(total=20 + 7)
+    yield "ping_version_6", ping(version=6)
+    yield "ping_fragment_more", ping(frag=0x2000)
+    yield "ping_fragment_offset", ping(frag=0x0010)
+    yield "ping_dont_fragment", ping(frag=0x4000)
+    yield "ping_code_5", ping(code=5)
     yield "ipv6_ignored", MAC + HOST_MAC + b"\x86\xdd" + bytes(40)
     yield "runt", MAC + HOST_MAC
 

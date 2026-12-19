@@ -195,14 +195,17 @@ fn ping_reply(input: &[u8], out: &mut [u8]) -> usize {
     }
     let ihl = (ip[0] & 15) as usize * 4;
     let total = get16(&ip[2..4]) as usize;
-    if ihl < 20 || total < ihl + 8 || ETH_HEADER + total > input.len()
+    // No IP options.
+    if ihl != 20 || total < ihl + 8 || ETH_HEADER + total > input.len()
         || ETH_HEADER + total > out.len()
     {
         return 0;
     }
-    // Good checksums, ICMP, to us, an echo request.
-    if checksum(&ip[..ihl]) != 0 || ip[9] != 1 || ip[16..20] != NET_IP || ip[ihl] != 8
-        || checksum(&ip[ihl..total]) != 0
+    // Good checksums, ICMP, to us, a whole datagram (no more fragments and
+    // no offset), an echo request with code 0.
+    if checksum(&ip[..ihl]) != 0 || ip[9] != 1 || ip[16..20] != NET_IP
+        || get16(&ip[6..8]) & 0x3fff != 0
+        || ip[ihl] != 8 || ip[ihl + 1] != 0 || checksum(&ip[ihl..total]) != 0
     {
         return 0;
     }
@@ -225,7 +228,8 @@ fn ping_reply(input: &[u8], out: &mut [u8]) -> usize {
 /// The reply to the frame `input` (without its checksum) in `out`: its
 /// length, or 0 for none. It answers an ARP request for `NET_IP` and an
 /// ICMP echo request to `NET_IP`, each sent to `NET_MAC` or to the broadcast
-/// address, with well-formed headers and good checksums.
+/// address, with well-formed headers and good checksums. An echo request
+/// must be a whole datagram without IP options, with code 0.
 pub fn net_reply(input: &[u8], out: &mut [u8]) -> usize {
     if input.len() < ETH_HEADER || (input[0..6] != NET_MAC && input[0..6] != BROADCAST) {
         return 0;

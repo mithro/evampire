@@ -265,13 +265,18 @@ fn lldp_self_test() {
             }
         }
     }
+    csr_write_48(csr::ETHERNET_CPU_RX_MASK, 0);
     puts("LLDP self-test done\n");
 }
 
 /// A host on the test benches, which the self-test below plays.
 const HOST_MAC: [u8; 6] = [0x02, 0x00, 0x00, 0x00, 0x00, 0x02];
 const HOST_IP: [u8; 4] = [10, 0, 0, 2];
-const FRAME_MAX: usize = 1518;
+/// The longest frame the responder takes, without its checksum: the data
+/// SRAM (soc.SRAM_SIZE, 4 KiB) holds the firmware's data and its stack, so
+/// the two frame buffers are kept small. A ping of up to 214 bytes of data
+/// fits; a longer frame is not answered.
+const FRAME_MAX: usize = 256;
 
 /// The host's ARP request for the chip's address.
 fn host_arp_request(f: &mut [u8]) -> usize {
@@ -386,6 +391,9 @@ fn print_port(name: &str, s: &PortStatus) {
 #[unsafe(no_mangle)]
 pub extern "C" fn firmware_main() -> ! {
     puts("\nevampire firmware (Rust)\n");
+    // The address filter takes every frame, for the responder: one address
+    // under one mask cannot select both the chip's and the broadcast address.
+    csr_write_48(csr::ETHERNET_CPU_RX_MASK, 0);
     for phy in PHY_ADDRESS {
         advertise(phy, ADVERTISE_10_100, GBCR_1000);
     }
@@ -440,11 +448,9 @@ pub extern "C" fn firmware_main() -> ! {
             net_self_test(&mut net_in, &mut net_out);
             tested = true;
         }
-        if tested {
-            if let Some((length, port)) = receive_frame(&mut net_in, 1) {
-                let length = length.min(FRAME_MAX);
-                respond(&net_in[..length], port, &mut net_out);
-            }
+        if let Some((length, port)) = receive_frame(&mut net_in, 1) {
+            let length = length.min(FRAME_MAX);
+            respond(&net_in[..length], port, &mut net_out);
         }
     }
 }
