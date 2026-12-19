@@ -188,3 +188,70 @@ def test_sent_packets_come_back_through_the_receiver():
         line, _ = _send(packet)
         got = _receive([m.J] * 16 + line)
         assert [g[0] for g in got] == [packet]
+
+
+class _SocBench(Module):
+    def __init__(self):
+        from migen import Record
+        from evampire_rtl.usb.serial import UsbSerial, pad_layout
+        self.clock_domains.cd_sys = ClockDomain("sys")
+        self.clock_domains.cd_usb = ClockDomain("usb")
+        self.pads = Record(pad_layout())
+        self.submodules.usb = UsbSerial(self.pads)
+
+
+def test_the_registers_take_a_packet_in_and_send_one_out():
+    """With the processor's clock at 50 MHz and the USB clock at 48 MHz:
+    a DATA0 packet from the host comes out of rx_data byte by byte, then
+    its end with the CRC16 flag; an ACK written to tx_data goes out on the
+    pins as the model's ACK, and the pull-up follows control."""
+    dut = _SocBench()
+    usb, pads = dut.usb, dut.pads
+    packet = m.data_packet(m.PID_DATA0, b"hello")
+    host = m.samples([m.J] * 8 + m.line_states(packet))
+    got, line, flags = [], [], {}
+
+    def host_side():
+        yield pads.d_p_i.eq(1)
+        for _ in range(40):
+            yield
+        for s in host + [m.J] * 2000:
+            dp, dn = m.LEVELS[s]
+            yield pads.d_p_i.eq(dp)
+            yield pads.d_n_i.eq(dn)
+            yield
+            if (yield pads.d_oe):
+                line.append({(1, 0): m.J, (0, 1): m.K, (0, 0): m.SE0}[
+                    ((yield pads.d_p_o), (yield pads.d_n_o))])
+
+    def firmware():
+        yield from usb.control.write(1)
+        for _ in range(4):
+            yield
+        flags["pullup"] = yield pads.pullup
+        while True:
+            count = (yield from usb.rx_status.read()) & 0xFF
+            if count:
+                entry = yield from usb.rx_data.read()
+                # The read strobe, as the register bank gives it.
+                yield usb.rx_data.we.eq(1)
+                yield
+                yield usb.rx_data.we.eq(0)
+                for _ in range(4):
+                    yield
+                if entry & 0x100:
+                    flags["entry"] = entry
+                    break
+                got.append(entry & 0xFF)
+            yield
+        yield from usb.tx_data.write(0x100 | m.PID_ACK)
+        for _ in range(1000):
+            yield
+
+    run_simulation(dut, {"usb": host_side(), "sys": firmware()},
+                   clocks={"usb": 21, "sys": 20})
+    assert flags["pullup"] == 1
+    assert bytes(got) == packet
+    entry = flags["entry"]
+    assert not entry & 0x200 and entry & 0x800    # no error, CRC16 good
+    assert line[1::4] == m.line_states(bytes([m.PID_ACK]))

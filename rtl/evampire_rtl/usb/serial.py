@@ -236,3 +236,97 @@ class UsbTx(Module):
                 ),
             ),
         ]
+
+
+def pad_layout():
+    """The pins of the USB serial port: the 48 MHz clock, the receivers'
+    D+ and D-, the driver's D+, D- and enable, and the D+ pull-up."""
+    return [("clk48", 1), ("d_p_i", 1), ("d_n_i", 1), ("d_p_o", 1), ("d_n_o", 1),
+            ("d_oe", 1), ("pullup", 1)]
+
+
+class UsbSerial(LiteXModule):
+    """The USB serial port's helpers between ``pads`` (``pad_layout``) and
+    the processor, with their registers in ``sys``.
+
+    Receive: ``rx_status`` gives the entries waiting and ``overflow`` (a
+    byte lost to a full buffer); ``rx_data`` shows the oldest entry, and a
+    read of it takes the entry: a byte in bits 7-0, or a packet's end, bit
+    8, with ``error`` (bit 9), ``crc5_ok`` (bit 10) and ``crc16_ok`` (bit
+    11). Transmit: a write of ``tx_data`` adds a byte, with bit 8 set on
+    the packet's last; ``tx_status`` gives room, ``busy`` and
+    ``underrun``. ``control`` holds the D+ pull-up, which connects the
+    device, and ``rx_clear``, which empties the receive buffer and clears
+    ``overflow`` while set. The domain ``usb`` is the caller's: the clock
+    of ``pads.clk48``."""
+
+    def __init__(self, pads, rx_depth=16, tx_depth=16):
+        self.control = CSRStorage(fields=[
+            CSRField("pullup", size=1, description="Connect: the D+ pull-up on."),
+            CSRField("rx_clear", size=1, description="Empty the receive buffer while set."),
+        ])
+        self.rx_status = CSRStatus(fields=[
+            CSRField("count", size=8, description="Entries waiting."),
+            CSRField("overflow", size=1, description="A byte was lost to a full buffer."),
+        ])
+        self.rx_data = CSRStatus(12, description="The oldest entry; a read takes it.")
+        self.tx_data = CSRStorage(9, description="A write adds a byte; bit 8 marks the last.")
+        self.tx_status = CSRStatus(fields=[
+            CSRField("room", size=1, description="The buffer can take a byte."),
+            CSRField("busy", size=1, description="A packet is going out."),
+            CSRField("underrun", size=1, description="The last packet ran out of bytes."),
+        ])
+
+        self.comb += pads.pullup.eq(self.control.storage[0])
+
+        # Receive.
+        self.submodules.rx = rx = UsbRx(pads.d_p_i, pads.d_n_i)
+        self.submodules.rx_fifo = rx_fifo = GrayFIFO(12, rx_depth, "usb", "sys", name="usb_rx")
+        clear_usb = Signal()
+        overflow_usb = Signal()
+        overflow = Signal()
+        self.specials += [
+            MultiReg(self.control.storage[1], clear_usb, "usb"),
+            MultiReg(overflow_usb, overflow),
+        ]
+        self.comb += [
+            rx_fifo.din.eq(Cat(rx.data, rx.end, rx.error, rx.crc5_ok, rx.crc16_ok)),
+            rx_fifo.we.eq(rx.valid & ~clear_usb),
+            rx_fifo.clear_w.eq(clear_usb),
+            rx_fifo.clear_r.eq(self.control.storage[1]),
+        ]
+        self.sync.usb += If(clear_usb, overflow_usb.eq(0)).Elif(
+            rx.valid & ~rx_fifo.writable, overflow_usb.eq(1))
+        # The entry the processor sees: loaded from the buffer while none
+        # is shown, taken by a read of rx_data.
+        shown = Signal(12)
+        full = Signal()
+        self.comb += [
+            rx_fifo.re.eq(~full & rx_fifo.readable),
+            self.rx_data.status.eq(shown),
+            self.rx_status.fields.count.eq(rx_fifo.level + full),
+            self.rx_status.fields.overflow.eq(overflow),
+        ]
+        self.sync += [
+            If(rx_fifo.re, shown.eq(rx_fifo.dout), full.eq(1)),
+            If(self.rx_data.we & full, full.eq(0)),
+            If(self.control.storage[1], full.eq(0)),
+        ]
+
+        # Transmit.
+        self.submodules.tx = tx = UsbTx()
+        self.submodules.tx_fifo = tx_fifo = GrayFIFO(9, tx_depth, "sys", "usb", name="usb_tx")
+        busy = Signal()
+        underrun = Signal()
+        self.specials += [MultiReg(tx.busy, busy), MultiReg(tx.underrun, underrun)]
+        self.comb += [
+            tx_fifo.din.eq(self.tx_data.storage),
+            tx_fifo.we.eq(self.tx_data.re),
+            tx.readable.eq(tx_fifo.readable),
+            tx.dout.eq(tx_fifo.dout),
+            tx_fifo.re.eq(tx.re),
+            pads.d_p_o.eq(tx.dp), pads.d_n_o.eq(tx.dn), pads.d_oe.eq(tx.oe),
+            self.tx_status.fields.room.eq(tx_fifo.writable),
+            self.tx_status.fields.busy.eq(busy),
+            self.tx_status.fields.underrun.eq(underrun),
+        ]
