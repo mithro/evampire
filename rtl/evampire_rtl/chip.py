@@ -21,7 +21,7 @@ from litex.soc.integration.builder import Builder
 
 from evampire_rtl import deps
 from evampire_rtl.soc import (CC_LINES, CPU_TYPES, PD_PORTS, POWER_PORTS, EvampireSoC,
-                              cc_pins, ethernet_pins, power_pins)
+                              cc_pins, ethernet_pins, power_pins, usb_pins)
 
 # The system clock frequency the chip is built for. The processor's clock is
 # not decided (see docs/requirements.rst); this value only sets the BIOS's
@@ -103,6 +103,18 @@ _IO = [
         Subsignal("mark_en", Pins(1)),
         Subsignal("iso_on", Pins(1)),
     ) for i in range(PD_PORTS)
+] + [
+    # The USB serial port: its 48 MHz clock, the D+ and D- receivers, the
+    # driver's levels and enable, and the D+ pull-up (evampire_rtl.usb).
+    ("usb", 0,
+        Subsignal("clk48", Pins(1)),
+        Subsignal("d_p_i", Pins(1)),
+        Subsignal("d_n_i", Pins(1)),
+        Subsignal("d_p_o", Pins(1)),
+        Subsignal("d_n_o", Pins(1)),
+        Subsignal("d_oe", Pins(1)),
+        Subsignal("pullup", Pins(1)),
+    ),
 ]
 
 TOP_NAME = "evampire"
@@ -175,7 +187,8 @@ def build(build_dir, cpu_type=CPU_TYPES[0]):
         sram_macros  = True,
         ethernet_pads = ethernet_pins(platform),
         cc_pads      = cc_pins(platform),
-        power_pads   = power_pins(platform))
+        power_pads   = power_pins(platform),
+        usb_pads     = usb_pins(platform))
     builder = Builder(soc, output_dir=str(pathlib.Path(build_dir).resolve()))
     builder.build(build_name=TOP_NAME, run=False)
     gateware = pathlib.Path(builder.gateware_dir).resolve()

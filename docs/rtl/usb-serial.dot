@@ -1,0 +1,23 @@
+digraph usb_serial {
+  layout=neato;
+  splines=false;
+  node [shape=box, style="rounded,filled", fillcolor="#e8f0fe", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+
+  rxpin  [label="D+, D- receivers\n(analogue)", fillcolor="#fff3d6", pos="0,2!"];
+  rx     [label="UsbRx, 48 MHz:\nsample per bit, SYNC,\nNRZI, stuffing, SE0,\nCRC5 and CRC16", pos="3.2,2!", height=1.0];
+  rxf    [label="receive buffer\n16 entries of 12 bits", pos="6.4,2!"];
+  cpu    [label="processor:\nrx_status, rx_data,\ntx_data, tx_status,\ncontrol", fillcolor="#e6f4ea", pos="9.4,1!", height=1.0];
+  txf    [label="transmit buffer\n16 entries of 9 bits", pos="6.4,0!"];
+  tx     [label="UsbTx, 48 MHz:\nSYNC, stuffing, NRZI,\nend of packet", pos="3.2,0!"];
+  txpin  [label="D+, D- driver\n(analogue)", fillcolor="#fff3d6", pos="0,0!"];
+  pull   [label="D+ pull-up\n(analogue)", fillcolor="#fff3d6", pos="9.4,-1.2!"];
+
+  rxpin -> rx [label="two\nflip-flops"];
+  rx -> rxf [label="bytes and\npacket ends"];
+  rxf -> cpu [label="sys"];
+  cpu -> txf [label="sys"];
+  txf -> tx [label="bytes, last"];
+  tx -> txpin [label="levels, enable"];
+  cpu -> pull [label="pullup"];
+}

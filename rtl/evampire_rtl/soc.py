@@ -22,13 +22,15 @@ from litespi.modules import W25Q128JV
 from litespi.opcodes import SpiNorFlashOpCodes
 from litespi.phy.generic import LiteSPIPHY
 
-from migen import Module
+from migen import ClockDomain, Module, ResetSignal
+from migen.genlib.cdc import MultiReg
 
 from evampire_rtl.ethernet.core import PORTS as ETH_PORTS
 from evampire_rtl.ethernet.core import EthernetClocks, EthernetPorts
 from evampire_rtl.ethernet.mdio import MdioBitbang
 from evampire_rtl.power.cc import CcHelpers
 from evampire_rtl.power.ports import PowerPorts
+from evampire_rtl.usb.serial import UsbSerial
 from evampire_rtl.sram import Gf180Sram
 
 # The cores built and tested by CI. The first is the default.
@@ -107,6 +109,11 @@ class EvampireSoC(SoCCore):
     and so on: a list with each line's ``rx``, ``tx`` and ``tx_en``
     (``cc_pins`` gives them from a platform's pins).
 
+    ``usb_pads``, if given, adds the USB serial port's helpers
+    (``evampire_rtl.usb.serial``), named ``usb``, with their 48 MHz clock
+    domain ``usb`` from ``usb_pads.clk48`` (``usb_pins`` gives them from a
+    platform's pins).
+
     ``power_pads``, if given, adds the power port helpers
     (``evampire_rtl.power.ports``), named ``power``: an object with
     ``samples``, ``switches`` and ``classifiers`` (``power_pins`` gives them
@@ -126,6 +133,7 @@ class EvampireSoC(SoCCore):
                  ethernet_pads=None,
                  cc_pads=None,
                  power_pads=None,
+                 usb_pads=None,
                  **kwargs):
         self.crg = crg
         SoCCore.__init__(self, platform,
@@ -162,6 +170,14 @@ class EvampireSoC(SoCCore):
 
         if power_pads is not None:
             self.power = PowerPorts(power_pads, sys_clk_freq)
+
+        if usb_pads is not None:
+            # The 48 MHz domain takes the system's reset through two of its
+            # own flip-flops, so that it is released on its clock.
+            self.clock_domains.cd_usb = ClockDomain("usb")
+            self.comb += self.cd_usb.clk.eq(usb_pads.clk48)
+            self.specials += MultiReg(ResetSignal("sys"), self.cd_usb.rst, "usb", reset=1)
+            self.usb = UsbSerial(usb_pads)
 
         if spiflash_pads is None:
             spiflash_pads = platform.request("spiflash")
@@ -201,6 +217,12 @@ def cc_pins(platform):
     pins of CC1 are ``cc1_*``, like its registers), as ``EvampireSoC``
     takes them."""
     return [platform.request("cc", i) for i in range(1, CC_LINES + 1)]
+
+
+def usb_pins(platform):
+    """The USB serial port's pins of ``platform`` (``usb``), as
+    ``EvampireSoC`` takes them."""
+    return platform.request("usb")
 
 
 class _PowerPins:

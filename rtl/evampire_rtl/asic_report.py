@@ -57,10 +57,12 @@ def worst(metrics, name, corner):
                for x in ("min", "nom", "max"))
 
 
-# The clocks of the block (asic_data/evampire.sdc): the processor's, and
-# the three Ethernet clocks, which share their 125 MHz target.
+# The clocks of the block (asic_data/evampire.sdc): the processor's, the
+# three Ethernet clocks, which share their 125 MHz target, and the USB
+# serial port's 48 MHz clock.
 PROCESSOR_CLOCK = "clk"
 ETHERNET_CLOCKS = ("eth_clk125", "eth0_rx_clk", "eth1_rx_clk")
+USB_CLOCK = "usb_clk48"
 
 
 def frequencies(text):
@@ -105,7 +107,7 @@ def summary(cpu, metrics, freq):
     setup = {c: worst(metrics, "timing__setup__ws", c) for c in CORNERS}
     hold = min(worst(metrics, "timing__hold__ws", c) for c in CORNERS)
     lvs = metrics["design__lvs_error__count"]
-    return {
+    row = {
         "Core": cpu,
         "Logic cells": cells,
         "Flip-flops": metrics["design__instance__count__class:sequential_cell"],
@@ -127,6 +129,15 @@ def summary(cpu, metrics, freq):
         "Max cap pins": metrics["design__max_cap_violation__count"],
         "Max slew pins": metrics["design__max_slew_violation__count"],
     }
+    if USB_CLOCK in freq:
+        # The target is 48 MHz.
+        usb = {f"USB clock at {c} (MHz)": f"{fastest(freq, [USB_CLOCK], c):.1f}"
+               for c in ("ss", "tt")}
+        keys = list(row)
+        at = keys.index("DRC errors")
+        row = dict([(k, row[k]) for k in keys[:at]] + list(usb.items())
+                   + [(k, row[k]) for k in keys[at:]])
+    return row
 
 
 def logic_bins(def_path):

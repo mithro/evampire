@@ -183,13 +183,16 @@ one. As one memory of about 70 000 bytes, most of them the 0xff of the
 gap, it took 17 block RAMs, and the Acorn printed nothing at all, though
 the same design runs in Verilator; as two it takes 7 and 5 smaller ones,
 and both firmwares run. :numref:`lst-rtl-fpga-firmware` is what the board
-printed with the C firmware, its LLDP self-test included (:doc:`firmware`);
-the Rust firmware's run printed the same lines.
+printed with the C firmware, its LLDP and its ARP and ping self-tests
+included (:doc:`firmware`). The ARP and ping replies it printed are those
+of the firmware's Python reference, byte for byte, the ARP reply padded
+with zeros to the 60 bytes of the shortest frame, and the Rust firmware's
+run printed the same lines.
 
 .. literalinclude:: fpga/firmware-c.txt
    :name: lst-rtl-fpga-firmware
    :caption: The UART of an Acorn running the C firmware with VexRiscv,
-             from the BIOS's boot to the firmware's decision.
+             from the BIOS's boot to the firmware's self-tests.
    :language: text
    :start-at: --=========== Initialization
 
