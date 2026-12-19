@@ -96,7 +96,7 @@ bad packet, and ``underrun`` is set.
          two bits of SE0, one J, and then the enable falls.
 
    {"signal": [
-     {"name": "line", "wave": "==================.==", "data": ["idle J", "K", "J", "K", "J", "K", "J", "K", "K", "J", "J", "K", "J", "J", "K", "K", "K", "SE0", "J", "idle"]},
+     {"name": "line", "wave": "==================.==", "data": ["idle", "K", "J", "K", "J", "K", "J", "K", "K", "J", "J", "K", "J", "J", "K", "K", "K", "SE0", "J", "idle"]},
      {"name": "d_oe", "wave": "01..................0"}
    ],
    "config": {"hscale": 1}}
