@@ -9,7 +9,7 @@ include $(SOC_DIRECTORY)/software/common.mak
 
 vpath %.c $(SRC_DIR)
 
-OBJECTS = crt0.o main.o policy.o
+OBJECTS = crt0.o main.o policy.o net.o
 LIBRARIES = libc libcompiler_rt libbase
 
 all: firmware.bin

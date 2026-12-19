@@ -1,10 +1,11 @@
 /* evampire's firmware, in C: the port speed policy
- * (docs/ethernet/rgmii/speed-policy.rst) over MDIO, bit by bit.
+ * (docs/ethernet/rgmii/speed-policy.rst) over MDIO, bit by bit, and an ARP
+ * and ping responder (net.c).
  *
  * The BIOS boots it from the SPI flash, where it runs in place. It sets
  * both transceivers to advertise every full-duplex speed, then reads their
  * status in a loop, applies the policy and sets the forwarding registers,
- * and reports each change on the UART.
+ * reports each change on the UART, and answers ARP and ping.
  *
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -14,6 +15,7 @@
 #include <generated/csr.h>
 #include <libbase/uart.h>
 
+#include "net.h"
 #include "policy.h"
 
 /* The transceivers' addresses on the MDIO bus, of ports A and B. */
@@ -197,6 +199,121 @@ static void lldp_self_test(void)
 	printf("LLDP self-test done\n");
 }
 
+/* A host on the test benches, which the self-test below plays. */
+static const uint8_t host_mac[6] = {0x02, 0x00, 0x00, 0x00, 0x00, 0x02};
+static const uint8_t host_ip[4] = {10, 0, 0, 2};
+#define FRAME_MAX 1518
+
+static uint8_t net_in[FRAME_MAX], net_out[FRAME_MAX];
+
+static void put_bytes(uint8_t *p, const uint8_t *from, int n)
+{
+	while (n--)
+		*p++ = *from++;
+}
+
+/* The host's ARP request for the chip's address. */
+static int host_arp_request(uint8_t *f)
+{
+	static const uint8_t head[] = {
+		0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x02, 0x00, 0x00, 0x00, 0x00, 0x02,
+		0x08, 0x06, 0x00, 0x01, 0x08, 0x00, 0x06, 0x04, 0x00, 0x01,
+	};
+	int i;
+
+	put_bytes(f, head, sizeof head);
+	put_bytes(f + 22, host_mac, 6);
+	put_bytes(f + 28, host_ip, 4);
+	for (i = 32; i < 38; i++)
+		f[i] = 0;
+	put_bytes(f + 38, net_ip, 4);
+	return 42;
+}
+
+/* The host's ICMP echo request to the chip, with 32 bytes of data. */
+static int host_ping(uint8_t *f)
+{
+	static const uint8_t head[] = {
+		0x02, 0x00, 0x00, 0x00, 0x00, 0x01, 0x02, 0x00, 0x00, 0x00, 0x00, 0x02,
+		0x08, 0x00, 0x45, 0x00, 0x00, 60, 0x12, 0x34, 0x00, 0x00, 64, 1,
+	};
+	uint8_t *ip = f + 14, *icmp = f + 34;
+	uint16_t c;
+	int i;
+
+	put_bytes(f, head, sizeof head);
+	ip[10] = ip[11] = 0;
+	put_bytes(ip + 12, host_ip, 4);
+	put_bytes(ip + 16, net_ip, 4);
+	c = net_checksum(ip, 20);
+	ip[10] = c >> 8;
+	ip[11] = c;
+	icmp[0] = 8;
+	icmp[1] = icmp[2] = icmp[3] = 0;
+	icmp[4] = 0x42; icmp[5] = 0x42;		/* identifier */
+	icmp[6] = 0; icmp[7] = 1;		/* sequence number */
+	for (i = 0; i < 32; i++)
+		icmp[8 + i] = i;
+	c = net_checksum(icmp, 40);
+	icmp[2] = c >> 8;
+	icmp[3] = c;
+	return 74;
+}
+
+/* Answer the frame in net_in, if it calls for an answer, out of the port
+ * it came in on. */
+static void respond(int length, int port)
+{
+	int n = net_reply(net_in, length < FRAME_MAX ? length : FRAME_MAX, net_out, FRAME_MAX);
+
+	if (n)
+		send_frame(net_out, n, 1 << port);
+}
+
+/* With each port's output the other's input, the processor plays a host
+ * on port A: it sends a request out of A, which comes in on B, where the
+ * responder answers it out of B, and the answer comes in on A. Forwarding
+ * is off meanwhile, so that a broadcast does not go round the loop, and
+ * the address filter takes every frame. */
+static void net_self_test(void)
+{
+	static const char *const name[] = {"ARP", "ping"};
+	uint32_t control = ethernet_control_read();
+	int which;
+
+	ethernet_control_write(control & ~1u);
+	ethernet_cpu_rx_mask_write(0);
+	for (which = 0; which < 2; which++) {
+		uint8_t request[80];
+		int n = which ? host_ping(request) : host_arp_request(request);
+		int frames, answered = 0;
+
+		send_frame(request, n, 1 << 0);
+		for (frames = 0; frames < 4 && !answered; frames++) {
+			int port, length = receive_frame(net_in, FRAME_MAX, &port, 100000);
+			int i;
+
+			if (length < 0)
+				break;
+			if (length >= 6 && net_in[0] == host_mac[0] && net_in[1] == host_mac[1]
+			    && net_in[2] == host_mac[2] && net_in[3] == host_mac[3]
+			    && net_in[4] == host_mac[4] && net_in[5] == host_mac[5]) {
+				printf("%s reply on %c:", name[which], 'A' + port);
+				for (i = 0; i < length && i < FRAME_MAX; i++)
+					printf(" %02x", net_in[i]);
+				printf("\n");
+				answered = 1;
+			} else {
+				respond(length, port);
+			}
+		}
+		if (!answered)
+			printf("%s: no reply\n", name[which]);
+	}
+	ethernet_control_write(control);
+	printf("ARP and ping self-test done\n");
+}
+
 static const char *const speed_name[] = {"10", "100", "1000"};
 
 static void print_port(char name, const struct port_status *s)
@@ -263,7 +380,14 @@ int main(void)
 		}
 		if (out.forward && !tested) {
 			lldp_self_test();
+			net_self_test();
 			tested = 1;
+		}
+		if (tested) {
+			int port, length = receive_frame(net_in, FRAME_MAX, &port, 1);
+
+			if (length >= 0)
+				respond(length, port);
 		}
 	}
 	return 0;

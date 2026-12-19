@@ -68,3 +68,43 @@ def test_firmware_sends_and_receives_lldp(cpu_type, language):
     output = sim.run(binary, until="LLDP self-test done", timeout=TIMEOUTS[cpu_type])
     assert "LLDP out of A: 60 bytes received on B, as sent" in output
     assert "LLDP out of B: 60 bytes received on A, as sent" in output
+
+
+def _net_reference():
+    """The responder's Python reference, firmware/net_cases.py."""
+    import importlib.util
+    from evampire_rtl.firmware import SOURCE_DIR
+    spec = importlib.util.spec_from_file_location("net_cases", SOURCE_DIR / "net_cases.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _reply(output, name):
+    """The bytes of the line ``<name> reply on A: ...``, which must be
+    there."""
+    for line in output.splitlines():
+        if line.startswith(f"{name} reply on A:"):
+            return bytes.fromhex(line.split(":", 1)[1].replace(" ", ""))
+    raise AssertionError(f"no {name} reply in:\n{output}")
+
+
+@pytest.mark.parametrize("language", LANGUAGES)
+@pytest.mark.parametrize("cpu_type", CPU_TYPES)
+def test_firmware_answers_arp_and_ping(cpu_type, language):
+    """With each port's output wired to the other's input, the firmware
+    plays a host on port A: its ARP request and ping come in on B, where
+    its responder answers them, and the answers come back on A. Each
+    answer, as received, is the reference's reply to the request, padded
+    to 60 bytes where it is shorter."""
+    binary = sim.build(BUILD_DIR / f"{cpu_type}-{language}", cpu_type,
+                       ethernet=sim.TRANSCEIVERS, firmware=language)
+    output = sim.run(binary, until="ARP and ping self-test done",
+                     timeout=TIMEOUTS[cpu_type])
+    ref = _net_reference()
+    arp = ref.arp(1, ref.HOST_MAC, ref.HOST_IP, bytes(6), ref.IP)
+    ping = ref.ping()
+    for name, request in (("ARP", arp), ("ping", ping)):
+        want = ref.reply(request)
+        want += bytes(max(0, 60 - len(want)))
+        assert _reply(output, name) == want, name
