@@ -245,6 +245,9 @@ fn put_number(mut n: usize) {
 fn lldp_self_test() {
     csr_write_48(csr::ETHERNET_CPU_RX_ADDRESS, LLDP_ADDRESS);
     csr_write_48(csr::ETHERNET_CPU_RX_MASK, 0xffff_ffff_ffff);
+    // A frame taken before the filter changed may still be waiting.
+    let mut stale = [0u8; FRAME_MIN];
+    while receive_frame(&mut stale, 1).is_some() {}
     let mut frame = LLDP;
     for from in 0..2usize {
         frame[LLDP_PORT_BYTE] = b'A' + from as u8;
@@ -272,10 +275,10 @@ fn lldp_self_test() {
 /// A host on the test benches, which the self-test below plays.
 const HOST_MAC: [u8; 6] = [0x02, 0x00, 0x00, 0x00, 0x00, 0x02];
 const HOST_IP: [u8; 4] = [10, 0, 0, 2];
-/// The longest frame the responder takes, without its checksum: the data
+/// The longest frame the responder keeps, without its checksum: the data
 /// SRAM (soc.SRAM_SIZE, 4 KiB) holds the firmware's data and its stack, so
-/// the two frame buffers are kept small. A ping of up to 214 bytes of data
-/// fits; a longer frame is not answered.
+/// the two frame buffers are kept small. Only a frame's first 256 bytes are
+/// kept, so a ping of more than 214 bytes of data is not answered.
 const FRAME_MAX: usize = 256;
 
 /// The host's ARP request for the chip's address.

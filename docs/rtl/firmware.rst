@@ -139,15 +139,17 @@ requests (ping) to it. The chip's addresses are ``02-00-00-00-00-01`` and
 answers a request sent to that MAC address or to the broadcast address,
 with well-formed headers and good checksums, out of the port it came in
 on, and ignores every other frame. An echo request must be a whole
-datagram, not a fragment, without IP options and with code 0. An ARP
+datagram, not a fragment, without IP options and with code 0, and must
+not come from the broadcast address or a multicast one, which a host
+silently discards. An ARP
 reply gives the chip's addresses; an echo reply carries the request's data
 back, with both checksums worked out anew.
 
 The firmware's loop polls the receive path once per pass, from start-up,
 whether or not the links are up, and answers what calls for an answer. It
-takes frames of up to 256 bytes, a ping of up to 214 bytes of data, so
-that its two frame buffers leave room for the stack in the 4 KiB data
-SRAM; a longer frame is not answered.
+keeps only a frame's first 256 bytes, so that its two frame buffers leave
+room for the stack in the 4 KiB data SRAM. A ping of more than 214 bytes
+of data is therefore not answered.
 
 The receive path's address filter takes one address under one mask
 (:doc:`processor-frames`), which cannot select both the chip's address and
@@ -211,8 +213,8 @@ a Python reference of the responder.
      - LiteX's ``csr.h``
      - ``csr.rs``, written from LiteX's ``csr.json``
    * - Code size, VexRiscv (bytes)
-     - 9184
-     - 8304
+     - 9224
+     - 8320
 
 The code size is that of ``firmware.bin`` in the simulation build. The C
 firmware's code is larger mostly because of ``printf``; the Rust firmware
@@ -242,11 +244,12 @@ that are up.
      - On the build machine: ``net_cases.txt`` is what the reference writes,
        and the reference's replies have good checksums and go back to the
        asker. The C and the Rust responders give exactly its reply, or
-       none, in every one of its 30 cases. The cases are requests to the
+       none, in every one of its 38 cases. The cases are requests to the
        chip's and the broadcast address, and short, long, odd-length and
        padded frames. They also cover bad checksums, other addresses and
        protocols, IP options, fragments, a wrong ICMP code, wrong ARP
-       fields and IPv4 lengths that do not fit the frame.
+       fields, IPv4 lengths that do not fit the frame, and broadcast and
+       multicast sources.
    * - ``test_firmware.py``
      - In Verilator, on every processor core and in both languages: the
        BIOS boots the firmware, which finds both links at 1000 Mbit/s in

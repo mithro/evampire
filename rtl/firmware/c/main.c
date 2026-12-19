@@ -182,6 +182,9 @@ static void lldp_self_test(void)
 
 	ethernet_cpu_rx_address_write(LLDP_ADDRESS);
 	ethernet_cpu_rx_mask_write(0xffffffffffffULL);
+	/* A frame taken before the filter changed may still be waiting. */
+	while (receive_frame(got, sizeof got, &port, 1) >= 0)
+		;
 	for (from = 0; from < 2; from++) {
 		lldp[LLDP_PORT_BYTE] = 'A' + from;
 		send_frame(lldp, sizeof lldp, 1 << from);
@@ -203,10 +206,10 @@ static void lldp_self_test(void)
 /* A host on the test benches, which the self-test below plays. */
 static const uint8_t host_mac[6] = {0x02, 0x00, 0x00, 0x00, 0x00, 0x02};
 static const uint8_t host_ip[4] = {10, 0, 0, 2};
-/* The longest frame the responder takes, without its checksum: the data
+/* The longest frame the responder keeps, without its checksum: the data
  * SRAM (soc.SRAM_SIZE, 4 KiB) holds the firmware's data and its stack, so
- * the two frame buffers are kept small. A ping of up to 214 bytes of data
- * fits; a longer frame is not answered. */
+ * the two frame buffers are kept small. Only a frame's first 256 bytes are
+ * kept, so a ping of more than 214 bytes of data is not answered. */
 #define FRAME_MAX 256
 
 static uint8_t net_in[FRAME_MAX], net_out[FRAME_MAX];

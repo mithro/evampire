@@ -64,9 +64,9 @@ def icmp(kind, ident, seq, data, good=True, code=0):
 
 
 def ping(data=bytes(range(32)), dst_mac=MAC, dst_ip=IP, ip_good=True, icmp_good=True, kind=8,
-         proto=1, code=0, **ip):
+         proto=1, code=0, src_ip=HOST_IP, **ip):
     body = icmp(kind, 0x4242, 1, data, icmp_good, code)
-    return dst_mac + HOST_MAC + struct.pack("!H", ETH_IPV4) + ipv4(HOST_IP, dst_ip, proto, body,
+    return dst_mac + HOST_MAC + struct.pack("!H", ETH_IPV4) + ipv4(src_ip, dst_ip, proto, body,
                                                                     good=ip_good, **ip)
 
 
@@ -75,7 +75,9 @@ def reply(frame):
     request for ``IP`` and an ICMP echo request to ``IP``, each sent to
     ``MAC`` or to the broadcast address, with well-formed headers and good
     checksums; anything else gets no reply. An echo request must be a whole
-    datagram (not a fragment) without IP options, with ICMP code 0."""
+    datagram (not a fragment, and without the reserved flag) without IP
+    options, with ICMP code 0, from a source that is neither the broadcast
+    address nor a multicast one (RFC 1122, section 3.2.1.3)."""
     if len(frame) < 14 or frame[:6] not in (MAC, BROADCAST):
         return None
     kind = struct.unpack("!H", frame[12:14])[0]
@@ -95,7 +97,9 @@ def reply(frame):
             return None
         if checksum(ip[:ihl]) != 0 or ip[9] != 1 or ip[16:20] != IP:
             return None
-        if struct.unpack("!H", ip[6:8])[0] & 0x3FFF:    # more fragments, or an offset
+        if struct.unpack("!H", ip[6:8])[0] & 0xBFFF:    # reserved, more fragments, offset
+            return None
+        if ip[12:16] == b"\xff" * 4 or ip[12] >= 224:  # broadcast or multicast source
             return None
         msg = ip[ihl:total]
         if msg[0] != 8 or msg[1] != 0 or checksum(msg) != 0:
@@ -149,6 +153,10 @@ def cases():
     yield "ping_fragment_offset", ping(frag=0x0010)
     yield "ping_dont_fragment", ping(frag=0x4000)
     yield "ping_code_5", ping(code=5)
+    yield "ping_reserved_flag", ping(frag=0x8000)
+    yield "ping_from_broadcast", ping(src_ip=b"\xff" * 4)
+    yield "ping_from_multicast", ping(src_ip=bytes([224, 0, 0, 1]))
+    yield "ping_from_class_e", ping(src_ip=bytes([240, 0, 0, 1]))
     yield "ipv6_ignored", MAC + HOST_MAC + b"\x86\xdd" + bytes(40)
     yield "runt", MAC + HOST_MAC
 

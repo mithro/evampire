@@ -20,7 +20,8 @@ uint16_t net_checksum(const uint8_t *p, int n);
  * most max bytes): its length, or 0 for none. It answers an ARP request for
  * net_ip and an ICMP echo request to net_ip, each sent to net_mac or to
  * the broadcast address, with well-formed headers and good checksums. An
- * echo request must be a whole datagram without IP options, with code 0. */
+ * echo request must be a whole datagram without IP options, with code 0,
+ * from neither the broadcast address nor a multicast one. */
 int net_reply(const uint8_t *in, int len, uint8_t *out, int max);
 
 #endif

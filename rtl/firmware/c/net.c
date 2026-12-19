@@ -99,10 +99,12 @@ static int ping_reply(const uint8_t *in, int len, uint8_t *out, int max)
 	/* No IP options. */
 	if (ihl != 20 || total < ihl + 8 || ETH_HEADER + total > len || ETH_HEADER + total > max)
 		return 0;
-	/* Good checksums, ICMP, to us, a whole datagram (no more fragments and
-	 * no offset), an echo request with code 0. */
+	/* Good checksums, ICMP, to us, from neither the broadcast address nor
+	 * a multicast one (RFC 1122, section 3.2.1.3), a whole datagram (no
+	 * reserved flag, no more fragments, no offset), an echo request with
+	 * code 0. */
 	if (net_checksum(ip, ihl) != 0 || ip[9] != 1 || !same(ip + 16, net_ip, 4)
-	    || (get16(ip + 6) & 0x3fff) != 0
+	    || ip[12] >= 224 || (get16(ip + 6) & 0xbfff) != 0
 	    || ip[ihl] != 8 || ip[ihl + 1] != 0 || net_checksum(ip + ihl, total - ihl) != 0)
 		return 0;
 	reply_header(in, out, ETH_IPV4);

@@ -201,10 +201,12 @@ fn ping_reply(input: &[u8], out: &mut [u8]) -> usize {
     {
         return 0;
     }
-    // Good checksums, ICMP, to us, a whole datagram (no more fragments and
-    // no offset), an echo request with code 0.
+    // Good checksums, ICMP, to us, from neither the broadcast address nor a
+    // multicast one (RFC 1122, section 3.2.1.3), a whole datagram (no
+    // reserved flag, no more fragments, no offset), an echo request with
+    // code 0.
     if checksum(&ip[..ihl]) != 0 || ip[9] != 1 || ip[16..20] != NET_IP
-        || get16(&ip[6..8]) & 0x3fff != 0
+        || ip[12] >= 224 || get16(&ip[6..8]) & 0xbfff != 0
         || ip[ihl] != 8 || ip[ihl + 1] != 0 || checksum(&ip[ihl..total]) != 0
     {
         return 0;
@@ -229,7 +231,8 @@ fn ping_reply(input: &[u8], out: &mut [u8]) -> usize {
 /// length, or 0 for none. It answers an ARP request for `NET_IP` and an
 /// ICMP echo request to `NET_IP`, each sent to `NET_MAC` or to the broadcast
 /// address, with well-formed headers and good checksums. An echo request
-/// must be a whole datagram without IP options, with code 0.
+/// must be a whole datagram without IP options, with code 0, from neither
+/// the broadcast address nor a multicast one.
 pub fn net_reply(input: &[u8], out: &mut [u8]) -> usize {
     if input.len() < ETH_HEADER || (input[0..6] != NET_MAC && input[0..6] != BROADCAST) {
         return 0;
